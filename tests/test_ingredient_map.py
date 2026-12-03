@@ -25,6 +25,17 @@ class MapTests(unittest.TestCase):
         self.assertTrue(active[0]['image'].startswith('data:image/png;base64,'));self.assertIsNone(active[1]['image'])
         self.assertEqual(active[1]['moiety'],'DEXTROMETHORPHAN');self.assertEqual(active[1]['basis'],'DEXTROMETHORPHAN HYDROBROMIDE')
         self.assertEqual(map_data(p,r,basis='normalized')['nodes'][0]['amount'],'32.5 mg · per mL')
+
+    def test_map_categories_follow_structured_and_narrative_evidence(self):
+        parsed = record()
+        nodes = {node['name']: node for node in map_data(parsed['products'][0], parsed)['nodes']}
+        self.assertEqual(nodes['ACETAMINOPHEN']['category'], 'active')
+        citrate = nodes['TRISODIUM CITRATE DIHYDRATE']
+        self.assertEqual(citrate['category'], 'excipient')
+        self.assertEqual(citrate['status'], 'Conditional · see narrative')
+        self.assertEqual(nodes['flavor']['category'], 'narrative')
+        self.assertIsNone(nodes['flavor']['image'])
+
     def test_illustrations_match_form_and_label_route(self):
         illustrations = [('excedrin', 'tablet'), ('mucinex-solution', 'oral-liquid'), ('artificial-tears', 'eye-drops')]
         for example, filename in illustrations:
