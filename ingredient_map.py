@@ -47,8 +47,10 @@ def map_data(product,record,lang='en',basis='label'):
     for j,i in enumerate(ingredients):
         entry=lookup_structure(i)
         amount=amounts.get((i['name'],i.get('unii'),strength(i))) if i['active'] else None
-        status=tr('조건부 · 원문 확인','Conditional · see narrative') if i['presence']=='conditional' else tr('원문 구절 · 별도 성분 수 아님','Narrative phrase · may overlap structured items') if i['origin']=='narrative-only' else tr('구조화된 레이블 항목','Structured label entry')
-        nodes.append({'id':str(j),'name':i['name'],'active':i['active'],'amount':amount or strength(i) or tr('함량 미공개','Amount not disclosed'),'original':strength(i) or tr('함량 미공개','Amount not disclosed'),'basis':i.get('basis') or tr('미공개','Not disclosed'),'moiety':'; '.join(i.get('active_moieties',[])) or tr('미공개','Not disclosed'),'unii':i.get('unii') or '—','status':status,'narrative':i.get('narrative',[]),'image':entry['data_uri'] if entry else None,'entity':entry['entity'] if entry else None,'cid':entry['CID'] if entry else None,'structure_url':entry['source_url'] if entry else None})
+        narrative_only = i['origin'] == 'narrative-only'
+        category = 'active' if i['active'] else 'narrative' if narrative_only else 'excipient'
+        status=tr('조건부 · 원문 확인','Conditional · see narrative') if i['presence']=='conditional' else tr('원문 구절 · 별도 성분 수 아님','Narrative phrase · may overlap structured items') if narrative_only else tr('구조화된 레이블 항목','Structured label entry')
+        nodes.append({'id':str(j),'name':i['name'],'active':i['active'],'category':category,'amount':amount or strength(i) or tr('함량 미공개','Amount not disclosed'),'original':strength(i) or tr('함량 미공개','Amount not disclosed'),'basis':i.get('basis') or tr('미공개','Not disclosed'),'moiety':'; '.join(i.get('active_moieties',[])) or tr('미공개','Not disclosed'),'unii':i.get('unii') or '—','status':status,'narrative':i.get('narrative',[]),'image':entry['data_uri'] if entry else None,'entity':entry['entity'] if entry else None,'cid':entry['CID'] if entry else None,'structure_url':entry['source_url'] if entry else None})
     return {'lang':lang,'name':product['name'],'form':product['form'],'artwork':_dosage_illustration(product),'nodes':nodes,'source':'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+record['setid'],'retrieved':record['retrieved_at'],'version':record['version'],'ndc':product.get('ndc') or '—'}
 
 def render_map(product,record,lang='en',basis='label'):
