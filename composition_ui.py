@@ -1,8 +1,10 @@
 """Composition workspace kept independent of existing safety heuristics."""
 import json
+from base64 import b64encode
+from pathlib import Path
 import streamlit as st
 from composition import SourceError, search_labels, load_label, strength
-from composition_visuals import STYLE, dose_visual_html, excipient_visual_html
+from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, product_overview_html
 from molecular_assets import structure_evidence
 from ingredient_map import render_map
 from ingredient_evidence import inactive_evidence
@@ -20,7 +22,14 @@ def render_composition(lang):
     ko = lang == 'ko'
     def tr(k, e): return k if ko else e
     st.markdown(STYLE+SAFETY_STYLE, unsafe_allow_html=True)
-    st.markdown('<div class="composition-hero"><small>MEDILENS / COMPOSITION</small><h1>' + tr('성분 함량을 한눈에', 'Ingredient amounts, visualized') + '</h1><p>' + tr('정확한 제품 선택 → 레이블 함량 시각화', 'Choose the exact product → see its declared amounts') + '</p></div>', unsafe_allow_html=True)
+    image = b64encode(Path(__file__).with_name('assets').joinpath('composition-pills.png').read_bytes()).decode('ascii')
+    title = tr('성분 함량을 한눈에', 'Ingredient amounts, visualized')
+    intro = tr('공식 레이블을 검색하고 제품별 성분 함량을 확인하세요.', 'Search official labels to see the ingredient amounts for a specific product.')
+    st.markdown(
+        f'<div class="composition-hero"><div><h1>{title}</h1><p>{intro}</p></div>'
+        f'<img src="data:image/png;base64,{image}" alt="" width="720" height="480"></div>',
+        unsafe_allow_html=True,
+    )
     country = st.radio(tr('국가', 'Country'), ['US', 'KR'], horizontal=True, format_func=lambda x: tr('미국', 'United States') if x == 'US' else tr('대한민국', 'South Korea'))
     if country == 'KR':
         st.info(tr('MFDS 제품정보 API가 연결되지 않았습니다. 한국 제품의 함량을 표시할 수 없습니다.', 'MFDS product API is not connected. Korean product composition is unavailable.'))
@@ -74,8 +83,7 @@ def render_composition(lang):
         return
     p = products[idx]
     releases = {'extended':tr('서방형','Extended release'), 'delayed':tr('지연방출형','Delayed release'), 'immediate':tr('속방형','Immediate release'), 'unspecified':tr('방출 유형 미명시','Release not specified')}
-    st.subheader(p['name'])
-    st.caption(p['form'] + ' · ' + releases[p['release']] + ' · NDC ' + (p['ndc'] or '—'))
+    st.markdown(product_overview_html(p, record, releases[p['release']], source, lang), unsafe_allow_html=True)
     if not any(i['active'] for i in p['ingredients']):
         st.warning(tr('활성 성분 정보가 없습니다.', 'Active ingredient information unavailable.'))
     st.markdown(urgent_html(record,p,lang),unsafe_allow_html=True)

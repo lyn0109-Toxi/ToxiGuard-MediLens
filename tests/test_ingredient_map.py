@@ -1,5 +1,6 @@
 import copy
 import unittest
+from base64 import b64decode
 from pathlib import Path
 from composition import parse_spl,chart_groups
 from ingredient_evidence import inactive_evidence
@@ -24,6 +25,27 @@ class MapTests(unittest.TestCase):
         self.assertTrue(active[0]['image'].startswith('data:image/png;base64,'));self.assertIsNone(active[1]['image'])
         self.assertEqual(active[1]['moiety'],'DEXTROMETHORPHAN');self.assertEqual(active[1]['basis'],'DEXTROMETHORPHAN HYDROBROMIDE')
         self.assertEqual(map_data(p,r,basis='normalized')['nodes'][0]['amount'],'32.5 mg · per mL')
+    def test_illustrations_match_form_and_label_route(self):
+        illustrations = [('excedrin', 'tablet'), ('mucinex-solution', 'oral-liquid'), ('artificial-tears', 'eye-drops')]
+        for example, filename in illustrations:
+            with self.subTest(example=example):
+                parsed = parse_spl((ROOT / 'tests/fixtures' / f'{example}.xml').read_bytes())
+                artwork = map_data(parsed['products'][0], parsed)['artwork']
+                media_type, encoded = artwork.split(',', 1)
+                self.assertEqual(media_type, 'data:image/png;base64')
+                expected = (ROOT / 'assets/dosage-forms' / f'{filename}.png').read_bytes()
+                self.assertEqual(b64decode(encoded), expected)
+                self.assertTrue(expected.startswith(b'\x89PNG\r\n\x1a\n'))
+
+        parsed = record()
+        product = parsed['products'][0]
+        capsule = map_data({**product, 'form': 'CAPSULE, EXTENDED RELEASE'}, parsed)['artwork']
+        self.assertEqual(b64decode(capsule.split(',', 1)[1]), (ROOT / 'assets/dosage-forms/capsule.png').read_bytes())
+        for routes in ([], ['INTRAVENOUS'], ['ORAL', 'INTRAVENOUS'], ['ORAL', '']):
+            with self.subTest(routes=routes):
+                self.assertIsNone(map_data({**product, 'routes': routes}, parsed)['artwork'])
+        self.assertIsNone(map_data({**product, 'form': 'PATCH'}, parsed)['artwork'])
+
     def test_narrative_qualifiers_and_no_fuzzy_identity(self):
         r=record();p=r['products'][0];rows=inactive_evidence(p,r['inactive_narrative'])
         citrate=next(i for i in rows if i['name']=='TRISODIUM CITRATE DIHYDRATE')

@@ -23,7 +23,10 @@ class SourceError(Exception):
 def fetch(url):
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'MediLensComposition/1.0', 'Accept': 'application/json, application/xml'})
-        with urllib.request.urlopen(req, timeout=20, context=ssl.create_default_context(cafile=certifi.where())) as response:
+        # Use the managed proxy's system trust alongside the public root bundle.
+        context = ssl.create_default_context()
+        context.load_verify_locations(cafile=certifi.where())
+        with urllib.request.urlopen(req, timeout=20, context=context) as response:
             return response.read(12_000_001)
     except Exception as exc:
         raise SourceError('DailyMed request failed. Please retry or open the original source.') from exc
@@ -113,7 +116,8 @@ def parse_spl(raw, source_url='', retrieved_at=None):
         f = form.upper()
         release = 'extended' if 'EXTENDED RELEASE' in f else 'delayed' if 'DELAYED RELEASE' in f else 'immediate' if 'IMMEDIATE RELEASE' in f else 'unspecified'
         manufacturers = [txt(x, 'h:manufacturerOrganization/h:name') for x in p.findall('h:asManufacturedProduct', NS)]
-        products.append({'name': txt(p, 'h:name'), 'generic': txt(p, 'h:asEntityWithGeneric/h:genericMedicine/h:name'), 'ndc': attr(p, 'h:code', 'code'), 'form': form, 'release': release, 'manufacturer': ', '.join(filter(None, manufacturers)) or None, 'labeler': labeler or None, 'ingredients': ingredients})
+        routes = parents[p].findall('h:consumedIn/h:substanceAdministration/h:routeCode', NS)
+        products.append({'name': txt(p, 'h:name'), 'generic': txt(p, 'h:asEntityWithGeneric/h:genericMedicine/h:name'), 'ndc': attr(p, 'h:code', 'code'), 'form': form, 'release': release, 'routes': [r.get('displayName', '') for r in routes], 'manufacturer': ', '.join(filter(None, manufacturers)) or None, 'labeler': labeler or None, 'ingredients': ingredients})
     return {'setid': attr(root, 'h:setId', 'root'), 'version': attr(root, 'h:versionNumber', 'value'), 'effective_date': attr(root, 'h:effectiveTime', 'value'), 'title': txt(root, 'h:title'), 'retrieved_at': retrieved_at or datetime.now(timezone.utc).isoformat(), 'source_url': source_url, 'products': products, 'sections': sections, 'inactive_narrative': narrative_sections(root)}
 
 def load_label(setid):
