@@ -1,0 +1,69 @@
+.stApp {
+    isolation: isolate;
+}
+
+.stApp::before,
+.medilens-masthead::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10%;
+    pointer-events: none;
+    background-position: 68% center;
+    background-size: cover;
+    animation: medilens-digital-drift 22s ease-in-out infinite alternate;
+    animation-play-state: var(--medilens-motion, paused);
+}
+
+.stApp::before {
+    position: fixed;
+    background-image:
+        linear-gradient(120deg, #f6faf9f5 10%, #eff7f4e8 75%, #e9f3f3df),
+        var(--medilens-artwork);
+}
+
+.medilens-masthead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 18px clamp(16px, 3vw, 30px);
+    min-height: 84px;
+    border: 1px solid #25495b;
+    border-radius: 20px;
+    background: #0f2833;
+    color: #fff;
+    box-shadow: 0 9px 26px #14313f20;
+}
+
+.medilens-masthead::before {
+    background-image:
+        linear-gradient(100deg, #0d2634 5%, #0e2938b0 36%, #0e29382b 100%),
+        var(--medilens-artwork);
+    animation-duration: 17s;
+}
+
+.medilens-masthead .medilens-wordmark {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+}
+
+@keyframes medilens-digital-drift {
+    from { transform: translate3d(2.5%, -1.5%, 0) scale(1); }
+    to { transform: translate3d(-2%, 2%, 0) scale(1.07); }
+}
+
+@media (max-width: 600px) {
+    .medilens-masthead { min-height: 64px; padding-block: 12px; border-radius: 14px; }
+    .medilens-masthead::before { background-position: 73% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before,
+    .medilens-masthead::before { animation: none; }
+}
