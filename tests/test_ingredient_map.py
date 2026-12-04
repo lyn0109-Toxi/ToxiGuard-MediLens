@@ -33,8 +33,39 @@ class MapTests(unittest.TestCase):
         citrate = nodes['TRISODIUM CITRATE DIHYDRATE']
         self.assertEqual(citrate['category'], 'excipient')
         self.assertEqual(citrate['status'], 'Conditional · see narrative')
+        self.assertIsNone(citrate['amount'])
+        self.assertIsNone(citrate['original'])
         self.assertEqual(nodes['flavor']['category'], 'narrative')
         self.assertIsNone(nodes['flavor']['image'])
+
+    def test_map_comparison_uses_a_shared_labeled_scale(self):
+        parsed = parse_spl((ROOT / 'tests/fixtures/excedrin.xml').read_bytes())
+        product = parsed['products'][0]
+        data = map_data(product, parsed, 'ko')
+        self.assertEqual(data['comparison'], {'denominator': '1정당', 'maximum': '250'})
+        self.assertEqual([node['bar']['fraction'] for node in data['nodes'] if node['active']], [1, 1, .26])
+        self.assertTrue(all(node['bar'] is None for node in data['nodes'] if not node['active']))
+
+        parsed = record()
+        product = parsed['products'][0]
+        product['ingredients'][1]['quantity']['denominator']['value'] = '5'
+        label_data = map_data(product, parsed)
+        self.assertIsNone(label_data['comparison'])
+        self.assertTrue(all(node['bar'] is None for node in label_data['nodes']))
+        normalized = map_data(product, parsed, basis='normalized')
+        self.assertEqual(normalized['comparison'], {'denominator': 'per mL', 'maximum': '32.5'})
+        self.assertAlmostEqual(normalized['nodes'][1]['bar']['fraction'], 4 / 32.5)
+
+    def test_map_does_not_borrow_a_scale_for_an_entry_without_basis(self):
+        parsed = parse_spl((ROOT / 'tests/fixtures/excedrin.xml').read_bytes())
+        product = parsed['products'][0]
+        original = next(ingredient for ingredient in product['ingredients'] if ingredient['active'])
+        product['ingredients'].append({**original, 'basis': None})
+        data = map_data(product, parsed)
+        matching = [node for node in data['nodes'] if node['name'] == original['name']]
+        self.assertEqual(matching[0]['bar']['fraction'], 1)
+        self.assertIsNone(matching[1]['bar'])
+        self.assertEqual(matching[1]['amount'], matching[1]['original'])
 
     def test_illustrations_match_form_and_label_route(self):
         illustrations = [('excedrin', 'tablet'), ('mucinex-solution', 'oral-liquid'), ('artificial-tears', 'eye-drops')]
