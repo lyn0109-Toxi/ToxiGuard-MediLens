@@ -8,7 +8,7 @@ class SafetyUITests(unittest.TestCase):
     def fixture(self,n):return parse_spl((ROOT/'tests/fixtures'/(n+'.xml')).read_bytes(),retrieved_at='fixture date 2026-10-16')
     def test_selected_label_switch_does_not_leak_food_or_warnings(self):
         a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('en')").run()
-        for n,must,absent in [('mucinex-solution','3 or more alcoholic drinks','fruit juices'),('fexofenadine','not to take it with fruit juices','3 or more alcoholic drinks'),('artificial-tears','not an oral product','fruit juices')]:
+        for n,must,absent in [('mucinex-solution','3 or more alcoholic drinks','fruit juices'),('fexofenadine','not to take it with fruit juices','3 or more alcoholic drinks'),('artificial-tears','Do not take by mouth','fruit juices')]:
             r=self.fixture(n);url='test:'+n
             a.session_state['composition_results']={'data':[{'setid':r['setid'],'title':r['title']}],'metadata':{},'url':url};a.session_state['composition_label_'+url]=0;a.session_state['composition_product_'+r['setid']]=0
             with patch('composition_ui.label',return_value=r):a.run()

@@ -12,7 +12,6 @@ STYLE = '''<style>
 .composition-hero h1{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.2;margin:0 0 10px;padding:0;color:inherit;overflow-wrap:anywhere}
 .composition-hero p{color:#3b5e61;margin:0;font-size:.95rem}
 .composition-hero img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
-@media(max-width:600px){.composition-hero{grid-template-columns:minmax(0,1fr);gap:14px}.composition-hero img{aspect-ratio:3/1}}
 .product-overview {
     padding: clamp(14px, 3vw, 28px);
     margin: 8px 0 14px;
@@ -109,8 +108,22 @@ STYLE = '''<style>
     font-weight: 400;
 }
 @container (max-width: 540px) {
-    .product-overview .product-overview__fields { grid-template-columns: 1fr; }
+    .product-overview .product-overview__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-overview__field--form { grid-column: 1 / -1; }
+    .product-overview__field {
+        min-height: 52px;
+        padding: 8px;
+        padding-inline-start: 44px;
+    }
+    .product-overview .product-overview__icon {
+        inset: 8px auto auto 8px;
+        width: 28px;
+        height: 28px;
+        padding: 4px;
+    }
 }
+.composition-section-nav { display: none; }
+.composition-section-anchor { scroll-margin-top: 4.5rem; }
 .dose-figure{background:#fbfcfe;border:1px solid #c9e2de;border-radius:20px;padding:28px 30px;margin:14px 0 18px;color:#133e43;box-sizing:border-box}.dose-figure *{box-sizing:border-box}.dose-kicker{font-size:.74rem;letter-spacing:.12em;color:#4c7476;text-transform:uppercase}.dose-title{font-size:1.35rem;font-weight:700;margin:5px 0 12px}.dose-axis{display:flex;justify-content:space-between;border-bottom:1px solid #a6c6c3;font-size:.8rem;color:#4c696e;padding-bottom:8px;margin-bottom:24px}.dose-row{margin:0 0 26px}.dose-row-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:10px}.dose-name{font-size:1.05rem;font-weight:650;overflow-wrap:anywhere}.dose-value{font-weight:750;font-size:1.25rem;white-space:nowrap;color:#075d59}.dose-bar{height:40px;border-radius:0 8px 8px 0;background:var(--ingredient-accent,#147d85)}.dose-basis{font-size:.8rem;color:#46666b;margin-top:8px;overflow-wrap:anywhere}.dose-foot{font-size:.8rem;color:#48686d;margin-top:16px}.unknown-panel{border:1px dashed #9caeb3;background:repeating-linear-gradient(135deg,#f4f6f7,#f4f6f7 8px,#eef1f2 8px,#eef1f2 16px);border-radius:14px;padding:18px 20px;color:#41565d;margin:16px 0}.unknown-heading{font-weight:650;margin-bottom:10px}.unknown-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.unknown-chip{display:block;background:#fff;border:1px solid #c8d2d5;border-radius:6px;padding:5px 9px;margin:3px;font-size:.78rem;overflow-wrap:anywhere;max-width:100%}.unknown-note{font-size:.8rem;margin-top:10px}.unscaled-amount{border-left:3px solid #7c96a4;padding:8px 16px;margin:12px 0;color:#304e5a;overflow-wrap:anywhere}
 .dose-axis{margin-left:164px;margin-bottom:10px}.dose-row{display:grid;grid-template-columns:144px minmax(0,1fr);gap:20px;align-items:center;padding:6px 0 10px;border-bottom:1px solid #e3e8ee;margin-bottom:4px}.dose-row:last-of-type{border-bottom:0}.dose-row-head{align-items:center}.dose-value{color:var(--ingredient-accent,#147d85);font-size:1.35rem}.dose-name{font-size:.98rem;letter-spacing:.02em}.dose-bar{height:26px;border-radius:0 6px 6px 0}.dose-basis{line-height:1.6;color:#647182}.molecule-tile{width:144px;text-align:center}.molecule-image,.molecule-placeholder{display:block!important;width:144px!important;height:101px!important;object-fit:contain!important;border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}.molecule-placeholder{display:flex!important;align-items:center;justify-content:center;background:#f0f3f6!important;border:1px dashed #a6b0bd!important;border-radius:12px!important;color:#8a96a4;font-size:40px}.molecule-caption{font-size:.65rem;line-height:1.5;color:#697689;margin-top:6px;overflow-wrap:anywhere}.molecule-caption a{color:#526277;text-decoration:underline;text-underline-offset:2px}.molecule-caption span{font-size:.6rem}.dose-content{min-width:0}.dose-figure .dose-foot{color:#6b7583}.unknown-chip::before{content:"▧ ";color:#8995a4}
 @media(max-width:600px){.dose-figure{padding:20px 14px}.dose-title{font-size:1.15rem;margin-bottom:16px}.dose-axis{font-size:.7rem;margin-left:112px;margin-bottom:12px}.dose-row{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0 18px}.molecule-tile{width:96px}.molecule-image,.molecule-placeholder{width:96px!important;height:74px!important}.molecule-caption{font-size:.58rem}.dose-row-head{display:block}.dose-value{display:block;font-size:1.05rem;margin-top:6px;white-space:normal}.dose-name{font-size:.85rem}.dose-bar{height:24px}.dose-basis{font-size:.69rem;line-height:1.5}.unknown-panel{padding:14px}}
@@ -145,13 +158,19 @@ def product_overview_html(product, record, release, source, lang):
 
     title = escape(product.get('name') or tr('제품명 미공개', 'Product name not disclosed'))
     link_label = tr('DailyMed 원문 라벨', 'Original DailyMed label')
+    navigation_label = tr('제품 결과 바로가기', 'Jump to product results')
     return (
         '<section class="product-overview" aria-labelledby="product-overview-title">'
         '<div class="product-overview__head">'
         f'<h2 class="product-overview__title" id="product-overview-title">{title}</h2>'
         f'<a class="product-overview__source" href="{escape(source, quote=True)}" '
         f'target="_blank" rel="noopener noreferrer">{link_label}</a></div>'
-        f'<dl class="product-overview__fields">{"".join(entries)}</dl></section>'
+        f'<dl class="product-overview__fields">{"".join(entries)}</dl>'
+        f'<nav class="composition-section-nav" aria-label="{navigation_label}">'
+        f'<a href="#medilens-ingredients">{tr("성분 지도", "Ingredients")}</a>'
+        f'<a href="#medilens-label-safety">{tr("사용 전 확인", "Label safety")}</a>'
+        f'<a href="#medilens-amounts">{tr("함량·첨가제", "Amounts")}</a>'
+        '</nav></section>'
     )
 
 
@@ -224,5 +243,50 @@ def excipient_visual_html(product,lang='en',narrative=None):
 
 # Only composition-specific classes are styled; the legacy safety workspace is untouched.
 STYLE += """<style>
-.composition-hero{padding:22px 0 24px;border-bottom:1px solid #d4e0e7;color:#152f40}.composition-hero small{font-size:.65rem;letter-spacing:.16em;font-weight:700;color:#526574}.composition-hero h1{font-size:2.2rem;letter-spacing:-.055em;line-height:1.15;margin:10px 0}.composition-hero p{font-size:.88rem;color:#526574}.dose-figure{background:#fff;border-color:#d4e0e7;border-radius:24px;box-shadow:0 9px 28px #153e4406}.dose-title{color:#17384a;letter-spacing:-.03em}.dose-bar{border-radius:0 8px 8px 0}.dose-value{font-variant-numeric:tabular-nums}.unknown-panel{border-color:#b6c9d2;border-radius:18px}.unknown-chip{border-color:#cfdae1;border-radius:8px}.unknown-heading{letter-spacing:-.02em}@media(max-width:600px){.composition-hero h1{font-size:1.7rem}.composition-hero{padding:14px 0 20px}}
+.composition-hero{color:#152f40}.composition-hero h1{letter-spacing:-.045em}.composition-hero p{font-size:.88rem;color:#526574}.dose-figure{background:#fff;border-color:#d4e0e7;border-radius:24px;box-shadow:0 9px 28px #153e4406}.dose-title{color:#17384a;letter-spacing:-.03em}.dose-bar{border-radius:0 8px 8px 0}.dose-value{font-variant-numeric:tabular-nums}.unknown-panel{border-color:#b6c9d2;border-radius:18px}.unknown-chip{border-color:#cfdae1;border-radius:8px}.unknown-heading{letter-spacing:-.02em}
+@media (max-width: 680px) {
+    .composition-hero {
+        grid-template-columns: minmax(0, 1fr) clamp(60px, 20vw, 86px);
+        gap: 12px;
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 0;
+    }
+    .composition-hero h1 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 5px; }
+    .composition-hero p { font-size: .84rem; line-height: 1.5; word-break: keep-all; }
+    .composition-hero img { aspect-ratio: 1; border-radius: 9px; height: auto; }
+    .st-key-composition-search-panel input { font-size: 16px; min-height: 44px; }
+    .st-key-composition-search-panel summary,
+    .st-key-composition-search-panel [data-testid="stFormSubmitButton"] button { min-height: 44px; }
+    .product-overview { padding: 12px; border-radius: 16px; margin-bottom: 4px; }
+    .product-overview__head { margin-bottom: 10px; }
+    .composition-section-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 10px;
+    }
+    .composition-section-nav a {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        padding: 4px;
+        text-align: center;
+        color: #145a50;
+        background: #edf7f4;
+        border: 1px solid #c5e1da;
+        border-radius: 8px;
+        font-size: .78rem;
+        font-weight: 650;
+        line-height: 1.25;
+        text-decoration: none;
+    }
+    .composition-section-nav a:focus-visible { outline: 2px solid #145a50; outline-offset: 2px; }
+}
+@media (max-width: 400px) {
+    .dose-axis { margin-left: 76px; }
+    .dose-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+    .molecule-tile { width: 64px; }
+    .molecule-image, .molecule-placeholder { width: 64px!important; height: 54px!important; }
+}
 </style>"""

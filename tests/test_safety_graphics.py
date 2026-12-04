@@ -13,6 +13,8 @@ class SafetyGraphicsTests(unittest.TestCase):
             model=safety_model(r,p)
             for lang in ['en','ko']:
                 html=safety_html(r,p,lang)
+                self.assertIn('class="safety-summary"',html)
+                self.assertNotIn('<details open>',html)
                 for key,entries in model['groups'].items():
                     self.assertIn('safety-kind-'+key,html)
                     for entry in entries:self.assertIn(escape(entry['text']),html)

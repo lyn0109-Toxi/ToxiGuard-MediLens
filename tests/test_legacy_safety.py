@@ -18,12 +18,14 @@ class LegacySafetyTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any('legacy-safety-icon' in x.value for x in app.markdown))
         self.assertGreaterEqual(len(app.expander),3)
-        initial=app.sidebar.selectbox[0].value
-        choices=app.sidebar.selectbox[0].options
-        if len(choices)>1:app.sidebar.selectbox[0].select(choices[1]).run()
+        sample = app.sidebar.selectbox[0].options[1]
+        app.sidebar.selectbox[0].select(sample).run()
+        app.sidebar.text_area(key='safety_rx_items').set_value('aspirin').run()
+        app.segmented_control(key='medilens_language').set_value('ko').run()
         self.assertFalse(app.exception)
-        app.sidebar.segmented_control[0].set_value('en').run()
-        self.assertFalse(app.exception)
+        self.assertEqual(app.sidebar.selectbox[0].value, sample)
+        self.assertEqual(app.sidebar.text_area(key='safety_rx_items').value, 'aspirin')
+        self.assertTrue(any(m.value == '### 근거' for m in app.markdown))
         self.assertTrue(any('legacy-safety-icon' in x.value for x in app.markdown))
     def test_empty_model_panels(self):
         app=AppTest.from_string("import streamlit as st\nfrom app import render_side_effect_gallery,render_action_board,render_image_check_map\nfrom legacy_safety_ui import install_legacy_style\ninstall_legacy_style()\nwith st.container(key='legacy-safety'):\n render_side_effect_gallery({},'ko')\n render_action_board({},[],'ko')\n render_image_check_map({},[],'ko')").run()

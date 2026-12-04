@@ -1810,7 +1810,32 @@ def render_visual_overview(
             st.caption(t(lang, "context_none"))
 
 
-def render_brand(lang: str) -> None:
+def render_brand() -> str:
+    def keep_localized_choices() -> None:
+        # Streamlit needs the selected values again when the option labels change.
+        for key in st.session_state:
+            if key in {
+                "medilens_workspace", "composition_country", "composition_organization_role", "safety_age",
+            } or key.startswith(("amount_basis_", "composition_product_")):
+                st.session_state[key] = st.session_state[key]
+
+    with st.container(
+        key="medilens-masthead",
+        horizontal=True,
+        horizontal_alignment="distribute",
+        vertical_alignment="center",
+    ):
+        st.html('<p class="medilens-wordmark">MediLens</p>')
+        lang = st.segmented_control(
+            "Language / 언어",
+            options=["en", "ko"],
+            default="en",
+            required=True,
+            key="medilens_language",
+            on_change=keep_localized_choices,
+            format_func=lambda value: "English" if value == "en" else "한국어",
+            label_visibility="collapsed",
+        )
     with st.sidebar.container(border=True):
         st.markdown("## ToxiGuard")
         st.caption(t(lang, "top_copy"))
@@ -1829,7 +1854,7 @@ def render_brand(lang: str) -> None:
         f'<style>.stApp{{--medilens-artwork:url("data:image/png;base64,{artwork}");'
         f'--medilens-motion:{motion_state};}}{style}</style>'
     )
-    st.html('<div class="medilens-masthead"><p class="medilens-wordmark">MediLens</p></div>')
+    return lang
 
 
 def render_drug_header(drug: dict[str, Any], lang: str) -> None:
@@ -2115,20 +2140,14 @@ def main() -> None:
     if "external_miss_query" not in st.session_state:
         st.session_state.external_miss_query = ""
 
-    lang = st.sidebar.segmented_control(
-        "Language",
-        options=["ko", "en"],
-        default="ko",
-        format_func=lambda value: "한국어" if value == "ko" else "English",
-    )
-    render_brand(lang)
+    lang = render_brand()
     workspace = st.sidebar.radio("보기 / Workspace", ["composition", "safety"], key="medilens_workspace", format_func=lambda x: ("성분 보기" if lang == "ko" else "Composition") if x == "composition" else ("기존 안전성 보기" if lang == "ko" else "Safety overview"))
     if workspace == "composition":
         from composition_ui import render_composition
         render_composition(lang)
         return
 
-    query = st.sidebar.text_input(t(lang, "search"), value="", help=t(lang, "search_help"))
+    query = st.sidebar.text_input(t(lang, "search"), value="", help=t(lang, "search_help"), key="safety_query")
     normalized_query = normalize(query)
     matches = match_drugs(query)
     external_matches_query = (
@@ -2147,6 +2166,7 @@ def main() -> None:
             options=[drug["name"] for drug in matches],
             index=0,
             help=t(lang, "sample_result"),
+            key=f"safety_sample_{normalized_query}",
         )
         selected = next(drug for drug in matches if drug["name"] == selected_name)
     elif normalized_query and st.session_state.external_miss_query != normalized_query:
@@ -2199,6 +2219,7 @@ def main() -> None:
         options=["adult", "child", "elderly"],
         index=0,
         format_func=lambda value: t(lang, f"age_{value}"),
+        key="safety_age",
     )
     duration_days = int(
         st.sidebar.number_input(
@@ -2208,6 +2229,7 @@ def main() -> None:
             value=0,
             step=1,
             help=t(lang, "duration_help"),
+            key="safety_duration",
         )
     )
 
@@ -2217,6 +2239,7 @@ def main() -> None:
         help=t(lang, "personal_items_help"),
         placeholder="aspirin, grapefruit, calcium, coffee",
         height=88,
+        key="safety_personal_items",
     )
     rx_items_text = st.sidebar.text_area(
         t(lang, "rx_items"),
@@ -2224,6 +2247,7 @@ def main() -> None:
         help=t(lang, "rx_items_help"),
         placeholder=t(lang, "rx_items_placeholder"),
         height=96,
+        key="safety_rx_items",
     )
 
     st.sidebar.markdown(f"### {t(lang, 'sources')}")

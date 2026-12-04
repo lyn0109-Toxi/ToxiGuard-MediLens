@@ -1,6 +1,7 @@
 import copy,unittest
 from pathlib import Path
 from composition import parse_spl
+from label_precautions import precaution_points
 from label_safety import safety_model,summary,food_kind
 from label_safety_ui import safety_html,urgent_html
 from label_sources import daily_med_url
@@ -37,8 +38,13 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(g['food'][0]['kind'],'food_avoidance')
         self.assertIn('fruit juices',summary(g['food'][0],'en'))
         self.assertTrue(g['interactions']);self.assertIn('aluminum or magnesium antacids',g['interactions'][0]['text'])
+        self.assertIn('at the same time as aluminum or magnesium antacids',summary(g['interactions'][0],'en'))
         self.assertIn('12 years',g['directions'][0]['text'])
         self.assertIn('65 years',g['directions'][0]['text'])
+        directions = summary(g['directions'][0], 'en')
+        self.assertIn('under age 12', directions)
+        self.assertIn('65 or older or have kidney disease', directions)
+        self.assertIn('get medical help right away', summary(g['stop_use'][0], 'en'))
     def test_actual_food_administration_not_avoidance(self):
         r=fixture('metoprolol-er');g=safety_model(r,r['products'][0])['groups']
         self.assertEqual(g['food'][0]['kind'],'food_administration')
@@ -56,7 +62,40 @@ class SafetyTests(unittest.TestCase):
         r=fixture('artificial-tears');p=r['products'][0];g=safety_model(r,p)['groups']
         self.assertEqual(g['food'],[]);html=safety_html(r,p)
         self.assertIn('Information not found',html);self.assertIn('does not mean safe',html)
-        self.assertIn('not an oral product',html);self.assertNotIn('grapefruit',html)
+        self.assertIn('Do not take by mouth',html);self.assertNotIn('grapefruit',html)
+        stop = g['stop_use'][0]
+        self.assertIn('72시간 넘게 지속', summary(stop, 'ko'))
+        self.assertIn('worsen or last more than 72 hours', summary(stop, 'en'))
+        unknown = {**stop, 'text': stop['text'].replace('72 hours', '48 hours')}
+        self.assertNotIn('72', summary(unknown, 'en'))
+
+    def test_precautions_keep_explicit_conditions_and_exceptions(self):
+        examples = [
+            ('excedrin', '임신 20주 이후', 'only if specifically directed by a doctor'),
+            ('mucinex-solution', '2일 넘게 지속', 'followed by fever'),
+            ('fexofenadine', '용량 조정이 필요한지', 'whether you need a different dose'),
+            ('artificial-tears', '사용 전 렌즈를 빼고', 'keep the tip from touching any surface'),
+            ('metoprolol-er', '심한 저혈당이면 응급 진료', 'Avoid driving or using machinery'),
+        ]
+        for name, korean, english in examples:
+            with self.subTest(label=name):
+                record = fixture(name)
+                product = record['products'][0]
+                entries = safety_model(record, product)['groups']['precautions']
+                self.assertIn(korean, ' '.join(action for _, action in precaution_points(entries, 'ko')))
+                self.assertIn(english, ' '.join(action for _, action in precaution_points(entries, 'en')))
+                self.assertIn('safety-precaution-points', safety_html(record, product, 'ko'))
+        record = fixture('excedrin')
+        entries = safety_model(record, record['products'][0])['groups']['precautions']
+        self.assertEqual([title for title, _ in precaution_points(entries, 'ko')].count('임신·수유 중'), 1)
+
+    def test_precautions_do_not_combine_incomplete_sections(self):
+        fragments = [
+            {'title': 'Warnings', 'text': 'Ask a doctor before use if you have kidney disease.'},
+            {'title': 'Other warning', 'text': 'Your doctor should determine if you need a different dose.'},
+            {'title': 'Warnings', 'text': 'Not for external use only.'},
+        ]
+        self.assertEqual(precaution_points(fragments, 'en'), [])
     def test_missing_source_has_no_fallback_or_old_items(self):
         r=fixture('mucinex-solution');p=r['products'][0]
         for source in [None,{},dict(r,sections=[])]:
