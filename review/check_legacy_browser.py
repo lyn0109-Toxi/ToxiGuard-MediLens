@@ -5,6 +5,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     page=b.new_page(viewport={'width':1440,'height':1050})
     page.goto('http://127.0.0.1:8533')
+    page.get_by_text('한국어',exact=True).click()
     page.get_by_text('기존 안전성 보기',exact=True).click()
     root=page.locator('.st-key-legacy-safety');root.wait_for(timeout=60000)
     assert page.locator('[data-testid="stException"]').count()==0

@@ -3,7 +3,7 @@
 }
 
 .stApp::before,
-.medilens-masthead::before {
+.st-key-medilens-masthead::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -22,13 +22,11 @@
         var(--medilens-artwork);
 }
 
-.medilens-masthead {
+.st-key-medilens-masthead {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    padding: 18px clamp(16px, 3vw, 30px);
+    padding: 12px clamp(12px, 3vw, 30px);
     min-height: 84px;
     border: 1px solid #25495b;
     border-radius: 20px;
@@ -37,14 +35,14 @@
     box-shadow: 0 9px 26px #14313f20;
 }
 
-.medilens-masthead::before {
+.st-key-medilens-masthead::before {
     background-image:
         linear-gradient(100deg, #0d2634 5%, #0e2938b0 36%, #0e29382b 100%),
         var(--medilens-artwork);
     animation-duration: 17s;
 }
 
-.medilens-masthead .medilens-wordmark {
+.st-key-medilens-masthead .medilens-wordmark {
     margin: 0;
     color: inherit;
     font-size: clamp(1.65rem, 3.1vw, 2.45rem);
@@ -53,17 +51,39 @@
     line-height: 1.1;
 }
 
+.st-key-medilens-masthead .st-key-medilens_language button:enabled {
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid #88a6b1;
+    background: #142f3d;
+    color: #fff;
+    font-weight: 650;
+}
+
+.st-key-medilens-masthead .st-key-medilens_language button:enabled:is([aria-checked="true"], [aria-pressed="true"]) {
+    border-color: #e0f6f1;
+    background: #e0f6f1;
+    color: #142f3d;
+}
+
+.st-key-medilens_language button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
 @keyframes medilens-digital-drift {
     from { transform: translate3d(2.5%, -1.5%, 0) scale(1); }
     to { transform: translate3d(-2%, 2%, 0) scale(1.07); }
 }
 
 @media (max-width: 600px) {
-    .medilens-masthead { min-height: 64px; padding-block: 12px; border-radius: 14px; }
-    .medilens-masthead::before { background-position: 73% center; }
+    .stMainBlockContainer { padding-top: 4.5rem; }
+    .st-key-medilens-masthead { min-height: 54px; padding-block: 4px; border-radius: 14px; }
+    .st-key-medilens-masthead::before { background-position: 73% center; }
+    .st-key-medilens-masthead .st-key-medilens_language button:enabled { padding-inline: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .stApp::before,
-    .medilens-masthead::before { animation: none; }
+    .st-key-medilens-masthead::before { animation: none; }
 }

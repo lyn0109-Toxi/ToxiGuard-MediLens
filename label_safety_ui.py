@@ -3,9 +3,18 @@ import base64
 import re
 from html import escape as h
 from pathlib import Path
+from label_precautions import precaution_points
 from label_safety import safety_model,summary
 ASSETS=Path(__file__).parent/'assets'/'safety'
-LABELS={'adverse':('이상반응','Reported adverse reactions','allergy.svg'),'food':('음식 · 음료','Food & drink','fruit_juice.svg'),'do_not_use':('사용 금기 · 중복 성분','Contraindications · duplicate actives','med_interaction.svg'),'interactions':('약물 상호작용 · 사전 상담','Drug interactions · consultation','med_interaction.svg'),'precautions':('중요 주의사항','Important precautions','review.svg'),'stop_use':('중단 · 상담 조건','Stop-use conditions','review.svg'),'directions':('연령 · 제형 · 복용 문맥','Age · formulation · directions','dose.svg'),'alcohol_caution':('알코올 주의','Alcohol caution','alcohol.svg'),'food_avoidance':('음식 관련 제한 문구','Food avoidance wording','fruit_juice.svg'),'food_administration':('음식과 관련된 복용 지침','Food administration instructions','dose.svg'),'food_wording':('음식·음료 관련 원문','Food/drink wording','review.svg')}
+LABELS = {
+    'precautions': ('중요 주의사항', 'Important precautions'),
+    'adverse': ('이상반응', 'Reported adverse reactions'),
+    'food': ('음식 · 음료', 'Food & drink'),
+    'stop_use': ('중단 · 상담 조건', 'Stop-use conditions'),
+    'do_not_use': ('사용 금기 · 중복 성분', 'Contraindications · duplicate actives'),
+    'interactions': ('약물 상호작용 · 사전 상담', 'Drug interactions · consultation'),
+    'directions': ('연령 · 제형 · 사용법', 'Age · formulation · directions'),
+}
 STYLE='<style>'+ (Path(__file__).parent/'safety_graphics.css').read_text() +'</style>'
 def tr(lang,k,e):return k if lang=='ko' else e
 
@@ -23,36 +32,98 @@ def urgent_html(record,product,lang='en'):
     return result
 
 def safety_html(record,product,lang='en'):
-    model=safety_model(record,product)
-    if not model['available']:return '<section class="label-safety safety-unavailable">'+tr(lang,'선택 제품의 레이블 안전성 근거를 불러올 수 없습니다. 안전 여부를 판단할 수 없습니다.','Safety source unavailable for the selected product. Safety cannot be assessed.')+'</section>'
-    out='<section class="label-safety"><div class="safety-head"><div><h2>'+tr(lang,'사용 전, 레이블에서 확인할 것','Before use, check the label')+'</h2><div class="safety-sub">'+h(product['name'])+' · NDC '+h(product.get('ndc') or '—')+'</div></div><span class="safety-tag">'+tr(lang,'제품별 레이블 근거','PRODUCT LABEL EVIDENCE')+'</span></div>'
-    out+='<p class="safety-boundary">'+tr(lang,'선택한 미국 레이블의 정보 탐색입니다. 모든 경고가 모든 사람에게 해당하지 않습니다. 개인별 복용 허가·진단이나 약사의 검토를 대신하지 않습니다. 원문은 영어로 보존하며, 아래 요약은 제한된 명시 문구만 안내합니다.','Navigation of the selected US label. Not every warning applies to every person. This is not personal medication clearance, diagnosis or a substitute for pharmacist review. Original English is preserved; summaries cover a limited set of explicit phrases.')+'</p>'
-    if model['multiple_products']:out+='<p class="safety-boundary">'+tr(lang,'여러 제품·함량을 포함한 레이블입니다. 아래 문구가 선택한 함량·제형에 적용되는지 원문에서 확인하세요. 즉시 행동 요약은 제품별 적용을 확정할 수 없어 생략합니다.','This label covers multiple products/strengths. Check applicability to the selected strength/formulation. Immediate-action summaries are withheld where product applicability is uncertain.')+'</p>'
-    groups=model['groups'];out+='<div class="safety-grid">'
-    for key in ['adverse','food','stop_use','do_not_use','interactions','precautions','directions']:
-        entries=groups[key]
-        # Keep every category visible; absence is never a safety verdict.
-        k,e,img=LABELS[key];src='data:image/svg+xml;base64,'+base64.b64encode((ASSETS/(key+'.svg')).read_bytes()).decode()
-        out+='<article class="safety-card safety-kind-'+key+'"><div class="safety-card-heading"><span class="safety-icon-frame" aria-hidden="true"><img class="safety-icon" src="'+src+'" alt=""></span><h3>'+h(k if lang=='ko' else e)+'</h3></div>'
+    model = safety_model(record, product)
+    if not model['available']:
+        message = tr(
+            lang,
+            '선택 제품의 레이블 안전성 근거를 불러올 수 없습니다. 안전 여부를 판단할 수 없습니다.',
+            'Safety source unavailable for the selected product. Safety cannot be assessed.',
+        )
+        return f'<section class="label-safety safety-unavailable">{message}</section>'
+
+    heading = tr(lang, '사용 전, 레이블에서 확인할 것', 'Before use, check the label')
+    introduction = tr(
+        lang,
+        '미국 제품 레이블의 일부 내용을 요약했습니다. 적용 조건은 원문에서 확인하고, 개인별 사용 여부는 의사·약사와 상의하세요.',
+        'Selected points from the US product label. Check the original for exact conditions and ask a clinician or pharmacist about personal use.',
+    )
+    out = (
+        f'<section class="label-safety"><div class="safety-head"><h2>{heading}</h2>'
+        f'<div class="safety-sub">{h(product["name"])} · NDC {h(product.get("ndc") or "—")}</div>'
+        f'</div><p class="safety-boundary">{introduction}</p>'
+    )
+    if model['multiple_products']:
+        scope = tr(
+            lang,
+            '여러 제품·함량이 포함된 레이블입니다. 선택한 함량과 제형에 적용되는 조건은 원문에서 확인하세요.',
+            'This label covers multiple products/strengths. Check the original for conditions that apply to the selected strength and formulation.',
+        )
+        out += f'<p class="safety-boundary">{scope}</p>'
+
+    out += '<div class="safety-grid">'
+    groups = model['groups']
+    for key in sorted(LABELS, key=lambda category: not groups[category]):
+        ko, en = LABELS[key]
+        entries = groups[key]
+        src = 'data:image/svg+xml;base64,' + base64.b64encode((ASSETS / f'{key}.svg').read_bytes()).decode()
+        out += (
+            f'<article class="safety-card safety-kind-{key}"><div class="safety-card-heading">'
+            f'<span class="safety-icon-frame" aria-hidden="true"><img class="safety-icon" src="{src}" alt=""></span>'
+            f'<h3>{h(tr(lang, ko, en))}</h3></div>'
+        )
         if not entries:
-            missing=tr(lang,'이 레이블의 검토한 섹션에서 해당 정보를 찾지 못했습니다. 안전하거나 상호작용이 없다는 뜻은 아닙니다.','Information not found in the reviewed sections of this label. This does not mean safe or no interaction.')
-            if key=='adverse':missing=tr(lang,'전용 이상반응 항목을 찾지 못했습니다. 아래의 중단·경고 문구와 구분해야 하며, 흔함·빈도는 추정하지 않습니다.','No dedicated adverse-reactions section found. Stop-use/warning wording is separate; commonness and frequency are not inferred.')
-            out+='<p>'+missing+'</p>'
+            missing = tr(
+                lang,
+                '검토한 섹션에서 관련 정보를 찾지 못했습니다. 안전 여부는 확인할 수 없습니다.',
+                'Information not found in the reviewed sections. This does not mean safe or free of interactions.',
+            )
+            if key == 'adverse':
+                missing = tr(
+                    lang,
+                    '전용 이상반응 항목을 찾지 못했습니다. 중단 경고는 별도 항목입니다.',
+                    'No dedicated adverse-reactions section found. Stop-use warnings appear separately.',
+                )
+            out += f'<p class="safety-summary">{missing}</p>'
+        elif key == 'precautions':
+            points = precaution_points(entries, lang)
+            if points:
+                out += '<ul class="safety-precaution-points">' + ''.join(
+                    f'<li><strong>{h(condition)}</strong><span>{h(action)}</span></li>'
+                    for condition, action in points
+                ) + '</ul>'
+            else:
+                missing_summary = tr(
+                    lang,
+                    '이 레이블에서 확인된 요약 항목이 없습니다.',
+                    'A verified summary is unavailable for this label.',
+                )
+                out += f'<p class="safety-summary">{missing_summary}</p>'
         else:
-            # Distinguish each evidence category; never label all effects "common".
-            primary=next((x for x in entries if key=='adverse' and 'the most common (>2%)' in x['text'].lower()),entries[0])
-            shown=[]
-            seen=set()
-            for item in [primary] + [x for x in entries if x is not primary]:
-                signature=(item['kind'],summary(item,lang))
-                if signature not in seen:
-                    shown.append(item);seen.add(signature)
-            for item in shown:
-                k2,e2,_=LABELS[item['kind']]
-                if item['kind']!=key:out+='<span class="safety-tag">'+h(k2 if lang=='ko' else e2)+'</span>'
-                out+='<p>'+h(summary(item,lang))+'</p>'
-            if key=='food' and all(x['kind']=='alcohol_caution' for x in entries) and not any(re.search(r'\b(?:foods?|meals?|fruit juices?|grapefruit|dairy|milk|caffeine)\b',x['text'],re.I) for x in entries):out+='<p>'+tr(lang,'특정 음식의 금지·복용 지침은 검토한 섹션에서 찾지 못했습니다. 알코올 주의와 구분하세요.','Specific food avoidance/administration advice was not located in reviewed sections. Alcohol caution is separate.')+'</p>'
-            out+='<details'+(' open' if key in ('stop_use','do_not_use','interactions','precautions','food','directions') else '')+'><summary>'+tr(lang,'적용 조건 · 원문 근거 · ','Conditions · original evidence · ')+str(len(entries))+tr(lang,'개 섹션',' section' if len(entries)==1 else ' sections')+'</summary>'+''.join(evidence(x,lang) for x in entries)+'</details>'
-        out+='</article>'
-    out+='</div><p class="safety-meta">SPL '+h(record['setid'])+' · v'+h(record.get('version',''))+' · Label '+h(record.get('effective_date',''))+' · Retrieved '+h(record.get('retrieved_at',''))+'</p></section>'
+            primary = next(
+                (x for x in entries if key == 'adverse' and 'the most common (>2%)' in x['text'].lower()),
+                entries[0],
+            )
+            takeaways = list(dict.fromkeys(summary(item, lang) for item in [primary, *entries]))
+            if key == 'food' and all(x['kind'] == 'alcohol_caution' for x in entries) and not any(
+                re.search(r'\b(?:foods?|meals?|fruit juices?|grapefruit|dairy|milk|caffeine)\b', x['text'], re.I)
+                for x in entries
+            ):
+                takeaways.append(tr(
+                    lang,
+                    '검토한 섹션에서 특정 음식에 관한 지침은 찾지 못했습니다.',
+                    'The reviewed sections did not give directions about specific foods.',
+                ))
+            if len(takeaways) == 1:
+                out += f'<p class="safety-summary">{h(takeaways[0])}</p>'
+            else:
+                out += '<ul class="safety-summary">' + ''.join(f'<li>{h(point)}</li>' for point in takeaways) + '</ul>'
+        if entries:
+            count = len(entries)
+            disclosure = tr(lang, f'원문·적용 조건 보기 ({count})', f'Original label and conditions ({count})')
+            out += f'<details><summary>{disclosure}</summary>' + ''.join(evidence(x, lang) for x in entries) + '</details>'
+        out += '</article>'
+    out += (
+        f'</div><p class="safety-meta">SPL {h(record["setid"])} · v{h(record.get("version", ""))}'
+        f' · Label {h(record.get("effective_date", ""))} · Retrieved {h(record.get("retrieved_at", ""))}</p></section>'
+    )
     return out

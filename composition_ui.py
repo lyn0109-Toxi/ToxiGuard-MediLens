@@ -24,24 +24,31 @@ def render_composition(lang):
     st.markdown(STYLE+SAFETY_STYLE, unsafe_allow_html=True)
     image = b64encode(Path(__file__).with_name('assets').joinpath('composition-pills.png').read_bytes()).decode('ascii')
     title = tr('성분 함량을 한눈에', 'Ingredient amounts, visualized')
-    intro = tr('공식 레이블을 검색하고 제품별 성분 함량을 확인하세요.', 'Search official labels to see the ingredient amounts for a specific product.')
+    intro = tr('공식 레이블을 검색하고 제품별 성분 함량을 확인하세요.', 'Find product ingredient amounts in official labels.')
     st.markdown(
         f'<div class="composition-hero"><div><h1>{title}</h1><p>{intro}</p></div>'
         f'<img src="data:image/png;base64,{image}" alt="" width="720" height="480"></div>',
         unsafe_allow_html=True,
     )
-    country = st.radio(tr('국가', 'Country'), ['US', 'KR'], horizontal=True, format_func=lambda x: tr('미국', 'United States') if x == 'US' else tr('대한민국', 'South Korea'))
+    country = st.radio(tr('국가', 'Country'), ['US', 'KR'], horizontal=True, format_func=lambda x: tr('미국', 'United States') if x == 'US' else tr('대한민국', 'South Korea'), key='composition_country')
     if country == 'KR':
         st.info(tr('MFDS 제품정보 API가 연결되지 않았습니다. 한국 제품의 함량을 표시할 수 없습니다.', 'MFDS product API is not connected. Korean product composition is unavailable.'))
         st.link_button(tr('의약품안전나라 열기', 'Open MFDS product portal'), 'https://nedrug.mfds.go.kr/')
         return
-    with st.form('composition-search'):
-        a,b,c = st.columns([2,2,1])
-        name = a.text_input(tr('제품명 또는 일반명', 'Product or generic name'), placeholder='acetaminophen')
-        org = b.text_input(tr('회사명 (선택)', 'Organization (optional)'))
-        role = c.selectbox(tr('회사 역할', 'Organization role'), ['manufacturer','labeler'], format_func=lambda x: tr('제조사','Manufacturer') if x == 'manufacturer' else tr('레이블러','Labeler'))
-        page = st.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999, value=1, step=1)
-        submitted = st.form_submit_button(tr('공식 레이블 검색', 'Search official labels'), type='primary')
+    with st.container(key='composition-search-panel'):
+        with st.form('composition-search'):
+            name = st.text_input(tr('제품명 또는 일반명', 'Product or generic name'), placeholder='acetaminophen', key='composition_name')
+            with st.expander(tr('검색 옵션', 'Search options')):
+                org_col, role_col, page_col = st.columns([2, 1, 1])
+                org = org_col.text_input(tr('회사명 (선택)', 'Organization (optional)'), key='composition_organization')
+                role = role_col.selectbox(
+                    tr('회사 역할', 'Organization role'),
+                    ['manufacturer', 'labeler'],
+                    format_func=lambda x: tr('제조사', 'Manufacturer') if x == 'manufacturer' else tr('레이블러', 'Labeler'),
+                    key='composition_organization_role',
+                )
+                page = page_col.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999, value=1, step=1, key='composition_results_page')
+            submitted = st.form_submit_button(tr('공식 레이블 검색', 'Search official labels'), type='primary', width='stretch')
     if submitted:
         st.session_state.pop('composition_results', None)
         try:
@@ -87,11 +94,20 @@ def render_composition(lang):
     if not any(i['active'] for i in p['ingredients']):
         st.warning(tr('활성 성분 정보가 없습니다.', 'Active ingredient information unavailable.'))
     st.markdown(urgent_html(record,p,lang),unsafe_allow_html=True)
-    basis = st.radio(tr('함량 표시 기준', 'Amount display basis'), ['label','normalized'], horizontal=True, format_func=lambda v: tr('레이블 원문 기준', 'Original label denominator') if v == 'label' else tr('1정·1 mL 기준', 'Per unit / mL'), key='amount_basis_'+record['setid']+'_'+lang)
+    st.html('<div id="medilens-ingredients" class="composition-section-anchor" tabindex="-1"></div>')
+    basis = st.radio(tr('함량 표시 기준', 'Amount display basis'), ['label','normalized'], horizontal=True, format_func=lambda v: tr('레이블 원문 기준', 'Original label denominator') if v == 'label' else tr('1정·1 mL 기준', 'Per unit / mL'), key='amount_basis_'+record['setid'])
     st.caption(tr('레이블의 분모는 함량 표시 기준이며 복용량 권장이 아닙니다. 단위가 호환되는 성분만 같은 차트에 표시합니다.', 'The label denominator is a strength basis, not a dosing recommendation. Only compatible units share a chart.'))
     render_map(p, record, lang, basis)
-    st.markdown(safety_html(record,p,lang),unsafe_allow_html=True)
-    st.markdown(dose_visual_html(p, lang, basis), unsafe_allow_html=True)
+    st.markdown(
+        '<div id="medilens-label-safety" class="composition-section-anchor" tabindex="-1"></div>'
+        + safety_html(record, p, lang),
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div id="medilens-amounts" class="composition-section-anchor" tabindex="-1"></div>'
+        + dose_visual_html(p, lang, basis),
+        unsafe_allow_html=True,
+    )
     st.markdown(excipient_visual_html(p, lang, record.get('inactive_narrative',[])), unsafe_allow_html=True)
     st.caption(tr('성분 함량은 효능·안전성·치료적 동등성을 뜻하지 않습니다. DailyMed 등재가 FDA 승인을 뜻하지 않습니다.', 'Amounts do not indicate potency, safety or therapeutic equivalence. DailyMed listing does not imply FDA approval.'))
     with st.expander(tr('첨가제 및 원문 근거', 'Inactive ingredients & original evidence')):
