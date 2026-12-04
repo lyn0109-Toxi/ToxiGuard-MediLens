@@ -28,7 +28,8 @@ class MapTests(unittest.TestCase):
 
     def test_map_categories_follow_structured_and_narrative_evidence(self):
         parsed = record()
-        nodes = {node['name']: node for node in map_data(parsed['products'][0], parsed)['nodes']}
+        data = map_data(parsed['products'][0], parsed)
+        nodes = {node['name']: node for node in data['nodes']}
         self.assertEqual(nodes['ACETAMINOPHEN']['category'], 'active')
         citrate = nodes['TRISODIUM CITRATE DIHYDRATE']
         self.assertEqual(citrate['category'], 'excipient')
@@ -37,6 +38,12 @@ class MapTests(unittest.TestCase):
         self.assertIsNone(citrate['original'])
         self.assertEqual(nodes['flavor']['category'], 'narrative')
         self.assertIsNone(nodes['flavor']['image'])
+        icons = data['categoryIcons']
+        self.assertEqual(set(icons), {'active', 'excipient', 'narrative'})
+        for category, icon in icons.items():
+            media_type, encoded = icon.split(',', 1)
+            self.assertEqual(media_type, 'data:image/png;base64')
+            self.assertEqual(b64decode(encoded), (ROOT / 'assets/ingredient-icons' / f'{category}.png').read_bytes())
 
     def test_map_comparison_uses_a_shared_labeled_scale(self):
         parsed = parse_spl((ROOT / 'tests/fixtures/excedrin.xml').read_bytes())

@@ -9,6 +9,12 @@ export default function(component) {
    excipient:t('부형제','Excipient'),
    narrative:t('라벨 원문 항목','Label narrative'),
  };
+ function categoryIcon(category){
+   const img=el('img','category-icon');
+   img.src=d.categoryIcons[category];
+   img.alt='';img.width=96;img.height=96;
+   return img;
+ }
  const head=el('header');head.append(el('h2','',t('제품 중심 성분 지도','Explore the ingredient map')),el('p','',t('카드를 선택하면 원문 근거를 볼 수 있습니다.','Select a card to view source evidence.')));host.append(head);
  const toolbar=el('div','toolbar'), label=el('label','',t('표시 항목','Show')),filter=el('select');
  filter.setAttribute('aria-label',t('지도 성분 필터','Map ingredient filter'));
@@ -18,8 +24,9 @@ export default function(component) {
  legend.setAttribute('aria-label',t('성분 유형','Ingredient categories'));
  for(const [category,name] of Object.entries(categoryLabels)){
    if(d.nodes.some(node=>node.category===category)){
-     const item=el('li','category-marker',name);
+     const item=el('li','category-marker');
      item.dataset.category=category;
+     item.append(categoryIcon(category),el('span','',name));
      legend.append(item);
    }
  }
@@ -83,7 +90,7 @@ export default function(component) {
    origin=button;
    button.setAttribute('aria-expanded','true');
    detailTitle.textContent=n.name;
-   detailCategory.textContent=categoryLabels[n.category];
+   detailCategory.replaceChildren(categoryIcon(n.category),el('span','',categoryLabels[n.category]));
    detailCategory.dataset.category=n.category;
    const facts=el('dl','detail-facts');
    const field=(name,value)=>{
@@ -152,10 +159,10 @@ export default function(component) {
      icon.dataset.category=n.category;
      icon.setAttribute('aria-hidden','true');
      if(n.image){
-       const img=el('img');
+       const img=el('img','structure-thumbnail');
        img.src=n.image;img.alt='';icon.append(img);
      }else{
-       icon.append(el('span','placeholder'));
+       icon.append(categoryIcon(n.category));
      }
      const body=el('span','node-body');
      body.append(el('span','name',n.name),el('span','sr-only',categoryLabels[n.category]));
