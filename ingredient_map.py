@@ -12,8 +12,8 @@ ROOT=Path(__file__).parent/'ingredient_map_assets'
 
 
 @cache
-def _illustration_uri(kind):
-    png = Path(__file__).parent / 'assets' / 'dosage-forms' / f'{kind}.png'
+def _png_uri(collection, name):
+    png = Path(__file__).parent / 'assets' / collection / f'{name}.png'
     return 'data:image/png;base64,' + b64encode(png.read_bytes()).decode('ascii')
 
 
@@ -21,13 +21,13 @@ def _dosage_illustration(product):
     form = ' '.join(product['form'].upper().split()).replace('/ ', '/')
     base_form = form.partition(',')[0]
     if base_form in ('TABLET', 'CAPSULE'):
-        return _illustration_uri(base_form.lower())
+        return _png_uri('dosage-forms', base_form.lower())
 
     routes = {route.strip().upper() for route in product.get('routes', ())}
     if routes == {'OPHTHALMIC'} and base_form == 'SOLUTION/DROPS':
-        return _illustration_uri('eye-drops')
+        return _png_uri('dosage-forms', 'eye-drops')
     if routes == {'ORAL'} and base_form in ('SOLUTION', 'SUSPENSION', 'LIQUID', 'SYRUP', 'ELIXIR'):
-        return _illustration_uri('oral-liquid')
+        return _png_uri('dosage-forms', 'oral-liquid')
     return None
 
 
@@ -85,7 +85,22 @@ def map_data(product,record,lang='en',basis='label'):
             'cid': entry['CID'] if entry else None,
             'structure_url': entry['source_url'] if entry else None,
         })
-    return {'lang':lang,'name':product['name'],'form':product['form'],'artwork':_dosage_illustration(product),'nodes':nodes,'comparison':comparison,'source':'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+record['setid'],'retrieved':record['retrieved_at'],'version':record['version'],'ndc':product.get('ndc') or '—'}
+    return {
+        'lang': lang,
+        'name': product['name'],
+        'form': product['form'],
+        'artwork': _dosage_illustration(product),
+        'categoryIcons': {
+            category: _png_uri('ingredient-icons', category)
+            for category in ('active', 'excipient', 'narrative')
+        },
+        'nodes': nodes,
+        'comparison': comparison,
+        'source': 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid'],
+        'retrieved': record['retrieved_at'],
+        'version': record['version'],
+        'ndc': product.get('ndc') or '—',
+    }
 
 def render_map(product,record,lang='en',basis='label'):
     component()(data=map_data(product,record,lang,basis),key='ingredient-map-'+record['setid']+'-'+str(product.get('ndc')),height='content')
