@@ -4,6 +4,7 @@ import json
 import ssl
 import urllib.parse
 import urllib.request
+from base64 import b64encode
 from pathlib import Path
 from typing import Any
 
@@ -16,10 +17,10 @@ ASSET_DIR = Path(__file__).parent / "assets"
 
 
 st.set_page_config(
-    page_title="ToxiGuard-MediLens",
+    page_title="MediLens | ToxiGuard",
     page_icon="TG",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 
@@ -1811,11 +1812,24 @@ def render_visual_overview(
 
 def render_brand(lang: str) -> None:
     with st.sidebar.container(border=True):
-        st.markdown("## ToxiGuard\n## MediLens")
+        st.markdown("## ToxiGuard")
         st.caption(t(lang, "top_copy"))
         st.badge("FDA label", icon=":material/verified:", color="green")
         st.badge("RxNorm concept", icon=":material/hub:", color="blue")
         st.badge("SPL source", icon=":material/source:", color="gray")
+    motion = st.sidebar.toggle(
+        "배경 움직임" if lang == "ko" else "Background motion",
+        value=True,
+        key="medilens_background_motion",
+    )
+    artwork = b64encode((ASSET_DIR / "medilens-digital-background.png").read_bytes()).decode("ascii")
+    style = Path(__file__).with_name("medilens_brand.css").read_text()
+    motion_state = "running" if motion else "paused"
+    st.html(
+        f'<style>.stApp{{--medilens-artwork:url("data:image/png;base64,{artwork}");'
+        f'--medilens-motion:{motion_state};}}{style}</style>'
+    )
+    st.html('<div class="medilens-masthead"><p class="medilens-wordmark">MediLens</p></div>')
 
 
 def render_drug_header(drug: dict[str, Any], lang: str) -> None:
