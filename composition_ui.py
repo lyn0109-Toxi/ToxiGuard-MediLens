@@ -8,7 +8,8 @@ from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, 
 from molecular_assets import structure_evidence
 from ingredient_map import render_map
 from ingredient_evidence import inactive_evidence
-from label_safety_ui import STYLE as SAFETY_STYLE,urgent_html,safety_html
+from label_safety_ui import STYLE as SAFETY_STYLE,safety_html
+from medilens_quick import STYLE as QUICK_STYLE, quick_view, render_scan
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page):
@@ -21,10 +22,10 @@ def label(setid):
 def render_composition(lang):
     ko = lang == 'ko'
     def tr(k, e): return k if ko else e
-    st.markdown(STYLE+SAFETY_STYLE, unsafe_allow_html=True)
+    st.markdown(STYLE+SAFETY_STYLE+QUICK_STYLE, unsafe_allow_html=True)
     image = b64encode(Path(__file__).with_name('assets').joinpath('composition-pills.png').read_bytes()).decode('ascii')
-    title = tr('성분 함량을 한눈에', 'Ingredient amounts, visualized')
-    intro = tr('공식 레이블을 검색하고 제품별 성분 함량을 확인하세요.', 'Find product ingredient amounts in official labels.')
+    title = tr('이 약, 한눈에 알아보기', 'Know your medicine at a glance')
+    intro = tr('약 이름을 검색하거나 포장 바코드를 찍어 성분·부작용·음식 주의를 확인하세요.', 'Search a name or scan the package to check ingredients, side effects and food warnings.')
     st.markdown(
         f'<div class="composition-hero"><div><h1>{title}</h1><p>{intro}</p></div>'
         f'<img src="data:image/png;base64,{image}" alt="" width="720" height="480"></div>',
@@ -35,65 +36,78 @@ def render_composition(lang):
         st.info(tr('MFDS 제품정보 API가 연결되지 않았습니다. 한국 제품의 함량을 표시할 수 없습니다.', 'MFDS product API is not connected. Korean product composition is unavailable.'))
         st.link_button(tr('의약품안전나라 열기', 'Open MFDS product portal'), 'https://nedrug.mfds.go.kr/')
         return
-    with st.container(key='composition-search-panel'):
-        with st.form('composition-search'):
-            name = st.text_input(tr('제품명 또는 일반명', 'Product or generic name'), placeholder='acetaminophen', key='composition_name')
-            with st.expander(tr('검색 옵션', 'Search options')):
-                org_col, role_col, page_col = st.columns([2, 1, 1])
-                org = org_col.text_input(tr('회사명 (선택)', 'Organization (optional)'), key='composition_organization')
-                role = role_col.selectbox(
-                    tr('회사 역할', 'Organization role'),
-                    ['manufacturer', 'labeler'],
-                    format_func=lambda x: tr('제조사', 'Manufacturer') if x == 'manufacturer' else tr('레이블러', 'Labeler'),
-                    key='composition_organization_role',
-                )
-                page = page_col.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999, value=1, step=1, key='composition_results_page')
-            submitted = st.form_submit_button(tr('공식 레이블 검색', 'Search official labels'), type='primary', width='stretch')
-    if submitted:
-        st.session_state.pop('composition_results', None)
+    with st.container(key='ml_quick_start'):
+        mode = st.radio(tr('찾는 방법', 'How to find your medicine'), ['name', 'scan'],
+                        format_func=lambda v: tr('이름 검색', 'Search by name') if v == 'name' else tr('포장 스캔', 'Scan package'),
+                        horizontal=True, key='ml_search_mode')
+    if mode == 'scan':
+        match = render_scan(lang, label)
+        if match is None:
+            return
+        record, idx, package_ndc = match
+        source = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid']
+    else:
+        package_ndc = None
+        with st.container(key='composition-search-panel'):
+            with st.form('composition-search'):
+                name = st.text_input(tr('제품명 또는 일반명', 'Product or generic name'), placeholder='acetaminophen', key='composition_name')
+                with st.expander(tr('검색 옵션', 'Search options')):
+                    org_col, role_col, page_col = st.columns([2, 1, 1])
+                    org = org_col.text_input(tr('회사명 (선택)', 'Organization (optional)'), key='composition_organization')
+                    role = role_col.selectbox(
+                        tr('회사 역할', 'Organization role'),
+                        ['manufacturer', 'labeler'],
+                        format_func=lambda x: tr('제조사', 'Manufacturer') if x == 'manufacturer' else tr('레이블러', 'Labeler'),
+                        key='composition_organization_role',
+                    )
+                    page = page_col.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999, value=1, step=1, key='composition_results_page')
+                submitted = st.form_submit_button(tr('약 찾기', 'Find medicine'), type='primary', width='stretch')
+        if submitted:
+            st.session_state.pop('composition_results', None)
+            try:
+                with st.spinner(tr('DailyMed 검색 중…','Searching DailyMed…')):
+                    result = search(name, org, role, page)
+                st.session_state.composition_results = result
+            except ValueError:
+                st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
+            except SourceError:
+                st.error(tr('DailyMed에 연결할 수 없습니다. 잠시 후 다시 시도하세요.', 'DailyMed is unavailable. Please retry later.'))
+        result = st.session_state.get('composition_results')
+        if not result:
+            st.caption(tr('포장에 적힌 이름으로 검색하세요. 여러 결과가 나오면 정확한 제품을 선택하세요.', 'Search the name on the package, then choose the exact product.'))
+            return
+        rows = result['data']
+        if not rows:
+            st.warning(tr('일치하는 레이블이 없습니다. 이름·회사 역할을 확인하세요.', 'No matching labels. Check the name and organization role.'))
+            return
+        st.caption(tr('전체 결과 수: ', 'Total matching labels: ') + str(result['metadata'].get('total_elements','?')) + tr(' · 다른 결과는 페이지를 변경하여 검색하세요.', ' · Change the results page to see more.'))
+        selected = st.selectbox(tr('1 · 정확한 레이블 선택', '1 · Choose the exact label'), range(len(rows)), index=None, placeholder=tr('레이블 선택','Choose a label'), format_func=lambda j: rows[j]['title'] + ' · ' + rows[j]['setid'][:8], key='composition_label_' + result['url'])
+        if selected is None: return
         try:
-            with st.spinner(tr('DailyMed 검색 중…','Searching DailyMed…')):
-                result = search(name, org, role, page)
-            st.session_state.composition_results = result
-        except ValueError:
-            st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
-        except SourceError:
-            st.error(tr('DailyMed에 연결할 수 없습니다. 잠시 후 다시 시도하세요.', 'DailyMed is unavailable. Please retry later.'))
-    result = st.session_state.get('composition_results')
-    if not result:
-        st.info(tr('이름을 입력하고 공식 레이블을 선택하세요. 자동으로 제품을 추정하지 않습니다.', 'Search a name, then choose the exact label and product.'))
-        return
-    rows = result['data']
-    if not rows:
-        st.warning(tr('일치하는 레이블이 없습니다. 이름·회사 역할을 확인하세요.', 'No matching labels. Check the name and organization role.'))
-        return
-    st.caption(tr('전체 결과 수: ', 'Total matching labels: ') + str(result['metadata'].get('total_elements','?')) + tr(' · 다른 결과는 페이지를 변경하여 검색하세요.', ' · Change the results page to see more.'))
-    selected = st.selectbox(tr('1 · 정확한 레이블 선택', '1 · Choose the exact label'), range(len(rows)), index=None, placeholder=tr('레이블 선택','Choose a label'), format_func=lambda j: rows[j]['title'] + ' · ' + rows[j]['setid'][:8], key='composition_label_' + result['url'])
-    if selected is None: return
-    try:
-        with st.spinner(tr('SPL 원문 읽는 중…','Reading original SPL…')):
-            record = label(rows[selected]['setid'])
-    except (SourceError, ValueError):
-        st.error(tr('이 레이블을 불러올 수 없습니다. 다른 제품을 추정하지 않습니다.', 'This label could not be loaded. No substitute composition is shown.'))
-        return
+            with st.spinner(tr('SPL 원문 읽는 중…','Reading original SPL…')):
+                record = label(rows[selected]['setid'])
+        except (SourceError, ValueError):
+            st.error(tr('이 레이블을 불러올 수 없습니다. 다른 제품을 추정하지 않습니다.', 'This label could not be loaded. No substitute composition is shown.'))
+            return
+        products = record['products']
+        if not products:
+            st.warning(tr('구조화된 함량 정보가 없습니다. 원문 레이블을 확인하세요.', 'No structured composition available. Review the original label.'))
+        def summary(j):
+            p = products[j]
+            amounts = '; '.join(strength(i) or tr('미공개','Not disclosed') for i in p['ingredients'] if i['active'])
+            return f"{p['name']} · {p['form']} · {amounts} · NDC {p['ndc'] or '—'}"
+        idx = st.selectbox(tr('2 · 제품 · 함량 · 제형 선택', '2 · Choose product · strength · dosage form'), range(len(products)), index=None, placeholder=tr('정확한 제품 선택','Choose the exact product'), format_func=summary, key='composition_product_' + record['setid']) if products else None
+        source = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid']
+        if idx is None:
+            st.link_button(tr('DailyMed 원문 레이블', 'Original DailyMed label'), source)
+            return
     products = record['products']
-    if not products:
-        st.warning(tr('구조화된 함량 정보가 없습니다. 원문 레이블을 확인하세요.', 'No structured composition available. Review the original label.'))
-    def summary(j):
-        p = products[j]
-        amounts = '; '.join(strength(i) or tr('미공개','Not disclosed') for i in p['ingredients'] if i['active'])
-        return f"{p['name']} · {p['form']} · {amounts} · NDC {p['ndc'] or '—'}"
-    idx = st.selectbox(tr('2 · 제품 · 함량 · 제형 선택', '2 · Choose product · strength · dosage form'), range(len(products)), index=None, placeholder=tr('정확한 제품 선택','Choose the exact product'), format_func=summary, key='composition_product_' + record['setid']) if products else None
-    source = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid']
-    if idx is None:
-        st.link_button(tr('DailyMed 원문 레이블', 'Original DailyMed label'), source)
-        return
     p = products[idx]
     releases = {'extended':tr('서방형','Extended release'), 'delayed':tr('지연방출형','Delayed release'), 'immediate':tr('속방형','Immediate release'), 'unspecified':tr('방출 유형 미명시','Release not specified')}
+    quick_view(record, p, lang, package_ndc)
     st.markdown(product_overview_html(p, record, releases[p['release']], source, lang), unsafe_allow_html=True)
     if not any(i['active'] for i in p['ingredients']):
         st.warning(tr('활성 성분 정보가 없습니다.', 'Active ingredient information unavailable.'))
-    st.markdown(urgent_html(record,p,lang),unsafe_allow_html=True)
     st.html('<div id="medilens-ingredients" class="composition-section-anchor" tabindex="-1"></div>')
     basis = st.radio(tr('함량 표시 기준', 'Amount display basis'), ['label','normalized'], horizontal=True, format_func=lambda v: tr('레이블 원문 기준', 'Original label denominator') if v == 'label' else tr('1정·1 mL 기준', 'Per unit / mL'), key='amount_basis_'+record['setid'])
     st.caption(tr('레이블의 분모는 함량 표시 기준이며 복용량 권장이 아닙니다. 단위가 호환되는 성분만 같은 차트에 표시합니다.', 'The label denominator is a strength basis, not a dosing recommendation. Only compatible units share a chart.'))

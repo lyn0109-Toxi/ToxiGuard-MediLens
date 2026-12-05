@@ -1815,8 +1815,8 @@ def render_brand() -> str:
         # Streamlit needs the selected values again when the option labels change.
         for key in st.session_state:
             if key in {
-                "medilens_workspace", "composition_country", "composition_organization_role", "safety_age",
-            } or key.startswith(("amount_basis_", "composition_product_")):
+                "medilens_workspace", "composition_country", "composition_organization_role", "safety_age", "ml_search_mode", "ml_scan_method",
+            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_")):
                 st.session_state[key] = st.session_state[key]
 
     with st.container(

@@ -63,3 +63,12 @@ Run verification with `python3 -m unittest discover -s tests`. Component JS/CSS 
 ### Modern map and product-label safety review
 
 See [review/MODERN_MAP_SAFETY.md](review/MODERN_MAP_SAFETY.md) for the current local revision, source-backed safety-card scope, motion/accessibility behavior and validation limits.
+
+### Consumer quick look: web and mobile
+
+The default bilingual view starts with a name search or a package scan. The same quick cards show ingredients and declared strength, food/drink label wording, and reported side effects. On narrow screens the cards stack; on wide screens all three are visible side by side. Advanced label and composition details remain available.
+
+- Camera, image upload and typed package NDC are supported for matching U.S. packages only. Image processing takes place on the app server; the app does not send photo pixels to DailyMed. Do not upload prescriptions or patient-identifiable photos. This is not pill-photo identification or text OCR.
+- The scan supports UPC/EAN carrying a zero-padded U.S. NDC-embedded GTIN, and GS1 DataMatrix or GS1-128 with AI (01) first and the same supported GTIN layout. Other barcode formats and package-level indicators are not supported. Candidate NDC segmentations are checked against the [DailyMed SPL service](https://dailymed.nlm.nih.gov/dailymed/webservices-help/v2/spls_api.cfm) and the exact structured package NDC. The user still confirms the package name, strength and form.
+- Empty results, unresolved packages and missing safety sections never imply safe use, and no nearby match is substituted. Korea/MFDS lookup is not connected.
+- The Streamlit UI is a responsive web release candidate, not an iOS/Android app. Keep the package-matching and safety-summary modules separate so the web and a later native camera UI can share the same evidence and tests. Before a public rollout, verify live package lookup in the deployed environment and test the camera flow on a physical iPhone and Android device.

@@ -1,0 +1,35 @@
+.st-key-composition-search-panel [data-baseweb="input"] input,
+.st-key-ml_quick_start button {min-height: 46px}
+.st-key-ml_quick_start .stRadio label {min-height: 44px}
+.st-key-ml_quick_result {padding: 1.15rem; border-radius: 23px; border: 1px solid #ccddeb; background: #f5faff}
+.ml-quick-grid {display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:.75rem}
+.ml-quick-card {min-width:0; border:1px solid #d4e4f1; border-radius:17px; padding:1rem; color:#172b44; background:#fff; overflow-wrap:anywhere}
+.ml-quick-card > span {display:inline-grid; place-items:center; width:42px; height:42px; border-radius:13px; background:#e5f1ff; color:#145399}
+.ml-quick-card.food > span {background:#fff0d5;color:#854400}
+.ml-quick-card.adverse > span {background:#eee9fd;color:#52408a}
+.ml-quick-card h3 {font-size:1.06rem; margin:.45rem 0; padding:0}
+.ml-quick-card ul {padding-left:1.1rem; margin:.45rem 0}
+.ml-quick-card .ml-actives {list-style:none;padding:0}
+.ml-actives span {display:block; color:#355370}
+.ml-quick-card details summary {min-height:44px; cursor:pointer; color:#154d85; padding:.55rem 0}
+.ml-quick-card details p {font-size:.92rem}
+@media (max-width: 720px) {
+ .ml-quick-grid {grid-template-columns:minmax(0,1fr)}
+ .st-key-ml_quick_result {padding:.6rem}
+ .composition-hero {min-height: 0 !important}
+ .composition-hero img {max-height:135px; object-fit:contain}
+}
+@media (prefers-reduced-motion: reduce) {
+ .composition-hero img {animation:none!important}
+}
+.composition-hero {background:linear-gradient(116deg,#e8f4ff,#fff 72%);border-color:#cadff2}
+.composition-hero h1 {color:#152e55}
+.composition-hero p {color:#355270}
+.st-key-ml_quick_start {margin-bottom:.15rem}
+.st-key-ml_quick_start [role="radiogroup"] {gap:.55rem}
+.st-key-ml_quick_start [role="radiogroup"] label {border:1px solid #bbd4eb;padding:.4rem .85rem;border-radius:12px;background:#f5faff;color:#132d49}
+.st-key-ml_quick_start [role="radiogroup"] label:has(input:checked) {border-color:#1563a3;background:#e3f2ff}
+.st-key-ml_quick_start [role="radiogroup"] label:focus-within {outline:2px solid #1563a3;outline-offset:2px}
+@media (prefers-color-scheme: dark) {
+ .st-key-ml_quick_result {background:transparent}
+}

@@ -117,7 +117,10 @@ def parse_spl(raw, source_url='', retrieved_at=None):
         release = 'extended' if 'EXTENDED RELEASE' in f else 'delayed' if 'DELAYED RELEASE' in f else 'immediate' if 'IMMEDIATE RELEASE' in f else 'unspecified'
         manufacturers = [txt(x, 'h:manufacturerOrganization/h:name') for x in p.findall('h:asManufacturedProduct', NS)]
         routes = parents[p].findall('h:consumedIn/h:substanceAdministration/h:routeCode', NS)
-        products.append({'name': txt(p, 'h:name'), 'generic': txt(p, 'h:asEntityWithGeneric/h:genericMedicine/h:name'), 'ndc': attr(p, 'h:code', 'code'), 'form': form, 'release': release, 'routes': [r.get('displayName', '') for r in routes], 'manufacturer': ', '.join(filter(None, manufacturers)) or None, 'labeler': labeler or None, 'ingredients': ingredients})
+        package_ndcs = sorted({code.get('code') for code in
+            p.findall('h:asContent//h:containerPackagedProduct/h:code', NS)
+            if code.get('code') and code.get('codeSystem') == '2.16.840.1.113883.6.69'})
+        products.append({'package_ndcs': package_ndcs, 'name': txt(p, 'h:name'), 'generic': txt(p, 'h:asEntityWithGeneric/h:genericMedicine/h:name'), 'ndc': attr(p, 'h:code', 'code'), 'form': form, 'release': release, 'routes': [r.get('displayName', '') for r in routes], 'manufacturer': ', '.join(filter(None, manufacturers)) or None, 'labeler': labeler or None, 'ingredients': ingredients})
     return {'setid': attr(root, 'h:setId', 'root'), 'version': attr(root, 'h:versionNumber', 'value'), 'effective_date': attr(root, 'h:effectiveTime', 'value'), 'title': txt(root, 'h:title'), 'retrieved_at': retrieved_at or datetime.now(timezone.utc).isoformat(), 'source_url': source_url, 'products': products, 'sections': sections, 'inactive_narrative': narrative_sections(root)}
 
 def load_label(setid):
