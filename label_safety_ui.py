@@ -117,6 +117,15 @@ def safety_html(record,product,lang='en'):
                 out += f'<p class="safety-summary">{h(takeaways[0])}</p>'
             else:
                 out += '<ul class="safety-summary">' + ''.join(f'<li>{h(point)}</li>' for point in takeaways) + '</ul>'
+            if key == 'food':
+                # Show the exact section, without inferring how its food and
+                # alcohol wording relate or whether either restriction applies.
+                mixed = [item for item in entries
+                         if re.search(r'\balcohol(?:ic)?\b', item['text'], re.I)
+                         and re.search(r'\b(?:foods?|meals?|fruit juices?|grapefruit|dairy|milk|caffeine)\b', item['text'], re.I)]
+                for item in mixed:
+                    label = tr(lang, '추가 음식 관련 문구 확인', 'Review additional food-related wording')
+                    out += f'<div class="safety-mixed-food"><p><strong>{h(label)}</strong></p>' + evidence(item, lang) + '</div>'
         if entries:
             count = len(entries)
             disclosure = tr(lang, f'원문·적용 조건 보기 ({count})', f'Original label and conditions ({count})')
