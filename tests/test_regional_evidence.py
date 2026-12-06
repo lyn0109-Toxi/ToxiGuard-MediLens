@@ -129,3 +129,26 @@ def test_search_term_is_reused_without_substituting_market():
     assert not any('ml-atom-burst' in m.value for m in app.markdown)
     assert [x.id for x in matches('KR', '아세트아미노펜')] == ['197900277']
     assert not app.exception
+
+def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
+    app = AppTest.from_file(str(ROOT/'app.py')).run()
+    assert app.radio(key='composition_country').value == 'ALL'
+    with patch('composition_ui.search') as us:
+        app.text_input(key='composition_name').set_value('게보')
+        next(b for b in app.button if b.label == 'Find medicine').click().run()
+        us.assert_not_called()
+    assert [x.value for x in app.text if '게보린정' in x.value]
+    app.button(key='ml_open_KR').click().run()
+    assert app.radio(key='composition_country').value == 'KR'
+    assert app.text_input(key='composition_name').value == '게보'
+    assert not app.exception
+    assert len(app.selectbox[-1].options) == 1
+
+def test_all_country_overview_preserves_korea_fallback_for_unknown_name():
+    app = AppTest.from_file(str(ROOT/'app.py')).run()
+    with patch('composition_ui.search') as us:
+        app.text_input(key='composition_name').set_value('타이레놀정')
+        next(b for b in app.button if b.label == 'Find medicine').click().run()
+        us.assert_not_called()
+    assert any('itemName=' in x.proto.url for x in app.get('link_button'))
+    assert not app.exception

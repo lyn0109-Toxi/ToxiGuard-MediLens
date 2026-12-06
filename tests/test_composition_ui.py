@@ -8,7 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 class UITests(unittest.TestCase):
     def app(self,lang='en'):
         a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('"+lang+"')")
-        return a.run()
+        a.run()
+        a.radio(key='composition_country').set_value('US').run()
+        return a
     def seed(self,a):
         r=parse_spl((ROOT/'tests/fixtures/excedrin.xml').read_bytes(),'https://dailymed.nlm.nih.gov/example')
         a.session_state['ml_search_parameters']=('Example', '', 'manufacturer', 1)

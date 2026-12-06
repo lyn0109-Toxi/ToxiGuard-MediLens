@@ -2143,7 +2143,7 @@ def main() -> None:
     lang = render_brand()
     workspace = st.sidebar.radio("보기 / Workspace", ["composition", "safety"], key="medilens_workspace", format_func=lambda x: ("성분 보기" if lang == "ko" else "Composition") if x == "composition" else ("기존 안전성 보기" if lang == "ko" else "Safety overview"))
     if workspace == "composition":
-        st.sidebar.caption("MediLens · 국가별 검색 결과" if lang == "ko" else "MediLens · Search by country")
+        st.sidebar.caption("MediLens · 전체 국가 검색" if lang == "ko" else "MediLens · All-country search")
         st.sidebar.caption("공식 출처: DailyMed · 의약품안전나라 · PMDA · HPRA" if lang == "ko" else "Official sources: DailyMed · MFDS · PMDA · HPRA")
         from composition_ui import render_composition
         render_composition(lang)

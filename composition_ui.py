@@ -1,5 +1,6 @@
 """Composition workspace kept independent of existing safety heuristics."""
 import json
+import re
 import streamlit as st
 from composition import SourceError, search_labels, load_label, strength
 from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, product_overview_html
@@ -9,7 +10,7 @@ from ingredient_evidence import inactive_evidence
 from label_safety_ui import STYLE as SAFETY_STYLE,safety_html
 from medilens_quick import STYLE as QUICK_STYLE, quick_view, render_scan
 from medilens_motion import hero_html
-from medilens_regional import render_regional
+from medilens_regional import PORTALS, matches, mfds_destination, render_regional, mfds_candidates
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page):
@@ -19,6 +20,76 @@ def search(name, org, role, page):
 def label(setid):
     return load_label(setid)
 
+US_ALIASES = {
+    '알레그라': 'Allegra', '알레그라정': 'Allegra', '펙소페나딘': 'fexofenadine',
+    '펙소페나딘염산염': 'fexofenadine hydrochloride', '아세트아미노펜': 'acetaminophen',
+    'アレグラ': 'Allegra', 'フェキソフェナジン': 'fexofenadine',
+}
+
+def _us_search(params):
+    query = params[0]
+    term = US_ALIASES.get(''.join(query.split()), query)
+    if re.search(r'[ᄀ-ᇿ㄰-㆏ぁ-ヿ㐀-鿿가-힯]', term):
+        return None, 'use_english'
+    result = st.session_state.get('composition_results')
+    if result is None:
+        try:
+            result = search(term, *params[1:])
+        except (SourceError, ValueError):
+            return None, 'unavailable'
+        st.session_state['composition_results'] = result
+    return result, None
+
+def _choose_country(country):
+    st.session_state['composition_country'] = country
+
+def _open_us_scan():
+    _choose_country('US')
+    st.session_state['ml_search_mode'] = 'scan'
+
+def _country_overview(params, countries, tr):
+    query = params[0]
+    with st.spinner(tr('국가별 자료 확인 중…', 'Checking country sources…')):
+        us, status = _us_search(params)
+        kr_live, _, kr_status = mfds_candidates(query)
+    cols = st.columns(2)
+    for i, market in enumerate(('US','KR','JP','IE')):
+        with cols[i % 2].container(border=True):
+            agency = 'DailyMed' if market == 'US' else PORTALS[market][0]
+            st.subheader(countries[market])
+            if market == 'US':
+                titles = [r['title'] for r in us['data']] if us else []
+                hint = {
+                    'use_english': tr('미국 자료는 영문 제품명 또는 성분명으로 검색하세요.', 'Use the English product or ingredient name for U.S. labels.'),
+                    'unavailable': tr('미국 자료를 불러오지 못했습니다. 다른 국가 결과는 볼 수 있습니다.', 'U.S. lookup is unavailable. Other country results are still shown.'),
+                    None: tr('미국 레이블 검색 결과가 없습니다.', 'No U.S. labels matched.')
+                }[status]
+                st.caption(agency)
+            else:
+                items = matches(market, query)
+                titles = [f'{r["ITEM_NAME"]} · {r["ENTP_NAME"]}' for r in kr_live] if market == 'KR' else []
+                ids = {r['ITEM_SEQ'] for r in kr_live} if market == 'KR' else set()
+                titles.extend(r.name for r in items if r.id not in ids)
+                hint = tr('검토한 품목 중 일치하는 결과가 없습니다.', 'No match in the reviewed product list.')
+                if market == 'KR' and kr_status == 'unavailable':
+                    hint = tr('실시간 조회를 완료하지 못했습니다. 식약처 원문을 확인하세요.', 'Live lookup failed. Try the official MFDS search.')
+                scope = (tr('실시간 품목 조회', 'Live product lookup') if market == 'KR' and kr_status == 'ok'
+                         else tr('검토한 일부 품목', 'Selected reviewed products'))
+                st.caption(f'{agency} · {scope}')
+            if titles:
+                for title in titles[:4]:
+                    st.text(title)
+                if len(titles) > 4 or market == 'US' and len(titles) >= 30:
+                    st.caption(tr('미리보기 4건 · 국가를 눌러 더 보기', '4 shown · open the country for more'))
+                st.button(tr(f'{countries[market]} 결과 보기', f'View {countries[market]} results'), key='ml_open_'+market,
+                          on_click=_choose_country, args=(market,), width='stretch')
+            else:
+                st.caption(hint)
+                if market == 'KR':
+                    st.link_button(tr('의약품안전나라에서 검색', 'Search Drug Safety Korea'), mfds_destination(query))
+                elif market in PORTALS:
+                    st.link_button(tr(f'{agency} 공식 검색', f'Open {agency} search'), PORTALS[market][1])
+
 def render_composition(lang):
     ko = lang == 'ko'
     def tr(k, e): return k if ko else e
@@ -26,7 +97,7 @@ def render_composition(lang):
     title = tr('이 약, 한눈에 알아보기', 'Know your medicine at a glance')
     intro = tr('약 이름을 검색하거나 포장 바코드를 찍어 성분·부작용·음식 주의를 확인하세요.', 'Search a name or scan the package to check ingredients, side effects and food warnings.')
     st.markdown(hero_html(lang, title, intro), unsafe_allow_html=True)
-    countries = {'US': tr('미국', 'United States'), 'KR': tr('한국', 'South Korea'),
+    countries = {'ALL': tr('전체 국가', 'All countries'), 'US': tr('미국', 'United States'), 'KR': tr('한국', 'South Korea'),
                  'JP': tr('일본', 'Japan'), 'IE': tr('아일랜드 (EU)', 'Ireland (EU)')}
     with st.container(key='composition-search-panel'):
         with st.form('composition-search'):
@@ -62,6 +133,14 @@ def render_composition(lang):
                        format_func=countries.get, key='composition_country')
     if query:
         st.text(tr(f'검색어: {query}  |  {countries[country]} 결과', f'Search: {query}  |  {countries[country]} results'))
+    if country == 'ALL':
+        if params:
+            _country_overview(params, countries, tr)
+        else:
+            st.caption(tr('국가를 고르지 않고 바로 검색할 수 있어요.', 'Search directly without selecting a country.'))
+            st.button(tr('미국 포장 바코드 스캔', 'Scan a U.S. package barcode'),
+                      on_click=_open_us_scan, key='ml_open_scan')
+        return
     if country != 'US':
         render_regional(country, lang, query)
         return
@@ -81,21 +160,13 @@ def render_composition(lang):
             st.caption(tr('이름을 한 번 검색한 다음 나라별 결과를 눌러보세요.',
                           'Search once, then choose a country to see its results.'))
             return
-        us_aliases = {
-            '알레그라': 'Allegra', '알레그라정': 'Allegra', '펙소페나딘': 'fexofenadine',
-            '펙소페나딘염산염': 'fexofenadine hydrochloride', '아세트아미노펜': 'acetaminophen',
-        }
-        us_query = us_aliases.get(''.join(query.split()), query)
-        try:
-            result = st.session_state.get('composition_results')
-            if result is None:
-                with st.spinner(tr('DailyMed 검색 중…','Searching DailyMed…')):
-                    result = search(us_query, *params[1:])
-                st.session_state['composition_results'] = result
-        except ValueError:
-            st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
+        with st.spinner(tr('DailyMed 검색 중…','Searching DailyMed…')):
+            result, status = _us_search(params)
+        if status == 'use_english':
+            st.info(tr('미국 자료는 영문 제품명 또는 성분명으로 검색하세요. 원래 검색어는 다른 국가에서 그대로 확인할 수 있어요.',
+                       'Use the English name for U.S. labels, or switch countries to keep your original search.'))
             return
-        except SourceError:
+        if status == 'unavailable':
             st.error(tr('DailyMed에 연결할 수 없습니다. 잠시 후 다시 시도하세요.', 'DailyMed is unavailable. Please retry later.'))
             return
         rows = result['data']

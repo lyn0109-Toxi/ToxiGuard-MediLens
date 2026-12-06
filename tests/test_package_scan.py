@@ -65,6 +65,7 @@ class PackageTests(TestCase):
 
     def test_camera_end_to_end_requires_confirmation_and_clears_stale_result(self):
         app = AppTest.from_file(str(ROOT/'app.py')).run()
+        app.radio(key='composition_country').set_value('US').run()
         app.radio(key='ml_search_mode').set_value('scan').run()
         app.camera_input(key='ml_package_camera').set_value(('pack.jpg', generated(z.UPCA, DIGITS, 'JPEG'), 'image/jpeg')).run()
         with patch('composition_ui.label',return_value=self.record), patch('package_scan.fetch',side_effect=registry_url_response(self.record,PACKAGE)):
@@ -82,6 +83,7 @@ class PackageTests(TestCase):
 
     def test_language_preserves_search_mode_and_no_foreign_sample(self):
         app = AppTest.from_file(str(ROOT/'app.py')).run()
+        app.radio(key='composition_country').set_value('US').run()
         app.radio(key='ml_search_mode').set_value('scan').run()
         app.segmented_control(key='medilens_language').set_value('ko').run()
         self.assertFalse(app.exception)

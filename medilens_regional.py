@@ -147,6 +147,17 @@ def _mfds_secret():
 def _mfds_lookup(query, _secret):
     return mfds_search(query, _secret)
 
+def mfds_candidates(query):
+    """Share the same source and access rules in overview and country detail."""
+    key = _mfds_secret()
+    if not key:
+        return [], False, 'disabled'
+    try:
+        rows, truncated = _mfds_lookup(query.strip(), key)
+        return rows, truncated, 'ok'
+    except MFDSUnavailable:
+        return [], False, 'unavailable'
+
 def _render_mfds_live(rows, truncated, lang):
     t = lambda a,b: a if lang == "ko" else b
     if truncated:
@@ -193,10 +204,8 @@ def render_regional(market, lang, submitted):
     if not submitted:
         return
     if key:
-        try:
-            rows, truncated = _mfds_lookup(submitted.strip(), key)
-        except MFDSUnavailable:
-            rows, truncated = [], False
+        rows, truncated, status = mfds_candidates(submitted)
+        if status == 'unavailable':
             st.warning(t('식약처 실시간 조회를 완료하지 못했습니다. 공식 검색 또는 아래 검토 자료를 참고하세요.',
                          'Live MFDS lookup could not be completed. Use the official search or any reviewed result below.'))
         if rows:
