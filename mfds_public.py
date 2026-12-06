@@ -24,6 +24,24 @@ EN_INGREDIENT_ALIASES = {
     'caffeine anhydrous': 'anhydrous caffeine',
     'caffeine, anhydrous': 'anhydrous caffeine',
     'fexofenadine hcl': 'fexofenadine hydrochloride',
+    'ciclosporin': 'cyclosporine',
+    'cyclosporin': 'cyclosporine',
+}
+KO_INGREDIENT_ALIASES = {
+    '타크롤리무스': '타크로리무스',
+    '타크롤리무스수화물': '타크로리무스수화물',
+}
+RELATED_ENGLISH_REGISTRY_NAMES = {
+    'sirolimus': frozenset({'sirolimus dispersion solution'}),
+    'mycophenolate': frozenset({
+        'mycophenolate mofetil', 'mycophenolate sodium micronized',
+    }),
+    'prednisolone': frozenset({'prednisolone valeroacetate'}),
+}
+RELATED_KOREAN_REGISTRY_NAMES = {
+    '시롤리무스': frozenset({'시롤리무스분산용액'}),
+    '미코페놀레이트': frozenset({'미코페놀레이트모페틸', '미코페놀레이트나트륨미분화'}),
+    '프레드니솔론': frozenset({'프레드니솔론발레로아세테이트'}),
 }
 WATER_FORM = r'(?:anhydrous|hydrate|hemihydrate|monohydrate|dihydrate|trihydrate)'
 SALT_FORM = (
@@ -34,6 +52,13 @@ SALT_FORM = (
 # The original registered name is kept and the selected product has its own evidence.
 FORM_SUFFIX = re.compile(rf'(?:{WATER_FORM}|{SALT_FORM}(?: {WATER_FORM})?)')
 END_FORM = re.compile(rf'(?:^| ){FORM_SUFFIX.pattern}$')
+KO_WATER_FORM = r'(?:무수물|수화물|반수화물|일수화물|이수화물|삼수화물)'
+KO_SALT_FORM = (
+    r'(?:염산염|이염산염|브롬화수소산염|나트륨|칼륨|칼슘|마그네슘|'
+    r'시트르산염|말레산염|메실산염|베실산염|숙신산염|타르타르산염|인산염|황산염|아세테이트)'
+)
+KO_FORM_SUFFIX = re.compile(rf'(?:{KO_WATER_FORM}|{KO_SALT_FORM}(?:{KO_WATER_FORM})?)')
+KO_END_FORM = re.compile(rf'{KO_FORM_SUFFIX.pattern}$')
 
 
 def _search_text(value):
@@ -47,6 +72,15 @@ def _english_ingredient_query(value):
 
 def _english_ingredient_key(value):
     return _english_ingredient_query(value).casefold()
+
+
+def _korean_ingredient_query(value):
+    text = _search_text(value)
+    return KO_INGREDIENT_ALIASES.get(normalized(text), text)
+
+
+def _korean_ingredient_key(value):
+    return normalized(_korean_ingredient_query(value))
 
 
 def _search_url(field, query, page=None):
@@ -64,32 +98,40 @@ def public_search_url(query, name_type='generic'):
     korean = re.search(r'[가-힣]', query) is not None
     if name_type == 'generic':
         if korean:
-            return _search_url('ingrName1', query)
+            return _search_url('ingrName1', _korean_ingredient_query(query))
         return _search_url('ingrEngName', _english_ingredient_query(query))
     return _search_url('itemName' if korean else 'itemEngName', query)
 
 
 def _active_matches(declared, field, query):
-    names = [name.strip() for name in declared.split('/') if name.strip()]
-    key = _english_ingredient_key if field == 'ingrEngName' else normalized
+    names = _registered_active_names(declared)
+    if not names:
+        return (), None
+    english = field == 'ingrEngName'
+    key = _english_ingredient_key if english else _korean_ingredient_key
     term = key(query)
     exact = tuple(name for name in names if key(name) == term)
     if exact or key(declared) == term:
         return exact or (declared,), 'exact'
-    if field != 'ingrEngName' or END_FORM.search(term) or term.startswith('anhydrous '):
+    end_form = END_FORM if english else KO_END_FORM
+    if end_form.search(term) or english and term.startswith('anhydrous '):
         return (), None
-    prefix = term + ' '
+    suffix_rule = FORM_SUFFIX if english else KO_FORM_SUFFIX
+    kin = RELATED_ENGLISH_REGISTRY_NAMES if english else RELATED_KOREAN_REGISTRY_NAMES
+    alternate_forms = kin.get(term, ())
+    prefix = term + ' ' if english else term
     related = []
     for name in names:
         candidate = key(name)
         suffix = candidate.removeprefix(prefix)
-        if candidate == 'anhydrous ' + term or (candidate != suffix and FORM_SUFFIX.fullmatch(suffix)):
+        if (candidate in alternate_forms or (english and candidate == 'anhydrous ' + term)
+                or (candidate != suffix and suffix_rule.fullmatch(suffix))):
             related.append(name)
     return tuple(related), 'related' if related else None
 
 
 def _registered_active_names(declared):
-    """Retain complete Korean registry names without adding amounts or query aliases."""
+    """Retain complete registry names without adding amounts or query aliases."""
     if not declared or '...' in declared or '…' in declared:
         return ()
     brackets = {'(': ')', '[': ']', '{': '}'}
@@ -243,7 +285,7 @@ def search(query, name_type='both', page=1):
     korean = re.search(r'[가-힣]', query) is not None
     brand = 'itemName' if korean else 'itemEngName'
     generic = 'ingrName1' if korean else 'ingrEngName'
-    ingredient_query = query if korean else _english_ingredient_query(query)
+    ingredient_query = _korean_ingredient_query(query) if korean else _english_ingredient_query(query)
     if CODE.fullmatch(query):
         rows, more = _search_page('itemSeq', query, page)
     elif name_type == 'brand':

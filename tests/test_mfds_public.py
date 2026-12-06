@@ -74,6 +74,41 @@ def test_english_active_name_discovery_preserves_exact_registered_forms():
     assert mfds_public._parse_page(html, 'ingrEngName', 'amoxicillin trihydrate', 1) == ([], False)
 
 
+@pytest.mark.parametrize('term', ['타크로리무스', '타크롤리무스'])
+def test_korean_base_name_finds_registered_hydrate(term):
+    html = result_page([
+        product(품목기준코드='202007585', 주성분='타크로리무스 수화물', 주성분영문명='Tacrolimus Hydrate'),
+        product(품목기준코드='202007584', 주성분='타크로리무스수화물', 주성분영문명='Tacrolimus Hydrate'),
+        product(품목기준코드='202600003', 주성분='피메크로리무스', 주성분영문명='Pimecrolimus'),
+    ])
+    rows, more = mfds_public._parse_page(html, 'ingrName1', term, 1)
+    assert not more
+    assert [(row['ITEM_SEQ'], row['MATCHED_ACTIVE'], row['ACTIVE_MATCH_KIND']) for row in rows] == [
+        ('202007585', ('타크로리무스 수화물',), 'related'),
+        ('202007584', ('타크로리무스수화물',), 'related'),
+    ]
+    assert mfds_public._parse_page(html, 'ingrName1', '타크로리무스일수화물', 1) == ([], False)
+
+
+def test_selected_registry_variants_keep_original_names_and_distinct_actives():
+    html = result_page([
+        product(품목기준코드='202000918', 주성분영문명='Sirolimus'),
+        product(품목기준코드='201206317', 주성분영문명='Sirolimus Dispersion Solution'),
+        product(품목기준코드='200810634', 주성분영문명='Temsirolimus'),
+        product(품목기준코드='201005121', 주성분영문명='Mycophenolate Mofetil'),
+        product(품목기준코드='201606254', 주성분영문명='Mycophenolate Sodium Micronized'),
+    ])
+    rows, _ = mfds_public._parse_page(html, 'ingrEngName', 'sirolimus', 1)
+    assert [(row['ITEM_SEQ'], row['ACTIVE_MATCH_KIND']) for row in rows] == [
+        ('202000918', 'exact'), ('201206317', 'related'),
+    ]
+    rows, _ = mfds_public._parse_page(html, 'ingrEngName', 'mycophenolate', 1)
+    assert [(row['MATCHED_ACTIVE'], row['ACTIVE_MATCH_KIND']) for row in rows] == [
+        (('Mycophenolate Mofetil',), 'related'), (('Mycophenolate Sodium Micronized',), 'related'),
+    ]
+    assert mfds_public._parse_page(html, 'ingrEngName', 'mycophenolate sodium', 1) == ([], False)
+
+
 def test_english_ingredient_alias_applies_only_to_the_active_field(monkeypatch):
     row = {'ITEM_SEQ': '202600001', 'ITEM_NAME': '정제', 'ENTP_NAME': '제조사', 'ITEM_ENG_NAME': 'Tablet'}
     calls = []
@@ -97,11 +132,22 @@ def test_english_ingredient_alias_applies_only_to_the_active_field(monkeypatch):
     ('caffeine anhydrous', 'anhydrous caffeine'),
     ('Fexofenadine HCl', 'fexofenadine hydrochloride'),
     ('Semaglutide', 'Semaglutide'),
+    ('Ciclosporin', 'cyclosporine'),
+    ('Cyclosporin', 'cyclosporine'),
 ])
 def test_official_link_uses_the_same_english_ingredient_field(term, registered):
     args = parse_qs(urlsplit(mfds_public.public_search_url(term)).query)
     assert args['ingrEngName'] == [registered]
     assert 'itemName' not in args and 'itemEngName' not in args
+
+
+def test_korean_alternate_spelling_uses_the_registry_ingredient_query(monkeypatch):
+    calls = []
+    monkeypatch.setattr(mfds_public, '_search_page', lambda *args: calls.append(args) or ([], False))
+    mfds_public.search('타크롤리무스', 'both')
+    assert set(calls) == {('itemName', '타크롤리무스', 1), ('ingrName1', '타크로리무스', 1)}
+    args = parse_qs(urlsplit(mfds_public.public_search_url('타크롤리무스')).query)
+    assert args['ingrName1'] == ['타크로리무스']
 
 
 def test_explicit_empty_result_is_distinct_from_malformed_response():

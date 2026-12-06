@@ -1,6 +1,7 @@
 """Composition workspace kept independent of existing safety heuristics."""
 import json
 import re
+import unicodedata
 import streamlit as st
 from composition import SourceError, search_labels, load_label, strength
 from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, product_overview_html
@@ -28,14 +29,18 @@ def label(setid):
 US_ALIASES = {
     '알레그라': 'Allegra', '알레그라정': 'Allegra', '펙소페나딘': 'fexofenadine',
     '펙소페나딘염산염': 'fexofenadine hydrochloride', '아세트아미노펜': 'acetaminophen',
-    '아스피린': 'aspirin', '아세틸살리실산': 'aspirin', 'acetylsalicylic acid': 'aspirin',
+    '카페인': 'caffeine', '아스피린': 'aspirin', '아세틸살리실산': 'aspirin', 'acetylsalicylic acid': 'aspirin',
     '타이레놀': 'Tylenol', '파라세타몰': 'acetaminophen', 'paracetamol': 'acetaminophen',
     'アレグラ': 'Allegra', 'フェキソフェナジン': 'fexofenadine',
+    '타크로리무스': 'tacrolimus', '타크롤리무스': 'tacrolimus', '시롤리무스': 'sirolimus',
+    '에베로리무스': 'everolimus', '사이클로스포린': 'cyclosporine', '시클로스포린': 'cyclosporine',
+    '아자티오프린': 'azathioprine',
 }
 
 def _us_search(params, *, name_type='both'):
-    query = params[0]
-    term = US_ALIASES.get(' '.join(query.lower().split()), US_ALIASES.get(''.join(query.split()), query))
+    query = " ".join(unicodedata.normalize("NFKC", params[0]).split())
+    folded = query.casefold()
+    term = US_ALIASES.get(folded, US_ALIASES.get(folded.replace(" ", ""), query))
     if re.search(r'[ᄀ-ᇿ㄰-㆏ぁ-ヿ㐀-鿿가-힯]', term):
         return None, 'use_english'
     result = st.session_state.get('composition_results')

@@ -343,3 +343,74 @@ def test_aspirin_switch_keeps_strength_and_label_specific_meal_instruction():
         assert ('before food with plenty of water' in card) is meal
         assert any(code in b.proto.url for b in a.get('link_button'))
         assert not a.exception
+
+# Each cell independently checks regulator item identity, not merely a nonempty hit.
+CROSS_MARKET_SEARCH = (
+    ('KR', 'Acetaminophen 500 mg', ('202106092',)),
+    ('KR', '파라세타몰 500밀리그램', ('202106092',)),
+    ('KR', 'Acetaminophen tablet 300 mg', ('197900277', '200810700')),
+    ('KR', '카페인 50 mg', ('197900277', '200810700')),
+    ('KR', 'acetylsalicylic acid 100 mg', ('200108429',)),
+    ('KR', '아세틸살리실산 500 mg', ('200008591',)),
+    ('KR', '에텐자미드 200 mg', ('200810700',)),
+    ('KR', 'Propyphenazone 150 mg', ('197900277',)),
+    ('KR', 'ＡＳＰＩＲＩＮ　ＴＡＢＬＥＴ　１００．０ｍｇ', ('200108429',)),
+    ('KR', 'Tylenol 500.0 mg tablet', ('202106092',)),
+    ('KR', '500 mg paracetamol', ('202106092',)),
+    ('KR', 'Allegra 1.20mg', ()),
+    ('KR', 'Aspirin Protect Tablet 100 mg', ('200108429',)),
+    ('KR', '타이레놀 500밀리그람', ('202106092',)),
+    ('KR', 'Penzal Q Tab.', ('200810700',)),
+    ('KR', 'Geb', ('197900277',)),
+    ('KR', 'Fexofenadine HCl 120 mg', ('199801016',)),
+    ('JP', 'Fexofenadine Hydrochloride 60 mg', ('4490023F1024',)),
+    ('JP', 'Allegra tablet', ('4490023F2020','4490023F1024')),
+    ('JP', 'Allegra tablet 30 mg', ('4490023F2020',)),
+    ('IE', '펙소페나딘 염산염 120 mg', ('PA23180/003/002',)),
+    ('IE', 'Telfast Tablet 120 mg', ('PA23180/003/002',)),
+    ('IE', 'Allegra tablet', ()),
+    ('JP', 'Allegra 120.0 mg', ()),
+    ('KR', '아스피린 1.00mg', ()),
+    ('KR', 'Tylenol 5.00mg', ()),
+    ('KR', 'Tylenol 5.00', ()),
+    ('KR', 'aspirin 1,00mg tablet', ()),
+    ('KR', 'aspirin 0100000mg tablet', ()),
+    ('KR', 'Aspirin 100 mg capsule', ()),
+    ('KR', 'Aspirin 100 mg ER', ()),
+    ('KR', 'Aspirin Protect Tablet 500 mg', ()),
+    ('KR', 'salicylic acid 100 mg', ()),
+    ('KR', 'caffeine citrate 50 mg', ()),
+    ('KR', 'Penzal Q 300 mg', ()),
+    ('KR', 'Fexofenadine HCl 180 mg', ()),
+    ('KR', 'aspirin 100 mcg', ()),
+    ('IE', 'fexofenadine 120 mg', ()),
+)
+
+def test_cross_market_strength_search_matrix():
+    for market, text, expected in CROSS_MARKET_SEARCH:
+        rows = matches(market, text)
+        assert tuple(r.id for r in rows) == expected, (market, text, rows)
+        assert all(r.market == market for r in rows)
+
+
+def test_regional_label_is_not_carried_into_new_query():
+    app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.radio(key='composition_country').set_value('KR').run()
+    for q in ('aspirin', '아스피린'):
+        app.text_input(key='composition_name').set_value(q)
+        next(b for b in app.button if b.label == 'Find medicine').click().run()
+        assert not any('ml-atom-burst' in m.value for m in app.markdown)
+        app.selectbox[-1].select(0).run()
+        assert any('ml-atom-burst' in m.value for m in app.markdown)
+    assert not app.exception
+
+
+def test_us_search_normalizes_full_width_and_bilingual_terms():
+    for query, expected in [(' Ｔｙｌｅｎｏｌ ', 'Tylenol'), ('아세틸 살리실산', 'aspirin'),
+                            (' ＰＡＲＡＣＥＴＡＭＯＬ ', 'acetaminophen'), ('펙소페나딘 염산염', 'fexofenadine hydrochloride')]:
+        app = AppTest.from_file(str(ROOT/'app.py')).run()
+        with patch('composition_ui.search', return_value={'data': [], 'metadata': {}}) as us:
+            app.text_input(key='composition_name').set_value(query)
+            next(b for b in app.button if b.label == 'Find medicine').click().run()
+        us.assert_called_once_with(expected, '', 'manufacturer', 1)
+        assert not app.exception

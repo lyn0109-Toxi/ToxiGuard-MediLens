@@ -4,6 +4,8 @@ from html import escape as h
 import re
 import os
 import unicodedata
+from decimal import Decimal
+from hashlib import sha256
 from urllib.parse import urlencode
 import streamlit as st
 from ingredient_map import render_map
@@ -108,7 +110,7 @@ RECORDS = (
           inactive=(('크로스카멜로오스나트륨','Croscarmellose sodium'),('전분글리콜산나트륨','Sodium starch glycolate'),
                     ('황색 203호','Yellow No. 203'),('스테아르산마그네슘','Magnesium stearate'),
                     ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
-          names=('펜잘큐','Penzal Q','Penzal Q Tab.','Penzal Q Tablet','Penzal'),
+          names=('펜잘큐정','펜잘큐','Penzal Q','Penzal Q Tab.','Penzal Q Tablet','Penzal'),
           related_queries=('펜잘정',)),
 
     Label('KR','202106092','타이레놀정500밀리그람 (켄뷰코리아판매)',500,'MFDS',
@@ -218,34 +220,74 @@ def _korean_product_prefix(q, names):
     minimum = 2 if re.search(r'[가-힣]', q) else 3
     return len(q) >= minimum and q.isalpha() and any(name.startswith(q) for name in names)
 
+_MG = r"([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(?:mg|밀리그람|밀리그램|ミリグラム)"
+_TABLET = r"tablets?|tab\.?|정|錠"
+_MG_QUERY = re.compile(rf"(.+?){_MG}(?:\s*(?:{_TABLET}))?$", re.I)
+_LEADING_MG_QUERY = re.compile(rf"{_MG}\s+(.+)$", re.I)
+# All records in the reviewed set are tablets. Do not drop specific qualifiers
+# such as ER, EC, syrup, capsule, or salt terms to force a hit.
+_TABLET_SUFFIX = re.compile(r"(?:\s+(?:tablets?|tab\.?)|정|錠)$", re.I)
+_DECIMAL_OR_COMMA = re.compile(r"[0-9][.,][0-9]")
+_FEXO_SALT = frozenset(norm(a) for a in (
+    'fexofenadine hydrochloride', 'fexofenadine hcl', '펙소페나딘염산염', 'フェキソフェナジン塩酸塩'))
+_ALLEGRA = frozenset(norm(a) for a in (
+    'Allegra', 'Allegra Tablet', 'Allegra Tab', '알레그라', '알레그라정', 'アレグラ', 'アレグラ錠'))
+
+def _qualified_query(phrase):
+    trailing = _MG_QUERY.fullmatch(phrase)
+    if trailing:
+        raw_base, amount = trailing.groups()
+        # Do not misread the tail of a longer number as a new strength.
+        if re.search(r"[0-9.,]$", raw_base.rstrip()):
+            return "", None
+    else:
+        leading = _LEADING_MG_QUERY.fullmatch(phrase)
+        if not leading:
+            return "", None
+        amount, raw_base = leading.groups()
+    return norm(_TABLET_SUFFIX.sub("", raw_base.rstrip())), Decimal(amount)
+
+def _ingredient_strength_match(base, amount, ingredients):
+    if not base or amount is None:
+        return False
+    return any(base in _ingredient_index((ingredient,)) and amount == ingredient[2] for ingredient in ingredients)
+
 def matches(market, query, *, name_type='both'):
     if name_type not in ('both', 'brand', 'generic'):
         raise ValueError('Unknown drug name type')
     q = norm(query.strip())
     if not q:
         return ()
+    phrase = unicodedata.normalize("NFKC", query).strip()
+    base, amount = _qualified_query(phrase)
+    segmented_number = bool(_DECIMAL_OR_COMMA.search(phrase))
+    # Do not collapse punctuation inside digits to retrieve a different strength.
+    if segmented_number and not base:
+        return ()
     fexofenadine_names = {norm(name) for name in _FEXOFENADINE_NAMES}
     allegra_market = market in ('JP', 'KR')
-    fexofenadine_brands = {'allegra', '알레그라', 'アレグラ'} if allegra_market else {'telfast'}
     found = []
     for r in RECORDS:
         if r.market != market:
             continue
         names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
         if r.ingredients:
-            active_names = _ingredient_index(r.ingredients)
-            product_aliases = ()
+            active_match = q in _ingredient_index(r.ingredients) or _ingredient_strength_match(base, amount, r.ingredients)
+            brand_strength_matches = len(r.ingredients) == 1 and amount == r.ingredients[0][2] and base in names
         else:
-            active_names = fexofenadine_names
-            product_aliases = fexofenadine_brands
+            brand_names = _ALLEGRA if allegra_market else {'telfast'}
+            active_match = q in fexofenadine_names or (amount == r.mg and base in _FEXO_SALT)
+            brand_strength_matches = amount == r.mg and base in brand_names
+            names |= brand_names
             if market == 'KR':
                 names |= {norm(f'Allegra {r.mg} mg {suffix}') for suffix in ('Tablet', 'Tab')}
                 names |= {norm(f'Allegra {suffix} {r.mg} mg') for suffix in ('Tablet', 'Tab')}
             bases = ('allegra', '알레그라', 'アレグラ', 'アレグラ錠', '알레그라정') if allegra_market else ('telfast',)
             for name in bases:
                 names |= {norm(f'{name}{r.mg}{s}') for s in ('mg', '밀리그람', '밀리그램', '')}
-        product_match = q in names or q in product_aliases or (market == 'KR' and _korean_product_prefix(q, names))
-        if (name_type != 'generic' and product_match) or (name_type != 'brand' and q in active_names):
+        product_match = ((not segmented_number and q in names) or brand_strength_matches
+                         or (market == 'KR' and _korean_product_prefix(q, names)))
+        if (name_type != 'generic' and product_match) or (name_type != 'brand' and active_match):
             found.append(r)
     return tuple(found)
 
@@ -258,6 +300,11 @@ def related_matches(market, query, *, name_type='both'):
     if name_type not in ('both', 'brand'):
         return ()
     return tuple(r for r in RECORDS if r.market == market and is_related(r, query))
+
+
+def _query_key(query):
+    # A different submitted phrase requires a fresh choice even if the results match.
+    return sha256(query.encode()).hexdigest()[:16]
 
 
 def mfds_destination(query, *, name_type='both'):
@@ -364,7 +411,7 @@ def _render_mfds_public(rows, lang, page, query, name_type):
         '식약처 품목에서 포장과 일치하는 제품 선택' if ko else 'Choose the exact product from the MFDS registry',
         list(by_code), index=None,
         format_func=lambda item: format_mfds_candidate(by_code[item], lang),
-        key=f'ml_mfds_public:{page}:{name_type}:{norm(query)}:' + ':'.join(by_code),
+        key=f'ml_mfds_public:{page}:{name_type}:{_query_key(query)}:' + ':'.join(by_code),
     )
     if code is None:
         return False
@@ -462,7 +509,7 @@ def _render_regional_map(name, code, link, lang, actives, inactive=(), *,
     render_map(product, record, lang)
 
 
-def _render_mfds_live(rows, truncated, lang):
+def _render_mfds_live(rows, truncated, lang, *, query='', name_type='both'):
     t = lambda a,b: a if lang == "ko" else b
     if truncated:
         st.caption(t('일부 결과만 표시합니다. 제품명을 더 구체적으로 입력하거나 품목기준코드로 검색하세요.',
@@ -472,7 +519,7 @@ def _render_mfds_live(rows, truncated, lang):
                         'Choose the exact product from MFDS'),
                         list(labels), index=None,
                         format_func=lambda c: f'{labels[c]["ITEM_NAME"]} · {labels[c]["ENTP_NAME"]} · {c}',
-                        key="ml_mfds_" + "_".join(labels))
+                        key=f'ml_mfds_live:{name_type}:{_query_key(query)}:' + ':'.join(labels))
     if code is None:
         return False
     r = labels[code]
@@ -507,7 +554,7 @@ def _render_mfds_catalog(lang, submitted, name_type, reviewed):
             fallback = [row for row in fallback if row['ITEM_SEQ'] not in reviewed_codes]
             if fallback:
                 st.caption('식약처 인증 API 품목' if ko else 'MFDS authenticated API results')
-                return True, _render_mfds_live(fallback, truncated, lang)
+                return True, _render_mfds_live(fallback, truncated, lang, query=submitted, name_type=name_type)
         _mfds_page_controls(submitted, name_type, page, False, lang)
         return False, False
     rows = [row for row in rows if row['ITEM_SEQ'] not in reviewed_codes]
@@ -565,7 +612,7 @@ def render_regional(market, lang, submitted, *, name_type='both'):
     n = st.selectbox(t('포장과 일치하는 제품·함량 선택', 'Choose the exact product and strength'),
         range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}' +
         (t(' · 관련 제품', ' · Related product') if is_related(results[i], submitted) else ''),
-        key=form_name+':'+name_type+':'+norm(submitted)+':'+':'.join(r.id for r in results))
+        key=f'{form_name}:{name_type}:{_query_key(submitted)}:' + ':'.join(r.id for r in results))
     if n is None:
         return
     r = results[n]
