@@ -27,6 +27,7 @@ class Label:
     ingredients: tuple = ()
     inactive: tuple = ()
     names: tuple = ()
+    related_queries: tuple = ()
 
 M = 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016'
 J = 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_4490023F1024_1_25'
@@ -79,6 +80,26 @@ RECORDS = (
                     ('실리콘디옥시드','Silicon dioxide'),('전분글리콜산나트륨','Sodium starch glycolate'),
                     ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
           names=('게보린','게보린정','Geborin')),
+    Label('KR','200810700','펜잘큐정 (종근당)',0,'MFDS',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700',
+          '원료약품 및 분량 · 용법용량 · 사용상의 주의사항',
+          ('허가사항은 복용 중 음주를 피하도록 안내하며, 평소 매일 술을 세 잔 이상 마시는 사람에게는 간손상 위험 때문에 복용 전 상담을 권합니다.',
+           'The label says to avoid alcohol during use. People who regularly drink three or more drinks daily are advised to consult a clinician or pharmacist because of liver risk.'),
+          ('빈속 복용을 피하도록 안내합니다. 특정 음식을 추천하지는 않습니다.',
+           'The label advises against use on an empty stomach; it does not recommend a specific food.'),
+          ('발진, 가려움, 구역·구토, 변비, 위통, 어지러움 등이 중단하고 상담할 반응으로 기재되어 있습니다. 이 목록은 발생 빈도를 뜻하지 않습니다.',
+           'Rash, itching, nausea or vomiting, constipation, stomach pain and dizziness are among reactions flagged for stopping use and seeking advice. This list does not establish frequency.'),
+          ('심한 알레르기·피부 반응과 위장 출혈은 즉시 진료가 필요한 신호입니다. 다른 아세트아미노펜 함유 제품과 함께 복용하지 말라는 경고가 있습니다.',
+           'Severe allergic or skin reactions and gastrointestinal bleeding need prompt medical attention. The label warns against combining with other acetaminophen-containing products.'),
+          ingredients=(('아세트아미노펜','Acetaminophen',300),('카페인무수물','Anhydrous caffeine',50),
+                       ('에텐자미드','Ethenzamide',200)),
+          inactive=(('크로스카멜로오스나트륨','Croscarmellose sodium'),('전분글리콜산나트륨','Sodium starch glycolate'),
+                    ('황색 203호','Yellow No. 203'),('스테아르산마그네슘','Magnesium stearate'),
+                    ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
+          names=('펜잘큐','Penzal Q','Penzal Q Tab.','Penzal'),
+          related_queries=('펜잘정',)),
+
 )
 PORTALS = {
     'KR': ('MFDS', 'https://nedrug.mfds.go.kr/'),
@@ -120,6 +141,15 @@ def matches(market, query):
         if q in names or q in aliases or (market == 'KR' and _korean_product_prefix(q, names)):
             found.append(r)
     return tuple(found)
+
+def is_related(record, query):
+    term = norm(query.strip())
+    return bool(term) and any(term == norm(name) for name in record.related_queries)
+
+def related_matches(market, query):
+    """Different registered products suggested by a narrowly reviewed name."""
+    return tuple(r for r in RECORDS if r.market == market and is_related(r, query))
+
 
 def mfds_destination(query):
     """Open the authority's own search and leave ranking/matching to it."""
@@ -213,13 +243,19 @@ def render_regional(market, lang, submitted):
             st.divider()
             st.caption(t('별도로 검토한 공식 라벨 요약', 'Separately reviewed official label summaries'))
     results = matches(market, submitted)
+    suggestions = tuple(r for r in related_matches(market, submitted) if r not in results)
+    if suggestions:
+        st.info(t('관련 제품이 있습니다. 검색한 이름과 동일하다고 확인한 것은 아니니 포장의 정확한 제품명을 확인하세요.',
+                  'Related products are available. They are not an exact name match. Check the name on your package.'))
+        results += suggestions
     if key and rows and not results:
         return
     if not results:
         st.warning(t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.', 'No reviewed product matched. Use the regulator’s search above.'))
         return
     n = st.selectbox(t('포장과 일치하는 제품·함량 선택', 'Choose the exact product and strength'),
-        range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}',
+        range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}' +
+        (t(' · 관련 제품', ' · Related product') if is_related(results[i], submitted) else ''),
         key=form_name+':'+':'.join(r.id for r in results))
     if n is None:
         return

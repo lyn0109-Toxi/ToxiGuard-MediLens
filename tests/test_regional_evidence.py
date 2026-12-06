@@ -6,7 +6,7 @@ from unittest.mock import patch
 from composition import parse_spl, strength
 from label_safety import safety_model
 from medilens_motion import food_panel, ingredient_stage
-from medilens_regional import matches, mfds_destination
+from medilens_regional import matches, mfds_destination, related_matches
 from urllib.parse import parse_qs, urlsplit
 from medilens_strength import recover
 from streamlit.testing.v1 import AppTest
@@ -127,7 +127,7 @@ def test_search_term_is_reused_without_substituting_market():
         app.radio(key='composition_country').set_value('US').run()
     us.assert_called_once_with('fexofenadine', '', 'manufacturer', 1)
     assert not any('ml-atom-burst' in m.value for m in app.markdown)
-    assert [x.id for x in matches('KR', '아세트아미노펜')] == ['197900277']
+    assert {x.id for x in matches('KR', '아세트아미노펜')} == {'197900277', '200810700'}
     assert not app.exception
 
 def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
@@ -151,4 +151,26 @@ def test_all_country_overview_preserves_korea_fallback_for_unknown_name():
         next(b for b in app.button if b.label == 'Find medicine').click().run()
         us.assert_not_called()
     assert any('itemName=' in x.proto.url for x in app.get('link_button'))
+    assert not app.exception
+
+def test_penzal_name_suggestion_requires_pack_match_and_has_exact_formula():
+    (r,) = matches('KR', '펜잘큐정')
+    assert (r.id, [i[2] for i in r.ingredients]) == ('200810700', [300, 50, 200])
+    assert r.ingredients[-1][1] == 'Ethenzamide'
+    assert matches('KR', '펜잘') == (r,)
+    assert not matches('KR', '펜잘정')
+    assert related_matches('KR', '펜잘정') == (r,)
+    assert not related_matches('JP', '펜잘정')
+    assert not related_matches('KR', '펜잘이알')
+    app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.text_input(key='composition_name').set_value('펜잘정')
+    next(b for b in app.button if b.label == 'Find medicine').click().run()
+    assert any('펜잘큐정' in x.value and 'Related product' in x.value for x in app.text)
+    app.button(key='ml_open_KR').click().run()
+    assert not any('ml-atom-burst' in m.value for m in app.markdown)
+    assert 'Related product' in app.selectbox[-1].options[0]
+    app.selectbox[-1].select(0).run()
+    html = next(m.value for m in app.markdown if 'ml-atom-burst' in m.value)
+    assert all(v in html for v in ['300 mg','50 mg','200 mg','Ethenzamide'])
+    assert 'Isopropylantipyrine' not in html
     assert not app.exception

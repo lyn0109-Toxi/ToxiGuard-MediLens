@@ -10,7 +10,7 @@ from ingredient_evidence import inactive_evidence
 from label_safety_ui import STYLE as SAFETY_STYLE,safety_html
 from medilens_quick import STYLE as QUICK_STYLE, quick_view, render_scan
 from medilens_motion import hero_html
-from medilens_regional import PORTALS, matches, mfds_destination, render_regional, mfds_candidates
+from medilens_regional import PORTALS, matches, mfds_destination, render_regional, mfds_candidates, related_matches
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page):
@@ -70,6 +70,8 @@ def _country_overview(params, countries, tr):
                 titles = [f'{r["ITEM_NAME"]} · {r["ENTP_NAME"]}' for r in kr_live] if market == 'KR' else []
                 ids = {r['ITEM_SEQ'] for r in kr_live} if market == 'KR' else set()
                 titles.extend(r.name for r in items if r.id not in ids)
+                titles.extend(r.name + tr(' · 관련 제품', ' · Related product')
+                              for r in related_matches(market, query) if r.id not in ids and r not in items)
                 hint = tr('검토한 품목 중 일치하는 결과가 없습니다.', 'No match in the reviewed product list.')
                 if market == 'KR' and kr_status == 'unavailable':
                     hint = tr('실시간 조회를 완료하지 못했습니다. 식약처 원문을 확인하세요.', 'Live lookup failed. Try the official MFDS search.')
