@@ -1,0 +1,155 @@
+"""Reviewed product-level label excerpts; never supplement a different product."""
+from dataclasses import dataclass
+from html import escape as h
+import re
+import unicodedata
+from urllib.parse import urlencode
+import streamlit as st
+from medilens_motion import art, ingredient_stage
+
+@dataclass(frozen=True)
+class Label:
+    market: str
+    id: str
+    name: str
+    mg: int
+    agency: str
+    link: str
+    safety_link: str
+    sections: str
+    avoid: tuple
+    with_food: tuple
+    adverse: tuple
+    serious: tuple
+    note: tuple = ('','')
+
+M = 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016'
+J = 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_4490023F1024_1_25'
+I = 'https://www.hpra.ie/find-a-medicine/for-human-use/authorised-medicines/details/17989'
+P = 'https://assets.hpra.ie/products/Human/17989/db1a4ce6-040d-4438-bece-65c95588ba91.pdf'
+UNSPECIFIED = ('원문에서 이 항목의 별도 지침을 확인하지 못했습니다. 안전하다는 뜻은 아닙니다.',
+               'No separate instruction was confirmed in this label. That does not mean it is safe.')
+RECORDS = (
+    Label('KR','199801016','알레그라정120밀리그람 (한독)',120,'MFDS',M,M,'원료약품 및 분량 · 용법용량 · 사용상의 주의사항',
+          ('자몽·오렌지·사과 주스와 함께 복용하면 약효가 줄어들 수 있다고 설명합니다.',
+           'The label notes that taking it with grapefruit, orange or apple juice can reduce its effect.'),
+          ('식사 전, 물과 함께 복용하도록 안내합니다.','The label directs use with water before a meal.'),
+          ('임상시험에서 두통(3% 초과), 졸림·어지러움·메스꺼움(각 1–3%)이 보고됐으며, 빈도는 위약과 유사했습니다.',
+           'Trials reported headache (>3%) and drowsiness, dizziness, and nausea (1–3% each), with rates similar to placebo.'),
+          ('쇼크·아나필락시스, 간기능 장애·황달이 별도 경고에 포함됩니다.',
+           'The label separately flags shock/anaphylaxis and liver dysfunction/jaundice.')),
+    *tuple(Label('JP',code,f'アレグラ錠{mg}mg (サノフィ)',mg,'PMDA',J,J,'§3.1 · §6 · §11 · §16.2',
+           UNSPECIFIED,('식사와 관련한 별도 복용 지침은 확인되지 않았습니다. §16.2의 식이 약동학 결과는 복용 지침이 아닙니다.',
+                        'No separate meal instruction was confirmed. The food-effect study in §16.2 is not a dosing instruction.'),
+           ('두통·졸림·어지러움·메스꺼움 등이 0.1% 이상 5% 미만 범주에 기재되어 있습니다.',
+            'Headache, sleepiness, dizziness, and nausea are among reactions listed at 0.1% to under 5%.'),
+           ('쇼크·아나필락시스, 간기능 장애·황달 등이 중대한 이상반응으로 따로 기재되어 있습니다(빈도 불명).',
+            'Serious reactions include shock/anaphylaxis and liver dysfunction/jaundice (frequency unknown).'))
+           for mg,code in ((30,'4490023F2020'),(60,'4490023F1024'))),
+    Label('IE','PA23180/003/002','Telfast 120 mg film-coated tablets',120,'HPRA',I,P,'SmPC §2, §4.8 · PIL §3–4',
+          UNSPECIFIED,('환자용 설명서는 식사 전, 물과 함께 복용하도록 안내합니다.',
+                       'The patient leaflet directs use with water before a meal.'),
+          ('두통·졸림·메스꺼움·어지러움은 흔하게, 피로는 흔하지 않게 보고됐습니다. SmPC는 임상시험 빈도가 위약과 유사했다고 설명합니다.',
+           'Headache, drowsiness, nausea, and dizziness were common; fatigue was uncommon. The SmPC describes trial incidence as similar to placebo.'),
+          ('얼굴·입술·혀·목의 부종이나 호흡곤란은 즉시 도움을 받아야 할 알레르기 반응으로 안내합니다.',
+           'The leaflet flags swelling of the face, lips, tongue or throat or breathing difficulty as possible signs of an allergic reaction requiring prompt help.'),
+          ('염산염 120 mg은 유리형 펙소페나딘 112 mg에 해당합니다. 두 수치를 더하지 않습니다.',
+           '120 mg of the hydrochloride is equivalent to 112 mg of fexofenadine, not an additional ingredient.')),
+)
+PORTALS = {
+    'KR': ('MFDS', 'https://nedrug.mfds.go.kr/'),
+    'JP': ('PMDA', 'https://www.pmda.go.jp/PmdaSearch/iyakuSearch/'),
+    'IE': ('HPRA', 'https://www.hpra.ie/find-a-medicine'),
+}
+ALIASES = ('fexofenadine','fexofenadine hydrochloride','fexofenadine hcl','펙소페나딘',
+           '펙소페나딘염산염','펙소페나딘 염산염','フェキソフェナジン','フェキソフェナジン塩酸塩')
+
+def norm(s):
+    return re.sub(r'[^\w]+', '', unicodedata.normalize('NFKC', s).casefold())
+
+def matches(market, query):
+    q = norm(query.strip())
+    if not q:
+        return ()
+    aliases = {norm(a) for a in ALIASES}
+    if market in ('JP','KR'):
+        aliases |= {norm(x) for x in ('Allegra','알레그라','アレグラ')}
+    if market == 'IE':
+        aliases.add('telfast')
+    found = []
+    for r in RECORDS:
+        if r.market != market:
+            continue
+        names = {norm(r.name),norm(r.id)}
+        for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
+            names |= {norm(f'{name}{r.mg}{s}') for s in ('mg','밀리그람','밀리그램','')}
+        if q in names or q in aliases:
+            found.append(r)
+    return tuple(found)
+
+def mfds_destination(query):
+    """Open the authority's own search and leave ranking/matching to it."""
+    term = query.strip()[:128]
+    if not term:
+        return 'https://nedrug.mfds.go.kr/searchDrug'
+    if re.fullmatch(r'[0-9]{9}',term):
+        return 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?' + urlencode({'itemSeq':term})
+    return 'https://nedrug.mfds.go.kr/searchDrug?' + urlencode({'itemName':term,'searchYn':'true'})
+
+def render_regional(market, lang):
+    ko = lang == 'ko'
+    t = lambda k,e: k if ko else e
+    agency,url = PORTALS[market]
+    st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
+              f'Selected products reviewed against {agency} documents. This is not a national database search and does not substitute foreign labels.'))
+    form_name = 'ml_regional_' + market
+    with st.form(form_name):
+        q = st.text_input(t('제품명·성분명·허가 코드', 'Product, ingredient or authorization code'),
+                          placeholder='fexofenadine', max_chars=128)
+        run = st.form_submit_button(t('확인된 제품 찾기','Find reviewed products'), type='primary')
+    if run:
+        st.session_state[form_name+":submitted"] = q
+    submitted = st.session_state.get(form_name+":submitted",'')
+    if market == 'KR':
+        st.link_button(t('의약품안전나라에서 검색', 'Search MFDS Drug Safety Korea'), mfds_destination(submitted))
+        st.caption(t('앱에 등록되지 않은 제품도 의약품안전나라에서 검색할 수 있습니다. 품목기준코드 9자리는 개별 품목 페이지로 연결합니다.',
+                     'Search the regulator for products not reviewed in MediLens. An exact nine-digit item code opens its product page.'))
+    else:
+        st.link_button(t(f'{agency} 공식 검색',f'Open {agency} search'), url)
+    if not st.session_state.get(form_name+":submitted"):
+        return
+    results = matches(market,st.session_state[form_name+":submitted"])
+    if not results:
+        st.warning(t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.', 'No reviewed product matched. Use the regulator’s search above.'))
+        return
+    n = st.selectbox(t('포장과 일치하는 제품·함량 선택', 'Choose the exact product and strength'),
+        range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}',
+        key=form_name+':'+':'.join(r.id for r in results))
+    if n is None:
+        return
+    r = results[n]
+    def esc(k,e):
+        return h(t(k,e))
+    def pair(v):
+        return h(v[0 if ko else 1])
+    ingredient = {'name': t('펙소페나딘염산염','Fexofenadine hydrochloride'),
+                  'quantity': {'numerator': {'value': str(r.mg),'unit': 'mg'},'denominator': {'value':'1','unit':'1'}}}
+    st.subheader(r.name)
+    st.caption(f'{agency} · {r.id} · {r.sections}')
+    st.caption(t('함량은 1정 기준이며 복용량 권장이 아닙니다.', 'Strength per tablet is not a dosing recommendation.'))
+    html = (
+        '<div class="ml-quick-grid"><article class="ml-quick-card ingredients">'+art('ingredient','ml-card-image')
+        +f'<h3>{esc("성분 · 1정 함량","Ingredient · strength per tablet")}</h3>'
+        +ingredient_stage([ingredient],lang)+f'<p>{pair(r.note)}</p></article>'
+        +f'<section class="ml-food-panel"><h3>{esc("노라의 식탁 · 선택한 레이블","NORA’s food guide · selected label")}</h3><div class="ml-food-columns">'
+        +f'<article class="ml-food-tray ml-food-avoid"><header>{art("juice","ml-food-header-art")}<h4>{esc("피해야 하거나 주의할 음식·음료","Food and drink to avoid or check")}</h4></header><p>{pair(r.avoid)}</p></article>'
+        +f'<article class="ml-food-tray ml-food-with"><header>{art("meal","ml-food-header-art")}<h4>{esc("함께 먹는 법","Food and meal instructions")}</h4></header><p>{pair(r.with_food)}</p></article></div></section>'
+        +f'<article class="ml-quick-card adverse">{art("adverse","ml-card-image")}<h3>{esc("보고된 부작용","Reported side effects")}</h3><p>{pair(r.adverse)}</p>'
+        +f'<h4>{esc("중대한 이상반응 · 원문 별도 확인","Serious reactions · review source separately")}</h4><p>{pair(r.serious)}</p></article></div>'
+    )
+    st.markdown(html, unsafe_allow_html=True)
+    st.link_button(t('품목·함량 공식 원문','Official product and strength source'), r.link)
+    if r.safety_link != r.link:
+        st.link_button(t('환자용 설명서 원문','Official patient leaflet'),r.safety_link)
+    st.caption(t('요약은 모든 부작용·음식 상호작용을 포함하지 않습니다. 개인별 복용은 약사나 의료진에게 확인하세요.',
+                 'This summary does not cover every side effect or food interaction. Ask a pharmacist or clinician about personal use.'))

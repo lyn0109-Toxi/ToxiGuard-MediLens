@@ -12,6 +12,7 @@ from label_safety_ui import evidence, urgent_html
 from package_scan import manual_ndc, package_matches, scan_photo
 
 from medilens_motion import art, ingredient_stage, food_panel
+from ingredient_evidence import inactive_evidence
 
 STYLE = '<style>' + Path(__file__).with_name('medilens_quick.css').read_text() + '</style>'
 
@@ -98,15 +99,19 @@ def quick_view(record, product, lang, package_ndc=None):
         if urgent:
             st.markdown(urgent, unsafe_allow_html=True)
         active = [item for item in product['ingredients'] if item['active']]
+        inactive = inactive_evidence(product, record.get('inactive_narrative', [])
+                                     if len(record.get('products', [])) == 1 else [])
         ingredients = (
             '<article class="ml-quick-card ingredients">' + art('ingredient','ml-card-image')
             + '<h3>' + t('성분 · 함량','Ingredients &amp; strength') + '</h3>'
-            + ingredient_stage(active,lang) + '</article>'
+            + ingredient_stage(active,lang,inactive) + '</article>'
         )
         adverse = (
             '<article class="ml-quick-card adverse">' + art('adverse','ml-card-image')
             + '<h3>' + t('보고된 부작용','Reported side effects') + '</h3>'
-            + _safety_group(model,'adverse',lang) + '</article>'
+            + _safety_group(model,'adverse',lang)
+            + '<div class="ml-stop-check"><h4>' + t('사용 중단·상담 지침', 'When to stop or seek advice')
+            + '</h4>' + _safety_group(model,'stop_use',lang) + '</div></article>'
         )
         st.markdown(f'<div class="ml-quick-grid">{ingredients}{food_panel(model,lang)}{adverse}</div>',
                     unsafe_allow_html=True)
@@ -122,6 +127,7 @@ def _safety_group(model, key, lang):
         text = (t('검토한 레이블에서 관련 문구를 찾지 못했습니다. 안전하다는 뜻은 아닙니다.',
                   'No relevant wording found in the reviewed label. This does not mean it is safe.')
                 if key == 'food' else
+                t('검토한 레이블에 별도 사용 중단 지침이 확인되지 않았습니다.', 'No separate stop-use instructions were found in the reviewed label.') if key == 'stop_use' else
                 t('별도 이상반응 항목이 확인되지 않았습니다. 부작용이 없다는 뜻은 아닙니다.',
                   'No dedicated adverse-reactions section found. This does not mean there are no side effects.'))
         return '<p>' + h(text) + '</p>'
@@ -135,7 +141,18 @@ def _safety_group(model, key, lang):
     summaries = {}
     for entry in ordered:
         summaries.setdefault(summary(entry, lang), entry)
-    shown = list(summaries.items())[:2]
+    shown = list(summaries.items())[:3]
+    if key in ('adverse','stop_use'):
+        # A short, clearly labeled original-text excerpt carries context without
+        # creating a new side-effect rate or reclassifying a stop-use warning.
+        shown = [(point,entry) for point,entry in shown]
+        if key == 'adverse':
+            for entry in entries:
+                if all(entry['text'] != e['text'] for _,e in shown) and len(shown) < 5:
+                    shown.append((entry.get('title') or 'Adverse reactions',entry))
+        snippets = ''.join('<li><span class="ml-label-trace">'+h(entry.get('title') or t('라벨 원문 일부 · 영어','Label excerpt · English'))+'</span> '+h(' '.join(entry['text'].split()[:17]))+('…' if len(entry['text'].split())>17 else '')+'</li>' for _,entry in shown)
+        points = '<ul>'+snippets+'</ul>'
+        return points+'<details><summary>'+t('원문과 적용 조건 보기','See source and conditions')+'</summary>'+''.join(evidence(entry,lang) for _,entry in shown)+'</details>'
     points = ''.join('<li>' + h(point) + '</li>' for point, _ in shown)
     return ('<ul>' + points + '</ul><details><summary>' + t('원문과 적용 조건 보기', 'See source and conditions')
             + '</summary>' + ''.join(evidence(entry, lang) for _, entry in shown) + '</details>')

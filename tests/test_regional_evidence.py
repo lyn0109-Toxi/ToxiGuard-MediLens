@@ -1,0 +1,89 @@
+from copy import deepcopy
+from pathlib import Path
+from unittest import TestCase
+
+from composition import parse_spl, strength
+from label_safety import safety_model
+from medilens_motion import food_panel, ingredient_stage
+from medilens_regional import matches, mfds_destination
+from urllib.parse import parse_qs, urlsplit
+from medilens_strength import recover
+from streamlit.testing.v1 import AppTest
+
+ROOT=Path(__file__).resolve().parents[1]
+def fixture(name):
+    return parse_spl((ROOT/'tests'/'fixtures'/f'{name}.xml').read_bytes())
+
+class RegionalEvidenceTests(TestCase):
+    def test_market_isolation(self):
+        for market, strengths in [('KR',[120]),('JP',[30,60]),('IE',[120])]:
+            with self.subTest(market=market):
+                self.assertEqual([r.mg for r in matches(market,'fexofenadine')], strengths)
+        self.assertEqual(matches('JP','Allegra 120 mg'),())
+        self.assertEqual(matches('IE','Allegra'),())
+        self.assertEqual(matches('KR','metformin'),())
+        self.assertEqual(matches('US','fexofenadine'),())
+        self.assertIn('0.1%',matches('JP','Allegra 60 mg')[0].adverse[1])
+        self.assertNotIn('fruit juice',matches('JP','Allegra 60 mg')[0].avoid[1])
+        self.assertIn('112 mg', matches('IE','Telfast')[0].note[1])
+
+    def test_mfds_links_are_exact_and_encoded(self):
+        self.assertEqual(urlsplit(mfds_destination('199801016')).path, '/pbp/CCBBB01/getItemDetail')
+        parsed=urlsplit(mfds_destination('타이레놀 & itemSeq=199801016'))
+        self.assertEqual(parsed.hostname,'nedrug.mfds.go.kr')
+        self.assertEqual(parse_qs(parsed.query),{'itemName':['타이레놀 & itemSeq=199801016'],'searchYn':['true']})
+        self.assertEqual(urlsplit(mfds_destination('')).path, '/searchDrug')
+
+    def test_strength_safe_fallback(self):
+        r=fixture('acetaminophen')
+        i=r['products'][0]['ingredients'][0]
+        self.assertTrue(i['active'])
+        blank={'numerator':dict(value='',unit=''),'denominator':dict(value='',unit='')}
+        i['quantity']=deepcopy(blank)
+        recover(r)
+        self.assertEqual(strength(i),'500 mg / 1 unit')
+        self.assertEqual(i['quantity_origin']['code'],'55106-9')
+        for rule in ('multi','duplicate','wrong-form','conflicting-text','partial'):
+            rr=fixture('acetaminophen'); p=rr['products'][0]; item=p['ingredients'][0]
+            item['quantity']=deepcopy(blank)
+            panel=next(s for s in rr['sections'] if s['code']=='55106-9')
+            if rule=='multi': rr['products'].append(deepcopy(p))
+            elif rule=='duplicate': rr['sections'].append(deepcopy(panel))
+            elif rule=='wrong-form': p['form']='SOLUTION'
+            elif rule=='conflicting-text': panel['text']+=' acetaminophen 325 mg'
+            elif rule=='partial': item['quantity']['numerator']['value']='650'
+            with self.subTest(rule=rule):
+                recover(rr)
+                self.assertIsNone(strength(item))
+                self.assertNotIn('quantity_origin',item)
+
+    def test_water_and_juice_stay_separate(self):
+        r=fixture('fexofenadine')
+        html=food_panel(safety_model(r,r['products'][0]),'en')
+        self.assertIn('not to take it with fruit juices',html)
+        self.assertIn('Use water as directed',html)
+        self.assertIn('kidney-disease',html)
+        self.assertIn(r['setid'],html)
+
+    def test_particles_and_source_only_inactives(self):
+        r=fixture('excedrin'); items=r['products'][0]['ingredients']
+        html=ingredient_stage([i for i in items if i['active']], 'en', [i for i in items if not i['active']])
+        self.assertEqual(html.count('class="ml-atom"'),12)
+        self.assertIn('Amount not disclosed',html)
+        self.assertIn('Atomic count'.lower(),html)
+        self.assertIn('Listed inactive ingredients',html)
+        self.assertNotIn('data:image/svg',html)
+
+    def test_regional_ui_requires_choice_and_preserves_unknown(self):
+        app=AppTest.from_file(str(ROOT/'app.py')).run()
+        app.radio(key='composition_country').set_value('JP').run()
+        app.text_input[0].set_value('fexofenadine')
+        next(b for b in app.button if b.label=='Find reviewed products').click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(any('ml-atom-burst' in m.value for m in app.markdown))
+        app.selectbox[0].select(1).run()
+        self.assertFalse(app.exception)
+        html=next(m.value for m in app.markdown if 'ml-atom-burst' in m.value)
+        self.assertIn('60 mg',html)
+        self.assertNotIn('120 mg',html)
+        self.assertIn('not a dosing instruction',html)

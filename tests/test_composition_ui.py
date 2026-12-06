@@ -20,7 +20,8 @@ class UITests(unittest.TestCase):
             a.radio[0].set_value('KR').run()
             self.assertFalse(a.exception)
             self.assertTrue(any(('MFDS' in x.value) for x in a.info))
-            self.assertEqual(len(a.text_input),0)
+            self.assertEqual(len(a.text_input),1)
+            self.assertEqual(a.text_input[0].placeholder, 'fexofenadine')
     def test_explicit_selection_and_bars(self):
         a=self.app();r=self.seed(a);a.run()
         self.assertIsNone(a.selectbox[-1].value)

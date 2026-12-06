@@ -26,9 +26,9 @@ def hero_html(lang, title, copy):
     )
 
 
-def ingredient_stage(active, lang):
+def ingredient_stage(active, lang, inactive=()):
     ko = lang == 'ko'
-    if not active:
+    if not active and not inactive:
         return '<p>' + ('확인된 활성 성분 정보가 없습니다.' if ko else 'No structured active ingredients were found.') + '</p>'
     tiles = []
     for i, ingredient in enumerate(active):
@@ -37,12 +37,27 @@ def ingredient_stage(active, lang):
                    f'alt="{h(structure["entity"],quote=True)}" decoding="async">' if structure
                    else art('ingredient','ml-ingredient-picture'))
         amount = strength(ingredient) or ('함량 미공개' if ko else 'Amount not disclosed')
+        recovered = ('<small class="ml-label-trace">' + h(('함량 출처: ' if ko else 'Strength source: ') + ingredient['quantity_origin']['title']) + '</small>') if ingredient.get('quantity_origin') else ''
         tiles.append(f'<li class="ml-ingredient-bloom" style="--i:{min(i,5)}">'
-                     + picture + f'<strong>{h(ingredient["name"] or "—")}</strong><span>{h(amount)}</span></li>')
-    note = ('성분을 펼쳐 보여주는 그림입니다. 체내 흡수·방출이나 실제 약의 외형은 아닙니다.'
-            if ko else 'An ingredient illustration, not a model of absorption, release or the product’s appearance.')
-    return ('<div class="ml-bloom-path"><div class="ml-bloom-seed">' + art('concept','ml-ingredient-seed')
-            + '</div><ul class="ml-bloom-grid">' + ''.join(tiles) + '</ul></div><p class="ml-concept-note">' + note + '</p>')
+                     + picture + f'<strong>{h(ingredient["name"] or "—")}</strong><span>{h(amount)}</span>' + recovered + '</li>')
+    note = ('성분을 펼쳐 보여주는 연출입니다. 실제 원자 수, 약의 외형, 체내 흡수·방출을 뜻하지 않습니다.'
+            if ko else 'An ingredient illustration, not a model of absorption, release, atomic count or the product’s appearance.')
+    burst = '<span class="ml-atom-burst" aria-hidden="true">' + ''.join(
+        f'<span class="ml-atom" style="--angle:{angle}deg;--delay:{j*28}ms;--reach:{36+j%3*12}px">'
+        +art('ingredient','ml-atom-png')+'</span>' for j,angle in enumerate((-150,-120,-90,-60,-30,0,30,60,90,120,150,180))) + '</span>'
+    unique = {}
+    for i in inactive:
+        if i['name']:
+            unique.setdefault(i['name'], (strength(i), i.get('presence','listed')))
+    excipients = ('<details class="ml-excipients"><summary>'+('확인된 첨가제' if ko else 'Listed inactive ingredients')
+        +f' ({len(unique)})</summary><ul>'
+        +''.join('<li><span>'+h(name)+'</span><small>'+h(amount or ('함량 미공개' if ko else 'Amount not disclosed'))
+                 + (' · '+h('라벨의 조건부 표기' if ko else 'Conditional label wording') if presence == 'conditional'
+                    else ' · '+h('라벨 문구 · 물질 ID 미확인' if ko else 'Label text · substance ID not confirmed') if presence == 'unmatched-narrative' else '')
+                 +'</small></li>' for name,(amount,presence) in unique.items())+'</ul></details>') if unique else ''
+    no_active = ('<p>'+('확인된 활성 성분 정보가 없습니다.' if ko else 'No structured active ingredients were found.')+'</p>') if not active else ''
+    return ('<div class="ml-bloom-path"><div class="ml-bloom-seed">'+art('concept','ml-ingredient-seed')+burst+
+            '</div><ul class="ml-bloom-grid">'+''.join(tiles)+'</ul></div>'+no_active+excipients+'<p class="ml-concept-note">'+note+'</p>')
 
 
 def food_groups(entries, lang):
@@ -80,6 +95,12 @@ def food_groups(entries, lang):
 def food_panel(model, lang):
     ko = lang == 'ko'
     groups = food_groups(model['groups']['food'], lang)
+    for entry in (model['groups'].get('directions', []) if not model.get('multiple_products') else []):
+        text = entry['text']
+        if re.search(r'\badults and children 12 years of age and over take one 180 mg tablet with water once a day;', text, re.I):
+            groups['with'].append(('meal',
+                '라벨은 해당 복용 대상에게 물과 함께 복용하도록 안내합니다. 연령·신장질환 관련 조건은 원문을 확인하세요.' if ko
+                else 'Use water as directed on this label. Check age and kidney-disease conditions in the original instructions.', entry))
     options = {
         'avoid': ('피해야 할 음식·음료' if ko else 'Food & drink to avoid', 'meal'),
         'with': ('함께 먹는 법' if ko else 'When to take with food', 'meal'),

@@ -9,6 +9,7 @@ from ingredient_evidence import inactive_evidence
 from label_safety_ui import STYLE as SAFETY_STYLE,safety_html
 from medilens_quick import STYLE as QUICK_STYLE, quick_view, render_scan
 from medilens_motion import hero_html
+from medilens_regional import render_regional
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page):
@@ -25,10 +26,12 @@ def render_composition(lang):
     title = tr('이 약, 한눈에 알아보기', 'Know your medicine at a glance')
     intro = tr('약 이름을 검색하거나 포장 바코드를 찍어 성분·부작용·음식 주의를 확인하세요.', 'Search a name or scan the package to check ingredients, side effects and food warnings.')
     st.markdown(hero_html(lang, title, intro), unsafe_allow_html=True)
-    country = st.radio(tr('국가', 'Country'), ['US', 'KR'], horizontal=True, format_func=lambda x: tr('미국', 'United States') if x == 'US' else tr('대한민국', 'South Korea'), key='composition_country')
-    if country == 'KR':
-        st.info(tr('MFDS 제품정보 API가 연결되지 않았습니다. 한국 제품의 함량을 표시할 수 없습니다.', 'MFDS product API is not connected. Korean product composition is unavailable.'))
-        st.link_button(tr('의약품안전나라 열기', 'Open MFDS product portal'), 'https://nedrug.mfds.go.kr/')
+    countries = {'US': tr('미국', 'United States'), 'KR': tr('한국', 'South Korea'),
+                 'JP': tr('일본', 'Japan'), 'IE': tr('아일랜드 (EU)', 'Ireland (EU)')}
+    country = st.radio(tr('국가', 'Country'), list(countries), horizontal=True,
+                       format_func=countries.get, key='composition_country')
+    if country != 'US':
+        render_regional(country, lang)
         return
     with st.container(key='ml_quick_start'):
         mode = st.radio(tr('찾는 방법', 'How to find your medicine'), ['name', 'scan'],
