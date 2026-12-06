@@ -77,3 +77,15 @@ class ConsumerMotionTests(unittest.TestCase):
         self.assertIn('@keyframes ml-collect',css)
         self.assertIn('max-width:550px',css)
         self.assertIn('.ml-card-particle{display:none}',css)
+
+    def test_explorer_distinguishes_known_and_unknown_strength(self):
+        r = fixture('excedrin')
+        active = [dict(i) for i in r['products'][0]['ingredients'] if i['active']]
+        active[1]['quantity'] = {
+            'numerator': {'value':'','unit':''}, 'denominator': {'value':'','unit':''}}
+        html = ingredient_stage(active, 'en')
+        self.assertIn('Strength shown 2/3', html)
+        self.assertIn('Amount not disclosed', html)
+        self.assertEqual(html.count('ml-orbit-index'), 3)
+        self.assertEqual(html.count('ml-orbit-track'), 1)
+        self.assertNotIn('ml-orbit-track', ingredient_stage([], 'en', active))
