@@ -11,11 +11,8 @@ from label_safety import safety_model, summary
 from label_safety_ui import evidence, urgent_html
 from package_scan import manual_ndc, package_matches, scan_photo
 
-ICONS = {
-    'medication': '<path d="M8 4h8m-7 0v4l-3 3v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7l-3-3V4m-6 10h6m-3-3v6"/>',
-    'restaurant': '<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18m11-18c-3 3-4 6-4 10h4m0-10v18"/>',
-    'healing': '<path d="M3 12h4l2.5-6 4.5 12 2.5-6H21"/><path d="M20 4h-3m1.5-1.5v3"/>',
-}
+from medilens_motion import art, ingredient_stage, food_panel
+
 STYLE = '<style>' + Path(__file__).with_name('medilens_quick.css').read_text() + '</style>'
 
 
@@ -100,23 +97,19 @@ def quick_view(record, product, lang, package_ndc=None):
         urgent = urgent_html(record, product, lang)
         if urgent:
             st.markdown(urgent, unsafe_allow_html=True)
-        active = [(item['name'], strength(item)) for item in product['ingredients'] if item['active']]
-        active_html = ''.join(f'<li><strong>{h(name)}</strong><span>{h(amount or t("함량 미공개", "Amount not disclosed"))}</span></li>'
-                              for name, amount in active)
-        if active_html:
-            active_html = '<ul class="ml-actives">' + active_html + '</ul>'
-        else:
-            active_html = '<p>' + t('확인된 활성 성분 정보가 없습니다.', 'No structured active ingredients were found.') + '</p>'
-        content = [
-            ('ingredients', 'medication', t('성분 · 함량', 'Ingredients & strength'), active_html),
-            ('food', 'restaurant', t('음식 · 음료', 'Food & drink'),
-             _safety_group(model, 'food', lang)),
-            ('adverse', 'healing', t('보고된 부작용', 'Reported side effects'),
-             _safety_group(model, 'adverse', lang)),
-        ]
-        cards = ''.join(f'<article class="ml-quick-card {key}"><span aria-hidden="true" class="ml-quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</svg></span>'
-                        f'<h3>{h(title)}</h3>{body}</article>' for key, icon, title, body in content)
-        st.markdown(f'<div class="ml-quick-grid">{cards}</div>', unsafe_allow_html=True)
+        active = [item for item in product['ingredients'] if item['active']]
+        ingredients = (
+            '<article class="ml-quick-card ingredients">' + art('ingredient','ml-card-image')
+            + '<h3>' + t('성분 · 함량','Ingredients &amp; strength') + '</h3>'
+            + ingredient_stage(active,lang) + '</article>'
+        )
+        adverse = (
+            '<article class="ml-quick-card adverse">' + art('adverse','ml-card-image')
+            + '<h3>' + t('보고된 부작용','Reported side effects') + '</h3>'
+            + _safety_group(model,'adverse',lang) + '</article>'
+        )
+        st.markdown(f'<div class="ml-quick-grid">{ingredients}{food_panel(model,lang)}{adverse}</div>',
+                    unsafe_allow_html=True)
         st.link_button(t('DailyMed 원문 보기', 'Read the original label'), source, icon=':material/open_in_new:')
         st.caption(t('모든 부작용·상호작용을 확인하는 기능이 아닙니다. 복용 여부는 약사나 의료진과 상의하세요.',
                      'Not a complete interaction or side-effect check. Ask a pharmacist or clinician about personal use.'))

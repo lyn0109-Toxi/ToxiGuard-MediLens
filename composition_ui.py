@@ -1,7 +1,5 @@
 """Composition workspace kept independent of existing safety heuristics."""
 import json
-from base64 import b64encode
-from pathlib import Path
 import streamlit as st
 from composition import SourceError, search_labels, load_label, strength
 from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, product_overview_html
@@ -10,6 +8,7 @@ from ingredient_map import render_map
 from ingredient_evidence import inactive_evidence
 from label_safety_ui import STYLE as SAFETY_STYLE,safety_html
 from medilens_quick import STYLE as QUICK_STYLE, quick_view, render_scan
+from medilens_motion import hero_html
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page):
@@ -23,14 +22,9 @@ def render_composition(lang):
     ko = lang == 'ko'
     def tr(k, e): return k if ko else e
     st.markdown(STYLE+SAFETY_STYLE+QUICK_STYLE, unsafe_allow_html=True)
-    image = b64encode(Path(__file__).with_name('assets').joinpath('composition-pills.png').read_bytes()).decode('ascii')
     title = tr('이 약, 한눈에 알아보기', 'Know your medicine at a glance')
     intro = tr('약 이름을 검색하거나 포장 바코드를 찍어 성분·부작용·음식 주의를 확인하세요.', 'Search a name or scan the package to check ingredients, side effects and food warnings.')
-    st.markdown(
-        f'<div class="composition-hero"><div><h1>{title}</h1><p>{intro}</p></div>'
-        f'<img src="data:image/png;base64,{image}" alt="" width="720" height="480"></div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown(hero_html(lang, title, intro), unsafe_allow_html=True)
     country = st.radio(tr('국가', 'Country'), ['US', 'KR'], horizontal=True, format_func=lambda x: tr('미국', 'United States') if x == 'US' else tr('대한민국', 'South Korea'), key='composition_country')
     if country == 'KR':
         st.info(tr('MFDS 제품정보 API가 연결되지 않았습니다. 한국 제품의 함량을 표시할 수 없습니다.', 'MFDS product API is not connected. Korean product composition is unavailable.'))

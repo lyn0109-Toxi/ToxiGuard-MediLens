@@ -33,3 +33,68 @@
 @media (prefers-color-scheme: dark) {
  .st-key-ml_quick_result {background:transparent}
 }
+
+/* Consumer motion: a single short reveal, with an equivalent static layout. */
+.composition-hero.ml-nora-hero {position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(.9rem,2.6vw,2rem); margin-bottom:.65rem; background:radial-gradient(ellipse at 79% 49%,#c3e1ff 0,transparent 53%),linear-gradient(123deg,#eef7ff,#fff); grid-template-columns:minmax(0,1fr) minmax(110px,30%)}
+.ml-nora-greeting {display:inline-flex; background:#deedff; border-radius:999px; color:#154279; padding:.28rem .68rem; font-size:.83rem; font-weight:700; margin-bottom:.55rem}
+.ml-nora-art {position:relative; min-width:0; width:min(100%,215px); aspect-ratio:1; margin:auto}
+.composition-hero .ml-nora-art img {position:absolute; width:100%; height:100%; max-height:none; aspect-ratio:1; object-fit:contain}
+.ml-nora-rings {opacity:.55; animation:ml-orbit 1.2s ease-out both}
+.ml-nora-float {animation:ml-nora-bob 1.3s cubic-bezier(.2,.65,.3,1) both}
+@keyframes ml-orbit {from{transform:rotate(-16deg) scale(.86);opacity:.16} to{transform:rotate(0) scale(1);opacity:.55}}
+@keyframes ml-nora-bob {0%{transform:translateY(9px) scale(.94)} 52%{transform:translateY(-7px) scale(1.02)} 100%{transform:translateY(0) scale(1)}}
+.ml-quick-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}
+.ml-quick-card.adverse {grid-column:1 / -1}
+.ml-quick-card .ml-card-image {width:42px;height:42px;object-fit:contain;float:right}
+.ml-bloom-path {display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:.42rem;margin-top:.8rem}
+.ml-bloom-seed {position:relative;background:#eaf4ff;border:1px solid #d2e3f5;border-radius:50%;padding:6px}
+.ml-bloom-seed:after {content:'';position:absolute;border:2px solid #6aaee0;border-radius:50%;inset:0;animation:ml-ring 1.18s ease-out both;pointer-events:none}
+@keyframes ml-ring {from{transform:scale(.82);opacity:.85} to{transform:scale(1.55);opacity:0}}
+.ml-ingredient-seed {width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.ml-quick-card .ml-bloom-grid {display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.ml-ingredient-bloom {display:grid;flex:1 1 min(100%,112px);align-content:start;min-width:0;gap:.16rem;padding:.45rem .52rem;border:1px solid #d9e9f8;border-radius:13px;background:#f8fbff;animation:ml-reveal .63s calc(.12s + .10s * var(--i)) cubic-bezier(.21,.67,.32,1) both}
+.ml-ingredient-bloom span {font-size:.8rem;color:#335675}
+.ml-ingredient-picture {width:54px;height:40px;object-fit:contain}
+@keyframes ml-reveal {from{transform:translateX(-15px) scale(.82);opacity:0} to{transform:translateX(0) scale(1);opacity:1}}
+.ml-quick-card p.ml-concept-note {font-size:.78rem;color:#465f76;margin:.65rem 0 0}
+.ml-food-panel {min-width:0;padding:1rem;background:#fff;border:1px solid #d4e4f1;border-radius:17px;color:#172b44}
+.ml-food-panel h3 {font-size:1.08rem;margin:0;padding:0}
+.ml-food-panel > p {font-size:.83rem;color:#3b5269;margin:.38rem 0 .7rem}
+.ml-food-columns {display:grid;grid-template-columns:1fr 1fr;gap:.56rem}
+.ml-food-tray {min-width:0;border:1px solid #e4d4c5;border-radius:15px;padding:.65rem;overflow-wrap:anywhere}
+.ml-food-tray header {display:flex;align-items:center;gap:.45rem;min-height:40px;margin-bottom:.35rem}
+.ml-food-tray h4 {font-size:.94rem;margin:0;padding:0;line-height:1.35;color:inherit}
+.ml-food-header-art {width:40px;height:40px;object-fit:contain;flex:0 0 auto}
+.ml-food-avoid {background:#fff2e7;border-color:#f0c4a2;color:#652b14}
+.ml-food-with {background:#edf9f4;border-color:#addccc;color:#124e3b}
+.ml-food-check {background:#fff9e8;border-color:#ead79f;color:#594116;margin-top:.55rem}
+.ml-food-tray p,.ml-food-tray strong {font-size:.86rem;line-height:1.42}
+.ml-food-tray p {margin:0}
+.ml-food-item {display:flex;gap:.42rem;margin-top:.4rem}
+.ml-food-item div {min-width:0}
+.ml-food-item-art {width:28px;height:28px;object-fit:contain;flex:0 0 auto}
+.ml-food-tray summary {cursor:pointer;min-height:44px;color:#124675;padding:.52rem 0;font-size:.82rem}
+@media (max-width:850px) {
+ .ml-quick-grid {grid-template-columns:1fr}
+}
+@media (max-width:480px) {
+ .composition-hero.ml-nora-hero {grid-template-columns:minmax(0,1fr) 86px;gap:.45rem}
+ .ml-nora-art {width:86px}
+ .ml-food-columns {gap:.44rem}
+ .ml-food-tray {padding:.51rem}
+ .ml-food-tray header {display:block}
+ .ml-food-item-art {display:none}
+ .ml-bloom-path {grid-template-columns:53px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce) {
+ .ml-nora-rings,.ml-nora-float,.ml-bloom-seed:after,.ml-ingredient-bloom {animation:none!important}
+ .ml-bloom-seed:after {display:none}
+}
+
+/* Reveal the food cards after the ingredient cards, without stalling instructions. */
+.ml-food-avoid {animation:ml-tray-in .38s .24s ease-out both}
+.ml-food-with {animation:ml-tray-in .38s .38s ease-out both}
+@keyframes ml-tray-in {from{transform:translateY(7px);opacity:.6} to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+ .ml-food-avoid,.ml-food-with {animation:none!important}
+}
