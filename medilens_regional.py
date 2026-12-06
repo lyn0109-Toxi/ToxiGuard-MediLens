@@ -119,6 +119,46 @@ RECORDS = (
                  '타이레놀정500밀리그람(아세트아미노펜)','Tylenol','Tylenol 500','Tylenol 500 mg',
                  'Tylenol Tablet','Tylenol 500 mg Tablet','Tylenol Tablet 500 mg','Tylenol 500 mg film-coated tablet')),
 
+    Label('KR','200108429','아스피린프로텍트정 100 mg (바이엘코리아)',100,'MFDS',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108429',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108429',
+          '원료약품 및 분량 · 장용 필름코팅정 · 용법용량 · 사용상의 주의사항',
+          ('허가사항은 알코올을 함께 섭취하면 위장관 점막 손상과 출혈 위험이 커질 수 있다고 설명합니다.',
+           'The label warns that alcohol can increase gastrointestinal injury and bleeding.'),
+          ('이 장용정은 충분한 물과 함께 식전에 복용할 수 있다고 안내합니다. 장용 코팅을 손상시키지 마세요.',
+           'The label says this enteric-coated product can be taken before food with plenty of water. Do not damage the coating.'),
+          ('속쓰림, 위통, 구역 등의 보고가 허가사항에 있습니다. 이 목록은 발생 빈도를 뜻하지 않습니다.',
+           'The label reports reactions including heartburn, stomach pain and nausea. This list does not establish frequency.'),
+          ('심한 알레르기 반응이나 출혈 증상은 즉시 진료가 필요한 신호입니다.',
+           'A severe allergic reaction or signs of bleeding require prompt medical attention.'),
+          ('장용 필름코팅정입니다. 바이엘아스피린정 500 mg과 제형·함량 및 허가 용도가 다릅니다.',
+           'Enteric-coated tablet. It differs from the Bayer 500 mg tablet in formulation, strength and approved uses.'),
+          ingredients=(('아스피린','Aspirin',100),),
+          inactive=(('셀룰로오스분말','Powdered cellulose'),('옥수수전분','Corn starch'),('시트르산트리에틸','Triethyl citrate'),
+                    ('탤크','Talc'),('메타아크릴산·아크릴산에틸공중합체(1:1) 분산액','Methacrylic acid–ethyl acrylate copolymer (1:1) dispersion')),
+          names=('아스피린프로텍트','아스피린프로텍트정','아스피린프로텍트정100밀리그람','아스피린프로텍트정100밀리그램',
+                 '아스피린프로텍트100 mg','아스피린100mg','Aspirin Protect','Aspirin Protect 100','Aspirin Protect 100 mg',
+                 'Aspirin Protect Tab. 100mg','Aspirin Protect 100 mg tablet','Aspirin 100 mg','Bayer Aspirin',
+                 'Bayer Aspirin Protect','Bayer Aspirin Protect 100 mg','Bayer Aspirin Protect 100 mg tablet')),
+    Label('KR','200008591','바이엘아스피린정 500 mg (바이엘코리아)',500,'MFDS',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591',
+          '원료약품 및 분량 · 일반 정제 · 용법용량 · 사용상의 주의사항',
+          ('알코올은 위장관 손상과 출혈 위험을 높일 수 있습니다. 평소 매일 술을 세 잔 이상 마신다면 복용 전 상담하라는 경고가 있습니다.',
+           'Alcohol may increase gastrointestinal injury and bleeding. The label advises consulting a clinician or pharmacist before use if you regularly drink three or more drinks daily.'),
+          UNSPECIFIED,
+          ('속쓰림, 위통, 구역, 귀울림 등이 허가사항에 보고되어 있습니다. 이 목록은 발생 빈도를 뜻하지 않습니다.',
+           'The label lists reactions including heartburn, stomach pain, nausea and ringing in the ears. This list does not establish frequency.'),
+          ('위장관 출혈이나 호흡곤란을 동반한 심한 알레르기 반응은 즉시 진료가 필요한 신호입니다.',
+           'Gastrointestinal bleeding or a severe allergic reaction with breathing difficulty requires prompt medical attention.'),
+          ('일반 정제입니다. 아스피린프로텍트 장용정 100 mg과 제형·함량 및 허가 용도가 다릅니다.',
+           'Standard tablet. It differs from Aspirin Protect 100 mg in formulation, strength and approved uses.'),
+          ingredients=(('아스피린','Aspirin',500),),
+          inactive=(('옥수수전분','Corn starch'),('분말셀룰로오스','Powdered cellulose')),
+          names=('바이엘아스피린','바이엘아스피린정','바이엘아스피린정500밀리그람','바이엘아스피린정500밀리그램',
+                 '아스피린정500 mg','아스피린500mg','Bayer Aspirin','Bayer Aspirin 500','Bayer Aspirin 500 mg',
+                 'Bayer Aspirin 500 mg tablet','Aspirin 500 mg','Aspirin tablet 500 mg')),
+
 )
 PORTALS = {
     'KR': ('MFDS', 'https://nedrug.mfds.go.kr/'),
@@ -134,6 +174,7 @@ def norm(s):
 # Explicit search names for the reviewed active ingredients. No partial or fuzzy
 # ingredient matching: hydrated/salt variants are not substituted by spelling rules.
 _INGREDIENT_NAMES = (
+    ('아스피린','aspirin','아세틸살리실산','acetylsalicylic acid'),
     ('아세트아미노펜','acetaminophen','파라세타몰','paracetamol'),
     ('카페인무수물','무수카페인','anhydrous caffeine','caffeine anhydrous','카페인','caffeine'),
     ('에텐자미드','ethenzamide'),
@@ -266,8 +307,9 @@ def render_regional(market, lang, submitted):
     form_name = 'ml_regional_' + market
     if market == 'KR':
         st.link_button(t('의약품안전나라에서 검색', 'Search MFDS Drug Safety Korea'), mfds_destination(submitted))
-        st.caption(t('앱에 등록되지 않은 제품도 의약품안전나라에서 검색할 수 있습니다. 품목기준코드 9자리는 개별 품목 페이지로 연결합니다.',
-                     'Search the regulator for products not reviewed in MediLens. An exact nine-digit item code opens its product page.'))
+        if not key:
+            st.caption(t('한국 실시간 조회는 꺼져 있습니다. 미등록 품목은 의약품안전나라 상세검색에서 제품명이나 성분명으로 찾으세요.',
+                     'Live MFDS lookup is not active in the public app. Use the regulator’s Advanced Search to find other products by name or ingredient.'))
     else:
         st.link_button(t(f'{agency} 공식 검색',f'Open {agency} search'), url)
     if not submitted:
@@ -290,8 +332,17 @@ def render_regional(market, lang, submitted):
     if key and rows and not results:
         return
     if not results:
-        st.warning(t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.', 'No reviewed product matched. Use the regulator’s search above.'))
+        st.warning(t('앱이 검토한 목록에 일치 제품이 없습니다. 국내에 허가된 제품이 없다는 뜻은 아닙니다.',
+                     'No product matched the reviewed list. This does not mean that no product is authorized in Korea.') if market == 'KR'
+                   else t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.',
+                          'No reviewed product matched. Use the regulator’s search above.'))
+        if market == 'KR':
+            st.link_button(t('식약처 상세검색: 성분명·영문 제품명', 'MFDS advanced search: ingredient or English product name'),
+                           PORTALS[market][1] + 'searchDrug')
         return
+    if len(results) > 1:
+        st.caption(t('성분이 같아도 함량·제형·허가 용도가 다를 수 있습니다. 포장에 적힌 제품을 선택하세요.',
+                     'Products with the same ingredient may have different strengths, forms and approved uses. Choose the name printed on your package.'))
     n = st.selectbox(t('포장과 일치하는 제품·함량 선택', 'Choose the exact product and strength'),
         range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}' +
         (t(' · 관련 제품', ' · Related product') if is_related(results[i], submitted) else ''),

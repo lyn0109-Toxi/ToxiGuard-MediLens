@@ -190,3 +190,52 @@ def test_korean_brand_and_active_synonyms_do_not_merge_labels():
         assert ids(q) == {'202106092'}
     for q in ('Tylenol 650 mg','Penzal Q capsule','caffeine citrate','caffeine hydrate','타이레놀시럽','199303108'):
         assert not ids(q)
+
+# Expected item IDs are from each official label, not from a matched name.
+KR_SEARCH_CASES = {
+    'aspirin': {'200108429','200008591'}, '아스피린': {'200108429','200008591'},
+    'ACETYLSALICYLIC ACID': {'200108429','200008591'}, ' 아세틸 살리실산 ': {'200108429','200008591'},
+    'Bayer Aspirin': {'200108429','200008591'},
+    'Aspirin Protect Tab. 100mg': {'200108429'}, '아스피린프로텍트정100밀리그램': {'200108429'},
+    'Bayer Aspirin Protect 100 mg': {'200108429'}, '200108429': {'200108429'},
+    'Ａｓｐｉｒｉｎ　500 ｍｇ': {'200008591'}, '바이엘아스피린정500밀리그람': {'200008591'},
+    '200008591': {'200008591'}, 'Aspirin 81 mg': set(), 'Aspirin 100 mg capsule': set(),
+    '살리실산': set(), 'salicylic acid': set(), 'Aspirin Protect 500 mg': set(),
+    'aspirin 325': set(), '20010842': set(),
+    '아세트아미노펜': {'197900277','200810700','202106092'},
+    'Acetaminophen': {'197900277','200810700','202106092'},
+    'paRaCetamol': {'197900277','200810700','202106092'},
+    '카페인무수물': {'197900277','200810700'}, 'caffeine anhydrous': {'197900277','200810700'},
+    'Caffeine hydrate': set(), '카페인수화물': set(),
+    '게보': {'197900277'}, 'Geborin Tablet': {'197900277'}, '게보린캡슐': set(),
+    'PENZAL-Q': {'200810700'}, '펜잘큐정': {'200810700'}, '펜잘정': set(),
+    'Tylenol 500 mg film-coated tablet': {'202106092'}, '타이레놀정500밀리그램': {'202106092'},
+    '타이레놀시럽': set(), '199303108': set(),
+    'FEXOFENADINE HYDROCHLORIDE': {'199801016'}, '펙소페나딘 염산염': {'199801016'},
+    'Allegra Tablet 120 mg': {'199801016'}, '알레그라180mg': set(),
+}
+
+def test_korean_search_validation_matrix():
+    for query, expected in KR_SEARCH_CASES.items():
+        found = matches('KR', query)
+        assert {item.id for item in found} == expected, query
+        assert len(found) == len(expected), query
+        assert all(item.market == 'KR' and item.link.startswith('https://nedrug.mfds.go.kr/') for item in found), query
+    assert not matches('JP', 'Bayer Aspirin')
+    assert not matches('IE', 'aspirin')
+    assert [x.id for x in related_matches('KR', '펜잘정')] == ['200810700']
+
+def test_aspirin_switch_keeps_strength_and_label_specific_meal_instruction():
+    a = AppTest.from_file(str(ROOT/'app.py')).run()
+    a.radio(key='composition_country').set_value('KR').run()
+    a.text_input(key='composition_name').set_value('aspirin')
+    next(b for b in a.button if b.label == 'Find medicine').click().run()
+    assert not any('ml-atom-burst' in m.value for m in a.markdown)
+    assert len(a.selectbox[-1].options) == 2
+    for i, code, amount, meal in [(0, '200108429', '100 mg', True), (1, '200008591', '500 mg', False)]:
+        a.selectbox[-1].select(i).run()
+        card = next(m.value for m in a.markdown if 'ml-atom-burst' in m.value)
+        assert amount in card
+        assert ('before food with plenty of water' in card) is meal
+        assert any(code in b.proto.url for b in a.get('link_button'))
+        assert not a.exception
