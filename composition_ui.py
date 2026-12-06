@@ -21,7 +21,7 @@ def label(setid):
 def render_composition(lang):
     ko = lang == 'ko'
     def tr(k, e): return k if ko else e
-    st.markdown(STYLE+SAFETY_STYLE+QUICK_STYLE, unsafe_allow_html=True)
+    st.html(STYLE+SAFETY_STYLE+QUICK_STYLE)
     title = tr('이 약, 한눈에 알아보기', 'Know your medicine at a glance')
     intro = tr('약 이름을 검색하거나 포장 바코드를 찍어 성분·부작용·음식 주의를 확인하세요.', 'Search a name or scan the package to check ingredients, side effects and food warnings.')
     st.markdown(hero_html(lang, title, intro), unsafe_allow_html=True)
