@@ -79,7 +79,7 @@ RECORDS = (
                     ('코치닐추출색소','Cochineal extract color'),('미결정셀룰로오스','Microcrystalline cellulose'),
                     ('실리콘디옥시드','Silicon dioxide'),('전분글리콜산나트륨','Sodium starch glycolate'),
                     ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
-          names=('게보린','게보린정','Geborin')),
+          names=('게보린','게보린정','Geborin','Geborin Tab','Geborin Tablet')),
     Label('KR','200810700','펜잘큐정 (종근당)',0,'MFDS',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700',
@@ -97,8 +97,27 @@ RECORDS = (
           inactive=(('크로스카멜로오스나트륨','Croscarmellose sodium'),('전분글리콜산나트륨','Sodium starch glycolate'),
                     ('황색 203호','Yellow No. 203'),('스테아르산마그네슘','Magnesium stearate'),
                     ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
-          names=('펜잘큐','Penzal Q','Penzal Q Tab.','Penzal'),
+          names=('펜잘큐','Penzal Q','Penzal Q Tab.','Penzal Q Tablet','Penzal'),
           related_queries=('펜잘정',)),
+
+    Label('KR','202106092','타이레놀정500밀리그람 (켄뷰코리아판매)',500,'MFDS',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092',
+          '원료약품 및 분량 · 용법용량 · 사용상의 주의사항',
+          ('복용 중 음주하지 말라고 안내합니다. 평소 매일 술을 세 잔 이상 마신다면 간손상 위험 때문에 복용 전 상담이 필요하다는 경고가 있습니다.',
+           'Avoid alcohol during use. The label warns of liver risk and advises consulting a clinician or pharmacist first if you regularly drink three or more drinks daily.'),
+          UNSPECIFIED,
+          ('구역·구토, 식욕부진, 발진 등이 허가사항에 기재돼 있습니다. 이 예시 목록은 발생 빈도를 뜻하지 않습니다.',
+           'The label lists reactions such as nausea, vomiting, loss of appetite and rash. These examples do not establish frequency.'),
+          ('호흡곤란이나 얼굴 부종을 동반하는 알레르기 반응, 중증 피부 반응은 즉시 도움을 받아야 할 신호입니다. 다른 아세트아미노펜 제품과 함께 복용하지 말라고 안내합니다.',
+           'Allergic reactions with trouble breathing or facial swelling and severe skin reactions warrant immediate help. The label warns against combining with other acetaminophen products.'),
+          ingredients=(('아세트아미노펜','Acetaminophen',500),),
+          inactive=(('전분글리콜산나트륨','Sodium starch glycolate'),('스테아르산마그네슘','Magnesium stearate'),
+                    ('오파드라이흰색(YS-1-7027)','White Opadry (YS-1-7027)'),('옥수수전분','Corn starch'),
+                    ('카르나우바납','Carnauba wax'),('전호화전분','Pregelatinized starch'),('분말셀룰로오스','Powdered cellulose')),
+          names=('타이레놀','타이레놀정','타이레놀정 500 mg','타이레놀 500 mg','타이레놀정 500밀리그램',
+                 '타이레놀정500밀리그람(아세트아미노펜)','Tylenol','Tylenol 500','Tylenol 500 mg',
+                 'Tylenol Tablet','Tylenol 500 mg Tablet','Tylenol Tablet 500 mg','Tylenol 500 mg film-coated tablet')),
 
 )
 PORTALS = {
@@ -111,6 +130,23 @@ ALIASES = ('fexofenadine','fexofenadine hydrochloride','fexofenadine hcl','펙�
 
 def norm(s):
     return re.sub(r'[^\w]+', '', unicodedata.normalize('NFKC', s).casefold())
+
+# Explicit search names for the reviewed active ingredients. No partial or fuzzy
+# ingredient matching: hydrated/salt variants are not substituted by spelling rules.
+_INGREDIENT_NAMES = (
+    ('아세트아미노펜','acetaminophen','파라세타몰','paracetamol'),
+    ('카페인무수물','무수카페인','anhydrous caffeine','caffeine anhydrous','카페인','caffeine'),
+    ('에텐자미드','ethenzamide'),
+    ('이소프로필안티피린','isopropylantipyrine','propyphenazone','프로피페나존'),
+)
+
+def _ingredient_index(labels):
+    names = {norm(n) for ko_name, en_name, _ in labels for n in (ko_name, en_name)}
+    for group in _INGREDIENT_NAMES:
+        spellings = {norm(n) for n in group}
+        if names & spellings:
+            names |= spellings
+    return names
 
 def _korean_product_prefix(q, names):
     # A suggestion only, not confirmation of identity. Keep numeric queries exact.
@@ -132,10 +168,13 @@ def matches(market, query):
             continue
         names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
         if r.ingredients:
-            active_names = {norm(n) for ko_name, en_name, _ in r.ingredients for n in (ko_name, en_name)}
+            active_names = _ingredient_index(r.ingredients)
             if q in names or q in active_names or (market == 'KR' and _korean_product_prefix(q, names)):
                 found.append(r)
             continue
+        if market == 'KR':
+            names |= {norm(f'Allegra {r.mg} mg {suffix}') for suffix in ('Tablet', 'Tab')}
+            names |= {norm(f'Allegra {suffix} {r.mg} mg') for suffix in ('Tablet', 'Tab')}
         for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
             names |= {norm(f'{name}{r.mg}{s}') for s in ('mg','밀리그람','밀리그램','')}
         if q in names or q in aliases or (market == 'KR' and _korean_product_prefix(q, names)):

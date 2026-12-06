@@ -127,7 +127,7 @@ def test_search_term_is_reused_without_substituting_market():
         app.radio(key='composition_country').set_value('US').run()
     us.assert_called_once_with('fexofenadine', '', 'manufacturer', 1)
     assert not any('ml-atom-burst' in m.value for m in app.markdown)
-    assert {x.id for x in matches('KR', '아세트아미노펜')} == {'197900277', '200810700'}
+    assert {x.id for x in matches('KR', '아세트아미노펜')} == {'197900277', '200810700', '202106092'}
     assert not app.exception
 
 def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
@@ -147,7 +147,7 @@ def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
 def test_all_country_overview_preserves_korea_fallback_for_unknown_name():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
     with patch('composition_ui.search') as us:
-        app.text_input(key='composition_name').set_value('타이레놀정')
+        app.text_input(key='composition_name').set_value('임의미등록품목정')
         next(b for b in app.button if b.label == 'Find medicine').click().run()
         us.assert_not_called()
     assert any('itemName=' in x.proto.url for x in app.get('link_button'))
@@ -174,3 +174,19 @@ def test_penzal_name_suggestion_requires_pack_match_and_has_exact_formula():
     assert all(v in html for v in ['300 mg','50 mg','200 mg','Ethenzamide'])
     assert 'Isopropylantipyrine' not in html
     assert not app.exception
+
+def test_korean_brand_and_active_synonyms_do_not_merge_labels():
+    def ids(q):
+        return {r.id for r in matches('KR', q)}
+    for q in ('아세트아미노펜','ACETAMINOPHEN','Paracetamol','파라세타몰'):
+        assert ids(q) == {'197900277','200810700','202106092'}
+    for q in ('카페인','caffeine','caffeine anhydrous','무수카페인'):
+        assert ids(q) == {'197900277','200810700'}
+    for q in ('펜잘큐정','Penzal Q Tablet','PENZAL-Q'):
+        assert ids(q) == {'200810700'}
+    for q in ('게보린정','Geborin Tablet'):
+        assert ids(q) == {'197900277'}
+    for q in ('타이레놀정500밀리그램','Tylenol 500 mg Tablet'):
+        assert ids(q) == {'202106092'}
+    for q in ('Tylenol 650 mg','Penzal Q capsule','caffeine citrate','caffeine hydrate','타이레놀시럽','199303108'):
+        assert not ids(q)

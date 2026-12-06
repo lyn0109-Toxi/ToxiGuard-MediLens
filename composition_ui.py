@@ -23,6 +23,7 @@ def label(setid):
 US_ALIASES = {
     '알레그라': 'Allegra', '알레그라정': 'Allegra', '펙소페나딘': 'fexofenadine',
     '펙소페나딘염산염': 'fexofenadine hydrochloride', '아세트아미노펜': 'acetaminophen',
+    '타이레놀': 'Tylenol', '파라세타몰': 'acetaminophen', 'paracetamol': 'acetaminophen',
     'アレグラ': 'Allegra', 'フェキソフェナジン': 'fexofenadine',
 }
 
@@ -105,8 +106,8 @@ def render_composition(lang):
         with st.form('composition-search'):
             name = st.text_input(tr('제품명 또는 성분명', 'Product or generic name'),
                                  placeholder=tr('예: 게보린, 펙소페나딘', 'e.g., Allegra or fexofenadine'),
-                                 help=tr('제품명은 정·캡슐까지 다 쓰지 않아도 됩니다.',
-                                         'For a product, start with its name without tablet or capsule.'),
+                                 help=tr('한국 제품은 한글·영문 제품명이나 성분명으로 검색할 수 있습니다. 예: 펜잘큐 / Penzal Q, 아세트아미노펜 / paracetamol.',
+                                         'Search reviewed Korean products in Korean or English, e.g. 펜잘큐 / Penzal Q or 아세트아미노펜 / paracetamol.'),
                                  max_chars=128, key='composition_name')
             with st.expander(tr('미국 검색 옵션', 'U.S. search options')):
                 org_col, role_col, page_col = st.columns([2, 1, 1])
