@@ -10,6 +10,7 @@ class SafetyUITests(unittest.TestCase):
         a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('en')").run()
         for n,must,absent in [('mucinex-solution','3 or more alcoholic drinks','fruit juices'),('fexofenadine','not to take it with fruit juices','3 or more alcoholic drinks'),('artificial-tears','Do not take by mouth','fruit juices')]:
             r=self.fixture(n);url='test:'+n
+            a.session_state['ml_search_parameters']=('Example', '', 'manufacturer', 1)
             a.session_state['composition_results']={'data':[{'setid':r['setid'],'title':r['title']}],'metadata':{},'url':url};a.session_state['composition_label_'+url]=0;a.session_state['composition_product_'+r['setid']]=0
             with patch('composition_ui.label',return_value=r):a.run()
             self.assertFalse(a.exception)
@@ -17,6 +18,7 @@ class SafetyUITests(unittest.TestCase):
             self.assertIn(must,html);self.assertNotIn(absent,html)
     def test_missing_label_clears_existing_safety(self):
         a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('ko')").run();r=self.fixture('mucinex-solution')
+        a.session_state['ml_search_parameters']=('Example', '', 'manufacturer', 1)
         a.session_state['composition_results']={'data':[{'setid':r['setid'],'title':r['title']}],'metadata':{},'url':'test'};a.session_state['composition_label_test']=0;a.session_state['composition_product_'+r['setid']]=0
         with patch('composition_ui.label',return_value=r):a.run()
         self.assertTrue(any('class="label-safety"' in x.value for x in a.markdown))

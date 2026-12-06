@@ -11,6 +11,7 @@ class UITests(unittest.TestCase):
         return a.run()
     def seed(self,a):
         r=parse_spl((ROOT/'tests/fixtures/excedrin.xml').read_bytes(),'https://dailymed.nlm.nih.gov/example')
+        a.session_state['ml_search_parameters']=('Example', '', 'manufacturer', 1)
         a.session_state['composition_results']={'data':[{'setid':r['setid'],'title':r['title']}],'metadata':{'total_elements':1},'url':'test'}
         return r
     def test_english_and_korean(self):
@@ -20,8 +21,8 @@ class UITests(unittest.TestCase):
             a.radio[0].set_value('KR').run()
             self.assertFalse(a.exception)
             self.assertTrue(any(('MFDS' in x.value) for x in a.info))
-            self.assertEqual(len(a.text_input),1)
-            self.assertEqual(a.text_input[0].placeholder, 'fexofenadine')
+            self.assertEqual(len(a.text_input),2)
+            self.assertTrue(a.text_input(key='composition_name').placeholder)
     def test_explicit_selection_and_bars(self):
         a=self.app();r=self.seed(a);a.run()
         self.assertIsNone(a.selectbox[-1].value)

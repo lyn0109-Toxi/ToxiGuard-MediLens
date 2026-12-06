@@ -111,7 +111,8 @@ def matches(market, query):
             continue
         names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
         if r.ingredients:
-            if q in names or (market == 'KR' and _korean_product_prefix(q, names)):
+            active_names = {norm(n) for ko_name, en_name, _ in r.ingredients for n in (ko_name, en_name)}
+            if q in names or q in active_names or (market == 'KR' and _korean_product_prefix(q, names)):
                 found.append(r)
             continue
         for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
@@ -171,7 +172,7 @@ def _render_mfds_live(rows, truncated, lang):
     st.link_button(t('식약처 품목 원문 · 첨가제 및 주의사항', 'Official MFDS record · excipients and precautions'),
                    mfds_destination(code))
 
-def render_regional(market, lang):
+def render_regional(market, lang, submitted):
     ko = lang == 'ko'
     t = lambda k,e: k if ko else e
     agency,url = PORTALS[market]
@@ -183,23 +184,13 @@ def render_regional(market, lang):
         st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
               f'Selected products reviewed against {agency} documents. This is not a national database search and does not substitute foreign labels.'))
     form_name = 'ml_regional_' + market
-    with st.form(form_name):
-        q = st.text_input(t('제품명·성분명·허가 코드', 'Product, ingredient or authorization code'),
-                          placeholder=t('예: 게보린, 알레그라', 'e.g., Geborin or 알레그라') if market == 'KR' else 'fexofenadine',
-                          help=t('정·캡슐을 빼고 이름 앞부분만 입력해도 됩니다. 결과에서 포장의 제품명과 함량을 확인하세요.',
-                                 'Type the first part of a name without tablet or capsule. Match the exact product and strength on the package.') if market == 'KR' else None,
-                          max_chars=128)
-        run = st.form_submit_button(t('식약처 제품 찾기','Search MFDS products') if key else t('확인된 제품 찾기','Find reviewed products'), type='primary')
-    if run:
-        st.session_state[form_name+":submitted"] = q
-    submitted = st.session_state.get(form_name+":submitted",'')
     if market == 'KR':
         st.link_button(t('의약품안전나라에서 검색', 'Search MFDS Drug Safety Korea'), mfds_destination(submitted))
         st.caption(t('앱에 등록되지 않은 제품도 의약품안전나라에서 검색할 수 있습니다. 품목기준코드 9자리는 개별 품목 페이지로 연결합니다.',
                      'Search the regulator for products not reviewed in MediLens. An exact nine-digit item code opens its product page.'))
     else:
         st.link_button(t(f'{agency} 공식 검색',f'Open {agency} search'), url)
-    if not st.session_state.get(form_name+":submitted"):
+    if not submitted:
         return
     if key:
         try:
@@ -212,7 +203,7 @@ def render_regional(market, lang):
             _render_mfds_live(rows, truncated, lang)
             st.divider()
             st.caption(t('별도로 검토한 공식 라벨 요약', 'Separately reviewed official label summaries'))
-    results = matches(market,st.session_state[form_name+":submitted"])
+    results = matches(market, submitted)
     if key and rows and not results:
         return
     if not results:

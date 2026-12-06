@@ -1,6 +1,7 @@
 from copy import deepcopy
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 
 from composition import parse_spl, strength
 from label_safety import safety_model
@@ -86,10 +87,10 @@ class RegionalEvidenceTests(TestCase):
         app=AppTest.from_file(str(ROOT/'app.py')).run()
         app.radio(key='composition_country').set_value('JP').run()
         app.text_input[0].set_value('fexofenadine')
-        next(b for b in app.button if b.label=='Find reviewed products').click().run()
+        next(b for b in app.button if b.label=='Find medicine').click().run()
         self.assertFalse(app.exception)
         self.assertFalse(any('ml-atom-burst' in m.value for m in app.markdown))
-        app.selectbox[0].select(1).run()
+        app.selectbox[-1].select(1).run()
         self.assertFalse(app.exception)
         html=next(m.value for m in app.markdown if 'ml-atom-burst' in m.value)
         self.assertIn('60 mg',html)
@@ -106,3 +107,25 @@ def test_korea_partial_brand_lookup_is_not_product_confirmation():
     assert not matches("KR", "게")
     assert not matches("KR", "19790027")
     assert not matches("JP", "게보")
+
+def test_search_term_is_reused_without_substituting_market():
+    app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.radio(key='composition_country').set_value('KR').run()
+    app.text_input(key='composition_name').set_value('펙소페나딘')
+    next(b for b in app.button if b.label == 'Find medicine').click().run()
+    assert len(app.selectbox[-1].options) == 1
+    assert '120' in app.selectbox[-1].options[0]
+    assert not any('ml-atom-burst' in m.value for m in app.markdown)
+    app.radio(key='composition_country').set_value('JP').run()
+    assert app.text_input(key='composition_name').value == '펙소페나딘'
+    assert len(app.selectbox[-1].options) == 2
+    assert all('120' not in label for label in app.selectbox[-1].options)
+    assert not any('ml-atom-burst' in m.value for m in app.markdown)
+    app.radio(key='composition_country').set_value('IE').run()
+    assert len(app.selectbox[-1].options) == 1 and 'Telfast' in app.selectbox[-1].options[0]
+    with patch('composition_ui.search', return_value={'data': [], 'metadata': {}}) as us:
+        app.radio(key='composition_country').set_value('US').run()
+    us.assert_called_once_with('fexofenadine', '', 'manufacturer', 1)
+    assert not any('ml-atom-burst' in m.value for m in app.markdown)
+    assert [x.id for x in matches('KR', '아세트아미노펜')] == ['197900277']
+    assert not app.exception

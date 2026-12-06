@@ -28,10 +28,42 @@ def render_composition(lang):
     st.markdown(hero_html(lang, title, intro), unsafe_allow_html=True)
     countries = {'US': tr('미국', 'United States'), 'KR': tr('한국', 'South Korea'),
                  'JP': tr('일본', 'Japan'), 'IE': tr('아일랜드 (EU)', 'Ireland (EU)')}
+    with st.container(key='composition-search-panel'):
+        with st.form('composition-search'):
+            name = st.text_input(tr('제품명 또는 성분명', 'Product or generic name'),
+                                 placeholder=tr('예: 게보린, 펙소페나딘', 'e.g., Allegra or fexofenadine'),
+                                 help=tr('제품명은 정·캡슐까지 다 쓰지 않아도 됩니다.',
+                                         'For a product, start with its name without tablet or capsule.'),
+                                 max_chars=128, key='composition_name')
+            with st.expander(tr('미국 검색 옵션', 'U.S. search options')):
+                org_col, role_col, page_col = st.columns([2, 1, 1])
+                org = org_col.text_input(tr('회사명 (선택)', 'Organization (optional)'), key='composition_organization')
+                role = role_col.selectbox(
+                    tr('회사 역할', 'Organization role'), ['manufacturer', 'labeler'],
+                    format_func=lambda x: tr('제조사', 'Manufacturer') if x == 'manufacturer' else tr('레이블러', 'Labeler'),
+                    key='composition_organization_role',
+                )
+                page = page_col.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999,
+                                             value=1, step=1, key='composition_results_page')
+            submitted = st.form_submit_button(tr('약 찾기', 'Find medicine'), type='primary', width='stretch')
+    if submitted:
+        st.session_state.pop('ml_search_parameters', None)
+        st.session_state.pop('composition_results', None)
+        if len(name.strip()) < 2:
+            st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
+        else:
+            st.session_state['ml_search_parameters'] = (name.strip(), org, role, page)
+        st.session_state['ml_search_mode'] = 'name'
+    params = st.session_state.get('ml_search_parameters')
+    query = params[0] if params else ''
+    st.caption(tr('검색어는 그대로 두고 국가를 누르면 해당 국가의 공식 자료를 볼 수 있어요.',
+                  'Keep the same search and select a country to see results from its sources.'))
     country = st.radio(tr('국가', 'Country'), list(countries), horizontal=True,
                        format_func=countries.get, key='composition_country')
+    if query:
+        st.text(tr(f'검색어: {query}  |  {countries[country]} 결과', f'Search: {query}  |  {countries[country]} results'))
     if country != 'US':
-        render_regional(country, lang)
+        render_regional(country, lang, query)
         return
     with st.container(key='ml_quick_start'):
         mode = st.radio(tr('찾는 방법', 'How to find your medicine'), ['name', 'scan'],
@@ -45,33 +77,26 @@ def render_composition(lang):
         source = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid']
     else:
         package_ndc = None
-        with st.container(key='composition-search-panel'):
-            with st.form('composition-search'):
-                name = st.text_input(tr('제품명 또는 일반명', 'Product or generic name'), placeholder='acetaminophen', key='composition_name')
-                with st.expander(tr('검색 옵션', 'Search options')):
-                    org_col, role_col, page_col = st.columns([2, 1, 1])
-                    org = org_col.text_input(tr('회사명 (선택)', 'Organization (optional)'), key='composition_organization')
-                    role = role_col.selectbox(
-                        tr('회사 역할', 'Organization role'),
-                        ['manufacturer', 'labeler'],
-                        format_func=lambda x: tr('제조사', 'Manufacturer') if x == 'manufacturer' else tr('레이블러', 'Labeler'),
-                        key='composition_organization_role',
-                    )
-                    page = page_col.number_input(tr('검색 결과 페이지', 'Results page'), min_value=1, max_value=999, value=1, step=1, key='composition_results_page')
-                submitted = st.form_submit_button(tr('약 찾기', 'Find medicine'), type='primary', width='stretch')
-        if submitted:
-            st.session_state.pop('composition_results', None)
-            try:
+        if not params:
+            st.caption(tr('이름을 한 번 검색한 다음 나라별 결과를 눌러보세요.',
+                          'Search once, then choose a country to see its results.'))
+            return
+        us_aliases = {
+            '알레그라': 'Allegra', '알레그라정': 'Allegra', '펙소페나딘': 'fexofenadine',
+            '펙소페나딘염산염': 'fexofenadine hydrochloride', '아세트아미노펜': 'acetaminophen',
+        }
+        us_query = us_aliases.get(''.join(query.split()), query)
+        try:
+            result = st.session_state.get('composition_results')
+            if result is None:
                 with st.spinner(tr('DailyMed 검색 중…','Searching DailyMed…')):
-                    result = search(name, org, role, page)
-                st.session_state.composition_results = result
-            except ValueError:
-                st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
-            except SourceError:
-                st.error(tr('DailyMed에 연결할 수 없습니다. 잠시 후 다시 시도하세요.', 'DailyMed is unavailable. Please retry later.'))
-        result = st.session_state.get('composition_results')
-        if not result:
-            st.caption(tr('포장에 적힌 이름으로 검색하세요. 여러 결과가 나오면 정확한 제품을 선택하세요.', 'Search the name on the package, then choose the exact product.'))
+                    result = search(us_query, *params[1:])
+                st.session_state['composition_results'] = result
+        except ValueError:
+            st.warning(tr('두 글자 이상 입력하세요.', 'Enter at least two characters.'))
+            return
+        except SourceError:
+            st.error(tr('DailyMed에 연결할 수 없습니다. 잠시 후 다시 시도하세요.', 'DailyMed is unavailable. Please retry later.'))
             return
         rows = result['data']
         if not rows:

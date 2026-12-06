@@ -113,6 +113,7 @@ class MapTests(unittest.TestCase):
         r['inactive_narrative']=[];d=map_data(p,r,'ko');self.assertEqual(len(d['nodes']),18);self.assertTrue(all(x['image'] is None for x in d['nodes']))
     def test_ui_default_label_and_switch(self):
         r=record();a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('en')").run()
+        a.session_state['ml_search_parameters']=('Example', '', 'manufacturer', 1)
         a.session_state['composition_results']={'data':[{'setid':r['setid'],'title':r['title']}],'metadata':{},'url':'mucinex'}
         a.session_state['composition_label_mucinex']=0;a.session_state['composition_product_'+r['setid']]=0
         with patch('composition_ui.label',return_value=r):
