@@ -1,6 +1,7 @@
 """Consumer-view PNGs and narrow, source-linked food instructions."""
 import json
 import re
+from base64 import b64encode
 from html import escape as h
 from pathlib import Path
 
@@ -9,7 +10,12 @@ from label_safety import summary
 from label_safety_ui import evidence
 from molecular_assets import lookup_structure
 
-PNG = json.loads(Path(__file__).with_name('assets').joinpath('quick-motion-png.json').read_text())
+_ASSETS = Path(__file__).with_name('assets')
+PNG = json.loads((_ASSETS / 'quick-motion-png.json').read_text())
+PNG.update({
+    category: b64encode((_ASSETS / 'ingredient-icons' / f'{category}.png').read_bytes()).decode('ascii')
+    for category in ('excipient', 'narrative')
+})
 
 
 def art(name, cls='', alt=''):
@@ -23,6 +29,50 @@ def hero_html(lang, title, copy):
         f'<div class="ml-nora-greeting">{greeting}</div><h1>{h(title)}</h1><p>{h(copy)}</p></div>'
         '<div class="ml-nora-art">' + art('rings','ml-nora-rings')
         + art('nora','ml-nora-float','톡시가드 노라' if lang == 'ko' else 'ToxiGuard NORA') + '</div></section>'
+    )
+
+
+def _inactive_cards(inactive, ko):
+    entries = {}
+    for ingredient in inactive:
+        name = ingredient['name']
+        if not name:
+            continue
+        presence = ingredient.get('presence', 'listed')
+        narrative = ingredient.get('origin') == 'narrative-only' or presence == 'unmatched-narrative'
+        entries.setdefault((name, strength(ingredient), narrative, presence == 'conditional'), None)
+    if not entries:
+        return ''
+
+    if any(narrative for _, _, narrative, _ in entries):
+        heading = '첨가제 · 라벨 원문 항목' if ko else 'Inactive ingredients & label entries'
+    else:
+        heading = '라벨의 첨가제 목록' if ko else 'Listed inactive ingredients'
+    legend = ''
+    if any(amount is None for _, amount, _, _ in entries):
+        undisclosed = '함량 미공개' if ko else 'Amount not disclosed'
+        legend = f'<p class="ml-excipient-legend">— {h(undisclosed)}</p>'
+    cards = []
+    for index, (name, amount, narrative, conditional) in enumerate(entries):
+        category = 'narrative' if narrative else 'excipient'
+        status = []
+        if narrative:
+            status.append('라벨 문구 · 물질 ID 미확인' if ko else 'Label text · substance ID not confirmed')
+        if conditional:
+            status.append('라벨의 조건부 표기' if ko else 'Conditional label wording')
+        detail = '<small class="ml-excipient-status">' + h(' · '.join(status)) + '</small>' if status else ''
+        cards.append(
+            f'<li class="ml-excipient-entry ml-excipient-entry--{category}" style="--i:{min(index, 7)}">'
+            + art(category, 'ml-excipient-picture')
+            + f'<div><strong>{h(name)}</strong>'
+            + f'<span class="ml-excipient-amount">{h(amount or "—")}</span>'
+            + detail + '</div></li>'
+        )
+    return (
+        '<details class="ml-excipients"><summary>'
+        + art('excipient', 'ml-excipient-summary-icon')
+        + f'<span>{h(heading)} ({len(entries)})</span></summary>' + legend
+        + '<ul class="ml-excipient-grid" role="list">' + ''.join(cards) + '</ul></details>'
     )
 
 
@@ -55,16 +105,6 @@ def ingredient_stage(active, lang, inactive=()):
     burst = '<span class="ml-atom-burst" aria-hidden="true">' + ''.join(
         f'<span class="ml-atom" style="--angle:{angle}deg;--delay:{j*28}ms;--reach:{36+j%3*12}px">'
         +art('ingredient','ml-atom-png')+'</span>' for j,angle in enumerate((-150,-120,-90,-60,-30,0,30,60,90,120,150,180))) + '</span>'
-    unique = {}
-    for i in inactive:
-        if i['name']:
-            unique.setdefault(i['name'], (strength(i), i.get('presence','listed')))
-    excipients = ('<details class="ml-excipients"><summary>'+('확인된 첨가제' if ko else 'Listed inactive ingredients')
-        +f' ({len(unique)})</summary><ul>'
-        +''.join('<li><span>'+h(name)+'</span><small>'+h(amount or ('함량 미공개' if ko else 'Amount not disclosed'))
-                 + (' · '+h('라벨의 조건부 표기' if ko else 'Conditional label wording') if presence == 'conditional'
-                    else ' · '+h('라벨 문구 · 물질 ID 미확인' if ko else 'Label text · substance ID not confirmed') if presence == 'unmatched-narrative' else '')
-                 +'</small></li>' for name,(amount,presence) in unique.items())+'</ul></details>') if unique else ''
     no_active = ('<p>'+('확인된 활성 성분 정보가 없습니다.' if ko else 'No structured active ingredients were found.')+'</p>') if not active else ''
     count = (f'주성분 {len(active)}개' if ko else f'{len(active)} active ingredient'+('' if len(active)==1 else 's')) if active else ''
     chip = '<span class="ml-ingredient-count">'+h(count)+'</span>' if count else ''
@@ -76,8 +116,8 @@ def ingredient_stage(active, lang, inactive=()):
     stage = ('<div class="ml-bloom-path"><div class="ml-bloom-seed">'
              + art('concept','ml-ingredient-seed') + burst + '</div>' + track
              + '<ul class="ml-bloom-grid">' + ''.join(tiles) + '</ul></div>') if active else ''
-    return ('<div class="ml-bloom-orchestra">' + overview + stage + '</div>' + no_active
-            + excipients + '<p class="ml-concept-note">' + note + '</p>')
+    primary = '<div class="ml-bloom-orchestra">' + overview + stage + '</div>' if active else no_active
+    return primary + _inactive_cards(inactive, ko) + '<p class="ml-concept-note">' + note + '</p>'
 
 
 

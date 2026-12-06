@@ -4,7 +4,7 @@ from base64 import b64decode
 from pathlib import Path
 from composition import parse_spl,chart_groups
 from ingredient_evidence import inactive_evidence
-from ingredient_map import map_data
+from ingredient_map import map_data, render_map
 from composition_visuals import dose_visual_html,excipient_visual_html
 from streamlit.testing.v1 import AppTest
 from unittest.mock import patch
@@ -23,6 +23,8 @@ class MapTests(unittest.TestCase):
         active=[n for n in d['nodes'] if n['active']]
         self.assertEqual(len(active),4);self.assertEqual(active[0]['amount'],'650 mg · per 20 mL')
         self.assertTrue(active[0]['image'].startswith('data:image/png;base64,'));self.assertIsNone(active[1]['image'])
+        self.assertEqual(active[0]['formula'], 'C8H9NO2')
+        self.assertIsNone(active[1]['formula'])
         self.assertEqual(active[1]['moiety'],'DEXTROMETHORPHAN');self.assertEqual(active[1]['basis'],'DEXTROMETHORPHAN HYDROBROMIDE')
         self.assertEqual(map_data(p,r,basis='normalized')['nodes'][0]['amount'],'32.5 mg · per mL')
 
@@ -94,6 +96,94 @@ class MapTests(unittest.TestCase):
             with self.subTest(routes=routes):
                 self.assertIsNone(map_data({**product, 'routes': routes}, parsed)['artwork'])
         self.assertIsNone(map_data({**product, 'form': 'PATCH'}, parsed)['artwork'])
+
+    def test_explicit_regional_forms_have_matching_illustrations(self):
+        parsed = record()
+        product = {**parsed['products'][0], 'routes': []}
+        for form, filename in (
+            ('INJECTION PEN', 'injection-pen'),
+            ('ORAL LIQUID', 'oral-liquid'),
+            ('OPHTHALMIC DROPS', 'eye-drops'),
+            ('TOPICAL CREAM', 'topical'),
+            ('TOPICAL OINTMENT', 'topical'),
+        ):
+            with self.subTest(form=form):
+                data = map_data({**product, 'form': form}, parsed)
+                self.assertEqual(
+                    b64decode(data['artwork'].split(',', 1)[1]),
+                    (ROOT / 'assets' / 'dosage-forms' / f'{filename}.png').read_bytes(),
+                )
+                self.assertIsNone(data['fallbackArtwork'])
+        generic = ROOT / 'assets' / 'dosage-forms' / 'generic-form.png'
+        for form in ('', 'INJECTION', 'DROPS', 'SOLUTION', 'SUSPENSION'):
+            with self.subTest(form=form):
+                data = map_data({**product, 'form': form}, parsed)
+                self.assertIsNone(data['artwork'])
+                if generic.is_file():
+                    self.assertEqual(b64decode(data['fallbackArtwork'].split(',', 1)[1]), generic.read_bytes())
+                else:
+                    self.assertIsNone(data['fallbackArtwork'])
+
+    def test_regional_source_metadata_and_component_keys(self):
+        us_record = parse_spl((ROOT / 'tests' / 'fixtures' / 'acetaminophen.xml').read_bytes())
+        product = us_record['products'][0]
+        cases = (
+            ('MFDS', '199801016', 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016',
+             'MFDS item code', '품목기준코드', 'Official MFDS product record'),
+            ('PMDA', '4490023F1024', 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_4490023F1024_1_25',
+             'PMDA product code', 'PMDA 품목 코드', 'Original PMDA label'),
+            ('HPRA', 'PA23180/003/002', 'https://www.hpra.ie/find-a-medicine/for-human-use/authorised-medicines/details/17989',
+             'HPRA authorization number', 'HPRA 허가번호', 'Official HPRA product record'),
+        )
+        for agency, code, url, english_id, korean_id, source_label in cases:
+            with self.subTest(agency=agency):
+                regional = {'agency': agency, 'item_code': code, 'source_url': url, 'evidence_kind': 'reviewed'}
+                data = map_data(product, regional)
+                self.assertEqual(data['identifier'], code)
+                self.assertEqual(data['identifierLabel'], english_id)
+                self.assertEqual(data['source'], url)
+                self.assertEqual(data['sourceLabel'], source_label)
+                self.assertIn(agency, data['sourceDetails'])
+                self.assertEqual(data['nodes'][0]['original'], '500 mg per tablet')
+                korean = map_data(product, regional, 'ko')
+                self.assertEqual(korean['identifierLabel'], korean_id)
+                self.assertEqual(korean['nodes'][0]['original'], '1정당 500 mg')
+                capsule = map_data({**product, 'form': 'CAPSULE'}, regional, 'ko')
+                self.assertEqual(capsule['nodes'][0]['original'], '1캡슐당 500 mg')
+                self.assertIsNone(data['missingAmountLabel'])
+                with patch('ingredient_map.component') as component:
+                    render_map(product, regional)
+                    self.assertEqual(component.return_value.call_args.kwargs['key'],
+                                     f'ingredient-map-{agency.lower()}-reviewed-{code}')
+        original = map_data(product, us_record)
+        self.assertEqual(original['identifierLabel'], 'NDC')
+        self.assertEqual(original['sourceLabel'], 'Original DailyMed label')
+        self.assertEqual(original['nodes'][0]['original'], '500 mg / 1 unit')
+
+    def test_mfds_registry_is_labeled_as_active_names_without_amounts(self):
+        regional = {
+            'agency': 'MFDS', 'item_code': '123456789', 'evidence_kind': 'registry',
+            'source_url': 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=123456789',
+        }
+        product = {
+            'name': 'Name-only fixture', 'form': '',
+            'ingredients': [{
+                'name': 'Listed active', 'active': True, 'basis': None,
+                'quantity': {'numerator': {'value': '', 'unit': ''}, 'denominator': {'value': '', 'unit': ''}},
+            }],
+        }
+        for lang, detail, unknown in (
+            ('en', 'MFDS search listing · active names', 'Amount not verified'),
+            ('ko', '식약처 검색 목록 · 주성분명', '함량 확인 필요'),
+        ):
+            with self.subTest(lang=lang):
+                data = map_data(product, regional, lang)
+                self.assertEqual(data['sourceDetails'], detail)
+                self.assertEqual(data['missingAmountLabel'], unknown)
+                self.assertIsNone(data['comparison'])
+                self.assertIsNone(data['nodes'][0]['amount'])
+                self.assertIsNone(data['nodes'][0]['original'])
+                self.assertIsNone(data['nodes'][0]['bar'])
 
     def test_narrative_qualifiers_and_no_fuzzy_identity(self):
         r=record();p=r['products'][0];rows=inactive_evidence(p,r['inactive_narrative'])

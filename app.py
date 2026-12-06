@@ -1811,12 +1811,15 @@ def render_visual_overview(
 
 
 def render_brand() -> str:
+    from medilens_motion import PNG
+
     def keep_localized_choices() -> None:
         # Streamlit needs the selected values again when the option labels change.
         for key in st.session_state:
             if key in {
-                "medilens_workspace", "composition_country", "composition_organization_role", "safety_age", "ml_search_mode", "ml_scan_method",
-            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_")):
+                "medilens_workspace", "composition_country", "composition_organization_role", "composition_name_type",
+                "safety_age", "ml_search_mode", "ml_scan_method",
+            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:")):
                 st.session_state[key] = st.session_state[key]
 
     with st.container(
@@ -1846,12 +1849,14 @@ def render_brand() -> str:
         "배경 움직임" if lang == "ko" else "Background motion",
         value=True,
         key="medilens_background_motion",
+        help="배경과 노라의 움직임을 켜거나 끕니다." if lang == "ko" else "Pause or resume the background and NORA.",
     )
     artwork = b64encode((ASSET_DIR / "medilens-digital-background.png").read_bytes()).decode("ascii")
     style = Path(__file__).with_name("medilens_brand.css").read_text()
     motion_state = "running" if motion else "paused"
     st.html(
         f'<style>.stApp{{--medilens-artwork:url("data:image/png;base64,{artwork}");'
+        f'--medilens-nora:url("data:image/png;base64,{PNG["nora"]}");'
         f'--medilens-motion:{motion_state};}}{style}</style>'
     )
     return lang

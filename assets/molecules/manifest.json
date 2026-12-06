@@ -7,7 +7,8 @@
     "IUPACName": "N-(4-hydroxyphenyl)acetamide",
     "entity": "ACETAMINOPHEN",
     "verified_names": [
-      "ACETAMINOPHEN"
+      "ACETAMINOPHEN",
+      "\uc544\uc138\ud2b8\uc544\ubbf8\ub178\ud39c"
     ],
     "unii": "362O9ITL9D",
     "accent": "#147d85",
@@ -29,7 +30,8 @@
     "IUPACName": "2-acetyloxybenzoic acid",
     "entity": "ASPIRIN",
     "verified_names": [
-      "ASPIRIN"
+      "ASPIRIN",
+      "\uc544\uc2a4\ud53c\ub9b0"
     ],
     "unii": "R16CO5Y76E",
     "accent": "#625cb4",
@@ -51,7 +53,9 @@
     "IUPACName": "1,3,7-trimethylpurine-2,6-dione",
     "entity": "CAFFEINE",
     "verified_names": [
-      "CAFFEINE"
+      "CAFFEINE",
+      "ANHYDROUS CAFFEINE",
+      "\uce74\ud398\uc778\ubb34\uc218\ubb3c"
     ],
     "unii": "3G6A5W338E",
     "accent": "#b16a2f",

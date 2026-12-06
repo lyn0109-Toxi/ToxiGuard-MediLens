@@ -8,8 +8,11 @@ from decimal import Decimal
 from hashlib import sha256
 from urllib.parse import urlencode
 import streamlit as st
+from ingredient_map import render_map
 from medilens_motion import art, ingredient_stage
 from mfds_live import MFDSUnavailable, search as mfds_search, active_strengths
+from mfds_public import public_search_url, search as mfds_public_search
+from mfds_public_detail import load_detail as mfds_public_detail
 
 @dataclass(frozen=True)
 class Label:
@@ -30,6 +33,7 @@ class Label:
     inactive: tuple = ()
     names: tuple = ()
     related_queries: tuple = ()
+    dosage_form: tuple = ('정제', 'Tablet')
 
 M = 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016'
 J = 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_4490023F1024_1_25'
@@ -45,7 +49,13 @@ RECORDS = (
           ('임상시험에서 두통(3% 초과), 졸림·어지러움·메스꺼움(각 1–3%)이 보고됐으며, 빈도는 위약과 유사했습니다.',
            'Trials reported headache (>3%) and drowsiness, dizziness, and nausea (1–3% each), with rates similar to placebo.'),
           ('쇼크·아나필락시스, 간기능 장애·황달이 별도 경고에 포함됩니다.',
-           'The label separately flags shock/anaphylaxis and liver dysfunction/jaundice.')),
+           'The label separately flags shock/anaphylaxis and liver dysfunction/jaundice.'),
+          inactive=(('스테아르산마그네슘','Magnesium stearate'),('폴리에틸렌글리콜400','Polyethylene glycol 400'),
+                    ('카르나우바납','Carnauba wax'),('미결정셀룰로오스','Microcrystalline cellulose'),
+                    ('히프로멜로오스','Hypromellose'),('크로스카르멜로오스나트륨','Croscarmellose sodium'),
+                    ('포비돈','Povidone'),('적색산화철혼합물','Red iron oxide mixture'),('산화티탄','Titanium dioxide'),
+                    ('황색산화철혼합물','Yellow iron oxide mixture'),('전호화전분','Pregelatinized starch'),
+                    ('콜로이달실리콘디옥사이드','Colloidal silicon dioxide'))),
     *tuple(Label('JP',code,f'アレグラ錠{mg}mg (サノフィ)',mg,'PMDA',J,J,'§3.1 · §6 · §11 · §16.2',
            UNSPECIFIED,('식사와 관련한 별도 복용 지침은 확인되지 않았습니다. §16.2의 식이 약동학 결과는 복용 지침이 아닙니다.',
                         'No separate meal instruction was confirmed. The food-effect study in §16.2 is not a dosing instruction.'),
@@ -62,7 +72,8 @@ RECORDS = (
           ('얼굴·입술·혀·목의 부종이나 호흡곤란은 즉시 도움을 받아야 할 알레르기 반응으로 안내합니다.',
            'The leaflet flags swelling of the face, lips, tongue or throat or breathing difficulty as possible signs of an allergic reaction requiring prompt help.'),
           ('염산염 120 mg은 유리형 펙소페나딘 112 mg에 해당합니다. 두 수치를 더하지 않습니다.',
-           '120 mg of the hydrochloride is equivalent to 112 mg of fexofenadine, not an additional ingredient.')),
+           '120 mg of the hydrochloride is equivalent to 112 mg of fexofenadine, not an additional ingredient.'),
+          dosage_form=('필름코팅정', 'Film-coated tablet')),
     Label('KR','197900277','게보린정 (삼진제약)',0,'MFDS',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277',
@@ -137,11 +148,12 @@ RECORDS = (
            'Enteric-coated tablet. It differs from the Bayer 500 mg tablet in formulation, strength and approved uses.'),
           ingredients=(('아스피린','Aspirin',100),),
           inactive=(('셀룰로오스분말','Powdered cellulose'),('옥수수전분','Corn starch'),('시트르산트리에틸','Triethyl citrate'),
-                    ('탤크','Talc'),('메타아크릴산·아크릴산에틸공중합체(1:1) 분산액','Methacrylic acid–ethyl acrylate copolymer (1:1) dispersion')),
+                    ('탤크','Talc'),('메타아크릴산·아크릴산에틸공중합체(1:1) 분산액30%','Methacrylic acid–ethyl acrylate copolymer (1:1) dispersion 30%')),
           names=('아스피린프로텍트','아스피린프로텍트정','아스피린프로텍트정100밀리그람','아스피린프로텍트정100밀리그램',
                  '아스피린프로텍트100 mg','아스피린100mg','Aspirin Protect','Aspirin Protect 100','Aspirin Protect 100 mg',
                  'Aspirin Protect Tab. 100mg','Aspirin Protect 100 mg tablet','Aspirin 100 mg','Bayer Aspirin',
-                 'Bayer Aspirin Protect','Bayer Aspirin Protect 100 mg','Bayer Aspirin Protect 100 mg tablet')),
+                 'Bayer Aspirin Protect','Bayer Aspirin Protect 100 mg','Bayer Aspirin Protect 100 mg tablet'),
+          dosage_form=('장용 필름코팅정', 'Enteric-coated tablet')),
     Label('KR','200008591','바이엘아스피린정 500 mg (바이엘코리아)',500,'MFDS',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591',
           'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591',
@@ -162,13 +174,25 @@ RECORDS = (
                  'Bayer Aspirin 500 mg tablet','Aspirin 500 mg','Aspirin tablet 500 mg')),
 
 )
+# Map only reviewed MFDS item codes and their exact active names to the
+# corresponding substance registry identity. These UNIIs are not MFDS fields.
+_REVIEWED_MFDS_STRUCTURE_IDS = {
+    ('197900277', '아세트아미노펜', 'Acetaminophen'): '362O9ITL9D',
+    ('197900277', '카페인무수물', 'Anhydrous caffeine'): '3G6A5W338E',
+    ('200810700', '아세트아미노펜', 'Acetaminophen'): '362O9ITL9D',
+    ('200810700', '카페인무수물', 'Anhydrous caffeine'): '3G6A5W338E',
+    ('202106092', '아세트아미노펜', 'Acetaminophen'): '362O9ITL9D',
+    ('200108429', '아스피린', 'Aspirin'): 'R16CO5Y76E',
+    ('200008591', '아스피린', 'Aspirin'): 'R16CO5Y76E',
+}
+
 PORTALS = {
     'KR': ('MFDS', 'https://nedrug.mfds.go.kr/'),
     'JP': ('PMDA', 'https://www.pmda.go.jp/PmdaSearch/iyakuSearch/'),
     'IE': ('HPRA', 'https://www.hpra.ie/find-a-medicine'),
 }
-ALIASES = ('fexofenadine','fexofenadine hydrochloride','fexofenadine hcl','펙소페나딘',
-           '펙소페나딘염산염','펙소페나딘 염산염','フェキソフェナジン','フェキソフェナジン塩酸塩')
+_FEXOFENADINE_NAMES = ('fexofenadine','fexofenadine hydrochloride','fexofenadine hcl','펙소페나딘',
+                       '펙소페나딘염산염','펙소페나딘 염산염','フェキソフェナジン','フェキソフェナジン塩酸塩')
 
 def norm(s):
     return re.sub(r'[^\w]+', '', unicodedata.normalize('NFKC', s).casefold())
@@ -223,50 +247,47 @@ def _qualified_query(phrase):
         amount, raw_base = leading.groups()
     return norm(_TABLET_SUFFIX.sub("", raw_base.rstrip())), Decimal(amount)
 
-def _strength_match(base, amount, product_names, ingredients):
+def _ingredient_strength_match(base, amount, ingredients):
     if not base or amount is None:
         return False
-    if any(base in _ingredient_index((i,)) and amount == i[2] for i in ingredients):
-        return True
-    return len(ingredients) == 1 and amount == ingredients[0][2] and base in product_names
+    return any(base in _ingredient_index((ingredient,)) and amount == ingredient[2] for ingredient in ingredients)
 
-def matches(market, query):
+def matches(market, query, *, name_type='both'):
+    if name_type not in ('both', 'brand', 'generic'):
+        raise ValueError('Unknown drug name type')
     q = norm(query.strip())
     if not q:
         return ()
-    aliases = {norm(a) for a in ALIASES}
-    if market in ('JP','KR'):
-        aliases |= {norm(x) for x in ('Allegra','알레그라','アレグラ')}
-    if market == 'IE':
-        aliases.add('telfast')
     phrase = unicodedata.normalize("NFKC", query).strip()
     base, amount = _qualified_query(phrase)
     segmented_number = bool(_DECIMAL_OR_COMMA.search(phrase))
     # Do not collapse punctuation inside digits to retrieve a different strength.
     if segmented_number and not base:
         return ()
+    fexofenadine_names = {norm(name) for name in _FEXOFENADINE_NAMES}
+    allegra_market = market in ('JP', 'KR')
     found = []
     for r in RECORDS:
         if r.market != market:
             continue
         names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
         if r.ingredients:
-            active_names = _ingredient_index(r.ingredients)
-            if ((not segmented_number and q in names) or q in active_names
-                    or _strength_match(base, amount, names, r.ingredients)
-                    or (market == 'KR' and _korean_product_prefix(q, names))):
-                found.append(r)
-            continue
-        brand_names = _ALLEGRA if market in ('JP','KR') else {'telfast'}
-        if q in brand_names or (base and amount == r.mg and (base in brand_names or base in _FEXO_SALT)):
-            found.append(r)
-            continue
-        if market == 'KR':
-            names |= {norm(f'Allegra {r.mg} mg {suffix}') for suffix in ('Tablet', 'Tab')}
-            names |= {norm(f'Allegra {suffix} {r.mg} mg') for suffix in ('Tablet', 'Tab')}
-        for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
-            names |= {norm(f'{name}{r.mg}{s}') for s in ('mg','밀리그람','밀리그램','')}
-        if (not segmented_number and q in names) or q in aliases or (market == 'KR' and _korean_product_prefix(q, names)):
+            active_match = q in _ingredient_index(r.ingredients) or _ingredient_strength_match(base, amount, r.ingredients)
+            brand_strength_matches = len(r.ingredients) == 1 and amount == r.ingredients[0][2] and base in names
+        else:
+            brand_names = _ALLEGRA if allegra_market else {'telfast'}
+            active_match = q in fexofenadine_names or (amount == r.mg and base in _FEXO_SALT)
+            brand_strength_matches = amount == r.mg and base in brand_names
+            names |= brand_names
+            if market == 'KR':
+                names |= {norm(f'Allegra {r.mg} mg {suffix}') for suffix in ('Tablet', 'Tab')}
+                names |= {norm(f'Allegra {suffix} {r.mg} mg') for suffix in ('Tablet', 'Tab')}
+            bases = ('allegra', '알레그라', 'アレグラ', 'アレグラ錠', '알레그라정') if allegra_market else ('telfast',)
+            for name in bases:
+                names |= {norm(f'{name}{r.mg}{s}') for s in ('mg', '밀리그람', '밀리그램', '')}
+        product_match = ((not segmented_number and q in names) or brand_strength_matches
+                         or (market == 'KR' and _korean_product_prefix(q, names)))
+        if (name_type != 'generic' and product_match) or (name_type != 'brand' and active_match):
             found.append(r)
     return tuple(found)
 
@@ -274,19 +295,46 @@ def is_related(record, query):
     term = norm(query.strip())
     return bool(term) and any(term == norm(name) for name in record.related_queries)
 
-def related_matches(market, query):
+def related_matches(market, query, *, name_type='both'):
     """Different registered products suggested by a narrowly reviewed name."""
+    if name_type not in ('both', 'brand'):
+        return ()
     return tuple(r for r in RECORDS if r.market == market and is_related(r, query))
 
 
-def mfds_destination(query):
+def _query_key(query):
+    # A different submitted phrase requires a fresh choice even if the results match.
+    return sha256(query.encode()).hexdigest()[:16]
+
+
+def mfds_destination(query, *, name_type='both'):
     """Open the authority's own search and leave ranking/matching to it."""
     term = query.strip()[:128]
     if not term:
         return 'https://nedrug.mfds.go.kr/searchDrug'
     if re.fullmatch(r'[0-9]{9}',term):
         return 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?' + urlencode({'itemSeq':term})
+    if name_type != 'both':
+        return public_search_url(term, name_type=name_type)
     return 'https://nedrug.mfds.go.kr/searchDrug?' + urlencode({'itemName':term,'searchYn':'true'})
+
+
+def _mfds_candidate_labels(row, lang):
+    name = row['ITEM_NAME']
+    english = row.get('ITEM_ENG_NAME') or ''
+    if lang == 'en' and re.search(r'[A-Za-z]', english) and norm(english) != norm(name):
+        name = f'{english} ({name})'
+    related = ''
+    if row.get('ACTIVE_MATCH_KIND') == 'related' and row.get('MATCHED_ACTIVE'):
+        actual = ' / '.join(row['MATCHED_ACTIVE'])
+        related = f'등록 성분(관련 형태): {actual}' if lang == 'ko' else f'Registered active (related form): {actual}'
+    return name, related
+
+
+def format_mfds_candidate(row, lang):
+    name, related = _mfds_candidate_labels(row, lang)
+    return ' · '.join(filter(None, (name, row['ITEM_SEQ'], row['ENTP_NAME'], related)))
+
 
 def _mfds_secret():
     def setting(name):
@@ -316,7 +364,152 @@ def mfds_candidates(query):
     except MFDSUnavailable:
         return [], False, 'unavailable'
 
-def _render_mfds_live(rows, truncated, lang):
+
+@st.cache_data(ttl=3600, max_entries=512, show_spinner=False)
+def _mfds_public_lookup(query, name_type, page):
+    return mfds_public_search(query, name_type, page)
+
+
+def mfds_public_candidates(query, name_type='both', page=1):
+    query = query.strip()
+    if not query:
+        return [], False, 'idle'
+    try:
+        rows, has_more = _mfds_public_lookup(query, name_type, page)
+    except MFDSUnavailable:
+        return [], False, 'unavailable'
+    return rows, has_more, 'ok'
+
+
+@st.cache_data(ttl=3600, max_entries=256, show_spinner=False)
+def _mfds_public_detail(code, lang):
+    return mfds_public_detail(code, lang)
+
+
+def _set_mfds_page(query, name_type, page):
+    st.session_state['ml_mfds_page'] = (query, name_type, page)
+
+
+def _mfds_page_controls(query, name_type, page, has_more, lang):
+    if page == 1 and not has_more:
+        return
+    ko = lang == 'ko'
+    previous, label, following = st.columns([1, 1, 1])
+    previous.button('이전 페이지' if ko else 'Previous page',
+                    disabled=page == 1, key='ml_mfds_previous', width='stretch',
+                    on_click=_set_mfds_page, args=(query, name_type, page - 1))
+    label.caption(f'페이지 {page}' if ko else f'Page {page}')
+    following.button('다음 페이지' if ko else 'Next page',
+                     disabled=not has_more or page == 999, key='ml_mfds_next', width='stretch',
+                     on_click=_set_mfds_page, args=(query, name_type, page + 1))
+
+
+def _render_mfds_public(rows, lang, page, query, name_type):
+    ko = lang == 'ko'
+    by_code = {row['ITEM_SEQ']: row for row in rows}
+    code = st.selectbox(
+        '식약처 품목에서 포장과 일치하는 제품 선택' if ko else 'Choose the exact product from the MFDS registry',
+        list(by_code), index=None,
+        format_func=lambda item: format_mfds_candidate(by_code[item], lang),
+        key=f'ml_mfds_public:{page}:{name_type}:{_query_key(query)}:' + ':'.join(by_code),
+    )
+    if code is None:
+        return False
+    item = by_code[code]
+    name, related = _mfds_candidate_labels(item, lang)
+    source = mfds_destination(code)
+    st.subheader(name)
+    st.caption(f'MFDS · {item["ENTP_NAME"]} · {code}')
+    if related:
+        st.caption(related)
+    elif item.get('ACTIVE_MATCH_KIND') == 'exact' and item.get('MATCHED_ACTIVE'):
+        actual = ' / '.join(item['MATCHED_ACTIVE'])
+        st.caption(f'등록 성분: {actual}' if ko else f'Registered active: {actual}')
+    st.link_button(
+        '식약처 품목 원문 · 원료약품 및 분량·주의사항' if ko else 'Official MFDS product record · ingredients and precautions',
+        source,
+    )
+    try:
+        with st.spinner('식약처 품목 원문 확인 중…' if ko else 'Checking the original MFDS record…'):
+            detail = _mfds_public_detail(code, lang)
+        if detail['item_code'] != code:
+            raise MFDSUnavailable('Product detail does not match the selection')
+    except MFDSUnavailable:
+        st.warning('선택한 품목의 원료약품 및 분량을 확인하지 못했습니다. 식약처 원문을 확인하세요.' if ko else
+                   'Ingredient data could not be verified for this product. Check the original MFDS record.')
+        names = item.get('ACTIVE_NAMES', ())
+        if names:
+            st.caption('검색 목록에서 확인한 주성분명입니다. 함량과 첨가제는 품목 원문을 확인하세요.' if ko else
+                       'Active ingredient names from the registry listing. Check the product record for amounts and excipients.')
+            actives = [
+                {'name': name, 'quantity': {'numerator': {'value': '', 'unit': ''},
+                                            'denominator': {'value': '', 'unit': ''}}}
+                for name in names
+            ]
+            _render_regional_map(item['ITEM_NAME'], code, source, lang, actives,
+                                 reported_form=item.get('DOSAGE_FORM'), evidence_kind='registry')
+        return True
+    actives, excipients = detail['actives'], detail['excipients']
+    if not actives or any(not item['quantity']['numerator']['value'] for item in actives):
+        st.info('일부 주성분 함량 또는 표시 기준을 확인하지 못했습니다. 식약처 원문을 확인하세요.' if ko else
+                'Some active ingredient amounts or their bases could not be verified. Check the original MFDS record.')
+    if not excipients:
+        st.caption('이 조회에서 첨가제 목록을 확인하지 못했습니다.' if ko else
+                   'This lookup did not verify an excipient list.')
+    if actives or excipients:
+        _render_regional_map(detail['name'], code, source, lang, actives, excipients,
+                             reported_form=detail.get('form'), evidence_kind='public')
+    return True
+
+
+_DOSAGE_FORMS = {
+    'TABLET': ('정제', 'Tablet'),
+    'CAPSULE': ('캡슐', 'Capsule'),
+    'INJECTION PEN': ('프리필드펜 주사제', 'Prefilled injection pen'),
+    'ORAL LIQUID': ('경구용 액제', 'Oral liquid'),
+    'OPHTHALMIC DROPS': ('점안액', 'Eye drops'),
+    'TOPICAL CREAM': ('외용 크림제', 'Topical cream'),
+    'TOPICAL OINTMENT': ('외용 연고제', 'Topical ointment'),
+    'INJECTION VIAL': ('바이알 주사제', 'Injection vial'),
+    'DRY SYRUP': ('건조시럽제', 'Dry syrup'),
+}
+
+
+def _render_regional_map(name, code, link, lang, actives, inactive=(), *,
+                         agency='MFDS', reviewed_form=None, reported_form=None, evidence_kind='live'):
+    units = {i['quantity']['denominator']['unit'] for i in actives}
+    if reviewed_form:
+        form = 'TABLET'
+    elif reported_form in _DOSAGE_FORMS:
+        form = reported_form
+    elif units in ({'정'}, {'tablet'}):
+        form = 'TABLET'
+    elif units in ({'캡슐'}, {'capsule'}):
+        form = 'CAPSULE'
+    else:
+        form = ''
+    display_form = reviewed_form or _DOSAGE_FORMS.get(form, ('', ''))[0 if lang == 'ko' else 1]
+    ingredients = []
+    for items, active in ((actives, True), (inactive, False)):
+        for item in items:
+            numerator = item['quantity']['numerator'].copy()
+            denominator = item['quantity']['denominator'].copy()
+            if numerator['unit'] == 'μg':
+                numerator['unit'] = 'µg'
+            if denominator['unit'] in ('정', 'tablet', '캡슐', 'capsule'):
+                denominator['unit'] = '1'
+            ingredients.append({
+                **item,
+                'active': active,
+                'basis': item['name'] if active and numerator['value'] else None,
+                'quantity': {'numerator': numerator, 'denominator': denominator},
+            })
+    product = {'name': name, 'form': form, 'display_form': display_form, 'ingredients': ingredients}
+    record = {'agency': agency, 'item_code': code, 'source_url': link, 'evidence_kind': evidence_kind}
+    render_map(product, record, lang)
+
+
+def _render_mfds_live(rows, truncated, lang, *, query='', name_type='both'):
     t = lambda a,b: a if lang == "ko" else b
     if truncated:
         st.caption(t('일부 결과만 표시합니다. 제품명을 더 구체적으로 입력하거나 품목기준코드로 검색하세요.',
@@ -326,9 +519,9 @@ def _render_mfds_live(rows, truncated, lang):
                         'Choose the exact product from MFDS'),
                         list(labels), index=None,
                         format_func=lambda c: f'{labels[c]["ITEM_NAME"]} · {labels[c]["ENTP_NAME"]} · {c}',
-                        key="ml_mfds_" + "_".join(labels))
+                        key=f'ml_mfds_live:{name_type}:{_query_key(query)}:' + ':'.join(labels))
     if code is None:
-        return
+        return False
     r = labels[code]
     st.subheader(r["ITEM_NAME"])
     st.caption(t('식약처 품목허가정보 · 등록된 주성분과 표시 함량. 복용량 안내가 아닙니다.',
@@ -337,64 +530,89 @@ def _render_mfds_live(rows, truncated, lang):
     if not ingredients or any(not a["quantity"]["numerator"]["value"] for a in ingredients):
         st.info(t('함량이나 기준 단위를 안전하게 확인하지 못했습니다. 원료약품 및 분량 항목을 확인하세요.',
                   'The amount or its basis could not be verified. Check the original product composition.'))
-    st.markdown(ingredient_stage(ingredients, lang), unsafe_allow_html=True)
+    if ingredients:
+        _render_regional_map(r["ITEM_NAME"], code, mfds_destination(code), lang, ingredients)
+    st.caption(t('이 조회에서 부형제 목록을 확인하지 못했습니다. 품목 원문의 원료약품 및 분량을 확인하세요.',
+                 'This lookup did not verify the excipient list. See Ingredients and amounts in the product record.'))
     st.link_button(t('식약처 품목 원문 · 첨가제 및 주의사항', 'Official MFDS record · excipients and precautions'),
                    mfds_destination(code))
+    return True
 
-def render_regional(market, lang, submitted):
+
+def _render_mfds_catalog(lang, submitted, name_type, reviewed):
+    ko = lang == 'ko'
+    saved_query, saved_type, saved_page = st.session_state.get('ml_mfds_page', ('', '', 1))
+    page = saved_page if (saved_query, saved_type) == (submitted, name_type) else 1
+    with st.spinner('식약처 공개 품목 검색 중…' if ko else 'Searching public MFDS records…'):
+        rows, has_more, status = mfds_public_candidates(submitted, name_type, page)
+    reviewed_codes = {record.id for record in reviewed}
+    if status == 'unavailable':
+        st.warning('식약처 공개 품목 검색을 완료하지 못했습니다. 공식 검색 또는 검토 자료를 이용하세요.' if ko else
+                   'The public MFDS lookup did not complete. Use the official search or the reviewed results.')
+        if page == 1 and name_type != 'generic':
+            fallback, truncated, _ = mfds_candidates(submitted)
+            fallback = [row for row in fallback if row['ITEM_SEQ'] not in reviewed_codes]
+            if fallback:
+                st.caption('식약처 인증 API 품목' if ko else 'MFDS authenticated API results')
+                return True, _render_mfds_live(fallback, truncated, lang, query=submitted, name_type=name_type)
+        _mfds_page_controls(submitted, name_type, page, False, lang)
+        return False, False
+    rows = [row for row in rows if row['ITEM_SEQ'] not in reviewed_codes]
+    _mfds_page_controls(submitted, name_type, page, has_more, lang)
+    if not rows:
+        can_navigate = has_more or page > 1
+        if can_navigate:
+            st.caption('이 페이지에 표시할 공개 품목이 없습니다.' if ko else
+                       'No public registry results to display on this page.')
+        return can_navigate, False
+    st.caption('식약처 공개 품목 검색 결과' if ko else 'Public MFDS registry results')
+    return True, _render_mfds_public(rows, lang, page, submitted, name_type)
+
+
+def render_regional(market, lang, submitted, *, name_type='both'):
     ko = lang == 'ko'
     t = lambda k,e: k if ko else e
     agency,url = PORTALS[market]
-    key = _mfds_secret() if market == 'KR' else ''
-    if key:
-        st.info(t('식약처 공식 API에서 한국 의약품을 조회합니다. 제품명 또는 9자리 품목기준코드를 입력하세요.',
-                  'Search the official MFDS API by Korean product name or nine-digit item code.'))
-    else:
-        st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
-              f'Selected products reviewed against {agency} documents. This is not a national database search and does not substitute foreign labels.'))
     form_name = 'ml_regional_' + market
     if market == 'KR':
-        st.link_button(t('의약품안전나라에서 검색', 'Search MFDS Drug Safety Korea'), mfds_destination(submitted))
-        if not key:
-            st.caption(t('한국 실시간 조회는 꺼져 있습니다. 미등록 품목은 의약품안전나라 상세검색에서 제품명이나 성분명으로 찾으세요.',
-                     'Live MFDS lookup is not active in the public app. Use the regulator’s Advanced Search to find other products by name or ingredient.'))
+        st.info(t('식약처(MFDS) 공개 품목을 검색합니다. 확인된 경우 품목별 원료약품 및 분량을 표시합니다.',
+                  'Search the public MFDS registry. Verified ingredients and amounts are shown for the selected product.'))
+        st.link_button(t('의약품안전나라에서 검색', 'Search MFDS Drug Safety Korea'),
+                       mfds_destination(submitted, name_type=name_type))
     else:
+        st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
+                  f'Selected products reviewed against {agency} documents. This is not a national database search and does not substitute foreign labels.'))
         st.link_button(t(f'{agency} 공식 검색',f'Open {agency} search'), url)
     if not submitted:
         return
-    if key:
-        rows, truncated, status = mfds_candidates(submitted)
-        if status == 'unavailable':
-            st.warning(t('식약처 실시간 조회를 완료하지 못했습니다. 공식 검색 또는 아래 검토 자료를 참고하세요.',
-                         'Live MFDS lookup could not be completed. Use the official search or any reviewed result below.'))
-        if rows:
-            _render_mfds_live(rows, truncated, lang)
-            st.divider()
-            st.caption(t('별도로 검토한 공식 라벨 요약', 'Separately reviewed official label summaries'))
-    results = matches(market, submitted)
-    suggestions = tuple(r for r in related_matches(market, submitted) if r not in results)
+    results = matches(market, submitted, name_type=name_type)
+    suggestions = tuple(r for r in related_matches(market, submitted, name_type=name_type) if r not in results)
+    catalog_results, catalog_selected = (False, False)
+    if market == 'KR':
+        catalog_results, catalog_selected = _render_mfds_catalog(lang, submitted, name_type, results + suggestions)
+    if catalog_selected:
+        return
     if suggestions:
         st.info(t('관련 제품이 있습니다. 검색한 이름과 동일하다고 확인한 것은 아니니 포장의 정확한 제품명을 확인하세요.',
                   'Related products are available. They are not an exact name match. Check the name on your package.'))
         results += suggestions
-    if key and rows and not results:
+    if catalog_results and not results:
         return
     if not results:
         st.warning(t('앱이 검토한 목록에 일치 제품이 없습니다. 국내에 허가된 제품이 없다는 뜻은 아닙니다.',
                      'No product matched the reviewed list. This does not mean that no product is authorized in Korea.') if market == 'KR'
                    else t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.',
                           'No reviewed product matched. Use the regulator’s search above.'))
-        if market == 'KR':
-            st.link_button(t('식약처 상세검색: 성분명·영문 제품명', 'MFDS advanced search: ingredient or English product name'),
-                           PORTALS[market][1] + 'searchDrug')
         return
+    if market == 'KR':
+        st.caption(t('별도로 검토한 공식 라벨 요약', 'Separately reviewed official label summaries'))
     if len(results) > 1:
         st.caption(t('성분이 같아도 함량·제형·허가 용도가 다를 수 있습니다. 포장에 적힌 제품을 선택하세요.',
                      'Products with the same ingredient may have different strengths, forms and approved uses. Choose the name printed on your package.'))
     n = st.selectbox(t('포장과 일치하는 제품·함량 선택', 'Choose the exact product and strength'),
         range(len(results)), index=None, format_func=lambda i: f'{results[i].name} · {results[i].id}' +
         (t(' · 관련 제품', ' · Related product') if is_related(results[i], submitted) else ''),
-        key=form_name+':'+sha256(submitted.encode()).hexdigest()[:16]+':'+':'.join(r.id for r in results))
+        key=f'{form_name}:{name_type}:{_query_key(submitted)}:' + ':'.join(r.id for r in results))
     if n is None:
         return
     r = results[n]
@@ -403,13 +621,22 @@ def render_regional(market, lang, submitted):
     def pair(v):
         return h(v[0 if ko else 1])
     def ingredient(k,e,mg=None):
-        return {'name':t(k,e),'quantity':{'numerator':{'value':str(mg) if mg is not None else '', 'unit':'mg' if mg is not None else ''},
-                                          'denominator':{'value':'1' if mg is not None else '', 'unit':'1' if mg is not None else ''}}}
+        item = {'name':t(k,e),'quantity':{'numerator':{'value':str(mg) if mg is not None else '', 'unit':'mg' if mg is not None else ''},
+                                        'denominator':{'value':'1' if mg is not None else '', 'unit':'1' if mg is not None else ''}}}
+        if r.market == 'KR' and mg is not None:
+            unii = _REVIEWED_MFDS_STRUCTURE_IDS.get((r.id, k, e))
+            if unii:
+                item['unii'] = unii
+        return item
     active=[ingredient(*item) for item in (r.ingredients or (('펙소페나딘염산염','Fexofenadine hydrochloride',r.mg),))]
     inactive=[ingredient(*item) for item in r.inactive]
     st.subheader(r.name)
     st.caption(f'{agency} · {r.id} · {r.sections}')
     st.caption(t('함량은 1정 기준이며 복용량 권장이 아닙니다.', 'Strength per tablet is not a dosing recommendation.'))
+    _render_regional_map(r.name, r.id, r.link, lang, active, inactive, agency=r.agency,
+                         reviewed_form=t(*r.dosage_form), evidence_kind='reviewed')
+    if not inactive:
+        st.caption(t('이 자료에서 확인된 부형제 목록이 없습니다.', 'This reviewed record does not include a verified excipient list.'))
     html = (
         '<div class="ml-quick-grid"><article class="ml-quick-card ingredients">'+art('ingredient','ml-card-image')
         +f'<h3>{esc("성분 · 1정 함량","Ingredient · strength per tablet")}</h3>'

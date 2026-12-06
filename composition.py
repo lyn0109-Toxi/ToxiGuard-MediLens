@@ -32,11 +32,13 @@ def fetch(url):
     except Exception as exc:
         raise SourceError('DailyMed request failed. Please retry or open the original source.') from exc
 
-def search_labels(name, organization='', role='manufacturer', page=1):
+def search_labels(name, organization='', role='manufacturer', page=1, *, name_type='both'):
     name = name.strip()
     if len(name) < 2:
         raise ValueError('Enter at least two characters.')
-    params = {'drug_name': name, 'name_type': 'both', 'pagesize': 30, 'page': int(page)}
+    if name_type not in ('both', 'brand', 'generic'):
+        raise ValueError('Unknown drug name type')
+    params = {'drug_name': name, 'name_type': name_type, 'pagesize': 30, 'page': int(page)}
     if organization.strip():
         if role not in ('manufacturer', 'labeler'):
             raise ValueError('Unknown organization role')

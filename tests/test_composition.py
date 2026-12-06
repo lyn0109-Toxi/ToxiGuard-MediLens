@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 from composition import parse_spl, chart_groups, strength, search_labels, load_label, SourceError
 
 FIX = Path(__file__).parent / 'fixtures'
@@ -89,6 +90,20 @@ class CompositionTests(unittest.TestCase):
             r=search_labels('drug','Maker','manufacturer',2)
         self.assertEqual(len(r['data']),2)
         self.assertIn('manufacturer=Maker',f.call_args.args[0]);self.assertIn('page=2',r['url'])
+        self.assertEqual(parse_qs(urlsplit(r['url']).query)['name_type'], ['both'])
+
+    def test_search_name_type_preserves_organization_and_page(self):
+        for name_type in ('brand', 'generic'):
+            with self.subTest(name_type=name_type), patch('composition.fetch', return_value=b'{"data": []}') as fetch:
+                search_labels(' Aspirin ', ' Bayer & Co ', 'labeler', 2, name_type=name_type)
+                self.assertEqual(parse_qs(urlsplit(fetch.call_args.args[0]).query), {
+                    'drug_name': ['Aspirin'], 'name_type': [name_type],
+                    'pagesize': ['30'], 'page': ['2'], 'labeler': ['Bayer & Co'],
+                })
+        with patch('composition.fetch') as fetch, self.assertRaises(ValueError):
+            search_labels('Aspirin', name_type='unsupported')
+        fetch.assert_not_called()
+
     def test_empty_search(self):
         with patch('composition.fetch',return_value=b'{"data": [], "metadata": {}}'):
             self.assertEqual(search_labels('missing')['data'],[])

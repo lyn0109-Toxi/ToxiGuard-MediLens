@@ -16,13 +16,27 @@ These images are **new deterministic depictions**, not downloaded illustration a
 - Properties: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1983,2244,2519/property/IUPACName,InChIKey,IsomericSMILES,MolecularFormula/JSON
 - Synonyms/UNII: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1983,2244,2519/synonyms/JSON
 
-Original API responses are retained as `pubchem-properties.json` and `pubchem-synonyms.json`. The manifest retains source URLs, retrieval date, identifiers, structure SMILES, formula, renderer, identity scope and PNG SHA-256. No amounts are obtained from PubChem: every amount still comes from the selected SPL.
+Original API responses are retained as `pubchem-properties.json` and `pubchem-synonyms.json`. The manifest retains source URLs, retrieval date, identifiers, structure SMILES, formula, renderer, identity scope and PNG SHA-256. Amounts come from the selected product label.
 
 ## Identity and rendering checks
 
 Build checks require both the exact ingredient name and UNII in the PubChem CID synonym record. RDKit independently reproduces the supplied InChIKey and molecular formula. This curated set has one neutral component and no stereocenters. Runtime requires the exact case-insensitive ingredient name **and** UNII; it does not strip salt suffixes, hydration states or stereochemical qualifiers. No fuzzy match, parent-compound fallback, active-moiety substitution or strength-basis substitution occurs.
 
 The registry currently covers only these three entities. A salt such as metoprolol succinate does not receive a metoprolol free-base drawing. Unknown, complex, unmapped, identity-mismatched or missing/corrupt image cases use a labeled generic non-molecular symbol. Future registry entries require explicit salt/stereochemical identity review, corresponding source identifiers and tests.
+
+## Reviewed Korean label bindings
+
+The selected Korean product must match a reviewed MFDS item code and the exact ingredient name. The Korean material code establishes the ingredient named in the product record. The manifest UNII identifies the depicted substance. Both original Korean names and their reviewed English names reuse the verified PNG assets.
+
+| Exact MFDS label ingredient | MFDS material code | PubChem CID | Reviewed MFDS entries |
+|---|---|---|---|
+| 아세트아미노펜 (acetaminophen) | M040353 | 1983 | [게보린정 197900277](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277), [펜잘큐정 200810700](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700), [타이레놀정 202106092](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092) |
+| 카페인무수물 (anhydrous caffeine) | M223183 | 2519 | [게보린정 197900277](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277), [펜잘큐정 200810700](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200810700) |
+| 아스피린 (acetylsalicylic acid) | M040355 | 2244 | [아스피린프로텍트정 200108429](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200108429), [바이엘아스피린정 200008591](https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=200008591) |
+
+The saved CID 2519 synonyms explicitly include anhydrous caffeine. A separate Penzal Q SPL also identifies its declared anhydrous caffeine with UNII 3G6A5W338E. That SPL corroborates the substance identity. The Korean record remains the source for the selected product composition. [DailyMed Penzal Q SPL XML](https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/84581b9a-a878-afcb-e053-2a91aa0acd10.xml)
+
+Only these reviewed bindings receive molecular images in the Korean workspace. Live MFDS results use the generic ingredient category graphics. The build script retains these reviewed aliases when regenerating the molecule assets.
 
 ## Reuse information
 
