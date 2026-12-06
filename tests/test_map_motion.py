@@ -20,9 +20,13 @@ class MotionTests(unittest.TestCase):
         self.assertNotIn('infinite',css);self.assertNotIn('rotate(',css)
         js=(ROOT/'ingredient_map_assets/map.js').read_text()
         self.assertIn('Math.min(j,5)*26',js)
+        self.assertIn("place('reveal-spark'",js)
+        self.assertIn("place('reveal-trail'",js)
+        self.assertIn('pointer-events:none;z-index:3',css)
         self.assertIn('iterations:1',js)
         self.assertIn('revealAnimations.forEach(a=>a.cancel())',js)
         self.assertIn('observer?.disconnect()',js)
+        self.assertIn('observer.observe(stage)',js)
         self.assertIn("if(reduced())clearReveal()",js)
         self.assertNotIn('animation:node-arrive',css)
         from label_safety_ui import STYLE

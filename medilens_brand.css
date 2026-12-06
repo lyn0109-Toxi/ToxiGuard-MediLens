@@ -22,6 +22,27 @@
         var(--medilens-artwork);
 }
 
+/* The Streamlit toolbar has a persistent space between its native controls. */
+.stApp [data-testid="stToolbar"]::after {
+    content: "";
+    position: absolute;
+    inset: 7px 116px auto 54px;
+    width: min(46px, max(0px, calc(100% - 170px)));
+    height: 46px;
+    margin-inline: auto;
+    pointer-events: none;
+    background: var(--medilens-nora) center / contain no-repeat;
+    filter: drop-shadow(0 2px 2px #2b556433);
+    animation: medilens-nora-greet 14s .4s ease-in-out infinite;
+    animation-play-state: var(--medilens-motion, paused);
+}
+
+@keyframes medilens-nora-greet {
+    0%, 8%, 100% { transform: none; }
+    2% { transform: translateY(-3px) rotate(-4deg); }
+    5% { transform: translateY(-1px) rotate(4deg); }
+}
+
 .st-key-medilens-masthead {
     position: relative;
     isolation: isolate;
@@ -85,5 +106,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .stApp::before,
-    .st-key-medilens-masthead::before { animation: none; }
+    .st-key-medilens-masthead::before,
+    .stApp [data-testid="stToolbar"]::after { animation: none; }
 }

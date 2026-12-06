@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 from composition import parse_spl
+from ingredient_evidence import inactive_evidence
 from label_safety import safety_model
 from medilens_motion import PNG, food_groups, food_panel, ingredient_stage
 
@@ -89,3 +90,33 @@ class ConsumerMotionTests(unittest.TestCase):
         self.assertEqual(html.count('ml-orbit-index'), 3)
         self.assertEqual(html.count('ml-orbit-track'), 1)
         self.assertNotIn('ml-orbit-track', ingredient_stage([], 'en', active))
+
+    def test_excipient_cards_preserve_strength_and_evidence_categories(self):
+        record = fixture('mucinex-solution')
+        product = record['products'][0]
+        inactive = inactive_evidence(product, record['inactive_narrative'])
+        listed = next(item for item in inactive if item['presence'] == 'listed')
+        measured = {
+            **listed, 'name': 'Listed <ingredient>',
+            'quantity': {
+                'numerator': {'value': '2.5', 'unit': 'mg'},
+                'denominator': {'value': '1', 'unit': '1'},
+            },
+        }
+        for lang, conditional, narrative in (
+            ('en', 'Conditional label wording', 'Label text · substance ID not confirmed'),
+            ('ko', '라벨의 조건부 표기', '라벨 문구 · 물질 ID 미확인'),
+        ):
+            with self.subTest(lang=lang):
+                html = ingredient_stage([], lang, [*inactive, measured])
+                self.assertEqual(html.count('<details class="ml-excipients">'), 1)
+                self.assertIn('ml-excipient-entry--excipient', html)
+                self.assertIn('ml-excipient-entry--narrative', html)
+                self.assertIn('data:image/png;base64,' + PNG['excipient'], html)
+                self.assertIn('data:image/png;base64,' + PNG['narrative'], html)
+                self.assertIn(conditional, html)
+                self.assertIn(narrative, html)
+                self.assertIn('Listed &lt;ingredient&gt;', html)
+                self.assertIn('2.5 mg / 1 unit', html)
+                self.assertEqual(html.count('class="ml-excipient-legend"'), 1)
+                self.assertIn('class="ml-excipient-amount">—</span>', html)
