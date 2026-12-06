@@ -95,3 +95,14 @@ class RegionalEvidenceTests(TestCase):
         self.assertIn('60 mg',html)
         self.assertNotIn('120 mg',html)
         self.assertIn('not a dosing instruction',html)
+
+
+def test_korea_partial_brand_lookup_is_not_product_confirmation():
+    assert [r.id for r in matches("KR", "게보")] == ["197900277"]
+    assert [r.id for r in matches("KR", "   게 보 린 ")] == ["197900277"]
+    assert [r.id for r in matches("KR", "알레그")] == ["199801016"]
+    assert not matches("KR", "게보린캡슐")
+    assert not matches("KR", "알레그라 180")
+    assert not matches("KR", "게")
+    assert not matches("KR", "19790027")
+    assert not matches("JP", "게보")

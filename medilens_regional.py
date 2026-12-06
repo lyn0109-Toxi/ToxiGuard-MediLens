@@ -91,6 +91,11 @@ ALIASES = ('fexofenadine','fexofenadine hydrochloride','fexofenadine hcl','펙�
 def norm(s):
     return re.sub(r'[^\w]+', '', unicodedata.normalize('NFKC', s).casefold())
 
+def _korean_product_prefix(q, names):
+    # A suggestion only, not confirmation of identity. Keep numeric queries exact.
+    minimum = 2 if re.search(r'[가-힣]', q) else 3
+    return len(q) >= minimum and q.isalpha() and any(name.startswith(q) for name in names)
+
 def matches(market, query):
     q = norm(query.strip())
     if not q:
@@ -106,12 +111,12 @@ def matches(market, query):
             continue
         names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
         if r.ingredients:
-            if q in names:
+            if q in names or (market == 'KR' and _korean_product_prefix(q, names)):
                 found.append(r)
             continue
         for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
             names |= {norm(f'{name}{r.mg}{s}') for s in ('mg','밀리그람','밀리그램','')}
-        if q in names or q in aliases:
+        if q in names or q in aliases or (market == 'KR' and _korean_product_prefix(q, names)):
             found.append(r)
     return tuple(found)
 
@@ -180,7 +185,10 @@ def render_regional(market, lang):
     form_name = 'ml_regional_' + market
     with st.form(form_name):
         q = st.text_input(t('제품명·성분명·허가 코드', 'Product, ingredient or authorization code'),
-                          placeholder='fexofenadine', max_chars=128)
+                          placeholder=t('예: 게보린, 알레그라', 'e.g., Geborin or 알레그라') if market == 'KR' else 'fexofenadine',
+                          help=t('정·캡슐을 빼고 이름 앞부분만 입력해도 됩니다. 결과에서 포장의 제품명과 함량을 확인하세요.',
+                                 'Type the first part of a name without tablet or capsule. Match the exact product and strength on the package.') if market == 'KR' else None,
+                          max_chars=128)
         run = st.form_submit_button(t('식약처 제품 찾기','Search MFDS products') if key else t('확인된 제품 찾기','Find reviewed products'), type='primary')
     if run:
         st.session_state[form_name+":submitted"] = q
