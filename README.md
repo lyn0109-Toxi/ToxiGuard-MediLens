@@ -79,3 +79,18 @@ The default bilingual view starts with a name search or a package scan. The same
 - Korea (MFDS), Japan (PMDA) and Ireland (HPRA) show a curated fexofenadine pilot with specific product/strength and exact source IDs. Ireland is not represented as EU-wide coverage. No cross-market inference, no full international database/API search.
 - Quick results keep reported adverse reactions separate from warnings about when to stop use. PNG particles and inactive ingredient disclosure visualize what the selected label provides. Particle motion is decorative, non-looping and respects reduced-motion settings.
 - In the Korean workspace, any submitted product name is passed to the official Drug Safety Korea public product search. A nine-digit item code opens its exact MFDS detail page. This is a direct official-site connection, not an authenticated MFDS API integration.
+
+
+### MFDS (Korea) live product search
+
+Use an approved credential for [MFDS service 15095677](https://www.data.go.kr/data/15095677/openapi.do).
+Store it only in a server-side secret named `MFDS_SERVICE_KEY` (never in Git). On a
+private development environment, set `MFDS_LIVE_ENABLED = true` to validate the feature;
+enable it on the public deployment only after confirming applicable operational access.
+Without both settings the existing curated Korea results and official links remain unchanged.
+
+The API connects to official Korean product names and nine-digit item identifiers. Always
+choose an exact result by product, company and item code. Strength is displayed only
+when every listed active ingredient has an explicit, unambiguous and shared basis.
+Unresolved or multi-component quantity descriptions remain linked to the original record.
+Live search does not extract dosing, food advice, or adverse-effect summaries.

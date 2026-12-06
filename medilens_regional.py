@@ -2,10 +2,12 @@
 from dataclasses import dataclass
 from html import escape as h
 import re
+import os
 import unicodedata
 from urllib.parse import urlencode
 import streamlit as st
 from medilens_motion import art, ingredient_stage
+from mfds_live import MFDSUnavailable, search as mfds_search, active_strengths
 
 @dataclass(frozen=True)
 class Label:
@@ -122,17 +124,64 @@ def mfds_destination(query):
         return 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?' + urlencode({'itemSeq':term})
     return 'https://nedrug.mfds.go.kr/searchDrug?' + urlencode({'itemName':term,'searchYn':'true'})
 
+def _mfds_secret():
+    def setting(name):
+        if name in os.environ:
+            return os.environ[name]
+        try:
+            return st.secrets.get(name, "")
+        except FileNotFoundError:
+            return ""
+    if str(setting("MFDS_LIVE_ENABLED")).strip().lower() not in {"true", "1"}:
+        return ""
+    return str(setting("MFDS_SERVICE_KEY")).strip()
+
+
+@st.cache_data(ttl=3600, max_entries=512, show_spinner=False)
+def _mfds_lookup(query, _secret):
+    return mfds_search(query, _secret)
+
+def _render_mfds_live(rows, truncated, lang):
+    t = lambda a,b: a if lang == "ko" else b
+    if truncated:
+        st.caption(t('일부 결과만 표시합니다. 제품명을 더 구체적으로 입력하거나 품목기준코드로 검색하세요.',
+                     'Showing a limited set. Refine the product name or use the exact item code.'))
+    labels = {r["ITEM_SEQ"]: r for r in rows}
+    code = st.selectbox(t('식약처 검색 결과에서 포장과 일치하는 제품 선택',
+                        'Choose the exact product from MFDS'),
+                        list(labels), index=None,
+                        format_func=lambda c: f'{labels[c]["ITEM_NAME"]} · {labels[c]["ENTP_NAME"]} · {c}',
+                        key="ml_mfds_" + "_".join(labels))
+    if code is None:
+        return
+    r = labels[code]
+    st.subheader(r["ITEM_NAME"])
+    st.caption(t('식약처 품목허가정보 · 등록된 주성분과 표시 함량. 복용량 안내가 아닙니다.',
+                 'MFDS product record · active ingredients and declared strengths, not dosing advice.'))
+    ingredients = active_strengths(r, lang)
+    if not ingredients or any(not a["quantity"]["numerator"]["value"] for a in ingredients):
+        st.info(t('함량이나 기준 단위를 안전하게 확인하지 못했습니다. 원료약품 및 분량 항목을 확인하세요.',
+                  'The amount or its basis could not be verified. Check the original product composition.'))
+    st.markdown(ingredient_stage(ingredients, lang), unsafe_allow_html=True)
+    st.link_button(t('식약처 품목 원문 · 첨가제 및 주의사항', 'Official MFDS record · excipients and precautions'),
+                   mfds_destination(code))
+
 def render_regional(market, lang):
     ko = lang == 'ko'
     t = lambda k,e: k if ko else e
     agency,url = PORTALS[market]
-    st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
+    key = _mfds_secret() if market == 'KR' else ''
+    if key:
+        st.info(t('식약처 공식 API에서 한국 의약품을 조회합니다. 제품명 또는 9자리 품목기준코드를 입력하세요.',
+                  'Search the official MFDS API by Korean product name or nine-digit item code.'))
+    else:
+        st.info(t(f'{agency} 공식 원문을 확인한 일부 제품입니다. 국가 전체 제품 검색이 아니며 다른 국가 레이블로 대체하지 않습니다.',
               f'Selected products reviewed against {agency} documents. This is not a national database search and does not substitute foreign labels.'))
     form_name = 'ml_regional_' + market
     with st.form(form_name):
         q = st.text_input(t('제품명·성분명·허가 코드', 'Product, ingredient or authorization code'),
                           placeholder='fexofenadine', max_chars=128)
-        run = st.form_submit_button(t('확인된 제품 찾기','Find reviewed products'), type='primary')
+        run = st.form_submit_button(t('식약처 제품 찾기','Search MFDS products') if key else t('확인된 제품 찾기','Find reviewed products'), type='primary')
     if run:
         st.session_state[form_name+":submitted"] = q
     submitted = st.session_state.get(form_name+":submitted",'')
@@ -144,7 +193,20 @@ def render_regional(market, lang):
         st.link_button(t(f'{agency} 공식 검색',f'Open {agency} search'), url)
     if not st.session_state.get(form_name+":submitted"):
         return
+    if key:
+        try:
+            rows, truncated = _mfds_lookup(submitted.strip(), key)
+        except MFDSUnavailable:
+            rows, truncated = [], False
+            st.warning(t('식약처 실시간 조회를 완료하지 못했습니다. 공식 검색 또는 아래 검토 자료를 참고하세요.',
+                         'Live MFDS lookup could not be completed. Use the official search or any reviewed result below.'))
+        if rows:
+            _render_mfds_live(rows, truncated, lang)
+            st.divider()
+            st.caption(t('별도로 검토한 공식 라벨 요약', 'Separately reviewed official label summaries'))
     results = matches(market,st.session_state[form_name+":submitted"])
+    if key and rows and not results:
+        return
     if not results:
         st.warning(t('일치하는 검증 제품이 없습니다. 위 공식 검색을 이용하세요.', 'No reviewed product matched. Use the regulator’s search above.'))
         return
