@@ -27,6 +27,14 @@ class RegionalEvidenceTests(TestCase):
         self.assertNotIn('fruit juice',matches('JP','Allegra 60 mg')[0].avoid[1])
         self.assertIn('112 mg', matches('IE','Telfast')[0].note[1])
 
+    def test_mfds_combo_strengths_stay_separate(self):
+        (r,)=matches('KR','197900277')
+        self.assertEqual([mg for _,_,mg in r.ingredients],[300,50,150])
+        self.assertEqual(len(r.inactive),7)
+        self.assertEqual(matches('JP','197900277'),())
+        self.assertEqual(matches('KR','게보린정'),(r,))
+        self.assertNotIn('589.3',str(r))
+
     def test_mfds_links_are_exact_and_encoded(self):
         self.assertEqual(urlsplit(mfds_destination('199801016')).path, '/pbp/CCBBB01/getItemDetail')
         parsed=urlsplit(mfds_destination('타이레놀 & itemSeq=199801016'))

@@ -22,6 +22,9 @@ class Label:
     adverse: tuple
     serious: tuple
     note: tuple = ('','')
+    ingredients: tuple = ()
+    inactive: tuple = ()
+    names: tuple = ()
 
 M = 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016'
 J = 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_4490023F1024_1_25'
@@ -55,6 +58,25 @@ RECORDS = (
            'The leaflet flags swelling of the face, lips, tongue or throat or breathing difficulty as possible signs of an allergic reaction requiring prompt help.'),
           ('염산염 120 mg은 유리형 펙소페나딘 112 mg에 해당합니다. 두 수치를 더하지 않습니다.',
            '120 mg of the hydrochloride is equivalent to 112 mg of fexofenadine, not an additional ingredient.')),
+    Label('KR','197900277','게보린정 (삼진제약)',0,'MFDS',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277',
+          'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=197900277',
+          '원료약품 및 분량 · 용법용량 · 사용상의 주의사항',
+          ('함께 술을 마시지 않도록 안내합니다. 매일 정기적으로 술을 세 잔 이상 마시는 경우 복용 전 의사·약사와 상의하라는 간손상 경고가 있습니다.',
+           'Do not take with alcohol. The label separately warns of liver injury and advises regular drinkers of three or more drinks daily to consult a doctor or pharmacist before use.'),
+          ('성인 용법에서 빈속 복용을 피하도록 안내합니다. 특정 음식 추천은 아닙니다.',
+           'Adult directions say to avoid taking it on an empty stomach. No specific food is recommended.'),
+          ('구역·구토·식욕부진·발진 등이 기재되어 있습니다. 이 복합제의 빈도로 해석할 수 있는 수치는 제시하지 않습니다.',
+           'The label lists reactions including nausea, vomiting, loss of appetite and rash. No rates are shown for this combination.'),
+          ('호흡곤란이나 부종이 동반되는 심한 알레르기 반응, 위장 출혈, 중증 피부 반응은 즉시 복용을 중단하고 의료진과 상의해야 할 신호입니다.',
+           'The label flags severe allergic reactions with breathing difficulty or swelling, gastrointestinal bleeding, and severe skin reactions as reasons to stop use and seek medical advice.'),
+          ingredients=(('아세트아미노펜','Acetaminophen',300),('카페인무수물','Anhydrous caffeine',50),
+                       ('이소프로필안티피린','Isopropylantipyrine',150)),
+          inactive=(('스테아르산마그네슘','Magnesium stearate'),('저치환도히드록시프로필셀룰로오스','Low-substituted hydroxypropyl cellulose'),
+                    ('코치닐추출색소','Cochineal extract color'),('미결정셀룰로오스','Microcrystalline cellulose'),
+                    ('실리콘디옥시드','Silicon dioxide'),('전분글리콜산나트륨','Sodium starch glycolate'),
+                    ('히드록시프로필셀룰로오스','Hydroxypropyl cellulose')),
+          names=('게보린','게보린정','Geborin')),
 )
 PORTALS = {
     'KR': ('MFDS', 'https://nedrug.mfds.go.kr/'),
@@ -80,7 +102,11 @@ def matches(market, query):
     for r in RECORDS:
         if r.market != market:
             continue
-        names = {norm(r.name),norm(r.id)}
+        names = {norm(r.name),norm(r.id),*(norm(n) for n in r.names)}
+        if r.ingredients:
+            if q in names:
+                found.append(r)
+            continue
         for name in (('allegra','알레그라','アレグラ','アレグラ錠','알레그라정') if market in ('JP','KR') else ('telfast',)):
             names |= {norm(f'{name}{r.mg}{s}') for s in ('mg','밀리그람','밀리그램','')}
         if q in names or q in aliases:
@@ -132,15 +158,18 @@ def render_regional(market, lang):
         return h(t(k,e))
     def pair(v):
         return h(v[0 if ko else 1])
-    ingredient = {'name': t('펙소페나딘염산염','Fexofenadine hydrochloride'),
-                  'quantity': {'numerator': {'value': str(r.mg),'unit': 'mg'},'denominator': {'value':'1','unit':'1'}}}
+    def ingredient(k,e,mg=None):
+        return {'name':t(k,e),'quantity':{'numerator':{'value':str(mg) if mg is not None else '', 'unit':'mg' if mg is not None else ''},
+                                          'denominator':{'value':'1' if mg is not None else '', 'unit':'1' if mg is not None else ''}}}
+    active=[ingredient(*item) for item in (r.ingredients or (('펙소페나딘염산염','Fexofenadine hydrochloride',r.mg),))]
+    inactive=[ingredient(*item) for item in r.inactive]
     st.subheader(r.name)
     st.caption(f'{agency} · {r.id} · {r.sections}')
     st.caption(t('함량은 1정 기준이며 복용량 권장이 아닙니다.', 'Strength per tablet is not a dosing recommendation.'))
     html = (
         '<div class="ml-quick-grid"><article class="ml-quick-card ingredients">'+art('ingredient','ml-card-image')
         +f'<h3>{esc("성분 · 1정 함량","Ingredient · strength per tablet")}</h3>'
-        +ingredient_stage([ingredient],lang)+f'<p>{pair(r.note)}</p></article>'
+        +ingredient_stage(active,lang,inactive)+f'<p>{pair(r.note)}</p></article>'
         +f'<section class="ml-food-panel"><h3>{esc("노라의 식탁 · 선택한 레이블","NORA’s food guide · selected label")}</h3><div class="ml-food-columns">'
         +f'<article class="ml-food-tray ml-food-avoid"><header>{art("juice","ml-food-header-art")}<h4>{esc("피해야 하거나 주의할 음식·음료","Food and drink to avoid or check")}</h4></header><p>{pair(r.avoid)}</p></article>'
         +f'<article class="ml-food-tray ml-food-with"><header>{art("meal","ml-food-header-art")}<h4>{esc("함께 먹는 법","Food and meal instructions")}</h4></header><p>{pair(r.with_food)}</p></article></div></section>'
