@@ -63,3 +63,17 @@ class ConsumerMotionTests(unittest.TestCase):
         html=food_panel({'groups':{'food':[]}},'en')
         self.assertIn('This does not mean it is safe',html)
         self.assertNotIn(PNG['juice'],html)
+
+    def test_component_particle_arrivals_keep_amount_readable(self):
+        r=fixture('excedrin')
+        active=[i for i in r['products'][0]['ingredients'] if i['active']]
+        html=ingredient_stage(active,'en')
+        self.assertIn('3 active ingredients',html)
+        self.assertEqual(html.count('class="ml-card-particle"'),3)
+        self.assertEqual(html.count('class="ml-ingredient-value"'),3)
+        self.assertIn(' / 1 unit</small>',html)
+        self.assertIn('aria-hidden="true"',html)
+        css=(ROOT/'medilens_quick.css').read_text()
+        self.assertIn('@keyframes ml-collect',css)
+        self.assertIn('max-width:550px',css)
+        self.assertIn('.ml-card-particle{display:none}',css)

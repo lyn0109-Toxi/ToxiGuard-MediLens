@@ -36,10 +36,18 @@ def ingredient_stage(active, lang, inactive=()):
         picture = (f'<img class="ml-ingredient-picture" src="{h(structure["data_uri"], quote=True)}" '
                    f'alt="{h(structure["entity"],quote=True)}" decoding="async">' if structure
                    else art('ingredient','ml-ingredient-picture'))
-        amount = strength(ingredient) or ('함량 미공개' if ko else 'Amount not disclosed')
+        measured = strength(ingredient)
+        amount = measured or ('함량 미공개' if ko else 'Amount not disclosed')
+        dose, sep, basis = amount.partition(' / ')
+        meaning = ('<span class="ml-ingredient-value">' + h(dose) + '</span>'
+                   + ('<small class="ml-ingredient-basis"> / ' + h(basis.replace('unit','단위') if ko and basis.endswith(' unit') else basis) + '</small>' if sep else ''))
         recovered = ('<small class="ml-label-trace">' + h(('함량 출처: ' if ko else 'Strength source: ') + ingredient['quantity_origin']['title']) + '</small>') if ingredient.get('quantity_origin') else ''
-        tiles.append(f'<li class="ml-ingredient-bloom" style="--i:{min(i,5)}">'
-                     + picture + f'<strong>{h(ingredient["name"] or "—")}</strong><span>{h(amount)}</span>' + recovered + '</li>')
+        traveler = ('<span class="ml-card-particle" aria-hidden="true">' + art('ingredient','ml-card-particle-png') + '</span>') if i < 8 else ''
+        tiles.append(f'<li class="ml-ingredient-bloom" style="--i:{min(i,7)}">'
+                     + f'<div class="ml-ingredient-medallion">{picture}{traveler}</div>'
+                     + f'<div class="ml-ingredient-copy"><strong>{h(ingredient["name"] or "—")}</strong>'
+                     + f'<span class="ml-ingredient-amount{"" if measured else " ml-amount-unknown"}">{meaning}</span>'
+                     + recovered + '</div></li>')
     note = ('성분을 펼쳐 보여주는 연출입니다. 실제 원자 수, 약의 외형, 체내 흡수·방출을 뜻하지 않습니다.'
             if ko else 'An ingredient illustration, not a model of absorption, release, atomic count or the product’s appearance.')
     burst = '<span class="ml-atom-burst" aria-hidden="true">' + ''.join(
@@ -56,8 +64,11 @@ def ingredient_stage(active, lang, inactive=()):
                     else ' · '+h('라벨 문구 · 물질 ID 미확인' if ko else 'Label text · substance ID not confirmed') if presence == 'unmatched-narrative' else '')
                  +'</small></li>' for name,(amount,presence) in unique.items())+'</ul></details>') if unique else ''
     no_active = ('<p>'+('확인된 활성 성분 정보가 없습니다.' if ko else 'No structured active ingredients were found.')+'</p>') if not active else ''
-    return ('<div class="ml-bloom-path"><div class="ml-bloom-seed">'+art('concept','ml-ingredient-seed')+burst+
-            '</div><ul class="ml-bloom-grid">'+''.join(tiles)+'</ul></div>'+no_active+excipients+'<p class="ml-concept-note">'+note+'</p>')
+    count = (f'주성분 {len(active)}개' if ko else f'{len(active)} active ingredient'+('' if len(active)==1 else 's')) if active else ''
+    chip = '<span class="ml-ingredient-count">'+h(count)+'</span>' if count else ''
+    return ('<div class="ml-bloom-orchestra">'+chip+'<div class="ml-bloom-path"><div class="ml-bloom-seed">'
+            +art('concept','ml-ingredient-seed')+burst+'</div><ul class="ml-bloom-grid">'+''.join(tiles)
+            +'</ul></div></div>'+no_active+excipients+'<p class="ml-concept-note">'+note+'</p>')
 
 
 def food_groups(entries, lang):
