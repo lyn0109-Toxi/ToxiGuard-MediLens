@@ -17,6 +17,13 @@ _MAX_BYTES = 8_000_000
 _ERROR = 'MFDS public product composition unavailable'
 _ROW_JSON = re.compile(r'^\s*var aasda\s*=\s*({[^\r\n]+});\s*$', re.M)
 _DECIMAL = re.compile(r'[0-9]{1,9}(?:\.[0-9]{1,9})?')
+_DECLARED_UNITS = {
+    **UNITS, 'mcg': 'μg', '킬로그램': 'kg', 'kg': 'kg',
+    '밀리리터': 'mL', 'ml': 'mL', '리터': 'L', 'l': 'L',
+}
+_MANUFACTURING_PREFIX = re.compile(
+    r'숙주\s*:?\s*[^,;]+[,;]\s*벡터\s*:?\s*[\w.+()/+-]+(?=\s*(?:[,;]|$))'
+)
 _PHYSICAL_WEIGHT = r'[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?\s*(?:밀리그램|그램|mg|g)'
 _PER_UNIT = re.compile(
     rf'(?:이\s*약\s*)?1\s*(정|캡슐)'
@@ -40,6 +47,14 @@ _OCULAR_OINTMENT = re.compile(r'(?:점안|안과용|안)\s*연고')
 _DRY_SYRUP = re.compile(r'건조\s*시럽')
 _POWDER_APPEARANCE = re.compile(r'분말|과립')
 _VIAL_APPEARANCE = re.compile(r'바이알|(?<![A-Za-z])vial(?![A-Za-z])', re.I)
+_LABEL_LAYOUT = {
+    'scroll_03': ('indications', '효능효과', '_ee_doc'),
+    'scroll_04': ('directions', '용법용량', '_ud_doc'),
+    'scroll_05': ('precautions', '사용상의주의사항', '_nb_doc'),
+    'scroll_99': ('patient', 'e약은요 정보', '_ee_doc_99'),
+}
+_HIDDEN_STYLE = re.compile(r'(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b', re.I)
+_VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
 
 def _clean(value):
@@ -133,6 +148,133 @@ class _ProductPage(HTMLParser):
             self._basic = False
 
 
+class _LabelProse(HTMLParser):
+    """Read source paragraphs with their visible, product-specific section headings."""
+
+    def __init__(self):
+        super().__init__()
+        self._outer_count = {}
+        self._body_count = {}
+        self._sections = {}
+        self._anchor = ''
+        self._depth = 0
+        self._body = 0
+        self._answer = 0
+        self._heading = ''
+        self._question = ''
+        self._blocks = []
+        self._block = None
+        self._skipped = None
+
+    @property
+    def sections(self):
+        return [section for anchor, section in self._sections.items()
+                if self._outer_count[anchor] == self._body_count[anchor] == 1]
+
+    def _flush_standalone_label(self):
+        # Some labels place the whole instruction in a p.title without a following body.
+        if (self._anchor in ('scroll_03', 'scroll_04') and self._heading
+                and (not self._blocks or self._blocks[-1]['heading'] != self._heading)):
+            self._blocks.append({'heading': '', 'text': self._heading})
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = (attrs.get('class') or '').split()
+        element_id = attrs.get('id')
+        hidden = ('hidden' in attrs or 'hidden' in classes or attrs.get('aria-hidden') == 'true'
+                  or _HIDDEN_STYLE.search(attrs.get('style') or ''))
+        if tag == 'div' and 'info_sec' in classes and element_id in _LABEL_LAYOUT and not hidden:
+            self._outer_count[element_id] = self._outer_count.get(element_id, 0) + 1
+            if not self._anchor:
+                self._anchor = element_id
+        if not self._anchor:
+            return
+        if tag == 'div':
+            self._depth += 1
+        if self._skipped:
+            skipped_tag, count = self._skipped
+            if tag == skipped_tag:
+                self._skipped = (tag, count + 1)
+            return
+        kind, _, body_id = _LABEL_LAYOUT[self._anchor]
+        if tag == 'div' and 'info_box' in classes and element_id == body_id:
+            self._body_count[self._anchor] = self._body_count.get(self._anchor, 0) + 1
+            if not self._body:
+                self._body = self._depth
+                self._blocks = []
+                self._heading = ''
+        if not self._body:
+            return
+        if kind == 'patient' and self._depth == self._body and not self._block and tag != 'br':
+            self._question = ''
+        if tag in ('table', 'script', 'style', 'template', 'button') or hidden:
+            if tag not in _VOID:
+                self._skipped = (tag, 1)
+            return
+        if kind == 'patient' and tag == 'div' and self._depth == self._body + 1:
+            if self._question and 'info_box' in classes:
+                self._answer = self._depth
+                self._heading = self._question
+            self._question = ''
+        if self._block:
+            if tag in ('br', 'p', 'li', 'div'):
+                self._block[2].append(' ')
+            return
+        if kind == 'patient':
+            is_heading = tag == 'h3' and 'cont_title4' in classes and self._depth == self._body
+            is_text = tag in ('p', 'li') and self._answer
+        else:
+            is_heading = tag == 'p' and 'title' in classes and self._depth == self._body
+            is_text = tag in ('p', 'li')
+        if is_heading or is_text:
+            self._block = (tag, is_heading, [])
+
+    def handle_data(self, data):
+        if self._block and not self._skipped:
+            self._block[2].append(data)
+        elif self._question and self._depth == self._body and _clean(data):
+            self._question = ''
+
+    def handle_endtag(self, tag):
+        if not self._anchor:
+            return
+        if self._skipped:
+            skipped_tag, count = self._skipped
+            if tag == skipped_tag:
+                self._skipped = (tag, count - 1) if count > 1 else None
+        elif self._block and tag == self._block[0]:
+            _, is_heading, fragments = self._block
+            text = _clean(''.join(fragments))
+            self._block = None
+            if not text:
+                return
+            if is_heading and self._anchor == 'scroll_99':
+                self._question = text
+            elif is_heading:
+                self._flush_standalone_label()
+                self._heading = text
+            else:
+                self._blocks.append({'heading': self._heading, 'text': text})
+        if tag != 'div':
+            return
+        if self._depth == self._answer:
+            self._answer = 0
+            self._heading = ''
+        if self._depth == self._body:
+            self._flush_standalone_label()
+            if self._blocks:
+                kind, title, _ = _LABEL_LAYOUT[self._anchor]
+                self._sections[self._anchor] = {
+                    'kind': kind, 'title': title, 'anchor': self._anchor, 'blocks': self._blocks,
+                }
+            self._body = 0
+            self._block = None
+            self._question = ''
+        self._depth -= 1
+        if not self._depth:
+            self._anchor = ''
+
+
 def _listed_names(line, heading):
     fields = re.fullmatch(rf'{heading}\s*[:：]\s*(.+)', _clean(line))
     if not fields:
@@ -194,9 +336,57 @@ def _display_form(product_name, appearances, basis_form):
     return next(iter(forms)) if len(forms) == 1 else ''
 
 
-def _ingredient(name, value='', unit='', count='', basis=''):
-    return {'name': name, 'quantity': {'numerator': {'value': value, 'unit': unit},
+def _positive_amount(value):
+    return _DECIMAL.fullmatch(value) and any(char in '123456789' for char in value)
+
+
+def _compact_basis(basis, lang):
+    count, unit, _ = _basis(basis, lang)
+    if not count:
+        return ''
+    if lang == 'ko':
+        joiner = '' if unit in ('정', '캡슐') else ' '
+        return f'{count}{joiner}{unit}당'
+    return f'per {unit}' if count == '1' else f'per {count} {unit}'
+
+
+def _strength_note(value):
+    text = _clean(value)
+    manufacturing = _MANUFACTURING_PREFIX.match(text)
+    return text[manufacturing.end():].lstrip(' ,;') if manufacturing else text
+
+
+def _declared_strengths(rows, name, lang, *, active, concise):
+    list_field, heading = ('ingrMainName', '유효성분') if active else ('ingrSubName', '첨가제')
+    evidence = []
+    seen = set()
+    for row in rows:
+        if name not in _listed_names(row.get(list_field), heading):
+            continue
+        amount = _clean(row.get('ingrTotqy'))
+        unit = _DECLARED_UNITS.get(unicodedata.normalize('NFKC', _clean(row.get('ingrUnitName'))).casefold())
+        basis = _clean(re.sub(r'\(\s*\)', '', _clean(row.get('totqyCont'))))
+        basis = re.sub(r'\s*[-–—]+$', '', basis).rstrip()
+        if not unit or not _positive_amount(amount) or not any(char.isalnum() for char in basis):
+            continue
+        equivalent, note = (_strength_note(row.get(key)) for key in ('ingrInfo', 'remark'))
+        declaration = (amount, unit, basis, equivalent, note)
+        if declaration in seen:
+            continue
+        seen.add(declaration)
+        entry = dict(zip(('amount', 'unit', 'basis', 'equivalent', 'note'), declaration))
+        if concise and len(rows) == 1 and (display_basis := _compact_basis(basis, lang)):
+            entry['display_basis'] = display_basis
+        evidence.append(entry)
+    return evidence
+
+
+def _ingredient(name, value='', unit='', count='', basis='', *, declared_strengths=None):
+    item = {'name': name, 'quantity': {'numerator': {'value': value, 'unit': unit},
                                       'denominator': {'value': count, 'unit': basis}}}
+    if declared_strengths:
+        item['declared_strengths'] = declared_strengths
+    return item
 
 
 def _ingredients(rows, lang):
@@ -219,13 +409,21 @@ def _ingredients(rows, lang):
         row = by_name[name][0] if comparable else {}
         amount = _clean(row.get('ingrTotqy'))
         unit = UNITS.get(unicodedata.normalize('NFKC', _clean(row.get('ingrUnitName'))))
-        if unit and _DECIMAL.fullmatch(amount) and any(c in '123456789' for c in amount) and not (
+        if unit and _positive_amount(amount) and not (
             _clean(row.get('ingrInfo')) or _clean(row.get('remark'))
         ):
             actives.append(_ingredient(name, amount, unit, count, denominator_unit))
         else:
-            actives.append(_ingredient(name))
-    return actives, [_ingredient(name) for name in excipients if name not in roster], form
+            evidence = _declared_strengths(by_name.get(name, ()), name, lang,
+                                           active=True, concise=len(declarations) == 1)
+            actives.append(_ingredient(name, declared_strengths=evidence))
+    inactives = [
+        _ingredient(name, declared_strengths=_declared_strengths(
+            by_name.get(name, ()), name, lang, active=False, concise=len(declarations) == 1,
+        ))
+        for name in excipients if name not in roster
+    ]
+    return actives, inactives, form
 
 
 def parse_detail(raw, item_code, lang):
@@ -235,7 +433,8 @@ def parse_detail(raw, item_code, lang):
         raise MFDSUnavailable(_ERROR)
     page = _ProductPage()
     try:
-        page.feed(raw.decode('utf-8-sig'))
+        html = raw.decode('utf-8-sig')
+        page.feed(html)
         page.close()
     except (ValueError, TypeError, RecursionError) as exc:
         raise MFDSUnavailable(_ERROR) from exc
@@ -254,8 +453,14 @@ def parse_detail(raw, item_code, lang):
     if not actives:
         raise MFDSUnavailable(_ERROR)
     form = _display_form(name[0], identity.get('성상', ()), basis_form)
-    return {'item_code': item_code, 'name': name[0], 'maker': maker[0],
-            'actives': actives, 'excipients': excipients, 'form': form}
+    detail = {'item_code': item_code, 'name': name[0], 'maker': maker[0],
+              'actives': actives, 'excipients': excipients, 'form': form}
+    source = _LabelProse()
+    source.feed(html)
+    source.close()
+    if source.sections:
+        detail['label_sections'] = source.sections
+    return detail
 
 
 def load_detail(item_code, lang):

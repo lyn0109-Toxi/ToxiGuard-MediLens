@@ -13,6 +13,8 @@
 .label-safety .safety-card .safety-summary{font-size:.88rem;line-height:1.6;color:#234452;margin:10px 0 4px}
 .label-safety ul.safety-summary{padding-inline-start:18px}.label-safety .safety-summary li + li{margin-top:4px}
 .label-safety .safety-kind-precautions{grid-column:1/-1}
+.mfds-label-safety .safety-kind-precautions{grid-column:auto}
+.mfds-label-safety{scroll-margin-top:5rem}
 .label-safety .safety-precaution-points{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));

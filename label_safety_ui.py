@@ -5,6 +5,7 @@ from html import escape as h
 from pathlib import Path
 from label_precautions import precaution_points
 from label_safety import safety_model,summary
+from mfds_label_summary import label_points
 ASSETS=Path(__file__).parent/'assets'/'safety'
 LABELS = {
     'precautions': ('중요 주의사항', 'Important precautions'),
@@ -17,6 +18,65 @@ LABELS = {
 }
 STYLE='<style>'+ (Path(__file__).parent/'safety_graphics.css').read_text() +'</style>'
 def tr(lang,k,e):return k if lang=='ko' else e
+
+def _card_heading(key, label):
+    src = 'data:image/svg+xml;base64,' + base64.b64encode((ASSETS / f'{key}.svg').read_bytes()).decode()
+    return (
+        f'<div class="safety-card-heading">'
+        f'<span class="safety-icon-frame" aria-hidden="true"><img class="safety-icon" src="{src}" alt=""></span>'
+        f'<h3>{h(label)}</h3></div>'
+    )
+
+
+def mfds_safety_html(sections, source, lang):
+    """Display only takeaways from this verified Korean product page."""
+    heading = tr(lang, '레이블 요약', 'Label summary')
+    if not sections:
+        missing = tr(lang, '선택한 품목의 요약을 확인하지 못했습니다.',
+                     'A summary could not be verified for the selected product.')
+        return f'<section class="label-safety safety-unavailable"><h2>{heading}</h2><p>{missing}</p></section>'
+
+    def source_link(anchor, label):
+        url = h(f'{source}#{anchor}', quote=True)
+        return f'<a target="_blank" rel="noopener noreferrer" href="{url}">{h(label)}</a>'
+
+    points = label_points(sections, lang)
+    out = [
+        '<section class="label-safety mfds-label-safety" id="medilens-mfds-summary" tabindex="-1">',
+        f'<div class="safety-head"><h2>{heading}</h2><div class="safety-sub">{tr(lang, "식약처 · 선택한 품목", "MFDS · selected product")}</div></div>',
+        '<div class="safety-grid">',
+    ]
+    for key in sorted(points, key=lambda category: not points[category]):
+        entries = points[key]
+        label = tr(lang, '부작용 · 이상반응', 'Reported side effects') if key == 'adverse' else tr(lang, *LABELS[key])
+        out.extend((f'<article class="safety-card safety-kind-{key}">', _card_heading(key, label)))
+        if entries:
+            out.append('<ul class="safety-summary">')
+            for entry in entries:
+                if entry['summary']:
+                    out.append(f'<li>{h(entry["summary"])}</li>')
+                else:
+                    scoped = key == 'stop_use' or (key == 'precautions' and entry['heading'][:1].isdigit())
+                    context = (f'<span class="safety-meta" lang="ko">{h(entry["heading"])}</span><br>'
+                               if scoped and entry['heading'] else '')
+                    out.append(f'<li>{context}<span lang="ko">{h(entry["text"])}</span></li>')
+            out.append('</ul>')
+            out.append(f'<details><summary>{tr(lang, "식약처 원문과 적용 조건", "MFDS source and conditions")}</summary>')
+            for entry in entries:
+                context = ' · '.join(filter(None, (entry['title'], entry['heading'])))
+                label = tr(lang, '해당 섹션 열기', 'Open official section')
+                out.append(f'<div class="safety-evidence"><p class="safety-meta" lang="ko">{h(context)}</p>'
+                           f'<p lang="ko">{h(entry["text"])}</p>{source_link(entry["anchor"], label)}</div>')
+            out.append('</details>')
+        else:
+            missing = tr(lang, '확인된 요약 항목이 없습니다.', 'No verified takeaway is available.')
+            out.append(f'<p class="safety-summary">{missing}</p>')
+        out.append('</article>')
+    out.append('</div>')
+    links = ' · '.join(source_link(section['anchor'], section['title']) for section in sections)
+    out.append(f'<p class="safety-meta" lang="ko">{links}</p></section>')
+    return ''.join(out)
+
 
 def evidence(entry,lang):
     title=entry.get('title') or entry.get('display_name') or entry['kind']
@@ -65,11 +125,8 @@ def safety_html(record,product,lang='en'):
     for key in sorted(LABELS, key=lambda category: not groups[category]):
         ko, en = LABELS[key]
         entries = groups[key]
-        src = 'data:image/svg+xml;base64,' + base64.b64encode((ASSETS / f'{key}.svg').read_bytes()).decode()
         out += (
-            f'<article class="safety-card safety-kind-{key}"><div class="safety-card-heading">'
-            f'<span class="safety-icon-frame" aria-hidden="true"><img class="safety-icon" src="{src}" alt=""></span>'
-            f'<h3>{h(tr(lang, ko, en))}</h3></div>'
+            f'<article class="safety-card safety-kind-{key}">' + _card_heading(key, tr(lang, ko, en))
         )
         if not entries:
             missing = tr(

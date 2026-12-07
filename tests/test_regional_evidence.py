@@ -8,6 +8,7 @@ from ingredient_map import map_data
 from label_safety import safety_model
 from medilens_motion import food_panel, ingredient_stage
 from medilens_regional import matches, mfds_destination, related_matches
+from mfds_live import MFDSUnavailable
 from urllib.parse import parse_qs, urlsplit
 from medilens_strength import recover
 from streamlit.testing.v1 import AppTest
@@ -83,7 +84,8 @@ class RegionalEvidenceTests(TestCase):
         )
         app.session_state.record = row
         app.run()
-        with patch('medilens_regional.render_map') as render:
+        with patch('medilens_regional.render_map') as render, \
+                patch('medilens_regional._mfds_public_detail', side_effect=MFDSUnavailable):
             app.selectbox[0].select('197900277').run()
         self.assertFalse(app.exception)
         render.assert_called_once()
@@ -393,6 +395,7 @@ def test_cross_market_strength_search_matrix():
         assert all(r.market == market for r in rows)
 
 
+@patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_regional_label_is_not_carried_into_new_query():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
     app.radio(key='composition_country').set_value('KR').run()
@@ -405,6 +408,7 @@ def test_regional_label_is_not_carried_into_new_query():
     assert not app.exception
 
 
+@patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_us_search_normalizes_full_width_and_bilingual_terms():
     for query, expected in [(' Ｔｙｌｅｎｏｌ ', 'Tylenol'), ('아세틸 살리실산', 'aspirin'),
                             (' ＰＡＲＡＣＥＴＡＭＯＬ ', 'acetaminophen'), ('펙소페나딘 염산염', 'fexofenadine hydrochloride')]:

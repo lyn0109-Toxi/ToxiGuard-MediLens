@@ -137,6 +137,52 @@ class RegionalSearchModeTests(TestCase):
         self.assertIn('Registered active: Acetaminophen', [item.value for item in app.caption])
         self.assertFalse(app.exception)
 
+    def test_qualified_strength_reaches_the_map_without_an_unverified_active_notice(self):
+        row = {
+            'ITEM_SEQ': '202007585', 'ITEM_NAME': '뉴로미스캡슐0.5밀리그램(타크로리무스수화물)',
+            'ENTP_NAME': '품목 제조사',
+        }
+        declared = [{
+            'amount': '0.51', 'unit': 'mg', 'basis': '1캡슐(110.01 밀리그램) 중',
+            'display_basis': 'per capsule', 'equivalent': '타크로리무스(으)로서 0.5 밀리그램',
+            'note': '일수화물',
+        }]
+        empty = {'numerator': {'value': '', 'unit': ''}, 'denominator': {'value': '', 'unit': ''}}
+        detail = {
+            'item_code': row['ITEM_SEQ'], 'name': row['ITEM_NAME'], 'form': 'CAPSULE',
+            'actives': [{'name': '타크로리무스수화물', 'quantity': empty, 'declared_strengths': declared}],
+            'excipients': [{'name': '히프로멜로오스', 'quantity': empty}],
+            'label_sections': [{
+                'kind': 'precautions', 'title': '사용상의주의사항', 'anchor': 'scroll_05',
+                'blocks': [{'heading': '6. 상호작용', 'text': (
+                    '(5) 자몽주스 : 자몽주스 섭취시 이 약의 혈중농도가 상승하여 '
+                    '신장애 등의 이상반응이 발현될 가능성이 있다.'
+                )}],
+            }],
+        }
+        app = AppTest.from_string(
+            "from medilens_regional import _render_mfds_public\n"
+            "from streamlit import session_state\n"
+            "_render_mfds_public([session_state.row], 'en', 1, 'tacrolimus', 'generic')"
+        )
+        app.session_state.row = row
+        with patch('medilens_regional._mfds_public_detail', return_value=detail), \
+                patch('medilens_regional.render_map') as render:
+            app.run()
+            self.assertFalse(any('Grapefruit juice can raise drug levels' in item.value for item in app.markdown))
+            app.selectbox[0].select(row['ITEM_SEQ']).run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.info)
+        data = map_data(*render.call_args.args)
+        self.assertEqual(data['nodes'][0]['declaredStrengths'], declared)
+        self.assertIsNone(data['nodes'][0]['bar'])
+        self.assertEqual(data['nodes'][1]['declaredStrengths'], [])
+        self.assertIsNone(data['nodes'][1]['amount'])
+        self.assertIsNone(data['comparison'])
+        summary = next(item.value for item in app.markdown if 'class="label-safety mfds-label-safety"' in item.value)
+        self.assertIn('Grapefruit juice can raise drug levels', summary)
+        self.assertIn('itemSeq=202007585#scroll_05', summary)
+
     def test_unavailable_detail_shows_only_official_registry_active_names(self):
         row = {
             'ITEM_SEQ': '202201785', 'ITEM_NAME': '리벨서스정', 'ENTP_NAME': '제조사',

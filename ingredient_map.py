@@ -78,7 +78,8 @@ def map_data(product,record,lang='en',basis='label'):
     amounts = {}
     bars = {}
     comparison = None
-    groups = chart_groups(product['ingredients'], basis)
+    comparable = [i for i in product['ingredients'] if not i.get('declared_strengths')]
+    groups = chart_groups(comparable, basis)
     for group, rows in groups.items():
         denominator = per_unit(product, group, ko)
         maximum = max(row['amount'] for row in rows)
@@ -98,8 +99,9 @@ def map_data(product,record,lang='en',basis='label'):
         entry=lookup_structure(i)
         original = strength(i)
         key = (i['name'], i.get('unii'), i.get('basis'), original)
-        amount = amounts.get(key) if i['active'] else None
-        bar = bars.get(key) if i['active'] else None
+        declared = i.get('declared_strengths') or []
+        amount = amounts.get(key) if i['active'] and not declared else None
+        bar = bars.get(key) if i['active'] and not declared else None
         if per_dosage_unit and original and original.endswith(' / 1 unit'):
             dose = original.split(' / ', 1)[0]
             unit = per_unit(product, 'mg / 1 unit', ko)
@@ -116,6 +118,7 @@ def map_data(product,record,lang='en',basis='label'):
             'amount': amount or original,
             'bar': bar,
             'original': original,
+            'declaredStrengths': declared,
             'basis': i.get('basis'),
             'moiety': '; '.join(i.get('active_moieties', [])) or None,
             'unii': i.get('unii'),

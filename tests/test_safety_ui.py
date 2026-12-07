@@ -1,11 +1,49 @@
 import unittest
+from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 from composition import parse_spl,SourceError
+from label_safety import safety_model
+from medilens_quick import _safety_group
 ROOT=Path(__file__).resolve().parents[1]
 class SafetyUITests(unittest.TestCase):
     def fixture(self,n):return parse_spl((ROOT/'tests/fixtures'/(n+'.xml')).read_bytes(),retrieved_at='fixture date 2026-10-16')
+
+    def test_quick_summary_keeps_reviewed_context_and_full_original_sections(self):
+        examples = [
+            ('metoprolol-er', 'adverse', '고혈압·협심증', 'For hypertension/angina'),
+            ('mucinex-solution', 'stop_use', '신경과민·어지러움·불면이 생기면',
+             'This does not establish commonness or frequency.'),
+        ]
+        for fixture, group, korean, english in examples:
+            record = self.fixture(fixture)
+            model = safety_model(record, record['products'][0])
+            for language, expected in [('ko', korean), ('en', english)]:
+                with self.subTest(label=fixture, language=language):
+                    visible, disclosure = _safety_group(model, group, language).split('<details>', 1)
+                    self.assertIn(expected, visible)
+                    for entry in model['groups'][group]:
+                        self.assertIn(escape(entry['text']), disclosure)
+                        self.assertIn(record['setid'], disclosure)
+
+    def test_quick_unknown_adverse_wording_stays_in_complete_original_disclosure(self):
+        record = self.fixture('metoprolol-er')
+        model = safety_model(record, record['products'][0])
+        postmarketing = model['groups']['adverse'][-1]
+        model['groups']['adverse'] = [postmarketing]
+
+        visible, disclosure = _safety_group(model, 'adverse', 'en').split('<details>', 1)
+
+        self.assertEqual(visible, '<p>Reported adverse reactions. Review frequency, comparison group and population in the original.</p>')
+        self.assertIn(escape(postmarketing['text']), disclosure)
+        self.assertIn(record['setid'], disclosure)
+
+        short = 'In the clinical study, 4% of adults reported headache.'
+        model['groups']['adverse'] = [{**postmarketing, 'text': short}]
+        visible = _safety_group(model, 'adverse', 'ko').split('<details>', 1)[0]
+        self.assertEqual(visible, f'<p lang="en">{short}</p>')
+
     def test_selected_label_switch_does_not_leak_food_or_warnings(self):
         a=AppTest.from_string("from composition_ui import render_composition\nrender_composition('en')").run()
         a.radio(key='composition_country').set_value('US').run()

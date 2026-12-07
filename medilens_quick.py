@@ -2,7 +2,6 @@
 from hashlib import sha256
 from html import escape as h
 from pathlib import Path
-import re
 
 import streamlit as st
 
@@ -124,35 +123,20 @@ def _safety_group(model, key, lang):
     t = lambda k, e: words(lang, k, e)
     entries = model['groups'][key]
     if not entries:
-        text = (t('검토한 레이블에서 관련 문구를 찾지 못했습니다. 안전하다는 뜻은 아닙니다.',
-                  'No relevant wording found in the reviewed label. This does not mean it is safe.')
-                if key == 'food' else
-                t('검토한 레이블에 별도 사용 중단 지침이 확인되지 않았습니다.', 'No separate stop-use instructions were found in the reviewed label.') if key == 'stop_use' else
+        text = (t('검토한 레이블에 별도 사용 중단 지침이 확인되지 않았습니다.',
+                  'No separate stop-use instructions were found in the reviewed label.') if key == 'stop_use' else
                 t('별도 이상반응 항목이 확인되지 않았습니다. 부작용이 없다는 뜻은 아닙니다.',
                   'No dedicated adverse-reactions section found. This does not mean there are no side effects.'))
         return '<p>' + h(text) + '</p>'
-    # Keep known action-specific copy ahead of generic wording, without inventing advice.
-    def reviewed(entry):
-        return bool(re.search(
-            r'do not take with fruit juices|3 or more alcoholic drinks (?:daily|every day)|'
-            r'the most common \(>2%\) adverse reactions|preferably with or immediately following meals',
-            entry['text'], re.I))
-    ordered = sorted(entries, key=lambda entry: not reviewed(entry))
-    summaries = {}
-    for entry in ordered:
-        summaries.setdefault(summary(entry, lang), entry)
-    shown = list(summaries.items())[:3]
-    if key in ('adverse','stop_use'):
-        # A short, clearly labeled original-text excerpt carries context without
-        # creating a new side-effect rate or reclassifying a stop-use warning.
-        shown = [(point,entry) for point,entry in shown]
-        if key == 'adverse':
-            for entry in entries:
-                if all(entry['text'] != e['text'] for _,e in shown) and len(shown) < 5:
-                    shown.append((entry.get('title') or 'Adverse reactions',entry))
-        snippets = ''.join('<li><span class="ml-label-trace">'+h(entry.get('title') or t('라벨 원문 일부 · 영어','Label excerpt · English'))+'</span> '+h(' '.join(entry['text'].split()[:17]))+('…' if len(entry['text'].split())>17 else '')+'</li>' for _,entry in shown)
-        points = '<ul>'+snippets+'</ul>'
-        return points+'<details><summary>'+t('원문과 적용 조건 보기','See source and conditions')+'</summary>'+''.join(evidence(entry,lang) for _,entry in shown)+'</details>'
-    points = ''.join('<li>' + h(point) + '</li>' for point, _ in shown)
-    return ('<ul>' + points + '</ul><details><summary>' + t('원문과 적용 조건 보기', 'See source and conditions')
-            + '</summary>' + ''.join(evidence(entry, lang) for _, entry in shown) + '</details>')
+
+    # Without a matched label phrase, summary() returns the generic category guidance.
+    fallback = summary({'kind': key, 'text': ''}, lang)
+    summaries = dict.fromkeys(summary(entry, lang) for entry in entries)
+    reviewed = [point for point in summaries if point != fallback][:3]
+    if reviewed:
+        points = '<ul>' + ''.join(f'<li>{h(point)}</li>' for point in reviewed) + '</ul>'
+    else:
+        short = next((entry for entry in entries if 0 < len(entry['text']) <= 240), None)
+        points = f'<p lang="en">{h(short["text"])}</p>' if short else f'<p>{h(fallback)}</p>'
+    return (points + '<details><summary>' + t('원문과 적용 조건 보기', 'See source and conditions')
+            + '</summary>' + ''.join(evidence(entry, lang) for entry in entries) + '</details>')
