@@ -9,6 +9,7 @@ from hashlib import sha256
 from urllib.parse import urlencode
 import streamlit as st
 from ingredient_map import render_map
+from label_safety_ui import mfds_safety_html
 from medilens_motion import art, ingredient_stage
 from mfds_live import MFDSUnavailable, search as mfds_search, active_strengths
 from mfds_public import public_search_url, search as mfds_public_search
@@ -437,6 +438,8 @@ def _render_mfds_public(rows, lang, page, query, name_type):
     except MFDSUnavailable:
         st.warning('선택한 품목의 원료약품 및 분량을 확인하지 못했습니다. 식약처 원문을 확인하세요.' if ko else
                    'Ingredient data could not be verified for this product. Check the original MFDS record.')
+        st.caption('선택한 품목의 레이블 요약을 확인하지 못했습니다.' if ko else
+                   'A label summary could not be verified for the selected product.')
         names = item.get('ACTIVE_NAMES', ())
         if names:
             st.caption('검색 목록에서 확인한 주성분명입니다. 함량과 첨가제는 품목 원문을 확인하세요.' if ko else
@@ -450,7 +453,12 @@ def _render_mfds_public(rows, lang, page, query, name_type):
                                  reported_form=item.get('DOSAGE_FORM'), evidence_kind='registry')
         return True
     actives, excipients = detail['actives'], detail['excipients']
-    if not actives or any(not item['quantity']['numerator']['value'] for item in actives):
+    sections = detail.get('label_sections', [])
+    if sections:
+        jump = '음식·부작용 레이블 요약 보기' if ko else 'See food and side-effect summary'
+        st.markdown(f'[{jump}](#medilens-mfds-summary)')
+    if not actives or any(not (item['quantity']['numerator']['value'] or item.get('declared_strengths'))
+                          for item in actives):
         st.info('일부 주성분 함량 또는 표시 기준을 확인하지 못했습니다. 식약처 원문을 확인하세요.' if ko else
                 'Some active ingredient amounts or their bases could not be verified. Check the original MFDS record.')
     if not excipients:
@@ -459,6 +467,7 @@ def _render_mfds_public(rows, lang, page, query, name_type):
     if actives or excipients:
         _render_regional_map(detail['name'], code, source, lang, actives, excipients,
                              reported_form=detail.get('form'), evidence_kind='public')
+    st.markdown(mfds_safety_html(sections, source, lang), unsafe_allow_html=True)
     return True
 
 
@@ -534,8 +543,14 @@ def _render_mfds_live(rows, truncated, lang, *, query='', name_type='both'):
         _render_regional_map(r["ITEM_NAME"], code, mfds_destination(code), lang, ingredients)
     st.caption(t('이 조회에서 부형제 목록을 확인하지 못했습니다. 품목 원문의 원료약품 및 분량을 확인하세요.',
                  'This lookup did not verify the excipient list. See Ingredients and amounts in the product record.'))
-    st.link_button(t('식약처 품목 원문 · 첨가제 및 주의사항', 'Official MFDS record · excipients and precautions'),
-                   mfds_destination(code))
+    source = mfds_destination(code)
+    st.link_button(t('식약처 품목 원문 · 첨가제 및 주의사항', 'Official MFDS record · excipients and precautions'), source)
+    try:
+        detail = _mfds_public_detail(code, lang)
+    except MFDSUnavailable:
+        detail = {}
+    sections = detail.get('label_sections', []) if detail.get('item_code') == code else []
+    st.markdown(mfds_safety_html(sections, source, lang), unsafe_allow_html=True)
     return True
 
 

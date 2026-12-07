@@ -39,6 +39,12 @@ def page(*rows, code=CODE, name='이지엔6애니연질캡슐(이부프로펜)',
     """.encode()
 
 
+def source_section(anchor, document_id, content):
+    return (f'<div class="info_sec _preview" id="{anchor}">'
+            f'<h3>공식 제목<button>다운로드</button></h3>'
+            f'<div class="info_box" id="{document_id}">{content}</div></div>').encode()
+
+
 class MFDSPublicDetailTests(unittest.TestCase):
     def test_exact_capsule_and_source_declared_excipients(self):
         for lang, basis in (('ko', '캡슐'), ('en', 'capsule')):
@@ -87,7 +93,7 @@ class MFDSPublicDetailTests(unittest.TestCase):
 
     def test_labeled_tablet_and_injection_pen_forms_survive_unresolved_strengths(self):
         r = dict(IBUPROFEN, ingrName='세마글루티드', ingrMainName='유효성분 : 세마글루티드',
-                 remark='제조 관련 참고 사항')
+                 remark='숙주: 제조용 숙주, 벡터: 제조벡터-1')
         tablets = [
             dict(r, totqyCont=f'1정({weight} 밀리그램) 중-', ingrTotqy=amount)
             for weight, amount in [('400.7', '3'), ('404.7', '7'), ('411.7', '14')]
@@ -97,6 +103,10 @@ class MFDSPublicDetailTests(unittest.TestCase):
         self.assertEqual(tablet['form'], 'TABLET')
         self.assertEqual(len(tablet['actives']), 1)
         self.assertEqual(tablet['actives'][0]['quantity']['numerator']['value'], '')
+        self.assertEqual(tablet['actives'][0]['declared_strengths'], [
+            {'amount': amount, 'unit': 'mg', 'basis': f'1정({weight} 밀리그램) 중', 'equivalent': '', 'note': ''}
+            for weight, amount in [('400.7', '3'), ('404.7', '7'), ('411.7', '14')]
+        ])
 
         pens = [
             dict(r, totqyCont=f'1프리필드펜({volume} 밀리리터) 중-', ingrTotqy=amount)
@@ -108,6 +118,122 @@ class MFDSPublicDetailTests(unittest.TestCase):
                                         appearance='투명한 카트리지가 장착된 프리필드펜'), CODE, 'ko')
                 self.assertEqual(pen['form'], 'INJECTION PEN')
                 self.assertEqual(pen['actives'][0]['quantity']['numerator']['value'], '')
+                declared = pen['actives'][0]['declared_strengths']
+                self.assertEqual([item['amount'] for item in declared], [item['ingrTotqy'] for item in rows])
+                self.assertTrue(all(not item['note'] for item in declared))
+                if len(rows) > 1:
+                    self.assertTrue(all('display_basis' not in item for item in declared))
+
+    def test_declared_qualified_strength_keeps_both_amounts_and_their_own_basis(self):
+        for code, mass, strength, capsule_weight in (
+            ('202007585', '0.51', '0.5', '110.01'),
+            ('202007584', '1.02', '1', '180.02'),
+        ):
+            for lang, display in (('ko', '1캡슐당'), ('en', 'per capsule')):
+                with self.subTest(code=code, lang=lang):
+                    basis = f'1캡슐({capsule_weight} 밀리그램) 중'
+                    qualifier = f'타크로리무스(으)로서 {strength} 밀리그램'
+                    row = dict(IBUPROFEN, itemSeq=code, ingrName='타크로리무스수화물',
+                               ingrMainName='유효성분 : 타크로리무스수화물',
+                               ingrTotqy=mass, totqyCont=basis + '-', ingrInfo=qualifier, remark='일수화물')
+                    label = parse_detail(page(row, code=code, name='뉴로미스캡슐',
+                                              appearance='흰색 분말이 들어 있는 경질캡슐'), code, lang)
+                    item = label['actives'][0]
+                    self.assertFalse(item['quantity']['numerator']['value'])
+                    self.assertEqual(item['declared_strengths'], [{
+                        'amount': mass, 'unit': 'mg', 'basis': basis, 'display_basis': display,
+                        'equivalent': qualifier, 'note': '일수화물',
+                    }])
+
+    def test_declared_strength_with_subpart_keeps_explicit_qualifier(self):
+        row = dict(IBUPROFEN, ingrName='미코페놀레이트나트륨', ingrMainName='유효성분: 미코페놀레이트나트륨',
+                   ingrTotqy='192.4', totqyCont=' 1정 (335.0밀리그램) 중 - 핵정 ',
+                   ingrInfo='Mycophenolic acid로서 180.0mg',
+                   remark='숙주 제조용 숙주, 벡터 제조벡터-1; 코팅층 제외')
+        item = parse_detail(page(row), CODE, 'en')['actives'][0]
+        self.assertFalse(item['quantity']['numerator']['value'])
+        self.assertEqual(item['declared_strengths'], [{
+            'amount': '192.4', 'unit': 'mg', 'basis': '1정 (335.0밀리그램) 중 - 핵정',
+            'equivalent': 'Mycophenolic acid로서 180.0mg', 'note': '코팅층 제외',
+        }])
+
+    def test_only_exact_scoped_active_or_excipient_rows_can_supply_evidence(self):
+        excipient = dict(IBUPROFEN, ingrName='정제수', ingrTotqy='0.100', ingrUnitName='mL')
+        unscoped = dict(excipient, ingrName='다른 성분')
+        data = parse_detail(page(IBUPROFEN, excipient, unscoped), CODE, 'en')
+        self.assertEqual([item['name'] for item in data['actives']], ['이부프로펜'])
+        by_name = {item['name']: item for item in data['excipients']}
+        self.assertNotIn('다른 성분', by_name)
+        self.assertNotIn('declared_strengths', by_name['포비돈'])
+        self.assertFalse(by_name['정제수']['quantity']['numerator']['value'])
+        self.assertEqual(by_name['정제수']['declared_strengths'], [{
+            'amount': '0.100', 'unit': 'mL', 'basis': '1캡슐(570 밀리그램) 중',
+            'equivalent': '', 'note': '', 'display_basis': 'per capsule',
+        }])
+
+        for changes in ({'ingrTotqy': '0.00'}, {'ingrTotqy': '—'}, {'ingrTotqy': '100~200'},
+                        {'ingrUnitName': '역가단위'}, {'totqyCont': '  -  '}):
+            with self.subTest(changes=changes):
+                item = parse_detail(page(dict(IBUPROFEN, **changes)), CODE, 'en')['actives'][0]
+                self.assertNotIn('declared_strengths', item)
+                self.assertFalse(item['quantity']['numerator']['value'])
+
+    def test_source_label_prose_preserves_explicit_warning_and_question_context(self):
+        directions = source_section('scroll_04', '_ud_doc', '''
+            <p class="title">1. 특정 환자군에서는 공복 투여를 피한다.</p>
+            <p class="title">투여방법</p>
+            <div><p>이 약은 <strong>식사와 관계없이</strong> 투여한다.</p></div>
+        ''')
+        warning = source_section('scroll_05', '_nb_doc', '''
+            <p class="title">4. 이상반응</p>
+            <div>
+                <p class="indent0">1) 중대한 이상반응</p>
+                <p>특정 연구에서 보고되었다.</p>
+                <table><tr><td><p>표 셀만 독립 문장으로 표시하지 않는다</p></td></tr></table>
+                <p hidden>숨긴 문구를 제외한다</p>
+            </div>
+            <p class="title">6. 상호작용</p>
+            <div><p>자몽<strong>주스</strong>: 자몽주스 섭취시 농도가 상승할 수 있다.</p></div>
+        ''')
+        patient = source_section('scroll_99', '_ee_doc_99', '''
+            <div class="info_box cw"><p>질문 밖의 안내 문구를 제외한다.</p></div>
+            <h3 class="cont_title4">이 약을 사용하는 동안 주의해야 할 약 또는 음식은 무엇입니까?</h3>
+            <div class="info_box"><p>자몽 주스와 함께 복용하지 않습니다.</p></div>
+            <h3 class="cont_title4">이 약은 어떤 이상반응이 나타날 수 있습니까?</h3>
+            <div class="info_box"><p>발진이 나타날 수 있습니다.</p></div>
+            <h3 class="cont_title4">인접한 답변이 없는 질문</h3><p>독립 문단</p>
+            <div class="info_box"><p>이 문단은 앞 질문에 연결하지 않는다.</p></div>
+        ''')
+        detail = parse_detail(page(IBUPROFEN) + directions + warning + patient, CODE, 'en')
+        sections = {section['kind']: section for section in detail['label_sections']}
+        self.assertEqual(sections['directions'], {
+            'kind': 'directions', 'title': '용법용량', 'anchor': 'scroll_04',
+            'blocks': [
+                {'heading': '', 'text': '1. 특정 환자군에서는 공복 투여를 피한다.'},
+                {'heading': '투여방법', 'text': '이 약은 식사와 관계없이 투여한다.'},
+            ],
+        })
+        self.assertEqual(sections['precautions']['blocks'], [
+            {'heading': '4. 이상반응', 'text': '1) 중대한 이상반응'},
+            {'heading': '4. 이상반응', 'text': '특정 연구에서 보고되었다.'},
+            {'heading': '6. 상호작용', 'text': '자몽주스: 자몽주스 섭취시 농도가 상승할 수 있다.'},
+        ])
+        self.assertEqual(sections['patient']['blocks'], [
+            {'heading': '이 약을 사용하는 동안 주의해야 할 약 또는 음식은 무엇입니까?',
+             'text': '자몽 주스와 함께 복용하지 않습니다.'},
+            {'heading': '이 약은 어떤 이상반응이 나타날 수 있습니까?', 'text': '발진이 나타날 수 있습니다.'},
+        ])
+
+    def test_ambiguous_or_unidentified_label_document_does_not_change_composition(self):
+        same = source_section('scroll_05', '_nb_doc', '<p>공식 본문</p>')
+        misplaced = source_section('scroll_03', '_nb_doc', '<p>다른 문서</p>')
+        hidden = same.replace(b'class="info_sec _preview"', b'class="info_sec hidden"')
+        outside = '<div id="_nb_doc"><p>영역 밖 자료</p></div>'.encode()
+        for suffix in (same + same, misplaced, hidden, outside):
+            with self.subTest(suffix=suffix[:60]):
+                detail = parse_detail(page(IBUPROFEN) + suffix, CODE, 'ko')
+                self.assertNotIn('label_sections', detail)
+                self.assertEqual(detail['actives'][0]['quantity']['numerator']['value'], '200.00')
 
     def test_forms_require_an_explicit_label_and_do_not_follow_strength_unit(self):
         one_ml = dict(IBUPROFEN, totqyCont='1 ml 중', ingrTotqy='2.00')

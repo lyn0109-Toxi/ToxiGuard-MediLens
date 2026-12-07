@@ -167,6 +167,25 @@ export default function(component) {
  close.addEventListener('click',closeDialog,{signal:abort.signal});dialog.addEventListener('cancel',e=>{e.preventDefault();closeDialog()},{signal:abort.signal});
  const sourceHosts=new Set(['dailymed.nlm.nih.gov','nedrug.mfds.go.kr','www.pmda.go.jp','www.hpra.ie','assets.hpra.ie','pubchem.ncbi.nlm.nih.gov']);
  const addLink=(target,text,url)=>{try{const u=new URL(url);if(u.protocol!=='https:'||!sourceHosts.has(u.hostname))return;const a=el('a','',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';target.append(a)}catch{}};
+ function declaredValues(rows, full=false){
+   const values=el('span','declared-values');
+   for(const row of rows){
+     const entry=el('span','declared-entry');
+     const basis=full?row.basis:row.display_basis||row.basis;
+     entry.append(el('strong','declared-amount',`${row.amount} ${row.unit}`),el('span','declared-basis',basis));
+     if(row.equivalent){
+       const equivalent=full?row.equivalent:row.equivalent
+         .replace('(으)로서',' 기준').replace(/(\d)\s*밀리그램/g,'$1 mg');
+       entry.append(el('span','declared-equivalent',equivalent));
+     }
+     if(full&&row.note)entry.append(el('span','declared-note',row.note));
+     values.append(entry);
+   }
+   if(!full&&rows.some(row=>row.note)){
+     values.append(el('span','declared-note-link',t('원문 비고 보기','See label note')));
+   }
+   return values;
+ }
  function open(n,button){resetClose();
    if(dialog.open)finishClose();
    origin=button;
@@ -177,10 +196,12 @@ export default function(component) {
    const facts=el('dl','detail-facts');
    const field=(name,value)=>{
      if(!value)return;
-     const item=el('div');
-     item.append(el('dt','',name),el('dd','',value));facts.append(item);
+     const item=el('div'), description=el('dd');
+     description.append(value);
+     item.append(el('dt','',name),description);facts.append(item);
    };
-   field(t('라벨 원문 함량','Original label strength'),n.original||undisclosed);
+   field(t('라벨 원문 함량','Original label strength'),n.declaredStrengths.length
+     ?declaredValues(n.declaredStrengths,true):n.original||undisclosed);
    if(n.basis&&n.basis===n.moiety){
      field(t('함량 기준 · 활성 부분','Strength basis & active moiety'),n.basis);
    }else{
@@ -226,7 +247,7 @@ export default function(component) {
    nodeIcons=[];
    const nodes=entries[filter.value];
    scale.hidden=!d.comparison || filter.value==='inactive';
-   undisclosedItem.hidden=!nodes.some(n=>!n.amount);
+   undisclosedItem.hidden=!nodes.some(n=>!n.amount&&!n.declaredStrengths.length);
    const remaining=d.nodes.length-preview.length;
    showAll.hidden=filter.value!=='overview'||remaining===0;
    showAll.textContent=t(`나머지 항목 ${remaining}개 보기`,`Show ${remaining} more ${remaining===1?'entry':'entries'}`);
@@ -249,12 +270,17 @@ export default function(component) {
      }
      const body=el('span','node-body');
      body.append(el('span','name',n.name),el('span','sr-only',categoryLabels[n.category]));
-     const amount=el('span',n.amount?'amount':'amount amount--undisclosed',n.bar?n.bar.value:n.amount||'—');
-     if(n.bar||!n.amount){
-       amount.setAttribute('aria-hidden','true');
-       body.append(el('span','sr-only',n.amount||undisclosed));
+     if(n.declaredStrengths.length){
+       button.classList.add('node--declared');
+       body.append(declaredValues(n.declaredStrengths));
+     }else{
+       const amount=el('span',n.amount?'amount':'amount amount--undisclosed',n.bar?n.bar.value:n.amount||'—');
+       if(n.bar||!n.amount){
+         amount.setAttribute('aria-hidden','true');
+         body.append(el('span','sr-only',n.amount||undisclosed));
+       }
+       body.append(amount);
      }
-     body.append(amount);
      if(n.formula)body.append(el('span','structure-formula',n.formula));
      if(n.bar){
        const track=el('span','comparison-track'), fill=el('span','comparison-fill');
