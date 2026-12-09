@@ -1818,8 +1818,10 @@ def render_brand() -> str:
         for key in st.session_state:
             if key in {
                 "medilens_workspace", "composition_country", "composition_organization_role", "composition_name_type",
-                "safety_age", "ml_search_mode", "ml_scan_method",
-            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:", "ml_mobile_", "ml_pharmacy_", "ml_compare_", "ml_question_")):
+                "safety_age", "ml_search_mode", "ml_scan_method", "ml_mobile_view", "ml_mobile_mode",
+                "ml_mobile_query", "ml_mobile_kind", "ml_mobile_source", "ml_mobile_scan_method", "ml_mobile_code",
+            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:",
+                                 "ml_pharmacy_feature_", "ml_pharmacy_food_", "ml_compare_product_", "ml_question_selection_")):
                 st.session_state[key] = st.session_state[key]
 
     with st.container(

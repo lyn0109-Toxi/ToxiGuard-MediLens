@@ -1,6 +1,7 @@
 from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
+from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
@@ -8,6 +9,25 @@ from medilens_mobile_ui import _status
 
 
 class MobileUITests(TestCase):
+    def test_app_language_switch_then_search_does_not_restore_button_state(self):
+        root = Path(__file__).resolve().parents[1]
+        with patch('medilens_storage._bridge', return_value={'data': None, 'today': '2026-12-08'}):
+            app = AppTest.from_file(str(root / 'app.py')).run()
+            self.assertFalse(app.exception)
+            app.segmented_control(key='medilens_language').set_value('ko').run()
+            self.assertFalse(app.exception)
+            app.text_input(key='ml_mobile_query').set_value('Tylenol 500mg')
+            with patch('medilens_mobile_ui.find_products', return_value={'products': [], 'hasMore': False}):
+                next(button for button in app.button if button.label == '한국 의약품 찾기').click().run()
+                self.assertFalse(app.exception)
+                app.segmented_control(key='medilens_language').set_value('en').run()
+                self.assertFalse(app.exception)
+                self.assertEqual(app.text_input(key='ml_mobile_query').value, 'Tylenol 500mg')
+            app.segmented_control(key='ml_mobile_view').set_value('wallet').run()
+            app.segmented_control(key='medilens_language').set_value('ko').run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.segmented_control(key='ml_mobile_view').value, 'wallet')
+
     def test_initial_browser_restore_finishes_before_wallet_actions_are_available(self):
         with patch('medilens_storage._bridge', return_value=None):
             app = AppTest.from_string('from medilens_mobile_ui import render_mobile\nrender_mobile("en")').run()
