@@ -1,0 +1,507 @@
+[
+  {
+    "id": "202106092",
+    "market": "KR",
+    "name": {
+      "en": "Tylenol 500 mg",
+      "ko": "타이레놀정500밀리그람"
+    },
+    "form": {
+      "en": "Tablet",
+      "ko": "정제"
+    },
+    "strength": {
+      "en": "500 mg per tablet",
+      "ko": "1정당 500 mg"
+    },
+    "art": "tablet",
+    "terms": [
+      "tylenol",
+      "acetaminophen",
+      "paracetamol",
+      "타이레놀",
+      "아세트아미노펜",
+      "파라세타몰"
+    ],
+    "sourceName": "MFDS",
+    "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Acetaminophen",
+          "ko": "아세트아미노펜"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "500 mg per tablet",
+          "ko": "1정당 500 mg"
+        }
+      },
+      {
+        "name": {
+          "en": "Sodium starch glycolate",
+          "ko": "전분글리콜산나트륨"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Magnesium stearate",
+          "ko": "스테아르산마그네슘"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "White Opadry (YS-1-7027)",
+          "ko": "오파드라이흰색(YS-1-7027)"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Corn starch",
+          "ko": "옥수수전분"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Carnauba wax",
+          "ko": "카르나우바납"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Pregelatinized starch",
+          "ko": "전호화전분"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Powdered cellulose",
+          "ko": "분말셀룰로오스"
+        },
+        "kind": "excipient",
+        "amount": null
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "food",
+        "text": {
+          "en": "MFDS patient information advises avoiding alcohol during use.",
+          "ko": "식약처 환자 안내는 이 약을 복용하는 동안 음주를 피하라고 안내합니다."
+        }
+      },
+      {
+        "kind": "adverse",
+        "text": {
+          "en": "The patient information lists nausea, vomiting, and rash as possible reactions.",
+          "ko": "식약처 환자 안내에는 나타날 수 있는 이상반응으로 구역, 구토, 발진이 기재돼 있습니다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "202007585",
+    "market": "KR",
+    "name": {
+      "en": "Neuromis 0.5 mg Capsule",
+      "ko": "뉴로미스캡슐0.5밀리그램"
+    },
+    "form": {
+      "en": "Hard capsule",
+      "ko": "경질캡슐"
+    },
+    "strength": {
+      "en": "0.5 mg as tacrolimus per capsule",
+      "ko": "타크로리무스 기준 1캡슐당 0.5 mg"
+    },
+    "art": "capsule",
+    "terms": [
+      "neuromis",
+      "newromis",
+      "tacrolimus",
+      "tacrolimus hydrate",
+      "뉴로미스",
+      "타크로리무스",
+      "타크롤리무스"
+    ],
+    "sourceName": "MFDS",
+    "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007585",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Tacrolimus hydrate",
+          "ko": "타크로리무스수화물"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "0.51 mg per capsule",
+          "ko": "1캡슐당 0.51 mg"
+        },
+        "note": {
+          "en": "Monohydrate. The label gives an equivalent of 0.5 mg as tacrolimus per capsule.",
+          "ko": "일수화물입니다. 허가사항에 기재된 타크로리무스 환산량은 1캡슐당 0.5 mg입니다."
+        }
+      },
+      {
+        "name": {
+          "en": "Talc",
+          "ko": "탤크"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Lactose hydrate",
+          "ko": "유당수화물"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Pale-yellow hard capsule shell (body and cap)",
+          "ko": "상하부 연한 노란색의 경질캡슐"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Hypromellose phthalate",
+          "ko": "히프로멜로오스프탈레이트"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Calcium carboxymethylcellulose",
+          "ko": "카르복시메틸셀룰로오스칼슘"
+        },
+        "kind": "excipient",
+        "amount": null
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "food",
+        "text": {
+          "en": "The prescribing information says grapefruit juice can increase blood tacrolimus levels.",
+          "ko": "허가사항에는 자몽주스가 혈중 타크로리무스 농도를 높일 수 있다고 기재돼 있습니다."
+        }
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "The prescribing information warns about infections and impaired kidney function.",
+          "ko": "허가사항은 감염과 신장 기능 이상에 주의하라고 안내합니다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "85237-1871",
+    "market": "US",
+    "name": {
+      "en": "Excedrin Migraine",
+      "ko": "엑세드린 마이그레인"
+    },
+    "form": {
+      "en": "Film-coated caplet",
+      "ko": "필름코팅정(장방형 정제)"
+    },
+    "strength": {
+      "en": "250 mg / 250 mg / 65 mg per caplet",
+      "ko": "1정당 250 mg / 250 mg / 65 mg"
+    },
+    "art": "tablet",
+    "terms": [
+      "excedrin",
+      "migraine",
+      "acetaminophen",
+      "paracetamol",
+      "aspirin",
+      "caffeine",
+      "엑세드린",
+      "엑세드린 편두통",
+      "아세트아미노펜",
+      "아스피린",
+      "카페인",
+      "low-substituted hydroxypropyl cellulose",
+      "simethicone",
+      "저치환도히드록시프로필셀룰로오스",
+      "시메티콘"
+    ],
+    "sourceName": "DailyMed · SPL v4",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3caa4adf-abe3-67c3-e063-6294a90a87a4",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Acetaminophen",
+          "ko": "아세트아미노펜"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "250 mg per caplet",
+          "ko": "1정당 250 mg"
+        }
+      },
+      {
+        "name": {
+          "en": "Aspirin",
+          "ko": "아스피린"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "250 mg per caplet",
+          "ko": "1정당 250 mg"
+        }
+      },
+      {
+        "name": {
+          "en": "Caffeine",
+          "ko": "카페인"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "65 mg per caplet",
+          "ko": "1정당 65 mg"
+        }
+      },
+      {
+        "name": {
+          "en": "Benzoic acid",
+          "ko": "벤조산"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Carnauba wax",
+          "ko": "카르나우바납"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "FD&C Blue No. 1",
+          "ko": "FD&C 청색 1호"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Hypromellose, unspecified",
+          "ko": "히프로멜로오스(세부 규격 미지정)"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Light mineral oil",
+          "ko": "경질 미네랄 오일"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Hydroxypropyl cellulose, unspecified",
+          "ko": "히드록시프로필셀룰로오스(세부 규격 미지정)"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "note": {
+          "en": "The Drug Facts list uses low-substituted hydroxypropyl cellulose. Its correspondence to this structured entry is unverified.",
+          "ko": "Drug Facts 목록에는 저치환도히드록시프로필셀룰로오스가 있으며, 이 구조화 성분과의 일치 여부는 미확인입니다."
+        }
+      },
+      {
+        "name": {
+          "en": "Microcrystalline cellulose",
+          "ko": "미결정셀룰로오스"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Polysorbate 20",
+          "ko": "폴리소르베이트 20"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Povidone, unspecified",
+          "ko": "포비돈(세부 규격 미지정)"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Propylene glycol",
+          "ko": "프로필렌글리콜"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Dimethicone, unspecified",
+          "ko": "디메티콘(세부 규격 미지정)"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "note": {
+          "en": "The Drug Facts list includes simethicone. Its correspondence to this structured entry is unverified.",
+          "ko": "Drug Facts 목록에는 시메티콘이 있으며, 이 구조화 성분과의 일치 여부는 미확인입니다."
+        }
+      },
+      {
+        "name": {
+          "en": "Sorbitan monolaurate",
+          "ko": "소르비탄모노라우레이트"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Stearic acid",
+          "ko": "스테아르산"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Titanium dioxide",
+          "ko": "이산화티타늄"
+        },
+        "kind": "excipient",
+        "amount": null
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "food",
+        "text": {
+          "en": "Drug Facts warns of severe liver damage if you have three or more alcoholic drinks every day while using this product.",
+          "ko": "미국 허가 라벨은 이 약을 사용하는 동안 매일 술을 세 잔 이상 마시면 심각한 간 손상이 생길 수 있다고 경고합니다."
+        }
+      },
+      {
+        "kind": "adverse",
+        "text": {
+          "en": "Drug Facts lists vomiting blood and black or bloody stools as signs of stomach bleeding.",
+          "ko": "미국 허가 라벨은 토혈과 검은 변 또는 혈변을 위장 출혈의 징후로 안내합니다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "201003669",
+    "market": "KR",
+    "name": {
+      "en": "Taxotere 1-Vial Injection",
+      "ko": "탁소텔1-바이알주"
+    },
+    "form": {
+      "en": "Injection vial",
+      "ko": "주사제 바이알"
+    },
+    "strength": {
+      "en": "20 mg as anhydrous docetaxel per mL",
+      "ko": "무수 도세탁셀 기준 1 mL당 20 mg"
+    },
+    "art": "vial",
+    "terms": [
+      "taxotere",
+      "docetaxel",
+      "docetaxel hydrate",
+      "탁소텔",
+      "도세탁셀",
+      "도세탁셀수화물"
+    ],
+    "sourceName": "MFDS",
+    "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003669",
+    "ingredients": [
+      {
+        "name": {
+          "en": "Docetaxel hydrate",
+          "ko": "도세탁셀수화물"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "21.34 mg per mL",
+          "ko": "1 mL당 21.34 mg"
+        },
+        "note": {
+          "en": "Trihydrate. The label gives an equivalent of 20.0 mg as anhydrous docetaxel per mL.",
+          "ko": "삼수화물입니다. 허가사항에 기재된 무수 도세탁셀 환산량은 1 mL당 20.0 mg입니다."
+        }
+      },
+      {
+        "name": {
+          "en": "Polysorbate 80",
+          "ko": "폴리소르베이트80"
+        },
+        "kind": "excipient",
+        "amount": null
+      },
+      {
+        "name": {
+          "en": "Anhydrous ethanol",
+          "ko": "무수에탄올"
+        },
+        "kind": "excipient",
+        "amount": {
+          "en": "0.395 g per mL",
+          "ko": "1 mL당 0.395 g"
+        },
+        "note": {
+          "en": "The precautions specify 0.395 g of ethanol in the 20 mg/1 mL vial and 1.58 g in the 80 mg/4 mL vial.",
+          "ko": "사용상의 주의사항에는 에탄올 함량이 20 mg/1 mL 바이알에 0.395 g, 80 mg/4 mL 바이알에 1.58 g으로 기재돼 있습니다."
+        },
+        "sourceUrl": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=201003669#scroll_05"
+      },
+      {
+        "name": {
+          "en": "Nitrogen",
+          "ko": "질소"
+        },
+        "kind": "excipient",
+        "amount": null
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "The prescribing information warns about severe hypersensitivity reactions and fluid retention.",
+          "ko": "허가사항은 중증 과민반응과 체액 저류에 주의하라고 안내합니다."
+        }
+      }
+    ]
+  }
+]

@@ -1819,7 +1819,7 @@ def render_brand() -> str:
             if key in {
                 "medilens_workspace", "composition_country", "composition_organization_role", "composition_name_type",
                 "safety_age", "ml_search_mode", "ml_scan_method",
-            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:")):
+            } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:", "ml_mobile_", "ml_pharmacy_", "ml_compare_", "ml_question_")):
                 st.session_state[key] = st.session_state[key]
 
     with st.container(
@@ -2146,7 +2146,16 @@ def main() -> None:
         st.session_state.external_miss_query = ""
 
     lang = render_brand()
-    workspace = st.sidebar.radio("보기 / Workspace", ["composition", "safety"], key="medilens_workspace", format_func=lambda x: ("성분 보기" if lang == "ko" else "Composition") if x == "composition" else ("기존 안전성 보기" if lang == "ko" else "Safety overview"))
+    workspace_names = {
+        "mobile": "약 찾기 · 나의 지갑" if lang == "ko" else "Medicine & my wallet",
+        "composition": "성분 분석 · 국가별 검색" if lang == "ko" else "Composition & country search",
+        "safety": "기존 안전성 보기" if lang == "ko" else "Safety overview",
+    }
+    workspace = st.sidebar.radio("보기 / Workspace", list(workspace_names), key="medilens_workspace", format_func=workspace_names.get)
+    if workspace == "mobile":
+        from medilens_mobile_ui import render_mobile
+        render_mobile(lang)
+        return
     if workspace == "composition":
         st.sidebar.caption("MediLens · 국내 아스피린 품목" if lang == "ko" else "MediLens · Korean aspirin labels")
         st.sidebar.caption("공식 출처: DailyMed · 의약품안전나라 · PMDA · HPRA" if lang == "ko" else "Official sources: DailyMed · MFDS · PMDA · HPRA")

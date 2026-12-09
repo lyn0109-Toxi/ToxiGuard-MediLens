@@ -15,6 +15,7 @@ def fixture(name):
 class ConsumerMotionTests(unittest.TestCase):
     def test_home_uses_selected_brand_png(self):
         app = AppTest.from_file(str(ROOT/'app.py')).run()
+        app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
         self.assertFalse(app.exception)
         hero = next(x.value for x in app.markdown if 'class="composition-hero ml-nora-hero"' in x.value)
         self.assertIn('ToxiGuard NORA',hero)

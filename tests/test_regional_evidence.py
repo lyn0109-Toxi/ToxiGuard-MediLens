@@ -46,6 +46,7 @@ class RegionalEvidenceTests(TestCase):
     @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
     def test_mfds_reviewed_ui_uses_shared_map_with_exact_source(self):
         app = AppTest.from_file(str(ROOT/'app.py')).run()
+        app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
         app.radio(key='composition_country').set_value('KR').run()
         app.text_input(key='composition_name').set_value('게보린정')
         next(b for b in app.button if b.label == 'Find medicine').click().run()
@@ -162,6 +163,7 @@ class RegionalEvidenceTests(TestCase):
 
     def test_regional_ui_requires_choice_and_preserves_unknown(self):
         app=AppTest.from_file(str(ROOT/'app.py')).run()
+        app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
         app.radio(key='composition_country').set_value('JP').run()
         app.text_input[0].set_value('fexofenadine')
         next(b for b in app.button if b.label=='Find medicine').click().run()
@@ -212,6 +214,7 @@ def test_korea_partial_brand_lookup_is_not_product_confirmation():
 @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_search_term_is_reused_without_substituting_market():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     app.radio(key='composition_country').set_value('KR').run()
     app.text_input(key='composition_name').set_value('펙소페나딘')
     next(b for b in app.button if b.label == 'Find medicine').click().run()
@@ -235,6 +238,7 @@ def test_search_term_is_reused_without_substituting_market():
 @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     assert app.radio(key='composition_country').value == 'ALL'
     with patch('composition_ui.search') as us:
         app.text_input(key='composition_name').set_value('게보')
@@ -250,6 +254,7 @@ def test_default_all_country_search_never_sends_unmapped_hangul_to_dailymed():
 @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_all_country_overview_preserves_korea_fallback_for_unknown_name():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     with patch('composition_ui.search') as us:
         app.text_input(key='composition_name').set_value('임의미등록품목정')
         next(b for b in app.button if b.label == 'Find medicine').click().run()
@@ -268,6 +273,7 @@ def test_penzal_name_suggestion_requires_pack_match_and_has_exact_formula():
     assert not related_matches('JP', '펜잘정')
     assert not related_matches('KR', '펜잘이알')
     app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     app.text_input(key='composition_name').set_value('펜잘정')
     next(b for b in app.button if b.label == 'Find medicine').click().run()
     assert any('펜잘큐정' in x.value and 'Related product' in x.value for x in app.text)
@@ -333,6 +339,7 @@ def test_korean_search_validation_matrix():
 @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_aspirin_switch_keeps_strength_and_label_specific_meal_instruction():
     a = AppTest.from_file(str(ROOT/'app.py')).run()
+    a.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     a.radio(key='composition_country').set_value('KR').run()
     a.text_input(key='composition_name').set_value('aspirin')
     next(b for b in a.button if b.label == 'Find medicine').click().run()
@@ -398,6 +405,7 @@ def test_cross_market_strength_search_matrix():
 @patch('medilens_regional._mfds_public_lookup', new=_no_public_results)
 def test_regional_label_is_not_carried_into_new_query():
     app = AppTest.from_file(str(ROOT/'app.py')).run()
+    app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
     app.radio(key='composition_country').set_value('KR').run()
     for q in ('aspirin', '아스피린'):
         app.text_input(key='composition_name').set_value(q)
@@ -413,6 +421,7 @@ def test_us_search_normalizes_full_width_and_bilingual_terms():
     for query, expected in [(' Ｔｙｌｅｎｏｌ ', 'Tylenol'), ('아세틸 살리실산', 'aspirin'),
                             (' ＰＡＲＡＣＥＴＡＭＯＬ ', 'acetaminophen'), ('펙소페나딘 염산염', 'fexofenadine hydrochloride')]:
         app = AppTest.from_file(str(ROOT/'app.py')).run()
+        app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
         with patch('composition_ui.search', return_value={'data': [], 'metadata': {}}) as us:
             app.text_input(key='composition_name').set_value(query)
             next(b for b in app.button if b.label == 'Find medicine').click().run()

@@ -58,6 +58,7 @@ class UITests(unittest.TestCase):
         search.assert_called_once_with('acetaminophen', 'Haleon', 'labeler', 2)
     def test_existing_app_starts_in_english_and_preserves_country_on_language_change(self):
         a = AppTest.from_file(str(ROOT/'app.py')).run()
+        a.sidebar.radio(key='medilens_workspace').set_value('composition').run()
         self.assertFalse(a.exception)
         self.assertFalse(a.sidebar.segmented_control)
         self.assertEqual(a.segmented_control(key='medilens_language').value, 'en')

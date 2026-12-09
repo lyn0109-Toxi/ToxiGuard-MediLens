@@ -1,0 +1,55 @@
+{
+  "generator": "Built-in image_gen",
+  "createdOn": "2026-12-08",
+  "purpose": "Abstract decorative ingredient icons. Source records determine active/excipient role; artwork does not represent chemical structure or amount.",
+  "appExport": {
+    "width": 256,
+    "height": 256,
+    "format": "PNG",
+    "alpha": true
+  },
+  "assets": [
+    {
+      "name": "active-01",
+      "file": "assets/ingredients/active-01.png",
+      "original": "assets/ingredients/source/active-01.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-aacfb5ca-f024-4617-bc66-64a7f1b817c3.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one production PNG icon for a modern mobile medicine ingredient explorer, displayed at 24–64px.\nInput image 1 is a STYLE REFERENCE only: retain its polished soft 3D material quality, do not reproduce its robot character.\nPrimary request: create ONE abstract active-ingredient icon: three compact rounded mint-teal glass beads fused into an elegant asymmetric sculptural cluster, one prominent pearl at the front and two smaller lobes behind. A strong simple silhouette, refined frosted glass with soft satin highlights, subtle internal depth, premium contemporary health-app art direction. Colors pale mint, deep teal accents, opalescent white; no black edges.\nComposition: single isolated centered icon, gentle three-quarter view, fully visible with generous 14% transparent padding; large readable shapes, no surrounding badge or tile.\nLighting: soft studio light from upper left, restrained reflections, no ground plane or cast shadow extending beyond the object.\nBackground: genuine transparent alpha.\nConstraints: no text, no numbers, no molecule bonds or factual chemical structure, no crosses, no shield, no character, no background, no watermark. Must read crisply as a designed pictorial PNG, not a line glyph."
+    },
+    {
+      "name": "active-02",
+      "file": "assets/ingredients/active-02.png",
+      "original": "assets/ingredients/source/active-02.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-720e9d0a-0335-4dfa-b34b-5cd8b25f5a76.png",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent PNG app ingredient icon, readable at 24–64px. Input image 1 is a STYLE REFERENCE only. Create one complementary icon in exactly this premium frosted-glass and satin-pearl material family: a compact mint-teal four-lobed rounded sculptural cluster, like a small soft diamond of four fused glass pearls with one luminous white-mint center. A distinct balanced silhouette, fewer large shapes, modern restrained healthcare UI aesthetic, soft upper-left studio light, gentle three-quarter perspective. Center it fully visible with 14% transparent padding. Match the reference colors and finish. Genuine transparent alpha, no ground plane, no square tile, no ring frame, no text, no numbers, no watermark, no cross, no character, no literal chemical bonds or chemical structure. Do not copy the exact reference cluster; create this distinct four-lobed companion."
+    },
+    {
+      "name": "excipient-01",
+      "file": "assets/ingredients/excipient-01.png",
+      "original": "assets/ingredients/source/excipient-01.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-b5b7bf41-1153-4f6f-b2cd-72ee0233acc7.png",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent PNG app excipient icon, readable at 24–64px. Input image 1 is a STYLE REFERENCE for premium soft3D materials and lighting only. Create one complementary abstract lavender-violet icon: two softly rounded thick opalescent lozenges/petals layered diagonally, with one small pearl nestled beside their center; unified compact sculptural object, clear simple silhouette. Frosted lilac glass edges, satin pearl-white highlights, restrained violet interior depth. Same polished material finish and upper-left studio light as the reference, gentle three-quarter perspective. Center it fully visible with 14% transparent padding. Genuine transparent alpha. No surrounding ring or tile, no ground plane, no text, no numbers, no watermark, no crosses, no character, no real molecular structure. This is an abstract visual marker, not an anatomical or medical device illustration."
+    },
+    {
+      "name": "excipient-02",
+      "file": "assets/ingredients/excipient-02.png",
+      "original": "assets/ingredients/source/excipient-02.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-e62c27b2-9500-47ea-bb5b-b951e67fb2e7.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production transparent PNG ingredient icon, displayed at24–64px in a modern mobile health app. Input image1 is a STYLE REFERENCE only; match its premium frosted-lavender glass and satin-pearl finish, soft upper-left light and gentle three-quarter perspective. Strong simple silhouette, large smooth forms, restrained lilac/violet depth and pearlescent white highlights. Single isolated object fully visible, centered with14% transparent padding. Genuine alpha transparency. No ring frame, no square tile, no background or ground plane, no text, numbers, watermark, crosses, robot, real chemical bonds or factual molecular model. Primary request: a soft lavender rounded glass cube with beautifully rounded corners, a small opalescent pearl partially nestled against its front-right side, compact balanced sculptural composition. Clear sophisticated geometry, not a literal pill or medical device. One coherent abstract icon."
+    },
+    {
+      "name": "excipient-03",
+      "file": "assets/ingredients/excipient-03.png",
+      "original": "assets/ingredients/source/excipient-03.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-9c5df4b8-73a8-44ed-9168-9944ae72e41f.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production transparent PNG ingredient icon, displayed at24–64px in a modern mobile health app. Input image1 is a STYLE REFERENCE only; match its premium frosted-lavender glass and satin-pearl finish, soft upper-left light and gentle three-quarter perspective. Strong simple silhouette, large smooth forms, restrained lilac/violet depth and pearlescent white highlights. Single isolated object fully visible, centered with14% transparent padding. Genuine alpha transparency. No ring frame, no square tile, no background or ground plane, no text, numbers, watermark, crosses, robot, real chemical bonds or factual molecular model. Primary request: a compact pair of opalescent lilac glass pebbles, one larger oval pearl and one smaller sphere gently touching, forming a clean diagonal two-lobed sculptural silhouette. Smooth generous volumes, elegant quiet visual balance. One coherent abstract icon, no details around it."
+    },
+    {
+      "name": "excipient-04",
+      "file": "assets/ingredients/excipient-04.png",
+      "original": "assets/ingredients/source/excipient-04.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-93a9e889-c282-4219-b93b-3be8902998a1.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production transparent PNG ingredient icon, displayed at24–64px in a modern mobile health app. Input image1 is a STYLE REFERENCE only; match its premium frosted-lavender glass and satin-pearl finish, soft upper-left light and gentle three-quarter perspective. Strong simple silhouette, large smooth forms, restrained lilac/violet depth and pearlescent white highlights. Single isolated object fully visible, centered with14% transparent padding. Genuine alpha transparency. No ring frame, no square tile, no background or ground plane, no text, numbers, watermark, crosses, robot, real chemical bonds or factual molecular model. Primary request: four rounded lavender glass pearls gently fused as a compact clover-like sculptural cluster, an elegant simple four-petal silhouette with softly recessed center, opalescent white highlights and subtle violet shaded lower edges. One coherent abstract icon, no extra objects."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "generator": "Built-in image_gen",
+  "createdOn": "2026-12-08",
+  "purpose": "Modern and cute decorative UI illustrations. Compound imagery is symbolic, not a factual chemical structure. Text and labeled quantities remain native UI text.",
+  "assets": [
+    {
+      "name": "nora-guide-v2",
+      "file": "assets/illustrations/nora-guide-v2.png",
+      "original": "assets/illustrations/source/nora-guide-v2.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-08b12241-1549-424c-be25-0cc6cc084cda.png",
+      "reference": "/Users/leeyoung-nam/Downloads/GeuYak-Local/mobile/assets/nora.png",
+      "appSize": 384,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: production transparent PNG illustration for a modern yet cute medicine-information mobile app.\nStyle: premium minimal 3D miniature, soft satin and restrained frosted translucent materials, rounded approachable proportions, precise silhouette, crisp visible forms at small UI size. Soft upper-left studio light. Existing palette: mist mint, soft lavender, icy blue, pearl white, muted slate details. Refined and calm rather than busy or toy-like.\nComposition: ONE coherent centered object on a square canvas, all parts fully visible, roughly 12% genuinely transparent padding on every side. Genuine alpha transparency, no background tile, no floor, no surrounding cast shadow, no text, no letters, no numbers, no logo, no watermark. No large glowing aura or confetti.\nInput image 1 is an IDENTITY REFERENCE for Nora, the existing transparent icy-blue shield-shaped guide with a soft rounded white face, two navy eyes, tiny hands and feet. Preserve the recognizable shield silhouette, blue translucent rim, simple face, short limbs, and friendly proportions. Create a polished new full-body pose: one small open hand raised in a gentle welcoming wave, the other hand holds a small blank lavender card with a tiny decorative three-sphere chemical-compound motif, no text. Body slightly angled, face looking toward the viewer. A small subtle smile, no extra facial details. Keep the original character identity; simplify the noisy reflective texture into clean satin and soft frosted glass. No hat, no costume, no extra characters. This is the only subject."
+    },
+    {
+      "name": "scan-discover-v2",
+      "file": "assets/illustrations/scan-discover-v2.png",
+      "original": "assets/illustrations/source/scan-discover-v2.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-f2954819-3ccf-40e6-b040-41fe70b96af3.png",
+      "appSize": 384,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: production transparent PNG illustration for a modern yet cute medicine-information mobile app.\nStyle: premium minimal 3D miniature, soft satin and restrained frosted translucent materials, rounded approachable proportions, precise silhouette, crisp visible forms at small UI size. Soft upper-left studio light. Existing palette: mist mint, soft lavender, icy blue, pearl white, muted slate details. Refined and calm rather than busy or toy-like.\nComposition: ONE coherent centered object on a square canvas, all parts fully visible, roughly 12% genuinely transparent padding on every side. Genuine alpha transparency, no background tile, no floor, no surrounding cast shadow, no text, no letters, no numbers, no logo, no watermark. No large glowing aura or confetti.\nPrimary request: a single compact product-scanning miniature. A tiny pearl-white medicine carton with a mint side panel and a small dark slate decorative barcode-like stripe area on its front, tilted in a gentle three-quarter view. A rounded lavender open scanning bracket wraps behind the upper part of the box, with a small pale-mint capsule nestled at its lower corner as part of the composition. Barcode stripes are decorative, no real label or readable information. Friendly rounded edges and clean generous gaps. The carton is the focal object; the scan bracket is understated. No phone, camera lens, cross, checkmark, molecular structure, or surrounding UI. Legible as a package-scan icon at 72px."
+    },
+    {
+      "name": "compound-garden-v2",
+      "file": "assets/illustrations/compound-garden-v2.png",
+      "original": "assets/illustrations/source/compound-garden-v2.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-86bf154e-7299-4d75-890a-63bd099cb192.png",
+      "reference": "assets/ingredients/compound-excipient-02.png",
+      "appSize": 256,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: production transparent PNG illustration for a modern yet cute medicine-information mobile app.\nStyle: premium minimal 3D miniature, soft satin and restrained frosted translucent materials, rounded approachable proportions, precise silhouette, crisp visible forms at small UI size. Soft upper-left studio light. Existing palette: mist mint, soft lavender, icy blue, pearl white, muted slate details. Refined and calm rather than busy or toy-like.\nComposition: ONE coherent centered object on a square canvas, all parts fully visible, roughly 12% genuinely transparent padding on every side. Genuine alpha transparency, no background tile, no floor, no surrounding cast shadow, no text, no letters, no numbers, no logo, no watermark. No large glowing aura or confetti.\nInput image 1 is a STYLE AND CHEMICAL MOTIF REFERENCE only for separated lavender spheres joined by visible short rods. Primary request: one compact decorative chemical-compound sculpture that combines a gently tilted lavender six-bead ring and a short three-bead mint branch sharing one bead with that ring. Make a balanced near-square sculptural silhouette with clear gaps and visible rounded cylindrical rods. A small pearl capsule rests within the lower open curve as part of the same compact object. Matte satin beads with soft pearly highlights, simple frosted-mint and lavender materials, no excessive transparency. Modern and charming, no faces. This is a decorative composition emblem, not a factual molecular structure; no chemical symbols, atom labels, letters, real formula, certification badge or checkmark. Must be legible at 56px."
+    }
+  ]
+}

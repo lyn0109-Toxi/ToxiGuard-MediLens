@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script>
+(() => {
+  const key = 'toxiguard-medilens-device-v1';
+  let loaded = false, last = null;
+  const send = (type, extra = {}) => parent.postMessage({isStreamlitMessage: true, type, ...extra}, '*');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  addEventListener('message', event => {
+    if (event.source !== parent || event.data.type !== 'streamlit:render') return;
+    const args = event.data.args || {};
+    try {
+      if (args.command && args.command !== last) {
+        const data = JSON.stringify(args.payload);
+        if (new TextEncoder().encode(data).length > 2000000) throw Error('Storage size exceeded');
+        localStorage.setItem(key, data);
+        last = args.command; loaded = true;
+        send('streamlit:setComponentValue', {dataType:'json', value:{ack:last, today:today()}});
+      } else if (!loaded) {
+        const raw = localStorage.getItem(key);
+        if (raw && raw.length > 2000000) throw Error('Invalid stored size');
+        const data = raw ? JSON.parse(raw) : null;
+        loaded = true;
+        send('streamlit:setComponentValue', {dataType:'json', value:{data, today:today()}});
+      }
+    } catch (_) {
+      loaded = true;
+      send('streamlit:setComponentValue', {dataType:'json',value:{error:true,today:today()}});
+    }
+    send('streamlit:setFrameHeight', {height:0});
+  });
+  send('streamlit:componentReady', {apiVersion:1});
+  send('streamlit:setFrameHeight', {height:0});
+})();
+</script></body></html>

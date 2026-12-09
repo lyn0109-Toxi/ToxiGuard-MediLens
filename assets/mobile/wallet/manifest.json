@@ -1,0 +1,43 @@
+{
+  "generator": "Built-in image_gen",
+  "createdOn": "2026-12-08",
+  "purpose": "Decorative medicine wallet and general meal illustration cards. Menu images depict listed ingredients, not drug-specific benefits, portions or allergy safety.",
+  "assets": [
+    {
+      "name": "wallet-care",
+      "file": "assets/wallet/wallet-care.png",
+      "original": "assets/wallet/source/wallet-care.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-3a5cf77b-1530-4e3c-b2a6-3e00fcfece0f.png",
+      "appSize": 384,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one production transparent PNG illustration for a modern but cute medicine and daily-care mobile application.\nStyle: premium soft 3D miniature, rounded sculptural forms, clean satin ceramic with restrained frosted highlights, gentle upper-left studio light. Calm and refined, not busy. Clear silhouette and readable details at 100px. Camera slightly elevated three-quarter view.\nComposition: one compact coherent centered subject, fully visible on a square canvas, about 12% transparent padding all around. Genuine transparent alpha background, no background tile, no table, no floor or external cast shadow. No text, labels, letters, numbers, logos or watermarks. No decorative confetti, faces, certification marks, medical efficacy symbols, ingredients not requested, or utensils.\nSubject: a small open mint-green rounded card wallet with a lavender tab and two pearl-white medicine-information cards peeking out. One card has a tiny simple decorative lavender ball-and-stick molecule motif without letters; the other has three small embossed rounded lines. A tiny pearl capsule rests beside the wallet at its lower edge as a coherent single compact composition. Pale jade, soft lavender, pearl white, subtle slate edging. Friendly approachable proportions. No coins, banknotes, credit-card numbers, real medication packaging or red cross."
+    },
+    {
+      "name": "meal-vegetable-rice",
+      "file": "assets/wallet/meal-vegetable-rice.png",
+      "original": "assets/wallet/source/meal-vegetable-rice.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-80b317a3-f114-480a-a163-14dab277d10b.png",
+      "appSize": 512,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one production transparent PNG illustration for a modern but cute medicine and daily-care mobile application.\nStyle: premium soft 3D miniature, rounded sculptural forms, clean satin ceramic with restrained frosted highlights, gentle upper-left studio light. Calm and refined, not busy. Clear silhouette and readable details at 100px. Camera slightly elevated three-quarter view.\nComposition: one compact coherent centered subject, fully visible on a square canvas, about 12% transparent padding all around. Genuine transparent alpha background, no background tile, no table, no floor or external cast shadow. No text, labels, letters, numbers, logos or watermarks. No decorative confetti, faces, certification marks, medical efficacy symbols, ingredients not requested, or utensils.\nSubject: a charming miniature pearl ceramic bowl of cooked white rice, with neatly separated small portions of cooked orange carrot, green zucchini and light-brown mushroom slices on top. The food is recognizable yet softly simplified. A subtle mint-tinted rim. Exactly these ingredients; no sauce, sesame, nuts, egg, tofu, meat, dairy, fruit, herbs or garnish. The bowl is the single subject. Natural food colors with warm satin softness. Do not show an exploded diagram."
+    },
+    {
+      "name": "meal-tofu-plate",
+      "file": "assets/wallet/meal-tofu-plate.png",
+      "original": "assets/wallet/source/meal-tofu-plate.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-b5eac0bc-afa6-46d0-b6e2-471c476a16ce.png",
+      "appSize": 512,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one production transparent PNG illustration for a modern but cute medicine and daily-care mobile application.\nStyle: premium soft 3D miniature, rounded sculptural forms, clean satin ceramic with restrained frosted highlights, gentle upper-left studio light. Calm and refined, not busy. Clear silhouette and readable details at 100px. Camera slightly elevated three-quarter view.\nComposition: one compact coherent centered subject, fully visible on a square canvas, about 12% transparent padding all around. Genuine transparent alpha background, no background tile, no table, no floor or external cast shadow. No text, labels, letters, numbers, logos or watermarks. No decorative confetti, faces, certification marks, medical efficacy symbols, ingredients not requested, or utensils.\nSubject: a charming miniature round pearl ceramic plate with three clearly separated food portions: cooked white rice, plain golden-edged tofu cubes and cooked green broccoli florets. Soft lavender-tinted plate rim. Exactly these three foods, no sauce or dressing, no sesame, nuts, egg, meat, dairy, fruit, herbs or garnish. Tofu cubes must look like tofu rather than cheese. The plate is the single subject. Natural food colors, warm soft satin miniature style."
+    },
+    {
+      "name": "meal-chicken-plate",
+      "file": "assets/wallet/meal-chicken-plate.png",
+      "original": "assets/wallet/source/meal-chicken-plate.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25474-8cd9-71a1-b969-6449c42a3458/exec-d902b418-fb92-43aa-b495-0c0013c66f68.png",
+      "appSize": 512,
+      "alpha": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one production transparent PNG illustration for a modern but cute medicine and daily-care mobile application.\nStyle: premium soft 3D miniature, rounded sculptural forms, clean satin ceramic with restrained frosted highlights, gentle upper-left studio light. Calm and refined, not busy. Clear silhouette and readable details at 100px. Camera slightly elevated three-quarter view.\nComposition: one compact coherent centered subject, fully visible on a square canvas, about 12% transparent padding all around. Genuine transparent alpha background, no background tile, no table, no floor or external cast shadow. No text, labels, letters, numbers, logos or watermarks. No decorative confetti, faces, certification marks, medical efficacy symbols, ingredients not requested, or utensils.\nSubject: a charming miniature round pearl ceramic plate with neatly separated portions of cooked white rice, a few slices of fully cooked skinless chicken breast with a pale golden exterior and opaque white interior, cooked orange carrot and green zucchini. A subtle mint-tinted rim. Exactly these ingredients; no sauce, seeds, nuts, egg, tofu, dairy, fruit, herbs or garnish. No raw meat or pink chicken. The plate is the single subject. Natural appetizing food colors, soft satin miniature style."
+    }
+  ]
+}

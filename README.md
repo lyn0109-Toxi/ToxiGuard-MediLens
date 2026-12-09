@@ -2,6 +2,50 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Mobile features on the web · December 8, 2026
+
+The default **Medicine & my wallet** workspace now carries the features from the
+MediLENS mobile app. **Composition & country search** and **Safety overview** in
+the sidebar retain the earlier DailyMed, country-label and safety workspaces.
+
+- Search Korean products by product name, active ingredient, excipient or exact
+  nine-digit MFDS identifier. English standard names, reviewed aliases and typed
+  strengths follow the mobile query rules. The fast, dated public roster and the
+  current official lookup have independent pages. The bundled December 7 roster
+  covers 33,984 indexed products; it is not a complete or current approval list.
+- Open an exact product to retrieve current MFDS composition and label excerpts.
+  Declared amounts, unpublished amounts and unavailable lookup remain separate.
+  Original quantity bases, equivalent amounts, source text and source links are
+  preserved. The expandable ingredient illustration is conceptual, with motion
+  controls and reduced-motion support.
+- Check Korean package EAN/UPC/GTIN, GS1 AI (01), GS1 Digital Link and official
+  MFDS product QR identifiers by typed code, camera photo or image upload. Exact
+  official standard-code matching is required. Unlike the native mobile camera,
+  the Streamlit camera takes a photo and sends it to the app server for barcode
+  decoding; no image file is saved. The image limit is 8 MB / 16 megapixels.
+- Save exact product records in **My wallet**, update them, mark them currently
+  used or stored, remove them and undo the last removal. **Today's care** gathers
+  saved label notes and exact-name active-ingredient overlaps, without adding
+  quantities or deciding combination safety. Meal preferences and exclusions
+  filter general meal ideas; individual diet-review settings pause those ideas.
+- **Nora's little pharmacy** includes source-matched food notes, a three-card
+  medicine tour, exact-name ingredient comparison, an ingredient passport with
+  three knowledge quizzes, and a large-print pharmacist question card.
+
+Wallet and passport changes use browser local storage and do not sync across
+devices. The current Streamlit server session processes that data for display;
+it is not written to a shared server file or database. Browser storage failures
+offer retry and JSON backup/restore. Wallet limits are 100 products / 1.5 MB,
+without truncating label evidence; the passport holds up to 300 ingredient names
+and roles, without product quantities. Saved mobile examples are explicitly marked.
+
+The shared Python lookup adapter and snapshot provenance are documented in
+[mfds_mobile/README.md](mfds_mobile/README.md). Reused mobile PNG assets and their
+generation records are preserved in `assets/mobile/`. Public lookup requires no
+MFDS API key. Tests: `python3 -m pytest -q` after installing the runtime requirements
+and `pytest`. Physical phone camera capture still requires device testing; code
+parsing and image decoding have deterministic integration coverage.
+
 ## What it does
 
 - Search sample medications by brand, generic name, or Korean alias.

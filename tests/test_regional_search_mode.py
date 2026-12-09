@@ -106,6 +106,7 @@ class RegionalSearchModeTests(TestCase):
                     patch('medilens_regional._mfds_public_lookup', **lookup), \
                     patch('composition_ui.search', return_value={'data': [], 'metadata': {}, 'url': 'fixture'}):
                 app = AppTest.from_file(str(root / 'app.py')).run()
+                app.sidebar.radio(key='medilens_workspace').set_value('composition').run()
                 app.text_input(key='composition_name').set_value('amoxicillin')
                 app.segmented_control(key='composition_name_type').set_value('generic')
                 next(button for button in app.button if button.label == 'Find medicine').click().run()
