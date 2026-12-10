@@ -244,7 +244,7 @@ def _choose_us_product(products, lang, identity):
 
 
 def _search_us(lang):
-    from medilens_us import USUnavailable
+    from medilens_us import USUnavailable, UnsupportedProductStructure
     tr = lambda k, e: k if lang == 'ko' else e
     st.caption(tr('DailyMed 공개 SPL 레이블을 검색합니다. 미국 전체 허가·유통 목록을 뜻하지 않으며, 레이블 원문은 영어로 유지합니다.',
                   'Search public DailyMed SPL labels. Coverage is not a complete U.S. approval or marketed-product list. Original label text remains in English.'))
@@ -304,6 +304,11 @@ def _search_us(lang):
             if c.button(tr('다음', 'Next'), disabled=not result.get('hasMore'), key='ml_us_next'):
                 st.session_state['ml_us_page'] += 1
                 st.rerun()
+        except UnsupportedProductStructure:
+            st.warning(tr('이 레이블의 제품 구조(키트·분할 구성 등)는 아직 지원하지 않습니다. 성분·함량을 합치지 않고 원문으로 안내합니다.',
+                          'This label’s product structure, such as a kit or nested parts, is not yet supported. Review the original label; parts and strengths are not combined.'))
+            source_link(tr('선택한 미국 레이블 원문', 'Original selected U.S. label'),
+                        'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + row['setid'])
         except (USUnavailable, ValueError):
             st.error(tr('미국 공식 자료 조회를 완료하지 못했습니다. 잠시 후 다시 검색하거나 DailyMed 원문을 확인하세요.',
                         'The U.S. source could not be verified. Retry later or consult DailyMed directly.'))
@@ -361,7 +366,10 @@ def _scan_us(lang):
 def _status(ingredient, lang):
     amount = ingredient.get('amount')
     recorded = isinstance(amount, dict) and any(isinstance(amount.get(language), str) and amount[language].strip() for language in ('ko', 'en'))
-    value = 'confirmed' if recorded else 'not-published' if ingredient.get('amountStatus') == 'not-published' else 'unavailable'
+    declared = ingredient.get('amountStatus')
+    value = ('confirmed' if recorded and declared != 'unavailable'
+             else 'not-published' if not recorded and declared == 'not-published'
+             else 'unavailable')
     names = {'confirmed': ('원문 수치 확인', 'Declared amount'), 'not-published': ('수치 미공개', 'Not published'), 'unavailable': ('조회 필요', 'Lookup needed')}
     return value, names.get(value, names['unavailable'])[0 if lang == 'ko' else 1]
 
@@ -401,7 +409,8 @@ def _product(product, lang):
             st.success(tr('지갑에 저장했습니다.', 'Saved to your wallet.'))
             st.rerun()
         except ValueError:
-            st.error(tr('지갑은 최대 100개·1.5MB입니다. 저장 공간을 확인하세요. 원문은 자르지 않습니다.', 'Wallet limit: 100 products / 1.5 MB. Free some space; source text is never truncated.'))
+            st.error(tr('제품 식별자·원문 근거와 저장 공간을 확인하세요. 지갑 한도는 100개·1.5MB이며 원문은 자르지 않습니다.',
+                        'Check the product identity, source evidence and storage space. Wallet limit: 100 products / 1.5 MB; source text is never truncated.'))
     ingredients = product.get('ingredients', [])
     excipients = [i for i in ingredients if i['kind'] == 'excipient']
     counts = {status: sum(_status(i, lang)[0] == status for i in excipients) for status in ('confirmed', 'not-published', 'unavailable')}

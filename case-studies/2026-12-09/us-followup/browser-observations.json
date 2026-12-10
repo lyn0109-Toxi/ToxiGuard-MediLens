@@ -1,0 +1,31 @@
+{
+  "studyDate": "2026-12-09",
+  "environment": "local Streamlit http://127.0.0.1:8533, fresh browser origin",
+  "product": {
+    "setid": "2de81a41-8488-7e39-e063-6294a90a394b",
+    "ndc": "85237-1920",
+    "name": "Allegra Allergy 24 hour",
+    "active": "FEXOFENADINE HYDROCHLORIDE",
+    "amount": "180 mg / 1 unit",
+    "excipients": 10,
+    "inactiveAmounts": "10 not-published, no zero substitution"
+  },
+  "verified": [
+    "Live name search → explicit SPL choice → exact product confirmation",
+    "Save selected U.S. record to browser-local wallet",
+    "Food category absent remains unverified; full original fruit-juice warning visible in Explore",
+    "All 11 ingredients discoverable and saved in passport",
+    "Knowledge quiz awards amount-not-zero sticker",
+    "Food question carried into product-bound question card",
+    "Wallet backup downloaded through actual browser control and validated with valid_wallet + restore_learning: 1 product, 11 learned ingredients, 1 sticker",
+    "Archive → remove → undo retains inactive state",
+    "Open saved record returns same product and saved-record notice",
+    "390×844 mobile wallet and product graphic visually checked",
+    "No console errors/warnings observed"
+  ],
+  "notPerformed": [
+    "Physical camera permission/capture",
+    "Patient-specific clinical assessment",
+    "All-feature public-site browser actions; public smoke check follows deployment"
+  ]
+}

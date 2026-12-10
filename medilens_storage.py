@@ -7,11 +7,13 @@ import copy
 from datetime import datetime
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 import uuid
 
 import streamlit as st
 import streamlit.components.v1 as components
+from pharmacy import is_safe_source_url
 
 MAX_BYTES = 1_500_000
 _bridge = components.declare_component(
@@ -34,13 +36,78 @@ def _localized(value, maximum=500, required=False):
 
 
 def _source(value):
-    if not _text(value, 2500, required=True):
-        return False
+    return _text(value, 2500, required=True) and is_safe_source_url(value)
+
+
+def _summary(value):
+    return (isinstance(value, dict)
+            and value.get('kind') in ('food', 'adverse', 'precaution')
+            and _localized(value.get('text'), 100_000, required=True)
+            and ('sourceUrl' not in value or _source(value['sourceUrl'])))
+
+
+def _product_identity(product):
+    """Check supplied source identities without inventing IDs for older backups."""
+    source = urlsplit(product['sourceUrl'])
+    if ((product['market'] == 'US' and source.hostname == 'nedrug.mfds.go.kr')
+            or (product['market'] == 'KR' and source.hostname == 'dailymed.nlm.nih.gov')):
+        raise ValueError('Product market does not match its source')
+    if product['market'] == 'KR' and source.hostname == 'nedrug.mfds.go.kr':
+        item = parse_qs(source.query).get('itemSeq')
+        if item is not None and item != [product['id']]:
+            raise ValueError('Product ID does not match its MFDS source')
+    if product['market'] != 'US':
+        return
+    for field in ('labelScope', 'scopeNote'):
+        if field in product and not _localized(product[field], 5000, required=True):
+            raise ValueError('Invalid U.S. source scope')
+    for field in ('labelVersion', 'labelEffectiveDate', 'retrievedAt', 'sourceForm',
+                  'sourceProductCode', 'identityBasis', 'release', 'makerRole'):
+        if field in product and not _text(product[field], 1000):
+            raise ValueError('Invalid U.S. source metadata')
+    if 'labelProductCount' in product and (type(product['labelProductCount']) is not int
+                                          or not 1 <= product['labelProductCount'] <= 1000):
+        raise ValueError('Invalid U.S. label product count')
+    if 'boxedWarnings' in product and (not isinstance(product['boxedWarnings'], list)
+            or len(product['boxedWarnings']) > 200
+            or not all(_summary(warning) for warning in product['boxedWarnings'])):
+        raise ValueError('Invalid boxed warning evidence')
+    # Pre-SPL saved examples have no setid. Keep those readable, while validating
+    # the exact setid/NDC/source tuple on every current DailyMed product.
+    if 'setid' not in product:
+        return
+    setid = product['setid']
     try:
-        url = urlsplit(value)
-        return url.scheme == 'https' and bool(url.hostname) and not url.username and not url.password
-    except ValueError:
-        return False
+        canonical = str(uuid.UUID(setid))
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError('Invalid DailyMed set ID') from None
+    if setid != canonical or source.hostname != 'dailymed.nlm.nih.gov' or parse_qs(source.query).get('setid') != [setid]:
+        raise ValueError('Product ID does not match its DailyMed source')
+    ndc = product.get('ndc')
+    if not isinstance(ndc, str) or (ndc and not re.fullmatch(r'(?:\d{4}-\d{4}|\d{5}-\d{3,4})', ndc)):
+        raise ValueError('Invalid product NDC')
+    suffix = ndc or product['id'][len(setid) + 1:]
+    if product['id'] != setid + ':' + suffix or (not ndc and not re.fullmatch(r'record-[0-9a-f]{24}', suffix)):
+        raise ValueError('Product ID does not match its NDC')
+    packages = product.get('packageNdcs', [])
+    if (not isinstance(packages, list) or len(packages) > 1000
+            or any(not isinstance(code, str) or not re.fullmatch(r'(?:\d{4}-\d{4}-\d{2}|\d{5}-\d{3}-\d{2}|\d{5}-\d{4}-\d)', code)
+                   or (ndc and code.rsplit('-', 1)[0] != ndc) for code in packages)):
+        raise ValueError('Invalid package NDC evidence')
+
+
+def _us_evidence_sources(product):
+    if product['market'] != 'US' or 'setid' not in product:
+        return
+    sources = [product.get('indicationSourceUrl')]
+    for ingredient in product['ingredients']:
+        sources.append(ingredient.get('sourceUrl'))
+        sources.extend(item.get('sourceUrl') for item in ingredient.get('declarations', []))
+    sources.extend(item.get('sourceUrl') for item in product.get('summaries', []) + product.get('boxedWarnings', []))
+    for value in filter(None, sources):
+        source = urlsplit(value)
+        if source.hostname != 'dailymed.nlm.nih.gov' or parse_qs(source.query).get('setid') != [product['setid']]:
+            raise ValueError('Evidence belongs to another U.S. label')
 
 
 def valid_wallet(value):
@@ -65,6 +132,7 @@ def valid_wallet(value):
                 raise ValueError('Invalid localized field')
         if not _source(product.get('sourceUrl')) or not _text(product.get('sourceName'), 300, required=True):
             raise ValueError('Invalid product source')
+        _product_identity(product)
         if product.get('labelStatus') not in (None, 'verified', 'partial'):
             raise ValueError('Invalid label status')
         if 'maker' in product and not _text(product['maker'], 1000):
@@ -104,10 +172,9 @@ def valid_wallet(value):
                         or not _source(declaration.get('sourceUrl'))):
                     raise ValueError('Invalid declaration evidence')
         for summary in product.get('summaries', []):
-            if not isinstance(summary, dict) or summary.get('kind') not in ('food', 'adverse', 'precaution') or not _localized(summary.get('text'), 100_000, required=True):
+            if not _summary(summary):
                 raise ValueError('Invalid summary')
-            if 'sourceUrl' in summary and not _source(summary['sourceUrl']):
-                raise ValueError('Invalid summary source')
+        _us_evidence_sources(product)
         if not isinstance(entry.get('active'), bool) or not _text(entry.get('savedAt'), 100):
             raise ValueError('Invalid wallet state')
         try:

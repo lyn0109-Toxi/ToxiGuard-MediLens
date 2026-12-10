@@ -3,6 +3,7 @@ import io
 import json
 import re
 from urllib.parse import urlencode
+from uuid import UUID
 
 from composition import BASE, SourceError, fetch
 
@@ -81,26 +82,72 @@ def scan_photo(raw):
 
 def package_matches(candidates, load_label):
     """Show only exact package codes explicitly present on returned structured SPL products."""
+    candidates = tuple(dict.fromkeys(candidates))
+    if not candidates or any(not isinstance(ndc, str) or not re.fullmatch(r'[0-9]{4,5}-[0-9]{3,4}-[0-9]{1,2}', ndc)
+                             or tuple(map(len, ndc.split('-'))) not in NDC_LAYOUTS for ndc in candidates):
+        raise ValueError('Expected explicit 10-digit package NDC candidates.')
     found = []
+    loaded = {}
     for ndc in candidates:
         url = BASE + '/spls.json?' + urlencode({'ndc': ndc, 'pagesize': 20})
         try:
             response = json.loads(fetch(url))
             rows = response['data']
-            total = int(response['metadata']['total_elements'])
+            metadata = response['metadata']
+            total = _page_integer(metadata['total_elements'])
             if not isinstance(rows, list) or len(rows) != total or len(rows) > 20:
                 raise ValueError('Incomplete package matches')
+            if ('current_page' in metadata and _page_integer(metadata['current_page']) != 1
+                    or 'total_pages' in metadata and _page_integer(metadata['total_pages']) > 1
+                    or metadata.get('next_page') not in (None, '', 'null')):
+                raise ValueError('Incomplete package pagination')
             ids = list(dict.fromkeys(row['setid'] for row in rows))
-            if any(not isinstance(value, str) for value in ids):
+            if any(not isinstance(value, str) or str(UUID(value)) != value.lower() for value in ids):
                 raise ValueError('Invalid label ID')
-        except (ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
             raise SourceError('Unreadable DailyMed package response.') from exc
         for setid in ids:
-            try:
-                record = load_label(setid)
-            except ValueError as exc:
-                raise SourceError('Invalid label ID.') from exc
+            record = loaded.get(setid.lower())
+            if record is None:
+                try:
+                    record = load_label(setid)
+                    if record['setid'].lower() != setid.lower():
+                        raise ValueError('Returned label differs from the selected SPL')
+                    _verify_product_identities(record['products'])
+                except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                    raise SourceError('Unverified DailyMed package composition.') from exc
+                loaded[setid.lower()] = record
             for i, product in enumerate(record['products']):
                 if ndc in product.get('package_ndcs', ()):
                     found.append((record, i, ndc))
     return found
+
+
+def _page_integer(value):
+    if isinstance(value, bool) or not isinstance(value, (int, str)) or not re.fullmatch(r'[0-9]+', str(value)):
+        raise ValueError('Invalid package pagination')
+    return int(value)
+
+
+def _verify_product_identities(products):
+    """A package match cannot choose between conflicting records for one NDC.
+
+    The mobile scan UI deduplicates a product by set ID and product NDC. Preserve
+    that identity only when the structured evidence agrees, independent of XML
+    formatting, ingredient ordering, or separate package presentations.
+    """
+    if not isinstance(products, list):
+        raise ValueError('Invalid structured products')
+    seen = {}
+    for product in products:
+        ndc = product.get('ndc')
+        if not isinstance(ndc, str) or not re.fullmatch(r'[0-9]{4,5}-[0-9]{3,4}', ndc):
+            continue
+        evidence = {key: product.get(key) for key in ('name', 'generic', 'form', 'release', 'routes', 'manufacturer', 'labeler')}
+        evidence['ingredients'] = sorted(
+            ({key: value for key, value in ingredient.items() if key != 'original_xml'}
+             for ingredient in product['ingredients']),
+            key=lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True))
+        if ndc in seen and seen[ndc] != evidence:
+            raise ValueError('Conflicting structured products share one NDC')
+        seen[ndc] = evidence

@@ -1,0 +1,580 @@
+{
+  "case": "docetaxel",
+  "query": "Docetaxel",
+  "setid": "6b9999bb-869e-4d25-838c-23c3ab280044",
+  "labelTitle": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": true,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044",
+  "products": [
+    {
+      "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-4235",
+      "ndc": "0409-4235",
+      "packageNdcs": [
+        "0409-4235-01"
+      ],
+      "name": "Docetaxel",
+      "form": "INJECTION, SOLUTION · INTRAVENOUS",
+      "routes": [
+        "INTRAVENOUS"
+      ],
+      "release": "unspecified",
+      "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+      "ingredients": [
+        {
+          "name": "DOCETAXEL",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+            "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "20",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "DOCETAXEL ANHYDROUS",
+          "declarations": [
+            {
+              "amount": "20",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYSORBATE 80",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "520 mg / 1 mL",
+            "ko": "520 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "520",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "POLYSORBATE 80",
+          "declarations": [
+            {
+              "amount": "520",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CITRIC ACID MONOHYDRATE",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "7 mg / 1 mL",
+            "ko": "7 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "7",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "CITRIC ACID MONOHYDRATE",
+          "declarations": [
+            {
+              "amount": "7",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ALCOHOL",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "395 mg / 1 mL",
+            "ko": "395 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "395",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "ALCOHOL",
+          "declarations": [
+            {
+              "amount": "395",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "confirmed": 3
+      },
+      "boxedCount": 1,
+      "indicationChars": 1488,
+      "summaryCount": 75,
+      "summaryChars": 57863,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 217683,
+      "walletFile": "docetaxel-wallet-0409-4235.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Breast Cancer",
+          "chars": 317
+        },
+        {
+          "title": "1.2 Non-small Cell Lung Cancer",
+          "chars": 431
+        },
+        {
+          "title": "1.3 Prostate Cancer",
+          "chars": 147
+        },
+        {
+          "title": "1.4 Gastric Adenocarcinoma",
+          "chars": 269
+        },
+        {
+          "title": "1.5 Head and Neck Cancer",
+          "chars": 195
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    },
+    {
+      "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-5068",
+      "ndc": "0409-5068",
+      "packageNdcs": [
+        "0409-5068-01"
+      ],
+      "name": "Docetaxel",
+      "form": "INJECTION, SOLUTION · INTRAVENOUS",
+      "routes": [
+        "INTRAVENOUS"
+      ],
+      "release": "unspecified",
+      "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+      "ingredients": [
+        {
+          "name": "DOCETAXEL",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+            "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "20",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "DOCETAXEL ANHYDROUS",
+          "declarations": [
+            {
+              "amount": "20",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYSORBATE 80",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "520 mg / 1 mL",
+            "ko": "520 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "520",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "POLYSORBATE 80",
+          "declarations": [
+            {
+              "amount": "520",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CITRIC ACID MONOHYDRATE",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "7 mg / 1 mL",
+            "ko": "7 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "7",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "CITRIC ACID MONOHYDRATE",
+          "declarations": [
+            {
+              "amount": "7",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ALCOHOL",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "395 mg / 1 mL",
+            "ko": "395 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "395",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "ALCOHOL",
+          "declarations": [
+            {
+              "amount": "395",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "confirmed": 3
+      },
+      "boxedCount": 1,
+      "indicationChars": 1488,
+      "summaryCount": 75,
+      "summaryChars": 57863,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 217683,
+      "walletFile": "docetaxel-wallet-0409-5068.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Breast Cancer",
+          "chars": 317
+        },
+        {
+          "title": "1.2 Non-small Cell Lung Cancer",
+          "chars": 431
+        },
+        {
+          "title": "1.3 Prostate Cancer",
+          "chars": 147
+        },
+        {
+          "title": "1.4 Gastric Adenocarcinoma",
+          "chars": 269
+        },
+        {
+          "title": "1.5 Head and Neck Cancer",
+          "chars": 195
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    },
+    {
+      "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365",
+      "ndc": "0409-0365",
+      "packageNdcs": [
+        "0409-0365-01"
+      ],
+      "name": "Docetaxel",
+      "form": "INJECTION, SOLUTION · INTRAVENOUS",
+      "routes": [
+        "INTRAVENOUS"
+      ],
+      "release": "unspecified",
+      "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+      "ingredients": [
+        {
+          "name": "DOCETAXEL",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+            "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "20",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "DOCETAXEL ANHYDROUS",
+          "declarations": [
+            {
+              "amount": "20",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYSORBATE 80",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "520 mg / 1 mL",
+            "ko": "520 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "520",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "POLYSORBATE 80",
+          "declarations": [
+            {
+              "amount": "520",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CITRIC ACID MONOHYDRATE",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "7 mg / 1 mL",
+            "ko": "7 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "7",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "CITRIC ACID MONOHYDRATE",
+          "declarations": [
+            {
+              "amount": "7",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ALCOHOL",
+          "kind": "excipient",
+          "status": "confirmed",
+          "amount": {
+            "en": "395 mg / 1 mL",
+            "ko": "395 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "395",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "ALCOHOL",
+          "declarations": [
+            {
+              "amount": "395",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+            }
+          ],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "confirmed": 3
+      },
+      "boxedCount": 1,
+      "indicationChars": 1488,
+      "summaryCount": 75,
+      "summaryChars": 57863,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 217683,
+      "walletFile": "docetaxel-wallet-0409-0365.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Breast Cancer",
+          "chars": 317
+        },
+        {
+          "title": "1.2 Non-small Cell Lung Cancer",
+          "chars": 431
+        },
+        {
+          "title": "1.3 Prostate Cancer",
+          "chars": 147
+        },
+        {
+          "title": "1.4 Gastric Adenocarcinoma",
+          "chars": 269
+        },
+        {
+          "title": "1.5 Head and Neck Cancer",
+          "chars": 195
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6b9999bb-869e-4d25-838c-23c3ab280044.xml",
+    "observedAt": "2026-12-10T02:21:00.977973+00:00",
+    "bytes": 899181,
+    "sha256": "909579fed55375b3706c15da866aff72a97ad94716e5f38979cc1adb10ab859d"
+  },
+  "parsedProducts": 3,
+  "exactProducts": 3,
+  "labelVersion": "7",
+  "effectiveDate": "20250131",
+  "sourceSectionCount": 172,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "ACTIM": 3,
+    "IACT": 9
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 12,
+    "fullIndicationBodies": 5,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

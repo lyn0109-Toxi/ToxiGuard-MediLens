@@ -1,0 +1,506 @@
+{
+  "products": [
+    {
+      "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+      "setid": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+        "ko": "TACROLIMUS CAPSULE [GOLDEN STATE MEDICAL SUPPLY, INC.]"
+      },
+      "maker": "GOLDEN STATE MEDICAL SUPPLY, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+      "labelVersion": "14",
+      "publishedDate": "Dec 03, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "e898ee90-faae-42a8-b652-be1c8730d856",
+      "setid": "e898ee90-faae-42a8-b652-be1c8730d856",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]",
+        "ko": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e898ee90-faae-42a8-b652-be1c8730d856",
+      "labelVersion": "8",
+      "publishedDate": "Nov 27, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "604576da-e234-a27f-e063-6294a90a6d8d",
+      "setid": "604576da-e234-a27f-e063-6294a90a6d8d",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [AVKARE]",
+        "ko": "TACROLIMUS CAPSULE [AVKARE]"
+      },
+      "maker": "AVKARE",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604576da-e234-a27f-e063-6294a90a6d8d",
+      "labelVersion": "1",
+      "publishedDate": "Nov 17, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "651bd506-96b0-43e5-a4dd-db03bf9154c9",
+      "setid": "651bd506-96b0-43e5-a4dd-db03bf9154c9",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE, GELATIN COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]",
+        "ko": "TACROLIMUS CAPSULE, GELATIN COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]"
+      },
+      "maker": "JUBILANT CADISTA PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=651bd506-96b0-43e5-a4dd-db03bf9154c9",
+      "labelVersion": "3",
+      "publishedDate": "Nov 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "bd9fea26-0236-d437-c7df-4b7636210875",
+      "setid": "bd9fea26-0236-d437-c7df-4b7636210875",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE, GELATIN COATED [PANACEA BIOTEC LIMITED]",
+        "ko": "TACROLIMUS CAPSULE, GELATIN COATED [PANACEA BIOTEC LIMITED]"
+      },
+      "maker": "PANACEA BIOTEC LIMITED",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bd9fea26-0236-d437-c7df-4b7636210875",
+      "labelVersion": "16",
+      "publishedDate": "Oct 19, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "450c3e32-6d91-4508-b064-49b293e86cec",
+      "setid": "450c3e32-6d91-4508-b064-49b293e86cec",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]",
+        "ko": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=450c3e32-6d91-4508-b064-49b293e86cec",
+      "labelVersion": "4",
+      "publishedDate": "Oct 12, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "0a557ca9-b1a1-cf8f-a317-e4d8d4d6e60f",
+      "setid": "0a557ca9-b1a1-cf8f-a317-e4d8d4d6e60f",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS (TACROLIMUS) CAPSULE [BIOCON PHARMA INC.]",
+        "ko": "TACROLIMUS (TACROLIMUS) CAPSULE [BIOCON PHARMA INC.]"
+      },
+      "maker": "BIOCON PHARMA INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a557ca9-b1a1-cf8f-a317-e4d8d4d6e60f",
+      "labelVersion": "13",
+      "publishedDate": "Oct 09, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "a0d5cc18-c025-4241-af54-288fd753b21e",
+      "setid": "a0d5cc18-c025-4241-af54-288fd753b21e",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS POWDER [AX PHARMACEUTICAL CORP]",
+        "ko": "TACROLIMUS POWDER [AX PHARMACEUTICAL CORP]"
+      },
+      "maker": "AX PHARMACEUTICAL CORP",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0d5cc18-c025-4241-af54-288fd753b21e",
+      "labelVersion": "7",
+      "publishedDate": "Oct 01, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "46ac55cf-d85e-4c34-bb33-f49e078c4a03",
+      "setid": "46ac55cf-d85e-4c34-bb33-f49e078c4a03",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [SANDOZ INC.]",
+        "ko": "TACROLIMUS CAPSULE [SANDOZ INC.]"
+      },
+      "maker": "SANDOZ INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ac55cf-d85e-4c34-bb33-f49e078c4a03",
+      "labelVersion": "23",
+      "publishedDate": "Sep 24, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "5bf16985-d8d0-77e4-e063-6294a90a8dba",
+      "setid": "5bf16985-d8d0-77e4-e063-6294a90a8dba",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [AVPAK]",
+        "ko": "TACROLIMUS CAPSULE [AVPAK]"
+      },
+      "maker": "AVPAK",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bf16985-d8d0-77e4-e063-6294a90a8dba",
+      "labelVersion": "1",
+      "publishedDate": "Sep 22, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "213f6047-f897-48a7-b78a-45d7124f2f16",
+      "setid": "213f6047-f897-48a7-b78a-45d7124f2f16",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]",
+        "ko": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]"
+      },
+      "maker": "MAJOR PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=213f6047-f897-48a7-b78a-45d7124f2f16",
+      "labelVersion": "5",
+      "publishedDate": "Jul 28, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "6b89e8a4-9f11-42e3-8e79-fe617e7c461f",
+      "setid": "6b89e8a4-9f11-42e3-8e79-fe617e7c461f",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [STELLON BIOTECH INC.]",
+        "ko": "TACROLIMUS CAPSULE [STELLON BIOTECH INC.]"
+      },
+      "maker": "STELLON BIOTECH INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b89e8a4-9f11-42e3-8e79-fe617e7c461f",
+      "labelVersion": "3",
+      "publishedDate": "Jul 20, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "3519febc-c9df-4559-b07a-92f8b0c7e770",
+      "setid": "3519febc-c9df-4559-b07a-92f8b0c7e770",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [A-S MEDICATION SOLUTIONS]",
+        "ko": "TACROLIMUS CAPSULE [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3519febc-c9df-4559-b07a-92f8b0c7e770",
+      "labelVersion": "5",
+      "publishedDate": "Jun 23, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "0addf3f5-9bd5-4ef3-8c7f-52be20c16cf9",
+      "setid": "0addf3f5-9bd5-4ef3-8c7f-52be20c16cf9",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]",
+        "ko": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]"
+      },
+      "maker": "MAJOR PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0addf3f5-9bd5-4ef3-8c7f-52be20c16cf9",
+      "labelVersion": "7",
+      "publishedDate": "Jun 08, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "875f4962-557e-4e12-ad7b-cb5fb6f2a65f",
+      "setid": "875f4962-557e-4e12-ad7b-cb5fb6f2a65f",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [NORTHSTAR RX LLC]",
+        "ko": "TACROLIMUS CAPSULE [NORTHSTAR RX LLC]"
+      },
+      "maker": "NORTHSTAR RX LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=875f4962-557e-4e12-ad7b-cb5fb6f2a65f",
+      "labelVersion": "4",
+      "publishedDate": "Jun 08, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "ed7d1495-3585-409d-94f1-b3d2469d222c",
+      "setid": "ed7d1495-3585-409d-94f1-b3d2469d222c",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [STRIDES PHARMA SCIENCE LIMITED]",
+        "ko": "TACROLIMUS CAPSULE [STRIDES PHARMA SCIENCE LIMITED]"
+      },
+      "maker": "STRIDES PHARMA SCIENCE LIMITED",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ed7d1495-3585-409d-94f1-b3d2469d222c",
+      "labelVersion": "19",
+      "publishedDate": "May 25, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "c2d2e3a1-f346-4245-b445-6dd44e371180",
+      "setid": "c2d2e3a1-f346-4245-b445-6dd44e371180",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS OINTMENT [GLENMARK PHARMACEUTICALS INC., USA]",
+        "ko": "TACROLIMUS OINTMENT [GLENMARK PHARMACEUTICALS INC., USA]"
+      },
+      "maker": "GLENMARK PHARMACEUTICALS INC., USA",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2d2e3a1-f346-4245-b445-6dd44e371180",
+      "labelVersion": "8",
+      "publishedDate": "Apr 16, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "393cd10e-133c-4d6b-b024-270eb82edbb3",
+      "setid": "393cd10e-133c-4d6b-b024-270eb82edbb3",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [SAFECOR HEALTH LLC]",
+        "ko": "TACROLIMUS CAPSULE [SAFECOR HEALTH LLC]"
+      },
+      "maker": "SAFECOR HEALTH LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=393cd10e-133c-4d6b-b024-270eb82edbb3",
+      "labelVersion": "3",
+      "publishedDate": "Apr 09, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4eb1b6bd-beec-4dd5-9a48-c93a9fe918b3",
+      "setid": "4eb1b6bd-beec-4dd5-9a48-c93a9fe918b3",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE, EXTENDED RELEASE [AMNEAL PHARMACEUTICALS NY LLC]",
+        "ko": "TACROLIMUS CAPSULE, EXTENDED RELEASE [AMNEAL PHARMACEUTICALS NY LLC]"
+      },
+      "maker": "AMNEAL PHARMACEUTICALS NY LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4eb1b6bd-beec-4dd5-9a48-c93a9fe918b3",
+      "labelVersion": "1",
+      "publishedDate": "Mar 25, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "1bf44a84-14fd-4f80-ad8a-99b1431d631f",
+      "setid": "1bf44a84-14fd-4f80-ad8a-99b1431d631f",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS OINTMENT [E. FOUGERA & CO. A DIVISION OF FOUGERA PHARMACEUTICALS, LLC]",
+        "ko": "TACROLIMUS OINTMENT [E. FOUGERA & CO. A DIVISION OF FOUGERA PHARMACEUTICALS, LLC]"
+      },
+      "maker": "E. FOUGERA & CO. A DIVISION OF FOUGERA PHARMACEUTICALS, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf44a84-14fd-4f80-ad8a-99b1431d631f",
+      "labelVersion": "13",
+      "publishedDate": "Feb 27, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "550a5cd4-fbf2-4c09-b577-6bde8fcbdf6e",
+      "setid": "550a5cd4-fbf2-4c09-b577-6bde8fcbdf6e",
+      "market": "US",
+      "name": {
+        "en": "ASTAGRAF XL (TACROLIMUS EXTENDED-RELEASE CAPSULES) CAPSULE, COATED, EXTENDED RELEASE [ASTELLAS PHARMA US, INC.]",
+        "ko": "ASTAGRAF XL (TACROLIMUS EXTENDED-RELEASE CAPSULES) CAPSULE, COATED, EXTENDED RELEASE [ASTELLAS PHARMA US, INC.]"
+      },
+      "maker": "ASTELLAS PHARMA US, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=550a5cd4-fbf2-4c09-b577-6bde8fcbdf6e",
+      "labelVersion": "12",
+      "publishedDate": "Feb 06, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4b310c6b-e035-4e44-9573-4001d58b2ad5",
+      "setid": "4b310c6b-e035-4e44-9573-4001d58b2ad5",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [GLENMARK PHARMACEUTICALS INC., USA]",
+        "ko": "TACROLIMUS CAPSULE [GLENMARK PHARMACEUTICALS INC., USA]"
+      },
+      "maker": "GLENMARK PHARMACEUTICALS INC., USA",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b310c6b-e035-4e44-9573-4001d58b2ad5",
+      "labelVersion": "6",
+      "publishedDate": "Jan 23, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "3e8bc65e-8048-4073-8e45-570330603000",
+      "setid": "3e8bc65e-8048-4073-8e45-570330603000",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [BPI LABS LLC]",
+        "ko": "TACROLIMUS CAPSULE [BPI LABS LLC]"
+      },
+      "maker": "BPI LABS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e8bc65e-8048-4073-8e45-570330603000",
+      "labelVersion": "12",
+      "publishedDate": "Jan 08, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "ca08d4aa-3de2-4a9d-9554-6288e5d36f29",
+      "setid": "ca08d4aa-3de2-4a9d-9554-6288e5d36f29",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [AJENAT PHARMACEUTICALS LLC]",
+        "ko": "TACROLIMUS CAPSULE [AJENAT PHARMACEUTICALS LLC]"
+      },
+      "maker": "AJENAT PHARMACEUTICALS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca08d4aa-3de2-4a9d-9554-6288e5d36f29",
+      "labelVersion": "4",
+      "publishedDate": "Dec 31, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "55467f4b-8437-43a3-b6d9-1bc2a13b4c11",
+      "setid": "55467f4b-8437-43a3-b6d9-1bc2a13b4c11",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [ASCEND LABORATORIES, LLC]",
+        "ko": "TACROLIMUS CAPSULE [ASCEND LABORATORIES, LLC]"
+      },
+      "maker": "ASCEND LABORATORIES, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55467f4b-8437-43a3-b6d9-1bc2a13b4c11",
+      "labelVersion": "26",
+      "publishedDate": "Dec 19, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "9d502961-e9c0-4611-92bf-ce742a7b962c",
+      "setid": "9d502961-e9c0-4611-92bf-ce742a7b962c",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS INJECTION [NEXUS PHARMACEUTICALS, LLC]",
+        "ko": "TACROLIMUS INJECTION [NEXUS PHARMACEUTICALS, LLC]"
+      },
+      "maker": "NEXUS PHARMACEUTICALS, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d502961-e9c0-4611-92bf-ce742a7b962c",
+      "labelVersion": "11",
+      "publishedDate": "Dec 04, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+      "setid": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]",
+        "ko": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]"
+      },
+      "maker": "ENCUBE ETHICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34",
+      "labelVersion": "4",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "45af3eda-caaa-4478-9372-95aa65adc9b3",
+      "setid": "45af3eda-caaa-4478-9372-95aa65adc9b3",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [MYLAN PHARMACEUTICALS INC.]",
+        "ko": "TACROLIMUS CAPSULE [MYLAN PHARMACEUTICALS INC.]"
+      },
+      "maker": "MYLAN PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45af3eda-caaa-4478-9372-95aa65adc9b3",
+      "labelVersion": "22",
+      "publishedDate": "Oct 06, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "a2e55495-10cc-4f6e-b866-1e7d6e45888b",
+      "setid": "a2e55495-10cc-4f6e-b866-1e7d6e45888b",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [BRYANT RANCH PREPACK]",
+        "ko": "TACROLIMUS CAPSULE [BRYANT RANCH PREPACK]"
+      },
+      "maker": "BRYANT RANCH PREPACK",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e55495-10cc-4f6e-b866-1e7d6e45888b",
+      "labelVersion": "103",
+      "publishedDate": "Aug 27, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "5f742224-618e-4f4c-bdec-7693be99c697",
+      "setid": "5f742224-618e-4f4c-bdec-7693be99c697",
+      "market": "US",
+      "name": {
+        "en": "TACROLIMUS CAPSULE [MYLANINSTITUTIONAL INC.]",
+        "ko": "TACROLIMUS CAPSULE [MYLANINSTITUTIONAL INC.]"
+      },
+      "maker": "MYLANINSTITUTIONAL INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f742224-618e-4f4c-bdec-7693be99c697",
+      "labelVersion": "18",
+      "publishedDate": "Jul 24, 2025",
+      "isLabel": true
+    }
+  ],
+  "page": 1,
+  "hasMore": true,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=generic&pagesize=30&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=generic&pagesize=30&page=2",
+    "total_elements": 63,
+    "total_pages": 3,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2,
+    "observedAt": "2026-12-10T02:19:33.407887+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=generic&pagesize=30&page=1",
+    "searchType": "generic",
+    "labelCandidates": true
+  }
+}

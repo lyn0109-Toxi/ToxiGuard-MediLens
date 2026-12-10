@@ -9,12 +9,24 @@ import copy
 import json
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
 
 def localized(value, lang="ko"):
     if isinstance(value, dict):
         return str(value.get(lang) or value.get("en" if lang == "ko" else "ko") or "").strip()
     return str(value or "").strip()
+
+
+def is_safe_source_url(value):
+    if not isinstance(value, str) or not value or re.search(r'[\x00-\x20\x7f]', value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return (parsed.scheme == 'https' and bool(parsed.hostname) and not parsed.username
+                and not parsed.password and (parsed.port is None or parsed.port > 0))
+    except ValueError:
+        return False
 
 
 def product_key(product):
@@ -146,10 +158,10 @@ def food_guidance(product, category, lang="ko"):
     for summary in product.get("summaries", []):
         if summary.get("kind") != "food":
             continue
-        text = re.sub(r"\s+", " ", localized(summary.get("text"), lang)).strip()
+        text = localized(summary.get("text"), lang)
         source = summary.get("sourceUrl") or product.get("sourceUrl") or ""
-        key = (text, source)
-        if not text or not source or (pattern is not None and not pattern.search(text)) or key in seen:
+        key = (re.sub(r"\s+", " ", text), source)
+        if not text or not is_safe_source_url(source) or (pattern is not None and not pattern.search(text)) or key in seen:
             continue
         seen.add(key)
         statements.append({"text": text, "sourceUrl": source, "sourceName": product.get("sourceName", "")})

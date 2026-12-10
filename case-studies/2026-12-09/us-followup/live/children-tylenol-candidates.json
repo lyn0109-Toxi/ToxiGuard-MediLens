@@ -1,0 +1,25 @@
+{
+  "products": [],
+  "page": 1,
+  "hasMore": false,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Children%27s+Tylenol&name_type=both&pagesize=30&page=1",
+    "next_page_url": "null",
+    "total_elements": 0,
+    "total_pages": 0,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": "null",
+    "observedAt": "2026-12-10T02:19:33.104028+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Children%27s+Tylenol&name_type=both&pagesize=30&page=1",
+    "searchType": "both",
+    "labelCandidates": true
+  }
+}

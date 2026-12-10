@@ -1,0 +1,506 @@
+{
+  "products": [
+    {
+      "id": "99e45e83-37a3-44df-9a2a-98ba7457a5bb",
+      "setid": "99e45e83-37a3-44df-9a2a-98ba7457a5bb",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET [R J GENERAL CORPORATION]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET [R J GENERAL CORPORATION]"
+      },
+      "maker": "R J GENERAL CORPORATION",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99e45e83-37a3-44df-9a2a-98ba7457a5bb",
+      "labelVersion": "5",
+      "publishedDate": "Dec 07, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "a40ea0e3-d666-4605-b5e0-beeaf8f586f2",
+      "setid": "a40ea0e3-d666-4605-b5e0-beeaf8f586f2",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [R J GENERAL CORPORATION]",
+        "ko": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [R J GENERAL CORPORATION]"
+      },
+      "maker": "R J GENERAL CORPORATION",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a40ea0e3-d666-4605-b5e0-beeaf8f586f2",
+      "labelVersion": "5",
+      "publishedDate": "Dec 07, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "44e8a92a-748b-4dc3-ae8d-176a350ac83d",
+      "setid": "44e8a92a-748b-4dc3-ae8d-176a350ac83d",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) SOLUTION [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) SOLUTION [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44e8a92a-748b-4dc3-ae8d-176a350ac83d",
+      "labelVersion": "6",
+      "publishedDate": "Oct 26, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "594f515c-b369-816d-e063-6294a90a59a1",
+      "setid": "594f515c-b369-816d-e063-6294a90a59a1",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAY NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAY NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=594f515c-b369-816d-e063-6294a90a59a1",
+      "labelVersion": "1",
+      "publishedDate": "Sep 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "103d109d-f520-409c-8da2-eb6b0fbec891",
+      "setid": "103d109d-f520-409c-8da2-eb6b0fbec891",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+      "labelVersion": "16",
+      "publishedDate": "Jul 24, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "ce58105b-f010-47af-8f31-6dd4ce4e9cba",
+      "setid": "ce58105b-f010-47af-8f31-6dd4ce4e9cba",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce58105b-f010-47af-8f31-6dd4ce4e9cba",
+      "labelVersion": "15",
+      "publishedDate": "Jul 24, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "55d0dceb-c9a9-778e-e063-6294a90a2ad7",
+      "setid": "55d0dceb-c9a9-778e-e063-6294a90a2ad7",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [SELECT CONSUMER GROUP]",
+        "ko": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [SELECT CONSUMER GROUP]"
+      },
+      "maker": "SELECT CONSUMER GROUP",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55d0dceb-c9a9-778e-e063-6294a90a2ad7",
+      "labelVersion": "1",
+      "publishedDate": "Jul 06, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "59773893-09a8-47a2-943a-e9ea9da4458a",
+      "setid": "59773893-09a8-47a2-943a-e9ea9da4458a",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59773893-09a8-47a2-943a-e9ea9da4458a",
+      "labelVersion": "24",
+      "publishedDate": "Jul 01, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "529d3a51-a248-7c02-e063-6294a90a10ae",
+      "setid": "529d3a51-a248-7c02-e063-6294a90a10ae",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SELECT CONSUMER GROUP LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SELECT CONSUMER GROUP LLC]"
+      },
+      "maker": "SELECT CONSUMER GROUP LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=529d3a51-a248-7c02-e063-6294a90a10ae",
+      "labelVersion": "2",
+      "publishedDate": "Jun 29, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "5487b2e1-b0e5-0236-e063-6394a90a3a8b",
+      "setid": "5487b2e1-b0e5-0236-e063-6394a90a3a8b",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI SYMPTOM DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI SYMPTOM DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5487b2e1-b0e5-0236-e063-6394a90a3a8b",
+      "labelVersion": "1",
+      "publishedDate": "Jun 23, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "52291746-2bbf-8f3f-e063-6294a90adcfc",
+      "setid": "52291746-2bbf-8f3f-e063-6294a90adcfc",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAYTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE) LIQUID [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAYTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE) LIQUID [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52291746-2bbf-8f3f-e063-6294a90adcfc",
+      "labelVersion": "1",
+      "publishedDate": "Jun 15, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "3f653262-b931-7d42-e063-6394a90adddd",
+      "setid": "3f653262-b931-7d42-e063-6394a90adddd",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3f653262-b931-7d42-e063-6394a90adddd",
+      "labelVersion": "3",
+      "publishedDate": "Jun 08, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "525467fb-510d-0b4b-e063-6294a90acd36",
+      "setid": "525467fb-510d-0b4b-e063-6294a90acd36",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM NIGHTTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, DOXYLAMINE SUCCINATE) LIQUID [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM NIGHTTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, DOXYLAMINE SUCCINATE) LIQUID [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=525467fb-510d-0b4b-e063-6294a90acd36",
+      "labelVersion": "1",
+      "publishedDate": "Jun 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "8ed90757-833e-f4d9-e053-2995a90a29db",
+      "setid": "8ed90757-833e-f4d9-e053-2995a90a29db",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SAVINGS DISTRIBUTORS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SAVINGS DISTRIBUTORS LLC]"
+      },
+      "maker": "SAVINGS DISTRIBUTORS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ed90757-833e-f4d9-e053-2995a90a29db",
+      "labelVersion": "3",
+      "publishedDate": "May 13, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "1b164780-ec84-4187-8afa-6f8a0da550fc",
+      "setid": "1b164780-ec84-4187-8afa-6f8a0da550fc",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b164780-ec84-4187-8afa-6f8a0da550fc",
+      "labelVersion": "18",
+      "publishedDate": "Apr 15, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "201b860d-dc3c-4380-affa-e757bf2103cf",
+      "setid": "201b860d-dc3c-4380-affa-e757bf2103cf",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=201b860d-dc3c-4380-affa-e757bf2103cf",
+      "labelVersion": "8",
+      "publishedDate": "Apr 15, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "17cfa99d-abb2-4d77-9e0e-e77109fbb61a",
+      "setid": "17cfa99d-abb2-4d77-9e0e-e77109fbb61a",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17cfa99d-abb2-4d77-9e0e-e77109fbb61a",
+      "labelVersion": "16",
+      "publishedDate": "Feb 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4961695d-72f3-533a-e063-6294a90a5a29",
+      "setid": "4961695d-72f3-533a-e063-6294a90a5a29",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4961695d-72f3-533a-e063-6294a90a5a29",
+      "labelVersion": "1",
+      "publishedDate": "Jan 29, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "fa951d50-b79c-4161-8c81-fcf386b0964e",
+      "setid": "fa951d50-b79c-4161-8c81-fcf386b0964e",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH, TRAVEL BASIX (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [LIL' DRUG STORE PRODUCTS, INC.]",
+        "ko": "TYLENOL EXTRA STRENGTH, TRAVEL BASIX (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [LIL' DRUG STORE PRODUCTS, INC.]"
+      },
+      "maker": "LIL' DRUG STORE PRODUCTS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa951d50-b79c-4161-8c81-fcf386b0964e",
+      "labelVersion": "11",
+      "publishedDate": "Dec 16, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "643371f2-e330-441e-8932-b3aec4b179d2",
+      "setid": "643371f2-e330-441e-8932-b3aec4b179d2",
+      "market": "US",
+      "name": {
+        "en": "LIL DRUG STORE TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED TYLENOL PM EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [LIL' DRUG STORE PRODUCTS, INC.]",
+        "ko": "LIL DRUG STORE TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED TYLENOL PM EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [LIL' DRUG STORE PRODUCTS, INC.]"
+      },
+      "maker": "LIL' DRUG STORE PRODUCTS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=643371f2-e330-441e-8932-b3aec4b179d2",
+      "labelVersion": "11",
+      "publishedDate": "Dec 12, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "42321456-d7dd-3b51-e063-6394a90ac292",
+      "setid": "42321456-d7dd-3b51-e063-6394a90ac292",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) SUSPENSION [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) SUSPENSION [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42321456-d7dd-3b51-e063-6394a90ac292",
+      "labelVersion": "1",
+      "publishedDate": "Nov 28, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "3bb7dc60-97b2-1291-e063-6294a90a26d9",
+      "setid": "3bb7dc60-97b2-1291-e063-6294a90a26d9",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) CAPSULE, LIQUID FILLED [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) CAPSULE, LIQUID FILLED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3bb7dc60-97b2-1291-e063-6294a90a26d9",
+      "labelVersion": "1",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "435b1a31-353d-af20-e063-6294a90aa907",
+      "setid": "435b1a31-353d-af20-e063-6294a90aa907",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [NAVAJO MANUFACTURING COMPANY INC.]",
+        "ko": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [NAVAJO MANUFACTURING COMPANY INC.]"
+      },
+      "maker": "NAVAJO MANUFACTURING COMPANY INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=435b1a31-353d-af20-e063-6294a90aa907",
+      "labelVersion": "1",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "5cdb47c5-7951-4279-8a05-0a3199d3dd45",
+      "setid": "5cdb47c5-7951-4279-8a05-0a3199d3dd45",
+      "market": "US",
+      "name": {
+        "en": "JOHNSON AND JOHNSON ALL PURPOSE FIRST AID KIT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]",
+        "ko": "JOHNSON AND JOHNSON ALL PURPOSE FIRST AID KIT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5cdb47c5-7951-4279-8a05-0a3199d3dd45",
+      "labelVersion": "7",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "f388f105-48ba-4616-e053-2a95a90a0049",
+      "setid": "f388f105-48ba-4616-e053-2a95a90a0049",
+      "market": "US",
+      "name": {
+        "en": "JOHNSON AND JOHNSON FIRST AID TRAVEL READY 80 CT (ACETAMINOPHEN, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]",
+        "ko": "JOHNSON AND JOHNSON FIRST AID TRAVEL READY 80 CT (ACETAMINOPHEN, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f388f105-48ba-4616-e053-2a95a90a0049",
+      "labelVersion": "3",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "f3933330-2550-4a88-e053-2a95a90a3997",
+      "setid": "f3933330-2550-4a88-e053-2a95a90a3997",
+      "market": "US",
+      "name": {
+        "en": "JOHNSON AND JOHNSON FIRST AID ALL PURPOSE 160 CT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]",
+        "ko": "JOHNSON AND JOHNSON FIRST AID ALL PURPOSE 160 CT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3933330-2550-4a88-e053-2a95a90a3997",
+      "labelVersion": "3",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "ab02080a-c903-4e4a-a9f3-2b8197ed2f2b",
+      "setid": "ab02080a-c903-4e4a-a9f3-2b8197ed2f2b",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) POWDER [KENVUE BRANDS LLC]",
+        "ko": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) POWDER [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab02080a-c903-4e4a-a9f3-2b8197ed2f2b",
+      "labelVersion": "7",
+      "publishedDate": "Sep 22, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "19ad2cca-c1cb-019c-e063-6294a90a5644",
+      "setid": "19ad2cca-c1cb-019c-e063-6294a90a5644",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY/NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY/NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19ad2cca-c1cb-019c-e063-6294a90a5644",
+      "labelVersion": "4",
+      "publishedDate": "Jul 23, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "1a17b24a-8022-4e2f-e063-6294a90af276",
+      "setid": "1a17b24a-8022-4e2f-e063-6294a90af276",
+      "market": "US",
+      "name": {
+        "en": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+        "ko": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      "maker": "KENVUE BRANDS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a17b24a-8022-4e2f-e063-6294a90af276",
+      "labelVersion": "5",
+      "publishedDate": "Jul 23, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "fba711c1-4e69-49b0-8994-97c455aebcb2",
+      "setid": "fba711c1-4e69-49b0-8994-97c455aebcb2",
+      "market": "US",
+      "name": {
+        "en": "TYLENOL EXTRA STRENGTH CAPLET (ACETAMINOPHEN) TABLET [JONES HEALTHCARE GROUP - PACKAGING SERVICES, INC]",
+        "ko": "TYLENOL EXTRA STRENGTH CAPLET (ACETAMINOPHEN) TABLET [JONES HEALTHCARE GROUP - PACKAGING SERVICES, INC]"
+      },
+      "maker": "JONES HEALTHCARE GROUP - PACKAGING SERVICES, INC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fba711c1-4e69-49b0-8994-97c455aebcb2",
+      "labelVersion": "7",
+      "publishedDate": "Jul 11, 2025",
+      "isLabel": true
+    }
+  ],
+  "page": 1,
+  "hasMore": true,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol+Extra+Strength&name_type=both&pagesize=30&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol+Extra+Strength&name_type=both&pagesize=30&page=2",
+    "total_elements": 49,
+    "total_pages": 2,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2,
+    "observedAt": "2026-12-10T02:19:33.105761+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol+Extra+Strength&name_type=both&pagesize=30&page=1",
+    "searchType": "both",
+    "labelCandidates": true
+  }
+}

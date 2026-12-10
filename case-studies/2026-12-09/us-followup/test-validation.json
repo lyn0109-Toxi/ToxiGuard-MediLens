@@ -1,0 +1,24 @@
+{
+  "studyDate": "2026-12-09",
+  "observedAtUTC": "2026-12-10T02:30:19.791809+00:00",
+  "command": "/tmp/medilens-qa/bin/python -m pytest -q tests/",
+  "passed": 378,
+  "subtestsPassed": 264,
+  "durationSeconds": 13.11,
+  "failures": 0,
+  "sourceSha256": {
+    "medilens_mobile_ui.py": "c6bf79a21064e67b8568fe8f590b6e39e00c32ff8828fcc90cddb9e60d88334f",
+    "medilens_storage.py": "2d7a27acf6751c1234357f1e3e0b3c1d9fb650af5178c15e7a1e0f807c24b07f",
+    "medilens_us.py": "22b684c0a5dfde8880adfe20acef4f333edd93b6490aba7cf75a34d5621bec12",
+    "pharmacy.py": "16dfa583850d070cfb7884166fa3a8a8897bacc03c6262d256feab2d70f9be5a",
+    "pharmacy_ui.py": "30326b4b0e566e9eb44f53a408096055c2e46f2ea4103909cb4e6de847df2c4b",
+    "package_scan.py": "64a076ecaafbdf7494993a272c774e11080a1e8dcec141bbddedcbdacab37d49",
+    "tests/test_medilens_mobile_ui.py": "93043f380c91388ef31ef3a3ac93660312607bd371281935f7cf817ee4d25765",
+    "tests/test_medilens_us.py": "0e5d4139a0f6e846229b721c1c9ce85d04ed43f12685671a60dcbac571567d94",
+    "tests/test_medilens_us_ui.py": "81c782cf523fc90e5c9192a98bea2be2134e30d94e3d66ea3e740b3a0965b8af",
+    "tests/test_us_case_features.py": "bf90816468c6abece7699fe6834b704808ad19fb542b27216758f2219bb5f611",
+    "tests/test_us_scan_cases.py": "cb5963655fbbcaf975fdbf1dd3c58dbbc0cc2c96acbf9195eb69ed2ffd0517d6",
+    "tests/test_us_storage_identity.py": "1653fed058ea2bcf68fc75b7ba60fc5227a94656606140da0bc4601156bb58ad"
+  },
+  "pdfReview": "All four pages rendered and visually inspected; AppleGothic Korean text, tables and source links checked."
+}

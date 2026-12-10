@@ -1,0 +1,506 @@
+{
+  "products": [
+    {
+      "id": "76c69d7c-e90c-4f96-a45b-e9dad9444263",
+      "setid": "76c69d7c-e90c-4f96-a45b-e9dad9444263",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76c69d7c-e90c-4f96-a45b-e9dad9444263",
+      "labelVersion": "8",
+      "publishedDate": "Dec 04, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "ff3eaf6a-5697-4ad9-98c4-86925e6da257",
+      "setid": "ff3eaf6a-5697-4ad9-98c4-86925e6da257",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      "maker": "PD-RX PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff3eaf6a-5697-4ad9-98c4-86925e6da257",
+      "labelVersion": "13",
+      "publishedDate": "Dec 03, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "9526ac20-68f5-49d4-8f46-8b26df0771f3",
+      "setid": "9526ac20-68f5-49d4-8f46-8b26df0771f3",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE) TABLET, FILM COATED, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]",
+        "ko": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE) TABLET, FILM COATED, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9526ac20-68f5-49d4-8f46-8b26df0771f3",
+      "labelVersion": "3",
+      "publishedDate": "Nov 26, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "459fe5ce-14d1-4901-956a-b5597ea9016c",
+      "setid": "459fe5ce-14d1-4901-956a-b5597ea9016c",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [MAJOR PHARMACEUTICALS]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [MAJOR PHARMACEUTICALS]"
+      },
+      "maker": "MAJOR PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=459fe5ce-14d1-4901-956a-b5597ea9016c",
+      "labelVersion": "10",
+      "publishedDate": "Nov 23, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "184db12c-0642-4741-a997-cd0b2a5ce337",
+      "setid": "184db12c-0642-4741-a997-cd0b2a5ce337",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=184db12c-0642-4741-a997-cd0b2a5ce337",
+      "labelVersion": "6",
+      "publishedDate": "Nov 18, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "e2f8dd23-600f-460e-aced-4e13504628f1",
+      "setid": "e2f8dd23-600f-460e-aced-4e13504628f1",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e2f8dd23-600f-460e-aced-4e13504628f1",
+      "labelVersion": "10",
+      "publishedDate": "Nov 18, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "189b6a89-8de8-4a62-a54b-a6c52be870ca",
+      "setid": "189b6a89-8de8-4a62-a54b-a6c52be870ca",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      "maker": "PD-RX PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=189b6a89-8de8-4a62-a54b-a6c52be870ca",
+      "labelVersion": "15",
+      "publishedDate": "Nov 16, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4eea76dd-af6d-419a-90e4-ba9eff3b2c73",
+      "setid": "4eea76dd-af6d-419a-90e4-ba9eff3b2c73",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      "maker": "PD-RX PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4eea76dd-af6d-419a-90e4-ba9eff3b2c73",
+      "labelVersion": "21",
+      "publishedDate": "Nov 16, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "a34ba95a-a2d5-400e-8757-58c7bd20cad7",
+      "setid": "a34ba95a-a2d5-400e-8757-58c7bd20cad7",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a34ba95a-a2d5-400e-8757-58c7bd20cad7",
+      "labelVersion": "4",
+      "publishedDate": "Nov 16, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "28c22fb6-6cc9-4c41-b781-88b33b6c8cee",
+      "setid": "28c22fb6-6cc9-4c41-b781-88b33b6c8cee",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=28c22fb6-6cc9-4c41-b781-88b33b6c8cee",
+      "labelVersion": "8",
+      "publishedDate": "Nov 13, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "f6689572-d53d-49eb-a932-85056612a355",
+      "setid": "f6689572-d53d-49eb-a932-85056612a355",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6689572-d53d-49eb-a932-85056612a355",
+      "labelVersion": "8",
+      "publishedDate": "Nov 09, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4d8cdd8b-3896-4cd0-9570-a6f4e1d340d7",
+      "setid": "4d8cdd8b-3896-4cd0-9570-a6f4e1d340d7",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      "maker": "PD-RX PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d8cdd8b-3896-4cd0-9570-a6f4e1d340d7",
+      "labelVersion": "3",
+      "publishedDate": "Nov 06, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "1ab032d6-db68-4108-85d1-56e828d0dc01",
+      "setid": "1ab032d6-db68-4108-85d1-56e828d0dc01",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      "maker": "CARDINAL HEALTH 107, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ab032d6-db68-4108-85d1-56e828d0dc01",
+      "labelVersion": "3",
+      "publishedDate": "Nov 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "a46cbf09-20e3-4f0d-ab41-221f60fde068",
+      "setid": "a46cbf09-20e3-4f0d-ab41-221f60fde068",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a46cbf09-20e3-4f0d-ab41-221f60fde068",
+      "labelVersion": "3",
+      "publishedDate": "Nov 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "cfdbcb1b-a858-4b0b-9375-d332290e83b6",
+      "setid": "cfdbcb1b-a858-4b0b-9375-d332290e83b6",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]",
+        "ko": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]"
+      },
+      "maker": "PROFICIENT RX LP",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfdbcb1b-a858-4b0b-9375-d332290e83b6",
+      "labelVersion": "1",
+      "publishedDate": "Nov 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "947f7982-2aea-40fb-a93b-c0a28f89da85",
+      "setid": "947f7982-2aea-40fb-a93b-c0a28f89da85",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      "maker": "PD-RX PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=947f7982-2aea-40fb-a93b-c0a28f89da85",
+      "labelVersion": "14",
+      "publishedDate": "Oct 30, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+      "setid": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [ASCEND LABORATORIES, LLC]",
+        "ko": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [ASCEND LABORATORIES, LLC]"
+      },
+      "maker": "ASCEND LABORATORIES, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58441cd3-6043-4bb8-adab-1b32a203bfb2",
+      "labelVersion": "14",
+      "publishedDate": "Oct 21, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "aec38606-2009-4933-b9d7-5031be85e898",
+      "setid": "aec38606-2009-4933-b9d7-5031be85e898",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES INDIA LIMITED]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES INDIA LIMITED]"
+      },
+      "maker": "GRANULES INDIA LIMITED",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898",
+      "labelVersion": "2",
+      "publishedDate": "Oct 12, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "ff180ca2-7490-a571-e053-6394a90a97b1",
+      "setid": "ff180ca2-7490-a571-e053-6394a90a97b1",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES PHARMACEUTICALS INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES PHARMACEUTICALS INC.]"
+      },
+      "maker": "GRANULES PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff180ca2-7490-a571-e053-6394a90a97b1",
+      "labelVersion": "3",
+      "publishedDate": "Oct 12, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+      "setid": "151079c5-6360-45ed-8118-885543d6a4ad",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [ORYZA PHARMACEUTICALS INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [ORYZA PHARMACEUTICALS INC.]"
+      },
+      "maker": "ORYZA PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+      "labelVersion": "5",
+      "publishedDate": "Sep 16, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "d971e541-3988-4834-baa2-236133ee106f",
+      "setid": "d971e541-3988-4834-baa2-236133ee106f",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d971e541-3988-4834-baa2-236133ee106f",
+      "labelVersion": "3",
+      "publishedDate": "Sep 14, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "c5431c8a-d92c-489e-b63b-4b9cc8f32a1a",
+      "setid": "c5431c8a-d92c-489e-b63b-4b9cc8f32a1a",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [GRANULES INDIA LTD]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [GRANULES INDIA LTD]"
+      },
+      "maker": "GRANULES INDIA LTD",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c5431c8a-d92c-489e-b63b-4b9cc8f32a1a",
+      "labelVersion": "3",
+      "publishedDate": "Sep 07, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "565bcddd-0720-484b-9316-d8fc0dc3ffab",
+      "setid": "565bcddd-0720-484b-9316-d8fc0dc3ffab",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=565bcddd-0720-484b-9316-d8fc0dc3ffab",
+      "labelVersion": "5",
+      "publishedDate": "Sep 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "5a65a60c-4c0d-e89b-e063-6394a90ac689",
+      "setid": "5a65a60c-4c0d-e89b-e063-6394a90ac689",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a65a60c-4c0d-e89b-e063-6394a90ac689",
+      "labelVersion": "1",
+      "publishedDate": "Sep 02, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "c1d1726f-75c6-4c07-b5ff-565c4c4ca904",
+      "setid": "c1d1726f-75c6-4c07-b5ff-565c4c4ca904",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      "maker": "REMEDYREPACK INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1d1726f-75c6-4c07-b5ff-565c4c4ca904",
+      "labelVersion": "11",
+      "publishedDate": "Aug 31, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "59ed0d9a-54c8-4c13-e063-6394a90a2aaa",
+      "setid": "59ed0d9a-54c8-4c13-e063-6394a90a2aaa",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59ed0d9a-54c8-4c13-e063-6394a90a2aaa",
+      "labelVersion": "1",
+      "publishedDate": "Aug 27, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "b798601e-a369-4c8b-8235-08900e1b751d",
+      "setid": "b798601e-a369-4c8b-8235-08900e1b751d",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [ACTAVIS PHARMA, INC.]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [ACTAVIS PHARMA, INC.]"
+      },
+      "maker": "ACTAVIS PHARMA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b798601e-a369-4c8b-8235-08900e1b751d",
+      "labelVersion": "27",
+      "publishedDate": "Aug 19, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "f2d7c4da-9df0-44d4-9db3-e47e9cce9254",
+      "setid": "f2d7c4da-9df0-44d4-9db3-e47e9cce9254",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]"
+      },
+      "maker": "PROFICIENT RX LP",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f2d7c4da-9df0-44d4-9db3-e47e9cce9254",
+      "labelVersion": "2",
+      "publishedDate": "Aug 17, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "58be9439-7943-3e41-e063-6394a90adddc",
+      "setid": "58be9439-7943-3e41-e063-6394a90adddc",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58be9439-7943-3e41-e063-6394a90adddc",
+      "labelVersion": "1",
+      "publishedDate": "Aug 12, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "74e3b4dc-eb30-4d7c-a558-cf58f6470496",
+      "setid": "74e3b4dc-eb30-4d7c-a558-cf58f6470496",
+      "market": "US",
+      "name": {
+        "en": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [AMERICAN HEALTH PACKAGING]",
+        "ko": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [AMERICAN HEALTH PACKAGING]"
+      },
+      "maker": "AMERICAN HEALTH PACKAGING",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74e3b4dc-eb30-4d7c-a558-cf58f6470496",
+      "labelVersion": "8",
+      "publishedDate": "Aug 10, 2026",
+      "isLabel": true
+    }
+  ],
+  "page": 1,
+  "hasMore": true,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Metoprolol+succinate&name_type=generic&pagesize=30&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Metoprolol+succinate&name_type=generic&pagesize=30&page=2",
+    "total_elements": 226,
+    "total_pages": 8,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2,
+    "observedAt": "2026-12-10T02:19:33.444727+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Metoprolol+succinate&name_type=generic&pagesize=30&page=1",
+    "searchType": "generic",
+    "labelCandidates": true
+  }
+}

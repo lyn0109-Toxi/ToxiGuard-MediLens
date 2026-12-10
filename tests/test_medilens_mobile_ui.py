@@ -52,6 +52,7 @@ class MobileUITests(TestCase):
             self.assertEqual(_status({'amount': amount}, 'ko')[0], 'unavailable')
             self.assertEqual(_status({'amount': amount, 'amountStatus': 'not-published'}, 'ko')[0], 'not-published')
         self.assertEqual(_status({'amount': {'ko': '', 'en': '0.395 g per mL'}}, 'ko')[0], 'confirmed')
+        self.assertEqual(_status({'amount': {'en': 'basis unverified'}, 'amountStatus': 'unavailable'}, 'en')[0], 'unavailable')
 
     def test_open_sample_save_toggle_remove_undo_and_passport(self):
         app = self.app()

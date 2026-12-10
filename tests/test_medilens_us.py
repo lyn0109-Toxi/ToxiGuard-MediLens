@@ -7,7 +7,7 @@ from unittest.mock import patch
 from composition import SourceError, parse_spl
 from medilens_storage import empty_wallet, valid_wallet
 from medilens_us import (
-    USUnavailable, UnsupportedScopeError, load_products, product_from_record,
+    USUnavailable, UnsupportedProductStructure, UnsupportedScopeError, load_products, product_from_record,
     products_from_record, search_products,
 )
 
@@ -18,6 +18,8 @@ def record(name):
     path = FIXTURES / (name + '.xml')
     if not path.exists():
         path = FIXTURES / 'medilens_us' / (name + '.xml')
+    if not path.exists():
+        path = FIXTURES / 'medilens_us_followup' / (name + '.xml')
     return parse_spl(path.read_bytes(), retrieved_at='2026-12-09T12:00:00+00:00')
 
 
@@ -177,6 +179,63 @@ class USProductTests(TestCase):
             self.assertIn(summary['sourceText'], summary['text']['en'])
             self.assertTrue(any(section['text'].strip() == summary['sourceText'] for section in original['sections']))
 
+    def test_rx_indication_subsections_keep_full_patient_and_combination_conditions(self):
+        cases = [
+            ('metoprolol-er', ['1.1 Hypertension', '1.2 Angina Pectoris', '1.3 Heart Failure']),
+            ('tacrolimus', ['1.1 Prophylaxis of Organ Rejection in Kidney, Liver, or Heart Transplant']),
+            ('docetaxel', ['1.1 Breast Cancer', '1.2 Non-small Cell Lung Cancer', '1.3 Prostate Cancer',
+                           '1.4 Gastric Adenocarcinoma', '1.5 Head and Neck Cancer']),
+        ]
+        for fixture, headings in cases:
+            with self.subTest(fixture=fixture):
+                original = record(fixture)
+                before = deepcopy(original)
+                sections = [s for s in original['sections']
+                            if s['text'] and (s['code'] == '34067-9' or '34067-9' in s['parent_codes'])]
+                self.assertTrue(sections)
+                products = products_from_record(original)
+                self.assertEqual(original, before)
+                for product in products:
+                    indication = product['indication']['en']
+                    self.assertEqual(product['indication']['ko'], indication)
+                    for heading in headings:
+                        self.assertIn(heading, indication)
+                    for section in sections:
+                        self.assertIn(section['text'], indication)
+                    self.assertEqual(product['indicationSourceUrl'], product['sourceUrl'])
+                if fixture == 'docetaxel':
+                    self.assertIn('in combination with prednisone', products[0]['indication']['en'])
+                    self.assertIn('who have not received prior chemotherapy', products[0]['indication']['en'])
+
+    def test_live_nonoral_and_liquid_labels_keep_exact_concentration_and_inactive_disclosure(self):
+        cases = [
+            ('children-tylenol', '50580-139', 'ORAL', '160', 'mg', '5', 'mL'),
+            ('tacrolimus-ointment', '21922-011', 'TOPICAL', '1', 'mg', '1', 'g'),
+            ('prednisolone-acetate', '11980-180', 'OPHTHALMIC', '10', 'mg', '1', 'mL'),
+            ('docetaxel', '0409-4235', 'INTRAVENOUS', '20', 'mg', '1', 'mL'),
+        ]
+        for fixture, ndc, route, amount, unit, denominator, denominator_unit in cases:
+            with self.subTest(fixture=fixture):
+                original = record(fixture)
+                product = next(p for p in products_from_record(original) if p['ndc'] == ndc)
+                self.assertEqual(product['routes'], [route])
+                self.assertIn(route, product['form']['en'])
+                active = next(i for i in product['ingredients'] if i['kind'] == 'active')
+                self.assertEqual(active['quantity'], {'numerator': {'value': amount, 'unit': unit},
+                    'denominator': {'value': denominator, 'unit': denominator_unit}})
+                self.assertEqual(active['declarations'][0]['basis'], denominator + ' ' + denominator_unit)
+                excipients = [i for i in product['ingredients'] if i['kind'] == 'excipient']
+                self.assertTrue(excipients)
+                if fixture == 'docetaxel':
+                    self.assertEqual({i['name']['en']: i['amount']['en'] for i in excipients}, {
+                        'POLYSORBATE 80': '520 mg / 1 mL', 'CITRIC ACID MONOHYDRATE': '7 mg / 1 mL',
+                        'ALCOHOL': '395 mg / 1 mL'})
+                else:
+                    self.assertTrue(all(i['amountStatus'] == 'not-published' and i['amount'] is None for i in excipients))
+                state = {'version': 1, 'entries': [{'key': 'US:' + product['id'], 'product': product,
+                    'active': True, 'savedAt': '2026-12-09T00:00:00+00:00'}], 'profile': empty_wallet()['profile']}
+                self.assertEqual(valid_wallet(json.loads(json.dumps(state))), state)
+
     def test_same_ndc_with_conflicting_strengths_is_not_silently_merged(self):
         original = record('metoprolol-er')
         original['products'][1]['ndc'] = original['products'][0]['ndc']
@@ -199,8 +258,15 @@ class USProductTests(TestCase):
         self.assertEqual({p['id'] for p in products_from_record(original)}, {p['id'] for p in first})
 
     def test_unsupported_kit_is_not_fabricated_and_missing_notes_stay_partial(self):
-        with self.assertRaises(USUnavailable):
-            products_from_record(record('combination'))
+        kit = record('combination')
+        with self.assertRaises(UnsupportedProductStructure):
+            products_from_record(kit)
+        with patch('medilens_us.load_label', return_value=kit), self.assertRaises(UnsupportedProductStructure):
+            load_products(kit['setid'])
+        for malformed in (None, {}, {'products': None}):
+            with self.subTest(malformed=malformed), self.assertRaises(USUnavailable) as error:
+                products_from_record(malformed)
+            self.assertNotIsInstance(error.exception, UnsupportedProductStructure)
         original = record('acetaminophen')
         original['sections'] = []
         result = product_from_record(original, 0)

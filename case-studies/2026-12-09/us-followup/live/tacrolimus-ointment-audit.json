@@ -1,0 +1,214 @@
+{
+  "case": "tacrolimus-ointment",
+  "query": "Tacrolimus ointment",
+  "setid": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+  "labelTitle": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": false,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34",
+  "products": [
+    {
+      "id": "43b38551-6c5e-48a4-a453-9286f1c16b34:21922-011",
+      "ndc": "21922-011",
+      "packageNdcs": [
+        "21922-011-05",
+        "21922-011-07",
+        "21922-011-09"
+      ],
+      "name": "Tacrolimus",
+      "form": "OINTMENT · TOPICAL",
+      "routes": [
+        "TOPICAL"
+      ],
+      "release": "unspecified",
+      "strength": "TACROLIMUS: 1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)",
+      "ingredients": [
+        {
+          "name": "TACROLIMUS",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)",
+            "ko": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "1",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "g"
+            }
+          },
+          "strengthBasis": "TACROLIMUS ANHYDROUS",
+          "declarations": [
+            {
+              "amount": "1",
+              "unit": "mg",
+              "basis": "1 g",
+              "equivalent": "Amount basis substance: TACROLIMUS ANHYDROUS",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MINERAL OIL",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MINERAL OIL",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "PARAFFIN",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "PARAFFIN",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "PROPYLENE CARBONATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "PROPYLENE CARBONATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "PETROLATUM",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "PETROLATUM",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "WHITE WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "WHITE WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 5
+      },
+      "boxedCount": 1,
+      "indicationChars": 588,
+      "summaryCount": 6,
+      "summaryChars": 11688,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 46213,
+      "walletFile": "tacrolimus-ointment-wallet-21922-011.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "INDICATIONS AND USAGE",
+          "chars": 566
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43b38551-6c5e-48a4-a453-9286f1c16b34.xml",
+    "observedAt": "2026-12-10T02:21:00.490256+00:00",
+    "bytes": 268022,
+    "sha256": "eadb0e66be17844e893306ae076270d60d1e98607b141992d490f97b21335c8f"
+  },
+  "parsedProducts": 1,
+  "exactProducts": 1,
+  "labelVersion": "4",
+  "effectiveDate": "20251009",
+  "sourceSectionCount": 21,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "ACTIM": 1,
+    "IACT": 5
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 6,
+    "fullIndicationBodies": 1,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

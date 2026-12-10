@@ -1,0 +1,681 @@
+[
+  {
+    "case": "tylenol-tablet",
+    "query": "Tylenol Extra Strength",
+    "scope": "all",
+    "total": 49,
+    "hasMore": true,
+    "candidates": [
+      {
+        "setid": "99e45e83-37a3-44df-9a2a-98ba7457a5bb",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET [R J GENERAL CORPORATION]"
+      },
+      {
+        "setid": "a40ea0e3-d666-4605-b5e0-beeaf8f586f2",
+        "title": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [R J GENERAL CORPORATION]"
+      },
+      {
+        "setid": "44e8a92a-748b-4dc3-ae8d-176a350ac83d",
+        "title": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) SOLUTION [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "594f515c-b369-816d-e063-6294a90a59a1",
+        "title": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAY NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "103d109d-f520-409c-8da2-eb6b0fbec891",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "ce58105b-f010-47af-8f31-6dd4ce4e9cba",
+        "title": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "55d0dceb-c9a9-778e-e063-6294a90a2ad7",
+        "title": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [SELECT CONSUMER GROUP]"
+      },
+      {
+        "setid": "59773893-09a8-47a2-943a-e9ea9da4458a",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "529d3a51-a248-7c02-e063-6294a90a10ae",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SELECT CONSUMER GROUP LLC]"
+      },
+      {
+        "setid": "5487b2e1-b0e5-0236-e063-6394a90a3a8b",
+        "title": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI SYMPTOM DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "52291746-2bbf-8f3f-e063-6294a90adcfc",
+        "title": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM DAYTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE) LIQUID [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "3f653262-b931-7d42-e063-6394a90adddd",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "525467fb-510d-0b4b-e063-6294a90acd36",
+        "title": "EXTRA STRENGTH TYLENOL COLD PLUS FLU MULTI-SYMPTOM NIGHTTIME (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, DOXYLAMINE SUCCINATE) LIQUID [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "8ed90757-833e-f4d9-e053-2995a90a29db",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [SAVINGS DISTRIBUTORS LLC]"
+      },
+      {
+        "setid": "1b164780-ec84-4187-8afa-6f8a0da550fc",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "201b860d-dc3c-4380-affa-e757bf2103cf",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "17cfa99d-abb2-4d77-9e0e-e77109fbb61a",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "4961695d-72f3-533a-e063-6294a90a5a29",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "fa951d50-b79c-4161-8c81-fcf386b0964e",
+        "title": "TYLENOL EXTRA STRENGTH, TRAVEL BASIX (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN) TABLET, COATED TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, COATED [LIL' DRUG STORE PRODUCTS, INC.]"
+      },
+      {
+        "setid": "643371f2-e330-441e-8932-b3aec4b179d2",
+        "title": "LIL DRUG STORE TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED TYLENOL PM EXTRA STRENGTH, CVP HEALTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [LIL' DRUG STORE PRODUCTS, INC.]"
+      },
+      {
+        "setid": "42321456-d7dd-3b51-e063-6394a90ac292",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) SUSPENSION [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "3bb7dc60-97b2-1291-e063-6294a90a26d9",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) CAPSULE, LIQUID FILLED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "435b1a31-353d-af20-e063-6294a90aa907",
+        "title": "TYLENOL PM EXTRA STRENGTH (ACETAMINOPHEN AND DIPHENHYDRAMINE HYDROCHLORIDE) TABLET, FILM COATED [NAVAJO MANUFACTURING COMPANY INC.]"
+      },
+      {
+        "setid": "5cdb47c5-7951-4279-8a05-0a3199d3dd45",
+        "title": "JOHNSON AND JOHNSON ALL PURPOSE FIRST AID KIT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "f388f105-48ba-4616-e053-2a95a90a0049",
+        "title": "JOHNSON AND JOHNSON FIRST AID TRAVEL READY 80 CT (ACETAMINOPHEN, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "f3933330-2550-4a88-e053-2a95a90a3997",
+        "title": "JOHNSON AND JOHNSON FIRST AID ALL PURPOSE 160 CT (ACETAMINOPHEN, DIPHENHYDRAMINE HYDROCHLORIDE, ZINC ACETATE, NEOMYCIN SULFATE, POLYMYXIN B SULFATE, AND PRAMOXINE HYDROCHLORIDE) KIT [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "ab02080a-c903-4e4a-a9f3-2b8197ed2f2b",
+        "title": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) POWDER [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "19ad2cca-c1cb-019c-e063-6294a90a5644",
+        "title": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY/NIGHT (ACETAMINOPHEN, DEXTROMETHORPHAN HYDROBROMIDE, CHLORPHENIRAMINE MALEATE) KIT [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "1a17b24a-8022-4e2f-e063-6294a90af276",
+        "title": "EXTRA STRENGTH TYLENOL SEVERE COUGH PLUS SORE THROAT DAY (ACETAMINOPHEN AND DEXTROMETHORPHAN HYDROBROMIDE) TABLET, FILM COATED [KENVUE BRANDS LLC]"
+      },
+      {
+        "setid": "fba711c1-4e69-49b0-8994-97c455aebcb2",
+        "title": "TYLENOL EXTRA STRENGTH CAPLET (ACETAMINOPHEN) TABLET [JONES HEALTHCARE GROUP - PACKAGING SERVICES, INC]"
+      }
+    ]
+  },
+  {
+    "case": "children-tylenol",
+    "query": "Children's Tylenol",
+    "scope": "all",
+    "total": 0,
+    "hasMore": false,
+    "candidates": []
+  },
+  {
+    "case": "metoprolol-er",
+    "query": "Metoprolol succinate",
+    "scope": "active",
+    "total": 226,
+    "hasMore": true,
+    "candidates": [
+      {
+        "setid": "76c69d7c-e90c-4f96-a45b-e9dad9444263",
+        "title": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "ff3eaf6a-5697-4ad9-98c4-86925e6da257",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "9526ac20-68f5-49d4-8f46-8b26df0771f3",
+        "title": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE) TABLET, FILM COATED, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "459fe5ce-14d1-4901-956a-b5597ea9016c",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [MAJOR PHARMACEUTICALS]"
+      },
+      {
+        "setid": "184db12c-0642-4741-a997-cd0b2a5ce337",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "e2f8dd23-600f-460e-aced-4e13504628f1",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "189b6a89-8de8-4a62-a54b-a6c52be870ca",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "4eea76dd-af6d-419a-90e4-ba9eff3b2c73",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "a34ba95a-a2d5-400e-8757-58c7bd20cad7",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "28c22fb6-6cc9-4c41-b781-88b33b6c8cee",
+        "title": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "f6689572-d53d-49eb-a932-85056612a355",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "4d8cdd8b-3896-4cd0-9570-a6f4e1d340d7",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "1ab032d6-db68-4108-85d1-56e828d0dc01",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "a46cbf09-20e3-4f0d-ab41-221f60fde068",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "cfdbcb1b-a858-4b0b-9375-d332290e83b6",
+        "title": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]"
+      },
+      {
+        "setid": "947f7982-2aea-40fb-a93b-c0a28f89da85",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PD-RX PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+        "title": "METOPROLOL SUCCINATE (METOPROLOL SUCCINATE ER TABLETS) TABLET, FILM COATED, EXTENDED RELEASE [ASCEND LABORATORIES, LLC]"
+      },
+      {
+        "setid": "aec38606-2009-4933-b9d7-5031be85e898",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES INDIA LIMITED]"
+      },
+      {
+        "setid": "ff180ca2-7490-a571-e053-6394a90a97b1",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "151079c5-6360-45ed-8118-885543d6a4ad",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [ORYZA PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "d971e541-3988-4834-baa2-236133ee106f",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "c5431c8a-d92c-489e-b63b-4b9cc8f32a1a",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [GRANULES INDIA LTD]"
+      },
+      {
+        "setid": "565bcddd-0720-484b-9316-d8fc0dc3ffab",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "5a65a60c-4c0d-e89b-e063-6394a90ac689",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      {
+        "setid": "c1d1726f-75c6-4c07-b5ff-565c4c4ca904",
+        "title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [REMEDYREPACK INC.]"
+      },
+      {
+        "setid": "59ed0d9a-54c8-4c13-e063-6394a90a2aaa",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      {
+        "setid": "b798601e-a369-4c8b-8235-08900e1b751d",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [ACTAVIS PHARMA, INC.]"
+      },
+      {
+        "setid": "f2d7c4da-9df0-44d4-9db3-e47e9cce9254",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [PROFICIENT RX LP]"
+      },
+      {
+        "setid": "58be9439-7943-3e41-e063-6394a90adddc",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [REDPHARM DRUG]"
+      },
+      {
+        "setid": "74e3b4dc-eb30-4d7c-a558-cf58f6470496",
+        "title": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [AMERICAN HEALTH PACKAGING]"
+      }
+    ]
+  },
+  {
+    "case": "tacrolimus",
+    "query": "Tacrolimus",
+    "scope": "active",
+    "total": 63,
+    "hasMore": true,
+    "candidates": [
+      {
+        "setid": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+        "title": "TACROLIMUS CAPSULE [GOLDEN STATE MEDICAL SUPPLY, INC.]"
+      },
+      {
+        "setid": "e898ee90-faae-42a8-b652-be1c8730d856",
+        "title": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "604576da-e234-a27f-e063-6294a90a6d8d",
+        "title": "TACROLIMUS CAPSULE [AVKARE]"
+      },
+      {
+        "setid": "651bd506-96b0-43e5-a4dd-db03bf9154c9",
+        "title": "TACROLIMUS CAPSULE, GELATIN COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "bd9fea26-0236-d437-c7df-4b7636210875",
+        "title": "TACROLIMUS CAPSULE, GELATIN COATED [PANACEA BIOTEC LIMITED]"
+      },
+      {
+        "setid": "450c3e32-6d91-4508-b064-49b293e86cec",
+        "title": "TACROLIMUS CAPSULE [CARDINAL HEALTH 107, LLC]"
+      },
+      {
+        "setid": "0a557ca9-b1a1-cf8f-a317-e4d8d4d6e60f",
+        "title": "TACROLIMUS (TACROLIMUS) CAPSULE [BIOCON PHARMA INC.]"
+      },
+      {
+        "setid": "a0d5cc18-c025-4241-af54-288fd753b21e",
+        "title": "TACROLIMUS POWDER [AX PHARMACEUTICAL CORP]"
+      },
+      {
+        "setid": "46ac55cf-d85e-4c34-bb33-f49e078c4a03",
+        "title": "TACROLIMUS CAPSULE [SANDOZ INC.]"
+      },
+      {
+        "setid": "5bf16985-d8d0-77e4-e063-6294a90a8dba",
+        "title": "TACROLIMUS CAPSULE [AVPAK]"
+      },
+      {
+        "setid": "213f6047-f897-48a7-b78a-45d7124f2f16",
+        "title": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]"
+      },
+      {
+        "setid": "6b89e8a4-9f11-42e3-8e79-fe617e7c461f",
+        "title": "TACROLIMUS CAPSULE [STELLON BIOTECH INC.]"
+      },
+      {
+        "setid": "3519febc-c9df-4559-b07a-92f8b0c7e770",
+        "title": "TACROLIMUS CAPSULE [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "0addf3f5-9bd5-4ef3-8c7f-52be20c16cf9",
+        "title": "TACROLIMUS CAPSULE [MAJOR PHARMACEUTICALS]"
+      },
+      {
+        "setid": "875f4962-557e-4e12-ad7b-cb5fb6f2a65f",
+        "title": "TACROLIMUS CAPSULE [NORTHSTAR RX LLC]"
+      },
+      {
+        "setid": "ed7d1495-3585-409d-94f1-b3d2469d222c",
+        "title": "TACROLIMUS CAPSULE [STRIDES PHARMA SCIENCE LIMITED]"
+      },
+      {
+        "setid": "c2d2e3a1-f346-4245-b445-6dd44e371180",
+        "title": "TACROLIMUS OINTMENT [GLENMARK PHARMACEUTICALS INC., USA]"
+      },
+      {
+        "setid": "393cd10e-133c-4d6b-b024-270eb82edbb3",
+        "title": "TACROLIMUS CAPSULE [SAFECOR HEALTH LLC]"
+      },
+      {
+        "setid": "4eb1b6bd-beec-4dd5-9a48-c93a9fe918b3",
+        "title": "TACROLIMUS CAPSULE, EXTENDED RELEASE [AMNEAL PHARMACEUTICALS NY LLC]"
+      },
+      {
+        "setid": "1bf44a84-14fd-4f80-ad8a-99b1431d631f",
+        "title": "TACROLIMUS OINTMENT [E. FOUGERA & CO. A DIVISION OF FOUGERA PHARMACEUTICALS, LLC]"
+      },
+      {
+        "setid": "550a5cd4-fbf2-4c09-b577-6bde8fcbdf6e",
+        "title": "ASTAGRAF XL (TACROLIMUS EXTENDED-RELEASE CAPSULES) CAPSULE, COATED, EXTENDED RELEASE [ASTELLAS PHARMA US, INC.]"
+      },
+      {
+        "setid": "4b310c6b-e035-4e44-9573-4001d58b2ad5",
+        "title": "TACROLIMUS CAPSULE [GLENMARK PHARMACEUTICALS INC., USA]"
+      },
+      {
+        "setid": "3e8bc65e-8048-4073-8e45-570330603000",
+        "title": "TACROLIMUS CAPSULE [BPI LABS LLC]"
+      },
+      {
+        "setid": "ca08d4aa-3de2-4a9d-9554-6288e5d36f29",
+        "title": "TACROLIMUS CAPSULE [AJENAT PHARMACEUTICALS LLC]"
+      },
+      {
+        "setid": "55467f4b-8437-43a3-b6d9-1bc2a13b4c11",
+        "title": "TACROLIMUS CAPSULE [ASCEND LABORATORIES, LLC]"
+      },
+      {
+        "setid": "9d502961-e9c0-4611-92bf-ce742a7b962c",
+        "title": "TACROLIMUS INJECTION [NEXUS PHARMACEUTICALS, LLC]"
+      },
+      {
+        "setid": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+        "title": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]"
+      },
+      {
+        "setid": "45af3eda-caaa-4478-9372-95aa65adc9b3",
+        "title": "TACROLIMUS CAPSULE [MYLAN PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "a2e55495-10cc-4f6e-b866-1e7d6e45888b",
+        "title": "TACROLIMUS CAPSULE [BRYANT RANCH PREPACK]"
+      },
+      {
+        "setid": "5f742224-618e-4f4c-bdec-7693be99c697",
+        "title": "TACROLIMUS CAPSULE [MYLANINSTITUTIONAL INC.]"
+      }
+    ]
+  },
+  {
+    "case": "tacrolimus-ointment",
+    "query": "Tacrolimus ointment",
+    "scope": "all",
+    "total": 1,
+    "hasMore": false,
+    "candidates": [
+      {
+        "setid": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+        "title": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]"
+      }
+    ]
+  },
+  {
+    "case": "docetaxel",
+    "query": "Docetaxel",
+    "scope": "active",
+    "total": 33,
+    "hasMore": true,
+    "candidates": [
+      {
+        "setid": "3538b979-8cac-49ed-b8dc-50f73ce38c72",
+        "title": "BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZHUHAI BEIHAI BIOTECH CO., LTD.]"
+      },
+      {
+        "setid": "2fb017fd-e55e-43ef-9024-07f2d412b37b",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]"
+      },
+      {
+        "setid": "a6417655-9448-4886-ba03-f57f36bcbd14",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MYLAN INSTITUTIONAL LLC]"
+      },
+      {
+        "setid": "2992d633-08fa-44f3-b14d-41700f24686b",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]"
+      },
+      {
+        "setid": "81686d37-a13f-46e2-b439-a84eb1433634",
+        "title": "DOCETAXEL INJECTION [HERITAGE PHARMACEUTICALS INC. D/B/A AVET PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "8fb7d980-d6c7-468b-a9f0-adff16101a4b",
+        "title": "BEIZRAY ( DOCETAXEL ) KIT BEIZRAY ( DOCETAXEL ) KIT BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZYDUS PHARMACEUTICALS USA INC.]"
+      },
+      {
+        "setid": "654319ae-e5f9-4a6a-b566-201923153b6e",
+        "title": "DOCETAXEL INJECTION [BAXTER HEALTHCARE CORPORATION]"
+      },
+      {
+        "setid": "30077f79-341f-4618-9ec5-23b17b212fae",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [SAGENT PHARMACEUTICALS]"
+      },
+      {
+        "setid": "4763744e-360e-4d37-be05-cce4114548cd",
+        "title": "DOCIVYX (DOCETAXEL) INJECTION, SOLUTION [AVYXA PHARMA, LLC]"
+      },
+      {
+        "setid": "f970e352-3d43-4cc4-a859-503ec37b6e22",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MEITHEAL PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "6b9999bb-869e-4d25-838c-23c3ab280044",
+        "title": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      {
+        "setid": "00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      {
+        "setid": "644c5035-20d2-4686-beaa-bef08e99051c",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      {
+        "setid": "dd0ca36d-1f54-4568-8d19-a7152addcd52",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [SANOFI-AVENTIS U.S. LLC]"
+      },
+      {
+        "setid": "67508df6-b96f-46fa-a792-0afcdfa9810e",
+        "title": "DOCETAXEL INJECTION [AMNEAL PHARMACEUTICALS LLC]"
+      },
+      {
+        "setid": "3104aab1-cd6e-4ad2-8e0a-286a0c5d1940",
+        "title": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      {
+        "setid": "2c806400-5fdc-4398-8475-37f700b3191f",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACTAVIS PHARMA, INC.]"
+      },
+      {
+        "setid": "a0ec4bcc-93ea-4c41-a4b6-95ec19491807",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      {
+        "setid": "e03d1378-6889-43d5-a34c-f96132cffa88",
+        "title": "DOCETAXEL INJECTION, SOLUTION [SANDOZ INC.]"
+      },
+      {
+        "setid": "0e0f06bd-d190-45da-be8b-062e8de01970",
+        "title": "DOCETAXEL INJECTION, SOLUTION [BAXTER HEALTHCARE CORPORATION]"
+      },
+      {
+        "setid": "f59f7811-70b7-4c44-99f7-4f4fdce3ed22",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACCORD HEALTHCARE INC.]"
+      },
+      {
+        "setid": "1263799c-13dc-488b-b158-b834736a4e66",
+        "title": "DOCETAXEL INJECTION, SOLUTION [EUGIA US LLC]"
+      },
+      {
+        "setid": "ff7fb2c2-97a7-4716-a269-925ca30cf0f1",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [HIKMA PHARMACEUTICALS USA INC.]"
+      },
+      {
+        "setid": "e488100d-6728-4f44-9282-f63a805b8e13",
+        "title": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [JIANGSU HENGRUI PHARMACEUTICALS CO., LTD.]"
+      },
+      {
+        "setid": "3a49c281-8cfd-4698-a9df-90ba800058ef",
+        "title": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS INC.]"
+      },
+      {
+        "setid": "9fb533da-a7ba-4c2b-8e4f-8e336ba55d12",
+        "title": "DOCETAXEL ANHYDROUS INJECTION, SOLUTION [MEITHEAL PHARMACEUTICALS INC]"
+      },
+      {
+        "setid": "6b227144-c844-4549-960c-cc3ac5c13b2b",
+        "title": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION [SAGENT PHARMACEUTICALS]"
+      },
+      {
+        "setid": "14cbd8f6-e11b-4d64-aa4c-e70a2ecbf975",
+        "title": "DOCETAXEL INJECTION [GLAND PHARMA LIMITED]"
+      },
+      {
+        "setid": "682a0b1a-3277-4718-a94e-9645633062bf",
+        "title": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS LIMITED]"
+      },
+      {
+        "setid": "a630937b-8369-74ad-b68a-f940eb16ff0f",
+        "title": "DOCETAXEL INJECTION, SOLUTION [DR. REDDY'S LABORATORIES INC.]"
+      }
+    ]
+  },
+  {
+    "case": "prednisolone-acetate",
+    "query": "Prednisolone acetate",
+    "scope": "active",
+    "total": 33,
+    "hasMore": true,
+    "candidates": [
+      {
+        "setid": "dd32d625-fb2f-4c51-89fe-cdccdf0201b9",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "3011a244-24a4-46ef-979a-b5d9e7076246",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]"
+      },
+      {
+        "setid": "02fc6f0b-d053-49e1-82de-f272dd05d529",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]"
+      },
+      {
+        "setid": "f0e1b691-73ff-49ee-8a3c-71769b284ab8",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "4fcce64a-94ea-4031-ad5a-c4eddc73a910",
+        "title": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]"
+      },
+      {
+        "setid": "00a5aa88-e361-4ea7-8922-530c738b726e",
+        "title": "PRED FORTE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]"
+      },
+      {
+        "setid": "3dd0195c-8522-bbf9-e063-6394a90a9f3e",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      {
+        "setid": "1474d1df-70b6-4b1e-86d1-3349aa6d42fb",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [PACIFIC PHARMA, INC.]"
+      },
+      {
+        "setid": "75fbeab1-ce8d-4999-a875-472174be5cc6",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [LUPIN PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "8d8e8f9b-4d65-426f-8c57-451001cdd849",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [AMNEAL PHARMACEUTICALS NY LLC]"
+      },
+      {
+        "setid": "2df9064c-0527-4c21-e063-6294a90a56d8",
+        "title": "STRENZA PLUS (MOXIFLOXACIN 0.5%, BROMFENAC 0.09%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]"
+      },
+      {
+        "setid": "05d205c7-8f51-46b9-a6c5-4199bc432b26",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SANDOZ INC]"
+      },
+      {
+        "setid": "249b0f15-9c13-90e2-e063-6394a90a1fd5",
+        "title": "STRENZA (MOXIFLOXACIN 0.5%, KETOROLAC TROMETHAMINE 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]"
+      },
+      {
+        "setid": "388abc87-cd5a-4e88-8675-7bf0c5ce7af5",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "1fbfceac-51ba-5d82-e063-6394a90a71ee",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      {
+        "setid": "ab72cf3d-7660-41b1-e053-2995a90a7f44",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [NUCARE PHARMACEUTICALS,INC.]"
+      },
+      {
+        "setid": "1cfb4f31-b1d9-2287-e063-6394a90a9a4d",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      {
+        "setid": "ff8c2515-bbff-48d3-b4d7-daa6d1fdf4c4",
+        "title": "PREDNISOLONE ACETATE POWDER [AX PHARMACEUTICAL CORP]"
+      },
+      {
+        "setid": "b1d30a4f-4941-45a5-bd24-fea07f1bfc87",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "d8ab8c22-4667-4577-a0b7-166c86477a4e",
+        "title": "SUROLAN (MICONAZOLE NITRATE, POLYMYXIN B SULFATE, PREDNISOLONE ACETATE) SOLUTION/ DROPS [ELANCO US INC.]"
+      },
+      {
+        "setid": "232e40a5-17c5-4cf3-9e3b-110a194ad4be",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [ASCLEMED USA, INC.]"
+      },
+      {
+        "setid": "ca7a8de8-9185-e89f-e053-2995a90a5e04",
+        "title": "IXOBA M (MOXIFLOXACIN 0.5%, KETOROLAC 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS, INC.]"
+      },
+      {
+        "setid": "48d8fd35-51e7-4592-b901-46dd7e8e32b8",
+        "title": "PREDNISOLONE ACETATE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      {
+        "setid": "96232353-7a98-374d-e053-2a95a90a0569",
+        "title": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [DIRECT RX]"
+      },
+      {
+        "setid": "6bb6cbee-6651-7e5a-e053-2991aa0a66dd",
+        "title": "PREDNISOLONE ACETATE PF SUSPENSION/ DROPS [IMPRIMISRX NJ]"
+      },
+      {
+        "setid": "66638e3d-e2a9-e7c5-e053-2a91aa0ae8c0",
+        "title": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMISRX NJ]"
+      },
+      {
+        "setid": "63254869-67d5-0900-e053-2a91aa0af95c",
+        "title": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMIS NJOF, LLC]"
+      },
+      {
+        "setid": "69465827-dd70-483e-84c7-ced49af5d189",
+        "title": "BLEPHAMIDE (SULFACETAMIDE SODIUM AND PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]"
+      },
+      {
+        "setid": "4c1ec8d2-9128-402e-a723-87dc7b444655",
+        "title": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]"
+      },
+      {
+        "setid": "b17d2a0e-5f89-4253-9a8a-bb6ec59919fe",
+        "title": "PREDNISOLONE ACETATE SUSPENSION [PHYSICIANS TOTAL CARE, INC.]"
+      }
+    ]
+  },
+  {
+    "case": "paxlovid-kit",
+    "query": "Paxlovid",
+    "scope": "all",
+    "total": 1,
+    "hasMore": false,
+    "candidates": [
+      {
+        "setid": "8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+        "title": "PAXLOVID (NIRMATRELVIR AND RITONAVIR) KIT [PFIZER LABORATORIES DIV PFIZER INC]"
+      }
+    ]
+  }
+]

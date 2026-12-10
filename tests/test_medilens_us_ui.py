@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from composition import parse_spl
 from medilens_storage import empty_wallet, valid_wallet
-from medilens_us import USUnavailable, products_from_record
+from medilens_us import USUnavailable, UnsupportedProductStructure, products_from_record
 
 
 class USWorkspaceTests(TestCase):
@@ -67,6 +67,21 @@ class USWorkspaceTests(TestCase):
         self.assertTrue(app.error)
         korean.assert_not_called()
         self.assertNotIn('ml_mobile_product', app.session_state)
+
+    def test_unsupported_kit_shows_exact_original_label_instead_of_an_outage(self):
+        app = self.app('en')
+        app.segmented_control(key='ml_mobile_market').set_value('US').run(timeout=20)
+        app.text_input(key='ml_mobile_query').set_value('Paxlovid')
+        page = {'products': [self.candidate], 'page': 1, 'hasMore': False}
+        with patch('medilens_mobile_ui.find_us_products', return_value=page), \
+                patch('medilens_mobile_ui.load_us_products', side_effect=UnsupportedProductStructure('unsupported')):
+            next(b for b in app.button if b.label == 'Find U.S. medicine').click().run(timeout=20)
+            app.button(key='ml_us_label_' + self.record['setid']).click().run(timeout=20)
+        self.assertFalse(app.exception)
+        self.assertTrue(any('not yet supported' in warning.value for warning in app.warning))
+        self.assertFalse(app.error)
+        self.assertNotIn('ml_mobile_product', app.session_state)
+        self.assertTrue(any(self.record['setid'] in link.proto.url for link in app.get('link_button')))
 
     def test_language_switch_preserves_us_market_and_query_without_restoring_action_buttons(self):
         root = Path(__file__).resolve().parents[1]

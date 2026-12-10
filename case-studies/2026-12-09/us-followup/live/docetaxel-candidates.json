@@ -1,0 +1,506 @@
+{
+  "products": [
+    {
+      "id": "3538b979-8cac-49ed-b8dc-50f73ce38c72",
+      "setid": "3538b979-8cac-49ed-b8dc-50f73ce38c72",
+      "market": "US",
+      "name": {
+        "en": "BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZHUHAI BEIHAI BIOTECH CO., LTD.]",
+        "ko": "BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZHUHAI BEIHAI BIOTECH CO., LTD.]"
+      },
+      "maker": "ZHUHAI BEIHAI BIOTECH CO., LTD.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3538b979-8cac-49ed-b8dc-50f73ce38c72",
+      "labelVersion": "13",
+      "publishedDate": "Oct 21, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "2fb017fd-e55e-43ef-9024-07f2d412b37b",
+      "setid": "2fb017fd-e55e-43ef-9024-07f2d412b37b",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]"
+      },
+      "maker": "MYLAN INSTITUTIONAL LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2fb017fd-e55e-43ef-9024-07f2d412b37b",
+      "labelVersion": "9",
+      "publishedDate": "Oct 05, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "a6417655-9448-4886-ba03-f57f36bcbd14",
+      "setid": "a6417655-9448-4886-ba03-f57f36bcbd14",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MYLAN INSTITUTIONAL LLC]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MYLAN INSTITUTIONAL LLC]"
+      },
+      "maker": "MYLAN INSTITUTIONAL LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6417655-9448-4886-ba03-f57f36bcbd14",
+      "labelVersion": "4",
+      "publishedDate": "Sep 24, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "2992d633-08fa-44f3-b14d-41700f24686b",
+      "setid": "2992d633-08fa-44f3-b14d-41700f24686b",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [MYLAN INSTITUTIONAL LLC]"
+      },
+      "maker": "MYLAN INSTITUTIONAL LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2992d633-08fa-44f3-b14d-41700f24686b",
+      "labelVersion": "4",
+      "publishedDate": "Jul 23, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "81686d37-a13f-46e2-b439-a84eb1433634",
+      "setid": "81686d37-a13f-46e2-b439-a84eb1433634",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [HERITAGE PHARMACEUTICALS INC. D/B/A AVET PHARMACEUTICALS INC.]",
+        "ko": "DOCETAXEL INJECTION [HERITAGE PHARMACEUTICALS INC. D/B/A AVET PHARMACEUTICALS INC.]"
+      },
+      "maker": "HERITAGE PHARMACEUTICALS INC. D/B/A AVET PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81686d37-a13f-46e2-b439-a84eb1433634",
+      "labelVersion": "2",
+      "publishedDate": "May 13, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "8fb7d980-d6c7-468b-a9f0-adff16101a4b",
+      "setid": "8fb7d980-d6c7-468b-a9f0-adff16101a4b",
+      "market": "US",
+      "name": {
+        "en": "BEIZRAY ( DOCETAXEL ) KIT BEIZRAY ( DOCETAXEL ) KIT BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZYDUS PHARMACEUTICALS USA INC.]",
+        "ko": "BEIZRAY ( DOCETAXEL ) KIT BEIZRAY ( DOCETAXEL ) KIT BEIZRAY (DOCETAXEL) INJECTION, SOLUTION [ZYDUS PHARMACEUTICALS USA INC.]"
+      },
+      "maker": "ZYDUS PHARMACEUTICALS USA INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8fb7d980-d6c7-468b-a9f0-adff16101a4b",
+      "labelVersion": "4",
+      "publishedDate": "Dec 25, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "654319ae-e5f9-4a6a-b566-201923153b6e",
+      "setid": "654319ae-e5f9-4a6a-b566-201923153b6e",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [BAXTER HEALTHCARE CORPORATION]",
+        "ko": "DOCETAXEL INJECTION [BAXTER HEALTHCARE CORPORATION]"
+      },
+      "maker": "BAXTER HEALTHCARE CORPORATION",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=654319ae-e5f9-4a6a-b566-201923153b6e",
+      "labelVersion": "1",
+      "publishedDate": "Dec 01, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "30077f79-341f-4618-9ec5-23b17b212fae",
+      "setid": "30077f79-341f-4618-9ec5-23b17b212fae",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [SAGENT PHARMACEUTICALS]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [SAGENT PHARMACEUTICALS]"
+      },
+      "maker": "SAGENT PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30077f79-341f-4618-9ec5-23b17b212fae",
+      "labelVersion": "10",
+      "publishedDate": "Sep 19, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "4763744e-360e-4d37-be05-cce4114548cd",
+      "setid": "4763744e-360e-4d37-be05-cce4114548cd",
+      "market": "US",
+      "name": {
+        "en": "DOCIVYX (DOCETAXEL) INJECTION, SOLUTION [AVYXA PHARMA, LLC]",
+        "ko": "DOCIVYX (DOCETAXEL) INJECTION, SOLUTION [AVYXA PHARMA, LLC]"
+      },
+      "maker": "AVYXA PHARMA, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4763744e-360e-4d37-be05-cce4114548cd",
+      "labelVersion": "4",
+      "publishedDate": "Jul 16, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "f970e352-3d43-4cc4-a859-503ec37b6e22",
+      "setid": "f970e352-3d43-4cc4-a859-503ec37b6e22",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MEITHEAL PHARMACEUTICALS INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [MEITHEAL PHARMACEUTICALS INC.]"
+      },
+      "maker": "MEITHEAL PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f970e352-3d43-4cc4-a859-503ec37b6e22",
+      "labelVersion": "7",
+      "publishedDate": "May 23, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "6b9999bb-869e-4d25-838c-23c3ab280044",
+      "setid": "6b9999bb-869e-4d25-838c-23c3ab280044",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      "maker": "HOSPIRA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044",
+      "labelVersion": "7",
+      "publishedDate": "Feb 03, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "setid": "00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      "maker": "HOSPIRA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c61d11-d6b7-4618-b6f6-2592dbcc8af7",
+      "labelVersion": "4",
+      "publishedDate": "Jan 24, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "644c5035-20d2-4686-beaa-bef08e99051c",
+      "setid": "644c5035-20d2-4686-beaa-bef08e99051c",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      "maker": "HOSPIRA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=644c5035-20d2-4686-beaa-bef08e99051c",
+      "labelVersion": "7",
+      "publishedDate": "Jan 23, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "dd0ca36d-1f54-4568-8d19-a7152addcd52",
+      "setid": "dd0ca36d-1f54-4568-8d19-a7152addcd52",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [SANOFI-AVENTIS U.S. LLC]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [SANOFI-AVENTIS U.S. LLC]"
+      },
+      "maker": "SANOFI-AVENTIS U.S. LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd0ca36d-1f54-4568-8d19-a7152addcd52",
+      "labelVersion": "30",
+      "publishedDate": "Dec 10, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "67508df6-b96f-46fa-a792-0afcdfa9810e",
+      "setid": "67508df6-b96f-46fa-a792-0afcdfa9810e",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [AMNEAL PHARMACEUTICALS LLC]",
+        "ko": "DOCETAXEL INJECTION [AMNEAL PHARMACEUTICALS LLC]"
+      },
+      "maker": "AMNEAL PHARMACEUTICALS LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67508df6-b96f-46fa-a792-0afcdfa9810e",
+      "labelVersion": "14",
+      "publishedDate": "Nov 22, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "3104aab1-cd6e-4ad2-8e0a-286a0c5d1940",
+      "setid": "3104aab1-cd6e-4ad2-8e0a-286a0c5d1940",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      "maker": "HOSPIRA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3104aab1-cd6e-4ad2-8e0a-286a0c5d1940",
+      "labelVersion": "24",
+      "publishedDate": "Oct 25, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "2c806400-5fdc-4398-8475-37f700b3191f",
+      "setid": "2c806400-5fdc-4398-8475-37f700b3191f",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACTAVIS PHARMA, INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACTAVIS PHARMA, INC.]"
+      },
+      "maker": "ACTAVIS PHARMA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c806400-5fdc-4398-8475-37f700b3191f",
+      "labelVersion": "52",
+      "publishedDate": "Sep 10, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "a0ec4bcc-93ea-4c41-a4b6-95ec19491807",
+      "setid": "a0ec4bcc-93ea-4c41-a4b6-95ec19491807",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION, SOLUTION [HOSPIRA, INC.]"
+      },
+      "maker": "HOSPIRA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ec4bcc-93ea-4c41-a4b6-95ec19491807",
+      "labelVersion": "45",
+      "publishedDate": "Sep 10, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "e03d1378-6889-43d5-a34c-f96132cffa88",
+      "setid": "e03d1378-6889-43d5-a34c-f96132cffa88",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [SANDOZ INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [SANDOZ INC.]"
+      },
+      "maker": "SANDOZ INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e03d1378-6889-43d5-a34c-f96132cffa88",
+      "labelVersion": "18",
+      "publishedDate": "Aug 30, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "0e0f06bd-d190-45da-be8b-062e8de01970",
+      "setid": "0e0f06bd-d190-45da-be8b-062e8de01970",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [BAXTER HEALTHCARE CORPORATION]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [BAXTER HEALTHCARE CORPORATION]"
+      },
+      "maker": "BAXTER HEALTHCARE CORPORATION",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e0f06bd-d190-45da-be8b-062e8de01970",
+      "labelVersion": "10",
+      "publishedDate": "Aug 29, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "f59f7811-70b7-4c44-99f7-4f4fdce3ed22",
+      "setid": "f59f7811-70b7-4c44-99f7-4f4fdce3ed22",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACCORD HEALTHCARE INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [ACCORD HEALTHCARE INC.]"
+      },
+      "maker": "ACCORD HEALTHCARE INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f59f7811-70b7-4c44-99f7-4f4fdce3ed22",
+      "labelVersion": "20",
+      "publishedDate": "Aug 16, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "1263799c-13dc-488b-b158-b834736a4e66",
+      "setid": "1263799c-13dc-488b-b158-b834736a4e66",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [EUGIA US LLC]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [EUGIA US LLC]"
+      },
+      "maker": "EUGIA US LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1263799c-13dc-488b-b158-b834736a4e66",
+      "labelVersion": "2",
+      "publishedDate": "Jul 12, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "ff7fb2c2-97a7-4716-a269-925ca30cf0f1",
+      "setid": "ff7fb2c2-97a7-4716-a269-925ca30cf0f1",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [HIKMA PHARMACEUTICALS USA INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [HIKMA PHARMACEUTICALS USA INC.]"
+      },
+      "maker": "HIKMA PHARMACEUTICALS USA INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff7fb2c2-97a7-4716-a269-925ca30cf0f1",
+      "labelVersion": "4",
+      "publishedDate": "Jan 17, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "e488100d-6728-4f44-9282-f63a805b8e13",
+      "setid": "e488100d-6728-4f44-9282-f63a805b8e13",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [JIANGSU HENGRUI PHARMACEUTICALS CO., LTD.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION, CONCENTRATE [JIANGSU HENGRUI PHARMACEUTICALS CO., LTD.]"
+      },
+      "maker": "JIANGSU HENGRUI PHARMACEUTICALS CO., LTD.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e488100d-6728-4f44-9282-f63a805b8e13",
+      "labelVersion": "21",
+      "publishedDate": "Sep 22, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "3a49c281-8cfd-4698-a9df-90ba800058ef",
+      "setid": "3a49c281-8cfd-4698-a9df-90ba800058ef",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS INC.]",
+        "ko": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS INC.]"
+      },
+      "maker": "ALEMBIC PHARMACEUTICALS INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a49c281-8cfd-4698-a9df-90ba800058ef",
+      "labelVersion": "11",
+      "publishedDate": "Sep 05, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "9fb533da-a7ba-4c2b-8e4f-8e336ba55d12",
+      "setid": "9fb533da-a7ba-4c2b-8e4f-8e336ba55d12",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL ANHYDROUS INJECTION, SOLUTION [MEITHEAL PHARMACEUTICALS INC]",
+        "ko": "DOCETAXEL ANHYDROUS INJECTION, SOLUTION [MEITHEAL PHARMACEUTICALS INC]"
+      },
+      "maker": "MEITHEAL PHARMACEUTICALS INC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9fb533da-a7ba-4c2b-8e4f-8e336ba55d12",
+      "labelVersion": "4",
+      "publishedDate": "Aug 18, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "6b227144-c844-4549-960c-cc3ac5c13b2b",
+      "setid": "6b227144-c844-4549-960c-cc3ac5c13b2b",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION [SAGENT PHARMACEUTICALS]",
+        "ko": "DOCETAXEL (DOCETAXEL ANHYDROUS) INJECTION [SAGENT PHARMACEUTICALS]"
+      },
+      "maker": "SAGENT PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b227144-c844-4549-960c-cc3ac5c13b2b",
+      "labelVersion": "1",
+      "publishedDate": "Aug 01, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "14cbd8f6-e11b-4d64-aa4c-e70a2ecbf975",
+      "setid": "14cbd8f6-e11b-4d64-aa4c-e70a2ecbf975",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [GLAND PHARMA LIMITED]",
+        "ko": "DOCETAXEL INJECTION [GLAND PHARMA LIMITED]"
+      },
+      "maker": "GLAND PHARMA LIMITED",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14cbd8f6-e11b-4d64-aa4c-e70a2ecbf975",
+      "labelVersion": "6",
+      "publishedDate": "Jun 22, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "682a0b1a-3277-4718-a94e-9645633062bf",
+      "setid": "682a0b1a-3277-4718-a94e-9645633062bf",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS LIMITED]",
+        "ko": "DOCETAXEL INJECTION [ALEMBIC PHARMACEUTICALS LIMITED]"
+      },
+      "maker": "ALEMBIC PHARMACEUTICALS LIMITED",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=682a0b1a-3277-4718-a94e-9645633062bf",
+      "labelVersion": "1",
+      "publishedDate": "May 01, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "a630937b-8369-74ad-b68a-f940eb16ff0f",
+      "setid": "a630937b-8369-74ad-b68a-f940eb16ff0f",
+      "market": "US",
+      "name": {
+        "en": "DOCETAXEL INJECTION, SOLUTION [DR. REDDY'S LABORATORIES INC.]",
+        "ko": "DOCETAXEL INJECTION, SOLUTION [DR. REDDY'S LABORATORIES INC.]"
+      },
+      "maker": "DR. REDDY'S LABORATORIES INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a630937b-8369-74ad-b68a-f940eb16ff0f",
+      "labelVersion": "17",
+      "publishedDate": "Dec 03, 2021",
+      "isLabel": true
+    }
+  ],
+  "page": 1,
+  "hasMore": true,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Docetaxel&name_type=generic&pagesize=30&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Docetaxel&name_type=generic&pagesize=30&page=2",
+    "total_elements": 33,
+    "total_pages": 2,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2,
+    "observedAt": "2026-12-10T02:19:33.859520+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Docetaxel&name_type=generic&pagesize=30&page=1",
+    "searchType": "generic",
+    "labelCandidates": true
+  }
+}

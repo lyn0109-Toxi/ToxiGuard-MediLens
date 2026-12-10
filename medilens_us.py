@@ -22,6 +22,10 @@ class USUnavailable(SourceError):
     """The selected DailyMed source could not be read or identified exactly."""
 
 
+class UnsupportedProductStructure(USUnavailable):
+    """The SPL was read, but has no supported standalone product structure."""
+
+
 class UnsupportedScopeError(ValueError):
     """DailyMed's drug-name search cannot perform an excipient-name search."""
 
@@ -276,7 +280,13 @@ def product_from_record(record, index):
                   'labelScope': _localized('Label-wide sections; this label contains multiple products. Confirm applicability to the selected NDC.' if len(record['products']) > 1 else 'Sections belong to this product label; original patient groups and treatment conditions remain applicable.'),
                   'scopeNote': copy.deepcopy(SCOPE_NOTE), 'boxedWarnings': boxed,
                   'inactiveNarrative': copy.deepcopy(record.get('inactive_narrative') or [])}
-        indications = [section for section in record.get('sections', []) if section.get('code') == '34067-9' and section.get('text')]
+        # SPL indication bodies can live entirely in child sections, or begin
+        # in a parent then continue with indication-specific treatment groups.
+        # Keep each full source body and heading rather than only the parent's
+        # preamble (which can be absent altogether).
+        indications = [section for section in record.get('sections', [])
+                       if (section.get('code') == '34067-9' or '34067-9' in section.get('parent_codes', []))
+                       and section.get('text')]
         if indications:
             result['indication'] = _localized('\n\n'.join((str(section.get('title') or '') + '\n' + section['text']).strip() for section in indications))
             result['indicationSourceUrl'] = source
@@ -289,8 +299,10 @@ def product_from_record(record, index):
 
 def products_from_record(record):
     """Return separate NDC products without combining a kit or strength variants."""
-    if not isinstance(record, dict) or not isinstance(record.get('products'), list) or not record['products']:
-        raise USUnavailable('This label has no supported standalone structured products. Open its original SPL.')
+    if not isinstance(record, dict) or not isinstance(record.get('products'), list):
+        raise USUnavailable('The label’s structured products could not be verified.')
+    if not record['products']:
+        raise UnsupportedProductStructure('This label has no supported standalone structured products. Open its original SPL.')
     products, by_id = [], {}
     for index in range(len(record['products'])):
         product = product_from_record(record, index)

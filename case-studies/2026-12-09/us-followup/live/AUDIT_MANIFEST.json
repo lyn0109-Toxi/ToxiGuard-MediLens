@@ -1,0 +1,4364 @@
+[
+  {
+    "case": "tylenol-tablet",
+    "query": "Tylenol Extra Strength",
+    "setid": "103d109d-f520-409c-8da2-eb6b0fbec891",
+    "labelTitle": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+    "products": [
+      {
+        "id": "103d109d-f520-409c-8da2-eb6b0fbec891:50580-937",
+        "ndc": "50580-937",
+        "packageNdcs": [
+          "50580-937-01",
+          "50580-937-02",
+          "50580-937-03",
+          "50580-937-04",
+          "50580-937-05",
+          "50580-937-06",
+          "50580-937-07",
+          "50580-937-10",
+          "50580-937-15",
+          "50580-937-19",
+          "50580-937-20",
+          "50580-937-23",
+          "50580-937-25",
+          "50580-937-37",
+          "50580-937-50",
+          "50580-937-51",
+          "50580-937-66"
+        ],
+        "name": "Tylenol Extra Strength",
+        "form": "TABLET, FILM COATED · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "unspecified",
+        "strength": "ACETAMINOPHEN: 500 mg / 1 unit",
+        "ingredients": [
+          {
+            "name": "ACETAMINOPHEN",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "500 mg / 1 unit",
+              "ko": "500 mg / 1 unit"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "500",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "ACETAMINOPHEN",
+            "declarations": [
+              {
+                "amount": "500",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARNAUBA WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARNAUBA WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "STARCH, CORN",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "STARCH, CORN",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C RED NO. 40",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C RED NO. 40",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ALUMINUM OXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ALUMINUM OXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MAGNESIUM STEARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MAGNESIUM STEARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POWDERED CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POWDERED CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PROPYLENE GLYCOL",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PROPYLENE GLYCOL",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SHELLAC",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SHELLAC",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM STARCH GLYCOLATE TYPE A",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM STARCH GLYCOLATE TYPE A",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 12
+        },
+        "boxedCount": 0,
+        "indicationChars": 198,
+        "summaryCount": 10,
+        "summaryChars": 1532,
+        "inactiveNarrativeCount": 1,
+        "walletBytes": 18252,
+        "walletFile": "tylenol-tablet-wallet-50580-937.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "Uses",
+            "chars": 193
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/103d109d-f520-409c-8da2-eb6b0fbec891.xml",
+      "observedAt": "2026-12-10T02:20:59.414459+00:00",
+      "bytes": 61612,
+      "sha256": "e04bb147cf015bfcdfaa3f47b5fc80b59a8b679d8f04e5133cd2a30afab9f648"
+    },
+    "parsedProducts": 1,
+    "exactProducts": 1,
+    "labelVersion": "16",
+    "effectiveDate": "20260722",
+    "sourceSectionCount": 18,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIB": 1,
+      "IACT": 12
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 13,
+      "fullIndicationBodies": 1,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "children-tylenol",
+    "query": "Childrens Tylenol",
+    "setid": "3162733b-9382-39f1-e063-6294a90ac420",
+    "labelTitle": "CHILDRENS TYLENOL (ACETAMINOPHEN) SUSPENSION [KENVUE BRANDS LLC]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+    "products": [
+      {
+        "id": "3162733b-9382-39f1-e063-6294a90ac420:50580-139",
+        "ndc": "50580-139",
+        "packageNdcs": [
+          "50580-139-04",
+          "50580-139-08"
+        ],
+        "name": "CHILDRENS TYLENOL",
+        "form": "SUSPENSION · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "unspecified",
+        "strength": "ACETAMINOPHEN: 160 mg / 5 mL",
+        "ingredients": [
+          {
+            "name": "SUCROSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SUCROSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "XANTHAN GUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "XANTHAN GUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MICROCRYSTALLINE CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POTASSIUM SORBATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POTASSIUM SORBATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SUCRALOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SUCRALOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ACETAMINOPHEN",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "160 mg / 5 mL",
+              "ko": "160 mg / 5 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "160",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "5",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "ACETAMINOPHEN",
+            "declarations": [
+              {
+                "amount": "160",
+                "unit": "mg",
+                "basis": "5 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ANHYDROUS CITRIC ACID",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ANHYDROUS CITRIC ACID",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GLYCERIN",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GLYCERIN",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SORBITOL SOLUTION",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SORBITOL SOLUTION",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "WATER",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "WATER",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 10
+        },
+        "boxedCount": 0,
+        "indicationChars": 135,
+        "summaryCount": 8,
+        "summaryChars": 1566,
+        "inactiveNarrativeCount": 1,
+        "walletBytes": 16283,
+        "walletFile": "children-tylenol-wallet-50580-139.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "Uses",
+            "chars": 130
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3162733b-9382-39f1-e063-6294a90ac420.xml",
+      "observedAt": "2026-12-10T02:22:49.318019+00:00",
+      "bytes": 31827,
+      "sha256": "956f3c39b967edc1bd62867db386531e8e2f57ad203ca132cbdf7a72c10aee0d"
+    },
+    "parsedProducts": 1,
+    "exactProducts": 1,
+    "labelVersion": "3",
+    "effectiveDate": "20260612",
+    "sourceSectionCount": 17,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "IACT": 10,
+      "ACTIB": 1
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 11,
+      "fullIndicationBodies": 1,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "metoprolol-er",
+    "query": "Metoprolol succinate",
+    "setid": "aec38606-2009-4933-b9d7-5031be85e898",
+    "labelTitle": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES INDIA LIMITED]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898",
+    "products": [
+      {
+        "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+        "ndc": "62207-140",
+        "packageNdcs": [
+          "62207-140-49",
+          "62207-140-54"
+        ],
+        "name": "Metoprolol Succinate",
+        "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "extended",
+        "strength": "METOPROLOL SUCCINATE: 25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+        "ingredients": [
+          {
+            "name": "METOPROLOL SUCCINATE",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+              "ko": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "25",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "METOPROLOL TARTRATE",
+            "declarations": [
+              {
+                "amount": "25",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ACETYLTRIBUTYL CITRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARNAUBA WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARNAUBA WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ETHYLCELLULOSE (10 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GLYCERYL DIBEHENATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GLYCERYL DIBEHENATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MICROCRYSTALLINE CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 6000",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM STEARYL FUMARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM STEARYL FUMARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 400",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 400",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 12
+        },
+        "boxedCount": 0,
+        "indicationChars": 2963,
+        "summaryCount": 19,
+        "summaryChars": 13545,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 62734,
+        "walletFile": "metoprolol-er-wallet-62207-140.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Hypertension",
+            "chars": 2566
+          },
+          {
+            "title": "1.2 Angina Pectoris",
+            "chars": 166
+          },
+          {
+            "title": "1.3 Heart Failure",
+            "chars": 172
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-141",
+        "ndc": "62207-141",
+        "packageNdcs": [
+          "62207-141-49",
+          "62207-141-54"
+        ],
+        "name": "Metoprolol Succinate",
+        "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "extended",
+        "strength": "METOPROLOL SUCCINATE: 50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+        "ingredients": [
+          {
+            "name": "METOPROLOL SUCCINATE",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+              "ko": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "50",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "METOPROLOL TARTRATE",
+            "declarations": [
+              {
+                "amount": "50",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM STEARYL FUMARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM STEARYL FUMARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ACETYLTRIBUTYL CITRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARNAUBA WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARNAUBA WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ETHYLCELLULOSE (10 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GLYCERYL DIBEHENATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GLYCERYL DIBEHENATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MICROCRYSTALLINE CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 6000",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 400",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 400",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 12
+        },
+        "boxedCount": 0,
+        "indicationChars": 2963,
+        "summaryCount": 19,
+        "summaryChars": 13545,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 62734,
+        "walletFile": "metoprolol-er-wallet-62207-141.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Hypertension",
+            "chars": 2566
+          },
+          {
+            "title": "1.2 Angina Pectoris",
+            "chars": 166
+          },
+          {
+            "title": "1.3 Heart Failure",
+            "chars": 172
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-142",
+        "ndc": "62207-142",
+        "packageNdcs": [
+          "62207-142-49",
+          "62207-142-54"
+        ],
+        "name": "Metoprolol Succinate",
+        "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "extended",
+        "strength": "METOPROLOL SUCCINATE: 100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+        "ingredients": [
+          {
+            "name": "METOPROLOL SUCCINATE",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+              "ko": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "100",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "METOPROLOL TARTRATE",
+            "declarations": [
+              {
+                "amount": "100",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 400",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 400",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ACETYLTRIBUTYL CITRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARNAUBA WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARNAUBA WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ETHYLCELLULOSE (10 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GLYCERYL DIBEHENATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GLYCERYL DIBEHENATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MICROCRYSTALLINE CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 6000",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM STEARYL FUMARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM STEARYL FUMARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 12
+        },
+        "boxedCount": 0,
+        "indicationChars": 2963,
+        "summaryCount": 19,
+        "summaryChars": 13545,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 62740,
+        "walletFile": "metoprolol-er-wallet-62207-142.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Hypertension",
+            "chars": 2566
+          },
+          {
+            "title": "1.2 Angina Pectoris",
+            "chars": 166
+          },
+          {
+            "title": "1.3 Heart Failure",
+            "chars": 172
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-143",
+        "ndc": "62207-143",
+        "packageNdcs": [
+          "62207-143-49",
+          "62207-143-54"
+        ],
+        "name": "Metoprolol Succinate",
+        "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "extended",
+        "strength": "METOPROLOL SUCCINATE: 200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+        "ingredients": [
+          {
+            "name": "METOPROLOL SUCCINATE",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+              "ko": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "200",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "METOPROLOL TARTRATE",
+            "declarations": [
+              {
+                "amount": "200",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ACETYLTRIBUTYL CITRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CARNAUBA WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CARNAUBA WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ETHYLCELLULOSE (10 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GLYCERYL DIBEHENATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GLYCERYL DIBEHENATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MICROCRYSTALLINE CELLULOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 6000",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM STEARYL FUMARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM STEARYL FUMARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYETHYLENE GLYCOL 400",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYETHYLENE GLYCOL 400",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 12
+        },
+        "boxedCount": 0,
+        "indicationChars": 2963,
+        "summaryCount": 19,
+        "summaryChars": 13545,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 62740,
+        "walletFile": "metoprolol-er-wallet-62207-143.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Hypertension",
+            "chars": 2566
+          },
+          {
+            "title": "1.2 Angina Pectoris",
+            "chars": 166
+          },
+          {
+            "title": "1.3 Heart Failure",
+            "chars": 172
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aec38606-2009-4933-b9d7-5031be85e898.xml",
+      "observedAt": "2026-12-10T02:20:59.927645+00:00",
+      "bytes": 181345,
+      "sha256": "d06d45debe88f79d58f80fad476d612024fa3e2fa764cb0e986188db60109a9e"
+    },
+    "parsedProducts": 4,
+    "exactProducts": 4,
+    "labelVersion": "2",
+    "effectiveDate": "20261007",
+    "sourceSectionCount": 45,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIR": 4,
+      "IACT": 48
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 52,
+      "fullIndicationBodies": 3,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "tacrolimus",
+    "query": "Tacrolimus",
+    "setid": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+    "labelTitle": "TACROLIMUS CAPSULE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+    "products": [
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+        "ndc": "60429-377",
+        "packageNdcs": [
+          "60429-377-01"
+        ],
+        "name": "Tacrolimus",
+        "form": "CAPSULE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "unspecified",
+        "strength": "TACROLIMUS: 0.5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "TACROLIMUS",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "0.5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+              "ko": "0.5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "0.5",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "TACROLIMUS ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "0.5",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: TACROLIMUS ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ANHYDROUS LACTOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ANHYDROUS LACTOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERROSOFERRIC OXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERROSOFERRIC OXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CROSCARMELLOSE SODIUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CROSCARMELLOSE SODIUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GELATIN, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GELATIN, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "LACTOSE MONOHYDRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "LACTOSE MONOHYDRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MAGNESIUM STEARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MAGNESIUM STEARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM LAURYL SULFATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM LAURYL SULFATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERRIC OXIDE YELLOW",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERRIC OXIDE YELLOW",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C RED NO. 28",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C RED NO. 28",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C YELLOW NO. 10",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C YELLOW NO. 10",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C RED NO. 40",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C RED NO. 40",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 1",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 1",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 2",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 2",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PROPYLENE GLYCOL",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PROPYLENE GLYCOL",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SHELLAC",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SHELLAC",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 18
+        },
+        "boxedCount": 1,
+        "indicationChars": 640,
+        "summaryCount": 51,
+        "summaryChars": 54011,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 196832,
+        "walletFile": "tacrolimus-wallet-60429-377.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Prophylaxis of Organ Rejection in Kidney, Liver, or Heart Transplant",
+            "chars": 567
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-378",
+        "ndc": "60429-378",
+        "packageNdcs": [
+          "60429-378-01"
+        ],
+        "name": "Tacrolimus",
+        "form": "CAPSULE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "unspecified",
+        "strength": "TACROLIMUS: 1 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "TACROLIMUS",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "1 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+              "ko": "1 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "1",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "TACROLIMUS ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "1",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: TACROLIMUS ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 1",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 1",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C RED NO. 3",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C RED NO. 3",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C YELLOW NO. 10",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C YELLOW NO. 10",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 2",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 2",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C RED NO. 40",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C RED NO. 40",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PROPYLENE GLYCOL",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PROPYLENE GLYCOL",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SHELLAC",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SHELLAC",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ANHYDROUS LACTOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ANHYDROUS LACTOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERROSOFERRIC OXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERROSOFERRIC OXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CROSCARMELLOSE SODIUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CROSCARMELLOSE SODIUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GELATIN, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GELATIN, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "LACTOSE MONOHYDRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "LACTOSE MONOHYDRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MAGNESIUM STEARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MAGNESIUM STEARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM LAURYL SULFATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM LAURYL SULFATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERRIC OXIDE YELLOW",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERRIC OXIDE YELLOW",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 18
+        },
+        "boxedCount": 1,
+        "indicationChars": 640,
+        "summaryCount": 51,
+        "summaryChars": 54011,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 196820,
+        "walletFile": "tacrolimus-wallet-60429-378.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Prophylaxis of Organ Rejection in Kidney, Liver, or Heart Transplant",
+            "chars": 567
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-379",
+        "ndc": "60429-379",
+        "packageNdcs": [
+          "60429-379-01"
+        ],
+        "name": "Tacrolimus",
+        "form": "CAPSULE · ORAL",
+        "routes": [
+          "ORAL"
+        ],
+        "release": "unspecified",
+        "strength": "TACROLIMUS: 5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "TACROLIMUS",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+              "ko": "5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "5",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "1"
+              }
+            },
+            "strengthBasis": "TACROLIMUS ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "5",
+                "unit": "mg",
+                "basis": "1 unit",
+                "equivalent": "Amount basis substance: TACROLIMUS ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ANHYDROUS LACTOSE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "ANHYDROUS LACTOSE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERROSOFERRIC OXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERROSOFERRIC OXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SILICON DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SILICON DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CROSCARMELLOSE SODIUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "CROSCARMELLOSE SODIUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "GELATIN, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "GELATIN, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "LACTOSE MONOHYDRATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "LACTOSE MONOHYDRATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MAGNESIUM STEARATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MAGNESIUM STEARATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM LAURYL SULFATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM LAURYL SULFATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "TITANIUM DIOXIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "TITANIUM DIOXIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FERRIC OXIDE YELLOW",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FERRIC OXIDE YELLOW",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C RED NO. 33",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C RED NO. 33",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C RED NO. 28",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C RED NO. 28",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "D&C YELLOW NO. 10",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "D&C YELLOW NO. 10",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 1",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 1",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C BLUE NO. 2",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C BLUE NO. 2",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "FD&C RED NO. 40",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "FD&C RED NO. 40",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PROPYLENE GLYCOL",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PROPYLENE GLYCOL",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SHELLAC",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SHELLAC",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 19
+        },
+        "boxedCount": 1,
+        "indicationChars": 640,
+        "summaryCount": 51,
+        "summaryChars": 54011,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 197281,
+        "walletFile": "tacrolimus-wallet-60429-379.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Prophylaxis of Organ Rejection in Kidney, Liver, or Heart Transplant",
+            "chars": 567
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/34ec4989-6933-4237-ae1e-50a0cb90a2fe.xml",
+      "observedAt": "2026-12-10T02:21:00.312501+00:00",
+      "bytes": 615941,
+      "sha256": "ce05348acdee5b908a5e6cf7b436f83846f621e3cd3f1a3564ea502afcad28bf"
+    },
+    "parsedProducts": 3,
+    "exactProducts": 3,
+    "labelVersion": "14",
+    "effectiveDate": "20261130",
+    "sourceSectionCount": 106,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIM": 3,
+      "IACT": 55
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 58,
+      "fullIndicationBodies": 1,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "tacrolimus-ointment",
+    "query": "Tacrolimus ointment",
+    "setid": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+    "labelTitle": "TACROLIMUS (TACROLIMUS OINTMENT 0.1%) OINTMENT [ENCUBE ETHICALS, INC.]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34",
+    "products": [
+      {
+        "id": "43b38551-6c5e-48a4-a453-9286f1c16b34:21922-011",
+        "ndc": "21922-011",
+        "packageNdcs": [
+          "21922-011-05",
+          "21922-011-07",
+          "21922-011-09"
+        ],
+        "name": "Tacrolimus",
+        "form": "OINTMENT · TOPICAL",
+        "routes": [
+          "TOPICAL"
+        ],
+        "release": "unspecified",
+        "strength": "TACROLIMUS: 1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "TACROLIMUS",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)",
+              "ko": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "1",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "g"
+              }
+            },
+            "strengthBasis": "TACROLIMUS ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "1",
+                "unit": "mg",
+                "basis": "1 g",
+                "equivalent": "Amount basis substance: TACROLIMUS ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "MINERAL OIL",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "MINERAL OIL",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PARAFFIN",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PARAFFIN",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PROPYLENE CARBONATE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PROPYLENE CARBONATE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "PETROLATUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "PETROLATUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "WHITE WAX",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "WHITE WAX",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 5
+        },
+        "boxedCount": 1,
+        "indicationChars": 588,
+        "summaryCount": 6,
+        "summaryChars": 11688,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 46213,
+        "walletFile": "tacrolimus-ointment-wallet-21922-011.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "INDICATIONS AND USAGE",
+            "chars": 566
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43b38551-6c5e-48a4-a453-9286f1c16b34.xml",
+      "observedAt": "2026-12-10T02:21:00.490256+00:00",
+      "bytes": 268022,
+      "sha256": "eadb0e66be17844e893306ae076270d60d1e98607b141992d490f97b21335c8f"
+    },
+    "parsedProducts": 1,
+    "exactProducts": 1,
+    "labelVersion": "4",
+    "effectiveDate": "20251009",
+    "sourceSectionCount": 21,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIM": 1,
+      "IACT": 5
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 6,
+      "fullIndicationBodies": 1,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "docetaxel",
+    "query": "Docetaxel",
+    "setid": "6b9999bb-869e-4d25-838c-23c3ab280044",
+    "labelTitle": "DOCETAXEL INJECTION, SOLUTION [HOSPIRA, INC.]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044",
+    "products": [
+      {
+        "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-4235",
+        "ndc": "0409-4235",
+        "packageNdcs": [
+          "0409-4235-01"
+        ],
+        "name": "Docetaxel",
+        "form": "INJECTION, SOLUTION · INTRAVENOUS",
+        "routes": [
+          "INTRAVENOUS"
+        ],
+        "release": "unspecified",
+        "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "DOCETAXEL",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+              "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "20",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "DOCETAXEL ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "20",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYSORBATE 80",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "520 mg / 1 mL",
+              "ko": "520 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "520",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "POLYSORBATE 80",
+            "declarations": [
+              {
+                "amount": "520",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CITRIC ACID MONOHYDRATE",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "7 mg / 1 mL",
+              "ko": "7 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "7",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "CITRIC ACID MONOHYDRATE",
+            "declarations": [
+              {
+                "amount": "7",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ALCOHOL",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "395 mg / 1 mL",
+              "ko": "395 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "395",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "ALCOHOL",
+            "declarations": [
+              {
+                "amount": "395",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "confirmed": 3
+        },
+        "boxedCount": 1,
+        "indicationChars": 1488,
+        "summaryCount": 75,
+        "summaryChars": 57863,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 217683,
+        "walletFile": "docetaxel-wallet-0409-4235.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Breast Cancer",
+            "chars": 317
+          },
+          {
+            "title": "1.2 Non-small Cell Lung Cancer",
+            "chars": 431
+          },
+          {
+            "title": "1.3 Prostate Cancer",
+            "chars": 147
+          },
+          {
+            "title": "1.4 Gastric Adenocarcinoma",
+            "chars": 269
+          },
+          {
+            "title": "1.5 Head and Neck Cancer",
+            "chars": 195
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-5068",
+        "ndc": "0409-5068",
+        "packageNdcs": [
+          "0409-5068-01"
+        ],
+        "name": "Docetaxel",
+        "form": "INJECTION, SOLUTION · INTRAVENOUS",
+        "routes": [
+          "INTRAVENOUS"
+        ],
+        "release": "unspecified",
+        "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "DOCETAXEL",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+              "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "20",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "DOCETAXEL ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "20",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYSORBATE 80",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "520 mg / 1 mL",
+              "ko": "520 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "520",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "POLYSORBATE 80",
+            "declarations": [
+              {
+                "amount": "520",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CITRIC ACID MONOHYDRATE",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "7 mg / 1 mL",
+              "ko": "7 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "7",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "CITRIC ACID MONOHYDRATE",
+            "declarations": [
+              {
+                "amount": "7",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ALCOHOL",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "395 mg / 1 mL",
+              "ko": "395 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "395",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "ALCOHOL",
+            "declarations": [
+              {
+                "amount": "395",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "confirmed": 3
+        },
+        "boxedCount": 1,
+        "indicationChars": 1488,
+        "summaryCount": 75,
+        "summaryChars": 57863,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 217683,
+        "walletFile": "docetaxel-wallet-0409-5068.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Breast Cancer",
+            "chars": 317
+          },
+          {
+            "title": "1.2 Non-small Cell Lung Cancer",
+            "chars": 431
+          },
+          {
+            "title": "1.3 Prostate Cancer",
+            "chars": 147
+          },
+          {
+            "title": "1.4 Gastric Adenocarcinoma",
+            "chars": 269
+          },
+          {
+            "title": "1.5 Head and Neck Cancer",
+            "chars": 195
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      },
+      {
+        "id": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365",
+        "ndc": "0409-0365",
+        "packageNdcs": [
+          "0409-0365-01"
+        ],
+        "name": "Docetaxel",
+        "form": "INJECTION, SOLUTION · INTRAVENOUS",
+        "routes": [
+          "INTRAVENOUS"
+        ],
+        "release": "unspecified",
+        "strength": "DOCETAXEL: 20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+        "ingredients": [
+          {
+            "name": "DOCETAXEL",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)",
+              "ko": "20 mg / 1 mL (amount basis: DOCETAXEL ANHYDROUS)"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "20",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "DOCETAXEL ANHYDROUS",
+            "declarations": [
+              {
+                "amount": "20",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "Amount basis substance: DOCETAXEL ANHYDROUS",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYSORBATE 80",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "520 mg / 1 mL",
+              "ko": "520 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "520",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "POLYSORBATE 80",
+            "declarations": [
+              {
+                "amount": "520",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "CITRIC ACID MONOHYDRATE",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "7 mg / 1 mL",
+              "ko": "7 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "7",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "CITRIC ACID MONOHYDRATE",
+            "declarations": [
+              {
+                "amount": "7",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "ALCOHOL",
+            "kind": "excipient",
+            "status": "confirmed",
+            "amount": {
+              "en": "395 mg / 1 mL",
+              "ko": "395 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "395",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "ALCOHOL",
+            "declarations": [
+              {
+                "amount": "395",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+              }
+            ],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "confirmed": 3
+        },
+        "boxedCount": 1,
+        "indicationChars": 1488,
+        "summaryCount": 75,
+        "summaryChars": 57863,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 217683,
+        "walletFile": "docetaxel-wallet-0409-0365.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "1.1 Breast Cancer",
+            "chars": 317
+          },
+          {
+            "title": "1.2 Non-small Cell Lung Cancer",
+            "chars": 431
+          },
+          {
+            "title": "1.3 Prostate Cancer",
+            "chars": 147
+          },
+          {
+            "title": "1.4 Gastric Adenocarcinoma",
+            "chars": 269
+          },
+          {
+            "title": "1.5 Head and Neck Cancer",
+            "chars": 195
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6b9999bb-869e-4d25-838c-23c3ab280044.xml",
+      "observedAt": "2026-12-10T02:21:00.977973+00:00",
+      "bytes": 899181,
+      "sha256": "909579fed55375b3706c15da866aff72a97ad94716e5f38979cc1adb10ab859d"
+    },
+    "parsedProducts": 3,
+    "exactProducts": 3,
+    "labelVersion": "7",
+    "effectiveDate": "20250131",
+    "sourceSectionCount": 172,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIM": 3,
+      "IACT": 9
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 12,
+      "fullIndicationBodies": 5,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "prednisolone-acetate",
+    "query": "Prednisolone acetate",
+    "setid": "00a5aa88-e361-4ea7-8922-530c738b726e",
+    "labelTitle": "PRED FORTE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": true,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e",
+    "products": [
+      {
+        "id": "00a5aa88-e361-4ea7-8922-530c738b726e:11980-180",
+        "ndc": "11980-180",
+        "packageNdcs": [
+          "11980-180-01",
+          "11980-180-05",
+          "11980-180-06",
+          "11980-180-10",
+          "11980-180-11",
+          "11980-180-15"
+        ],
+        "name": "PRED FORTE",
+        "form": "SUSPENSION/ DROPS · OPHTHALMIC",
+        "routes": [
+          "OPHTHALMIC"
+        ],
+        "release": "unspecified",
+        "strength": "PREDNISOLONE ACETATE: 10 mg / 1 mL",
+        "ingredients": [
+          {
+            "name": "PREDNISOLONE ACETATE",
+            "kind": "active",
+            "status": "confirmed",
+            "amount": {
+              "en": "10 mg / 1 mL",
+              "ko": "10 mg / 1 mL"
+            },
+            "quantity": {
+              "numerator": {
+                "value": "10",
+                "unit": "mg"
+              },
+              "denominator": {
+                "value": "1",
+                "unit": "mL"
+              }
+            },
+            "strengthBasis": "PREDNISOLONE ACETATE",
+            "declarations": [
+              {
+                "amount": "10",
+                "unit": "mg",
+                "basis": "1 mL",
+                "equivalent": "",
+                "note": "SPL structured quantity; original numerator and denominator retained.",
+                "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e"
+              }
+            ],
+            "quantityOrigin": null
+          },
+          {
+            "name": "BENZALKONIUM CHLORIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "BENZALKONIUM CHLORIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "BORIC ACID",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "BORIC ACID",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "EDETATE DISODIUM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "EDETATE DISODIUM",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "HYPROMELLOSE, UNSPECIFIED",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "POLYSORBATE 80",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "POLYSORBATE 80",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "WATER",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "WATER",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM BISULFITE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM BISULFITE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM CHLORIDE",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM CHLORIDE",
+            "declarations": [],
+            "quantityOrigin": null
+          },
+          {
+            "name": "SODIUM CITRATE, UNSPECIFIED FORM",
+            "kind": "excipient",
+            "status": "not-published",
+            "amount": null,
+            "quantity": {
+              "numerator": {
+                "value": "",
+                "unit": ""
+              },
+              "denominator": {
+                "value": "",
+                "unit": ""
+              }
+            },
+            "strengthBasis": "SODIUM CITRATE, UNSPECIFIED FORM",
+            "declarations": [],
+            "quantityOrigin": null
+          }
+        ],
+        "excipientStatus": {
+          "not-published": 9
+        },
+        "boxedCount": 0,
+        "indicationChars": 184,
+        "summaryCount": 4,
+        "summaryChars": 4537,
+        "inactiveNarrativeCount": 0,
+        "walletBytes": 22634,
+        "walletFile": "prednisolone-acetate-wallet-11980-180.json",
+        "summariesFullSourcePreserved": true,
+        "quantitiesExactSourcePreserved": true,
+        "walletRoundTrip": true,
+        "indicationSections": [
+          {
+            "title": "INDICATIONS AND USAGE",
+            "chars": 162
+          }
+        ],
+        "fullIndicationConditionsPreserved": true,
+        "sourceXmlQuantitiesVerified": true
+      }
+    ],
+    "checks": [
+      "exact search label selection",
+      "separate structured product identities",
+      "complete numerator/denominator before confirmed",
+      "basis inline when substance differs",
+      "raw quantities and declarations unchanged",
+      "full selected source section text retained",
+      "all boxed sections retained",
+      "full indication text retained",
+      "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+    ],
+    "issues": [],
+    "outcome": "loaded",
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/00a5aa88-e361-4ea7-8922-530c738b726e.xml",
+      "observedAt": "2026-12-10T02:21:01.009824+00:00",
+      "bytes": 48896,
+      "sha256": "4cf4b1573904f87de291135ee377ada6e39e67d3ba1562bb1b0a1c57dcf89c2f"
+    },
+    "parsedProducts": 1,
+    "exactProducts": 1,
+    "labelVersion": "16",
+    "effectiveDate": "20240202",
+    "sourceSectionCount": 19,
+    "partProducts": 0,
+    "activeClassCounts": {
+      "ACTIB": 1,
+      "IACT": 9
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "sourceHashVerified": true,
+      "sourceXmlQuantityRows": 10,
+      "fullIndicationBodies": 1,
+      "allProductsSavedAndRestoredIndividually": true
+    }
+  },
+  {
+    "case": "paxlovid-kit",
+    "query": "Paxlovid",
+    "setid": "8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+    "labelTitle": "PAXLOVID (NIRMATRELVIR AND RITONAVIR) KIT [PFIZER LABORATORIES DIV PFIZER INC]",
+    "candidateFound": true,
+    "page": 1,
+    "hasMore": false,
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+    "products": [],
+    "checks": [],
+    "issues": [],
+    "outcome": "unsupported",
+    "reason": "This label has no supported standalone structured products. Open its original SPL.",
+    "parsedProducts": 0,
+    "topForms": [
+      "KIT",
+      "KIT",
+      "KIT",
+      "KIT",
+      "KIT",
+      "KIT"
+    ],
+    "partProducts": 12,
+    "sourceObserved": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8a99d6d6-fd9e-45bb-b1bf-48c7f761232a.xml",
+      "observedAt": "2026-12-10T02:21:01.751459+00:00",
+      "bytes": 578175,
+      "sha256": "b597684e4b1ba0df5eac6269f6540bf2208b8bbc69f62e8c6c48697b7ddf4185"
+    },
+    "postFixRevalidation": {
+      "passed": true,
+      "network": false,
+      "outcome": "unsupported-kit-fail-closed",
+      "errorType": "UnsupportedProductStructure",
+      "sourceHashVerified": true,
+      "partProducts": 12
+    }
+  }
+]

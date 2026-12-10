@@ -1,0 +1,657 @@
+{
+  "studyDate": "2026-12-09",
+  "observedAt": {
+    "utc": "2026-12-10T02:28:43.610330+00:00",
+    "local": "2026-12-09T20:28:43.610330-06:00",
+    "timezone": "America/Chicago"
+  },
+  "method": "Original captured SPL XML → current US adapter → wallet JSON roundtrip → care/activities; CLI and Streamlit AppTest only",
+  "guiUsed": false,
+  "nativeMobileModified": false,
+  "reportedPriorBaseline": {
+    "streamlitChecks": 339,
+    "mobileServerChecks": 230,
+    "status": "prior reported counts; not rerun or overwritten by this focused runner"
+  },
+  "results": {
+    "tests": 19,
+    "passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fixtures": [
+    {
+      "fixture": "tests/fixtures/medilens_us/tylenol.xml",
+      "labelSetId": "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d",
+      "productCount": 1,
+      "productIds": [
+        "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d:70264-026"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cbf7954-b28f-4d7b-b142-6c6c5c58b25d"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us/allegra.xml",
+      "labelSetId": "2de81a41-8488-7e39-e063-6294a90a394b",
+      "productCount": 1,
+      "productIds": [
+        "2de81a41-8488-7e39-e063-6294a90a394b:85237-1920"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2de81a41-8488-7e39-e063-6294a90a394b"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us/tacrolimus.xml",
+      "labelSetId": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+      "productCount": 3,
+      "productIds": [
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-378",
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-379"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/metoprolol-er.xml",
+      "labelSetId": "aec38606-2009-4933-b9d7-5031be85e898",
+      "productCount": 4,
+      "productIds": [
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-141",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-142",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-143"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/excedrin.xml",
+      "labelSetId": "3caa4adf-abe3-67c3-e063-6294a90a87a4",
+      "productCount": 1,
+      "productIds": [
+        "3caa4adf-abe3-67c3-e063-6294a90a87a4:85237-1871"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3caa4adf-abe3-67c3-e063-6294a90a87a4"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/artificial-tears.xml",
+      "labelSetId": "8cccc589-3a8e-baad-e053-2a95a90ab8c7",
+      "productCount": 1,
+      "productIds": [
+        "8cccc589-3a8e-baad-e053-2a95a90ab8c7:70000-0011"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cccc589-3a8e-baad-e053-2a95a90ab8c7"
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us_followup/children-tylenol.xml",
+      "labelSetId": "3162733b-9382-39f1-e063-6294a90ac420",
+      "productCount": 1,
+      "productIds": [
+        "3162733b-9382-39f1-e063-6294a90ac420:50580-139"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420"
+      ],
+      "captureProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3162733b-9382-39f1-e063-6294a90ac420.xml",
+        "observedAt": "2026-12-10T02:22:49.318019+00:00",
+        "bytes": 31827,
+        "sha256": "956f3c39b967edc1bd62867db386531e8e2f57ad203ca132cbdf7a72c10aee0d"
+      }
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us_followup/tacrolimus-ointment.xml",
+      "labelSetId": "43b38551-6c5e-48a4-a453-9286f1c16b34",
+      "productCount": 1,
+      "productIds": [
+        "43b38551-6c5e-48a4-a453-9286f1c16b34:21922-011"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43b38551-6c5e-48a4-a453-9286f1c16b34"
+      ],
+      "captureProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43b38551-6c5e-48a4-a453-9286f1c16b34.xml",
+        "observedAt": "2026-12-10T02:21:00.490256+00:00",
+        "bytes": 268022,
+        "sha256": "eadb0e66be17844e893306ae076270d60d1e98607b141992d490f97b21335c8f"
+      }
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us_followup/docetaxel.xml",
+      "labelSetId": "6b9999bb-869e-4d25-838c-23c3ab280044",
+      "productCount": 3,
+      "productIds": [
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-4235",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-5068",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b9999bb-869e-4d25-838c-23c3ab280044"
+      ],
+      "captureProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6b9999bb-869e-4d25-838c-23c3ab280044.xml",
+        "observedAt": "2026-12-10T02:21:00.977973+00:00",
+        "bytes": 899181,
+        "sha256": "909579fed55375b3706c15da866aff72a97ad94716e5f38979cc1adb10ab859d"
+      }
+    },
+    {
+      "fixture": "tests/fixtures/medilens_us_followup/prednisolone-acetate.xml",
+      "labelSetId": "00a5aa88-e361-4ea7-8922-530c738b726e",
+      "productCount": 1,
+      "productIds": [
+        "00a5aa88-e361-4ea7-8922-530c738b726e:11980-180"
+      ],
+      "sourceUrls": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e"
+      ],
+      "captureProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/00a5aa88-e361-4ea7-8922-530c738b726e.xml",
+        "observedAt": "2026-12-10T02:21:01.009824+00:00",
+        "bytes": 48896,
+        "sha256": "4cf4b1573904f87de291135ee377ada6e39e67d3ba1562bb1b0a1c57dcf89c2f"
+      }
+    }
+  ],
+  "freshLiveFeatureMatrix": [
+    {
+      "caseId": "tylenol-tablet",
+      "status": "pass",
+      "productCount": 1,
+      "productIds": [
+        "103d109d-f520-409c-8da2-eb6b0fbec891:50580-937"
+      ],
+      "routes": [
+        [
+          "ORAL"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 10,
+      "namedIngredientRows": 13,
+      "passportNamesAndRoles": 13,
+      "menuStatus": "general",
+      "onlyNonOral": false,
+      "duplicateGroups": 0,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/tylenol-tablet-products.json",
+      "inputSha256": "5a07f2f4ec5fdfc9a3f921224cc5f0072aaa0f2af61a4c925c957e1740586116",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/103d109d-f520-409c-8da2-eb6b0fbec891.xml",
+        "observedAt": "2026-12-10T02:20:59.414459+00:00",
+        "bytes": 61612,
+        "sha256": "e04bb147cf015bfcdfaa3f47b5fc80b59a8b679d8f04e5133cd2a30afab9f648"
+      }
+    },
+    {
+      "caseId": "children-tylenol",
+      "status": "pass",
+      "productCount": 1,
+      "productIds": [
+        "3162733b-9382-39f1-e063-6294a90ac420:50580-139"
+      ],
+      "routes": [
+        [
+          "ORAL"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 8,
+      "namedIngredientRows": 11,
+      "passportNamesAndRoles": 11,
+      "menuStatus": "general",
+      "onlyNonOral": false,
+      "duplicateGroups": 0,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/children-tylenol-products.json",
+      "inputSha256": "9008e93a95429e5f23bb533dcbf92dc011cacbcf5fc6d0db33962bb673208f7a",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3162733b-9382-39f1-e063-6294a90ac420.xml",
+        "observedAt": "2026-12-10T02:22:49.318019+00:00",
+        "bytes": 31827,
+        "sha256": "956f3c39b967edc1bd62867db386531e8e2f57ad203ca132cbdf7a72c10aee0d"
+      }
+    },
+    {
+      "caseId": "metoprolol-er",
+      "status": "pass",
+      "productCount": 4,
+      "productIds": [
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-141",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-142",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-143"
+      ],
+      "routes": [
+        [
+          "ORAL"
+        ],
+        [
+          "ORAL"
+        ],
+        [
+          "ORAL"
+        ],
+        [
+          "ORAL"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 76,
+      "namedIngredientRows": 52,
+      "passportNamesAndRoles": 13,
+      "menuStatus": "general",
+      "onlyNonOral": false,
+      "duplicateGroups": 1,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/metoprolol-er-products.json",
+      "inputSha256": "7efaa2e7ca84e2f34aa571f624225859df0dfb2f78bcf8fff180d04ec42c3873",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aec38606-2009-4933-b9d7-5031be85e898.xml",
+        "observedAt": "2026-12-10T02:20:59.927645+00:00",
+        "bytes": 181345,
+        "sha256": "d06d45debe88f79d58f80fad476d612024fa3e2fa764cb0e986188db60109a9e"
+      }
+    },
+    {
+      "caseId": "tacrolimus",
+      "status": "pass",
+      "productCount": 3,
+      "productIds": [
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-378",
+        "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-379"
+      ],
+      "routes": [
+        [
+          "ORAL"
+        ],
+        [
+          "ORAL"
+        ],
+        [
+          "ORAL"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 153,
+      "namedIngredientRows": 58,
+      "passportNamesAndRoles": 21,
+      "menuStatus": "general",
+      "onlyNonOral": false,
+      "duplicateGroups": 1,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/tacrolimus-products.json",
+      "inputSha256": "24490805d170bc2eeef6ccf66e47c897d7bc69eb3cf69f0f399ae4a5dc7b969d",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/34ec4989-6933-4237-ae1e-50a0cb90a2fe.xml",
+        "observedAt": "2026-12-10T02:21:00.312501+00:00",
+        "bytes": 615941,
+        "sha256": "ce05348acdee5b908a5e6cf7b436f83846f621e3cd3f1a3564ea502afcad28bf"
+      }
+    },
+    {
+      "caseId": "tacrolimus-ointment",
+      "status": "pass",
+      "productCount": 1,
+      "productIds": [
+        "43b38551-6c5e-48a4-a453-9286f1c16b34:21922-011"
+      ],
+      "routes": [
+        [
+          "TOPICAL"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 6,
+      "namedIngredientRows": 6,
+      "passportNamesAndRoles": 6,
+      "menuStatus": "no-matching-menu",
+      "onlyNonOral": true,
+      "duplicateGroups": 0,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/tacrolimus-ointment-products.json",
+      "inputSha256": "120e780a43aec7517773e6afc09c195ed22ca996e8f5d375854e28ac1c420b79",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43b38551-6c5e-48a4-a453-9286f1c16b34.xml",
+        "observedAt": "2026-12-10T02:21:00.490256+00:00",
+        "bytes": 268022,
+        "sha256": "eadb0e66be17844e893306ae076270d60d1e98607b141992d490f97b21335c8f"
+      }
+    },
+    {
+      "caseId": "docetaxel",
+      "status": "pass",
+      "productCount": 3,
+      "productIds": [
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-4235",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-5068",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365"
+      ],
+      "routes": [
+        [
+          "INTRAVENOUS"
+        ],
+        [
+          "INTRAVENOUS"
+        ],
+        [
+          "INTRAVENOUS"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 225,
+      "namedIngredientRows": 12,
+      "passportNamesAndRoles": 4,
+      "menuStatus": "no-matching-menu",
+      "onlyNonOral": true,
+      "duplicateGroups": 1,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/docetaxel-products.json",
+      "inputSha256": "77e05758dc507461916434206a51a35e007d424c8f010db539d0d314b666e4a9",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6b9999bb-869e-4d25-838c-23c3ab280044.xml",
+        "observedAt": "2026-12-10T02:21:00.977973+00:00",
+        "bytes": 899181,
+        "sha256": "909579fed55375b3706c15da866aff72a97ad94716e5f38979cc1adb10ab859d"
+      }
+    },
+    {
+      "caseId": "prednisolone-acetate",
+      "status": "pass",
+      "productCount": 1,
+      "productIds": [
+        "00a5aa88-e361-4ea7-8922-530c738b726e:11980-180"
+      ],
+      "routes": [
+        [
+          "OPHTHALMIC"
+        ]
+      ],
+      "fullSummaryStatementsPreserved": 4,
+      "namedIngredientRows": 10,
+      "passportNamesAndRoles": 10,
+      "menuStatus": "no-matching-menu",
+      "onlyNonOral": true,
+      "duplicateGroups": 0,
+      "allFourCareNeedSettingsPauseMenus": true,
+      "inputFile": "case-studies/2026-12-09/us-followup/pharmacy/inputs/prednisolone-acetate-products.json",
+      "inputSha256": "c07f5ca72ae8e6a661d11563b58dacfb926157d09ea1808cdb4211d3771490e7",
+      "sourceProvenance": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/00a5aa88-e361-4ea7-8922-530c738b726e.xml",
+        "observedAt": "2026-12-10T02:21:01.009824+00:00",
+        "bytes": 48896,
+        "sha256": "4cf4b1573904f87de291135ee377ada6e39e67d3ba1562bb1b0a1c57dcf89c2f"
+      }
+    }
+  ],
+  "freshLiveAggregate": {
+    "status": "pass",
+    "totalLiveProducts": 14,
+    "combinedAllVariantsCapacity": {
+      "status": "refused-by-existing-size-limit",
+      "productId": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365",
+      "retainedProducts": 12,
+      "priorEvidenceUnchanged": true,
+      "textTruncated": false,
+      "error": "Wallet storage is full"
+    },
+    "passportSourceIngredientRows": 162,
+    "distinctPassportNamesAndRoles": 63,
+    "representativeWalletUtf8Bytes": 580037,
+    "representativeProducts": 7,
+    "mixedOnlyNonOral": false,
+    "mixedMenuStatus": "general"
+  },
+  "observations": {
+    "U01": {
+      "productId": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+      "summariesPreserved": 51,
+      "largestAdverseChars": 6065,
+      "largestAdverseSha256": "0e00dba69e7fabced5de143fbf0bd8d7adc688cc38efbdbc8fc79d63bc3ccf6d",
+      "labelScope": {
+        "en": "Label-wide sections; this label contains multiple products. Confirm applicability to the selected NDC.",
+        "ko": "Label-wide sections; this label contains multiple products. Confirm applicability to the selected NDC."
+      }
+    },
+    "U02": {
+      "ids": [
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-141",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-142",
+        "aec38606-2009-4933-b9d7-5031be85e898:62207-143"
+      ],
+      "amounts": [
+        {
+          "en": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+          "ko": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+        },
+        {
+          "en": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+          "ko": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+        },
+        {
+          "en": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+          "ko": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+        },
+        {
+          "en": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+          "ko": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+        }
+      ],
+      "name": {
+        "en": "METOPROLOL SUCCINATE",
+        "ko": "METOPROLOL SUCCINATE"
+      },
+      "basis": "METOPROLOL TARTRATE"
+    },
+    "U03": {
+      "ids": [
+        "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d:70264-026",
+        "3caa4adf-abe3-67c3-e063-6294a90a87a4:85237-1871"
+      ],
+      "sharedActives": 1,
+      "sourceAmounts": [
+        "325 mg / 1 unit",
+        "250 mg / 1 unit"
+      ],
+      "amountsAdded": false
+    },
+    "U04": {
+      "ophthalmicForm": {
+        "en": "SOLUTION/ DROPS · OPHTHALMIC",
+        "ko": "SOLUTION/ DROPS · OPHTHALMIC"
+      },
+      "onlyNonoralStatus": "no-matching-menu",
+      "mixedStatus": "general",
+      "mixedGeneralIdeas": [
+        "vegetable-rice",
+        "tofu-plate",
+        "chicken-plate"
+      ],
+      "allFourClinicalDietSettingsPauseMenus": true
+    },
+    "U05": {
+      "allegraExplicitCategories": "unverified",
+      "noIngredientClassInference": true,
+      "tacrolimusGrapefruitStatements": 4,
+      "fullStatementLengths": [
+        618,
+        4190,
+        836,
+        341
+      ]
+    },
+    "U06": {
+      "productId": "8cccc589-3a8e-baad-e053-2a95a90ab8c7:70000-0011",
+      "foodAlcoholStatus": "unverified",
+      "activeNames": [
+        {
+          "en": "POLYVINYL ALCOHOL, UNSPECIFIED",
+          "ko": "POLYVINYL ALCOHOL, UNSPECIFIED"
+        },
+        {
+          "en": "POVIDONE",
+          "ko": "POVIDONE"
+        }
+      ]
+    },
+    "U07": {
+      "inputKind": "Actual ingredient identities plus explicitly synthetic name-boundary controls",
+      "basisNotAnIngredientAlias": true,
+      "hydrateAndOtherQualifiersPreserved": true,
+      "onlyClosedAcetaminophenRelationshipConnects": true
+    },
+    "U08": {
+      "products": 11,
+      "sourceIngredientRows": 162,
+      "distinctPassportEntries": 65,
+      "allNamesAndRolesPresent": true,
+      "productQuantitiesExcluded": true
+    },
+    "U09": {
+      "walletProducts": 11,
+      "walletUtf8Bytes": 921937,
+      "stickers": [
+        "amount-not-zero",
+        "read-the-label",
+        "ask-pharmacist"
+      ],
+      "fullEvidenceRoundtrip": true
+    },
+    "U10": {
+      "notPublished": 146,
+      "confirmedActives": 2
+    },
+    "U11": {
+      "productId": "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+      "cautionStatements": 18,
+      "fullUsesChars": 194,
+      "approvalClaimAdded": false,
+      "missingUseControl": "Actual product with only optional indication fields deliberately removed",
+      "missingProductSpecificUseNotInvented": true
+    },
+    "U12": {
+      "archivedNdc": "62207-140",
+      "activeAfterArchive": 3,
+      "reactivationIsExplicitSave": true,
+      "originalSaveDateRetained": true
+    },
+    "U15": {
+      "childId": "3162733b-9382-39f1-e063-6294a90ac420:50580-139",
+      "adultId": "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d:70264-026",
+      "childAmount": {
+        "en": "160 mg / 5 mL",
+        "ko": "160 mg / 5 mL"
+      },
+      "adultAlcoholGuidanceNotTransferredToChild": true,
+      "liquidVolumeNotMisreadAsNonoral": true
+    },
+    "U16": {
+      "oralId": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+      "topicalId": "43b38551-6c5e-48a4-a453-9286f1c16b34:21922-011",
+      "separateAmounts": [
+        {
+          "en": "0.5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)",
+          "ko": "0.5 mg / 1 unit (amount basis: TACROLIMUS ANHYDROUS)"
+        },
+        {
+          "en": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)",
+          "ko": "1 mg / 1 g (amount basis: TACROLIMUS ANHYDROUS)"
+        }
+      ],
+      "topicalDoesNotBorrowOralGrapefruitWarning": true,
+      "routeExposureOrCombinationSafetyAssessed": false
+    },
+    "U17": {
+      "ids": [
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-4235",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-5068",
+        "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365"
+      ],
+      "sourceAlcoholAmount": "395 mg / 1 mL",
+      "ingredientAmountBasis": "DOCETAXEL ANHYDROUS",
+      "excipientDeclarationsPreserved": true,
+      "unitConversionOrFoodInstructionsInvented": false,
+      "generalMealIdeas": 0
+    },
+    "U18": {
+      "eyeId": "00a5aa88-e361-4ea7-8922-530c738b726e:11980-180",
+      "eyeForm": {
+        "en": "SUSPENSION/ DROPS · OPHTHALMIC",
+        "ko": "SUSPENSION/ DROPS · OPHTHALMIC"
+      },
+      "childForm": {
+        "en": "SUSPENSION · ORAL",
+        "ko": "SUSPENSION · ORAL"
+      },
+      "bothMlBasesDoNotImplySameRoute": true,
+      "clinicalDietReviewHasPriority": true
+    },
+    "U19": {
+      "attemptedSourceProducts": 17,
+      "sizeRefusal": {
+        "productId": "6b9999bb-869e-4d25-838c-23c3ab280044:0409-0365",
+        "error": "Wallet storage is full",
+        "retainedProducts": 15
+      },
+      "existingEvidenceUnchanged": true,
+      "sourceTextTruncatedToFit": false,
+      "interpretation": "Intentional 1.5 MB storage limit, not a silent deletion or clinical calculation failure."
+    },
+    "U13": {
+      "selectedQuestions": 3,
+      "duplicateContextQuestionAddedTwice": "one entry",
+      "cardPreservesExactProductId": true
+    },
+    "U14": {
+      "inputKind": "Synthetic malformed/unsafe source boundary plus actual DailyMed source",
+      "badSourcesRejected": 7,
+      "legitimateLinksRetained": 1,
+      "uiException": false
+    }
+  },
+  "findings": [
+    {
+      "id": "PH-US-01",
+      "type": "synthetic input boundary defect, not a live SPL failure",
+      "status": "fixed",
+      "before": "pharmacy_ui._source('https://[bad', 'en') raised ValueError: Invalid IPv6 URL in urlparse, interrupting the activity screen.",
+      "cause": "Source URL parsing happened before validation and its ValueError was not caught.",
+      "fix": "Shared is_safe_source_url guards malformed URLs, executable/insecure schemes, credentials, invalid ports and control characters before the UI parses or renders a link. Food guidance also requires a valid source.",
+      "regressionCase": "U14"
+    }
+  ],
+  "formatRetention": "Food statements now retain their complete source line breaks; only the deduplication key normalizes whitespace.",
+  "sourceSha256": {
+    "tests/fixtures/medilens_us/tylenol.xml": "a9c832790c9ae40de3ed7c2e1483888bb9fac0296bac20fd3070d821025d83e1",
+    "tests/fixtures/medilens_us/allegra.xml": "0a547e2cb47c422d14f111759e90be6c4327b8b186c3d30e5371620efbffde7b",
+    "tests/fixtures/medilens_us/tacrolimus.xml": "ce05348acdee5b908a5e6cf7b436f83846f621e3cd3f1a3564ea502afcad28bf",
+    "tests/fixtures/metoprolol-er.xml": "d06d45debe88f79d58f80fad476d612024fa3e2fa764cb0e986188db60109a9e",
+    "tests/fixtures/excedrin.xml": "216714c58e01a6090531b75aa1befb7453bd2b45182803e6d8035ec6f1524cb3",
+    "tests/fixtures/artificial-tears.xml": "b6de073df8034067d9c2562f4cfa72a01afdef24dad3f9eb3dd4f47399c29dd0",
+    "tests/fixtures/medilens_us_followup/children-tylenol.xml": "956f3c39b967edc1bd62867db386531e8e2f57ad203ca132cbdf7a72c10aee0d",
+    "tests/fixtures/medilens_us_followup/tacrolimus-ointment.xml": "eadb0e66be17844e893306ae076270d60d1e98607b141992d490f97b21335c8f",
+    "tests/fixtures/medilens_us_followup/docetaxel.xml": "909579fed55375b3706c15da866aff72a97ad94716e5f38979cc1adb10ab859d",
+    "tests/fixtures/medilens_us_followup/prednisolone-acetate.xml": "4cf4b1573904f87de291135ee377ada6e39e67d3ba1562bb1b0a1c57dcf89c2f",
+    "pharmacy.py": "16dfa583850d070cfb7884166fa3a8a8897bacc03c6262d256feab2d70f9be5a",
+    "pharmacy_ui.py": "30326b4b0e566e9eb44f53a408096055c2e46f2ea4103909cb4e6de847df2c4b",
+    "medilens_wallet.py": "6ec41931c09558da96875127e5c8ab47a60354b5148fee379d4062df9ae2039b",
+    "medilens_storage.py": "2d7a27acf6751c1234357f1e3e0b3c1d9fb650af5178c15e7a1e0f807c24b07f",
+    "medilens_us.py": "22b684c0a5dfde8880adfe20acef4f333edd93b6490aba7cf75a34d5621bec12",
+    "tests/test_us_case_features.py": "bf90816468c6abece7699fe6834b704808ad19fb542b27216758f2219bb5f611"
+  },
+  "limits": [
+    "Fixture execution does not make a new network request or reverify every source as currently in force.",
+    "Fixture source provenance remains in tests/fixtures/medilens_us/LIVE_SOURCES.json and existing fixture documentation; the parser timestamp used for deterministic tests is not a fresh retrieval claim.",
+    "Metoprolol amount basis is retained as METOPROLOL TARTRATE while ingredient identity stays METOPROLOL SUCCINATE. No salt-mass conversion or equivalence is inferred.",
+    "Unknown food categories remain unknown. An Allegra fruit-juice warning is not automatically rewritten as a specific grapefruit statement.",
+    "Meal ideas are generic and limited to declared ingredients. They do not establish drug compatibility, individual diet suitability or absence of cross-contact.",
+    "Synthetic name/source/missing-data controls are explicitly identified in their case observations."
+  ],
+  "failures": []
+}

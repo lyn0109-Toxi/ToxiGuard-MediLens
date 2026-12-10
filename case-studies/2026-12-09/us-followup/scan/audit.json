@@ -1,0 +1,124 @@
+{
+  "observedAt": "2026-12-10T02:22:04.479301+00:00",
+  "ownership": "package_scan.py and tests/test_us_scan_cases.py only; no UI, parser, storage or original mobile source changes",
+  "changes": [
+    {
+      "severity": "P1",
+      "id": "conflicting-product-ndc",
+      "before": "scan normalized each product separately then UI dict silently kept the last conflicting product for the same ID",
+      "after": "package source rejects conflicting structured evidence for one product NDC before returning any match",
+      "test": "USScanIdentityTests.test_same_product_ndc_with_conflicting_strength_never_returns_a_package_match"
+    },
+    {
+      "id": "package-source-integrity",
+      "after": "Validated candidate layout, exact returned set ID, complete first-page metadata, shared-label single fetch; formatting and ingredient-order-only differences remain supported"
+    }
+  ],
+  "tests": {
+    "command": "/tmp/medilens-qa/bin/python -m pytest -q tests/test_us_scan_cases.py tests/test_package_scan.py tests/test_medilens_us_ui.py",
+    "passed": 23,
+    "subtestsPassed": 18,
+    "elapsedSeconds": 2.16,
+    "newTests": 12,
+    "latestElapsedSeconds": 3.67
+  },
+  "checks": [
+    {
+      "id": "us-wallet-roundtrip",
+      "status": "passed",
+      "details": "No product metadata, source quantity, declaration or label summary changed in JSON export/import."
+    },
+    {
+      "id": "us-mfds-identity",
+      "observedOutcome": "rejected",
+      "expectedOutcome": "rejected",
+      "reportedToOwner": "root",
+      "scope": "Backup validation; not produced by a live search."
+    },
+    {
+      "id": "us-inconsistent-setid-source",
+      "observedOutcome": "rejected",
+      "expectedOutcome": "rejected",
+      "reportedToOwner": "root",
+      "scope": "Backup validation; not produced by a live search."
+    },
+    {
+      "id": "us-invalid-extra-metadata",
+      "observedOutcome": "rejected",
+      "expectedOutcome": "rejected",
+      "reportedToOwner": "root",
+      "scope": "Backup validation; not produced by a live search."
+    },
+    {
+      "id": "us-query-''",
+      "observedOutcome": "rejected",
+      "upstreamCalls": 0,
+      "scope": "Whitespace must be rejected before network. A nine-digit text query never calls MFDS."
+    },
+    {
+      "id": "us-query-' '",
+      "observedOutcome": "rejected",
+      "upstreamCalls": 0,
+      "scope": "Whitespace must be rejected before network. A nine-digit text query never calls MFDS."
+    },
+    {
+      "id": "us-query-'202106092'",
+      "observedOutcome": "mock-source-unavailable",
+      "upstreamCalls": 1,
+      "scope": "Whitespace must be rejected before network. A nine-digit text query never calls MFDS."
+    },
+    {
+      "id": "unknown-declared-unit",
+      "amountStatus": "confirmed",
+      "amount": {
+        "en": "180 unknown-unit / 1 unit",
+        "ko": "180 unknown-unit / 1 unit"
+      },
+      "rawQuantityPreserved": true,
+      "scope": "Declared source strings are retained without unit conversion. Confirmed is not a clinical unit interpretation."
+    },
+    {
+      "id": "nan-numerator",
+      "amountStatus": "unavailable",
+      "amount": null,
+      "rawQuantityPreserved": true,
+      "scope": "Declared source strings are retained without unit conversion. Confirmed is not a clinical unit interpretation."
+    },
+    {
+      "id": "zero-denominator",
+      "amountStatus": "unavailable",
+      "amount": null,
+      "rawQuantityPreserved": true,
+      "scope": "Declared source strings are retained without unit conversion. Confirmed is not a clinical unit interpretation."
+    },
+    {
+      "id": "negative-numerator",
+      "amountStatus": "unavailable",
+      "amount": null,
+      "rawQuantityPreserved": true,
+      "scope": "Declared source strings are retained without unit conversion. Confirmed is not a clinical unit interpretation."
+    },
+    {
+      "id": "new-storage-validation-owner-fixes",
+      "status": "passed",
+      "details": "Root owner added US metadata, market/source identity, exact set ID/NDC, and same-label evidence-source validation; all three previously accepted malformed backup scenarios are now rejected."
+    }
+  ],
+  "liveEvidence": "live-package-match.json",
+  "limitations": [
+    "One current public package NDC was checked; this does not measure U.S. market coverage.",
+    "No physical package, camera permission, browser GUI or patient-specific medical assessment was used.",
+    "Backup restoration shape/source-identity issues are assigned to the root storage owner.",
+    "Unknown source quantity unit strings are retained verbatim, not normalized or added."
+  ],
+  "postFixReplay": {
+    "observedAt": "2026-12-10T02:22:39.379277+00:00",
+    "status": "passed",
+    "exactMatches": 1,
+    "sources": [
+      "live-response-01.json",
+      "live-response-02.xml"
+    ],
+    "scope": "Replay of the captured current public source through the hardened package matcher; no fixture identity substitution."
+  }
+}

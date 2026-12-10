@@ -1,0 +1,52 @@
+{
+  "observedAt": "2026-12-10T02:18:40.788722+00:00",
+  "requestedPackageNdc": "82725-1202-1",
+  "coverage": "One explicit package NDC; this is an identity check, not market coverage.",
+  "status": "passed",
+  "matches": [
+    {
+      "queriedPackageNdc": "82725-1202-1",
+      "setid": "f9ccd673-c65f-45c6-9863-26136eb816db",
+      "productNdc": "82725-1202",
+      "name": {
+        "en": "VALUMEDS NON-DROWSY ALLERGY RELIEF FEXOFENADINE HCL",
+        "ko": "VALUMEDS NON-DROWSY ALLERGY RELIEF FEXOFENADINE HCL"
+      },
+      "form": {
+        "en": "TABLET · ORAL",
+        "ko": "TABLET · ORAL"
+      },
+      "strength": {
+        "en": "FEXOFENADINE HYDROCHLORIDE: 180 mg / 1 unit",
+        "ko": "FEXOFENADINE HYDROCHLORIDE: 180 mg / 1 unit"
+      },
+      "structuredPackageNdcs": [
+        "82725-1202-1",
+        "82725-1202-2",
+        "82725-1202-3"
+      ],
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f9ccd673-c65f-45c6-9863-26136eb816db",
+      "labelVersion": "3",
+      "labelEffectiveDate": "20261008",
+      "exactPackageMatch": true
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?ndc=82725-1202-1&pagesize=20",
+      "retrievedAt": "2026-12-10T02:18:41.183312+00:00",
+      "elapsedSeconds": 0.394,
+      "bytes": 593,
+      "sha256": "1eecad3399b15ee66baabd4bd180b31776876aafbb09918a315f2d886f82e8bd",
+      "file": "live-response-01.json"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f9ccd673-c65f-45c6-9863-26136eb816db.xml",
+      "retrievedAt": "2026-12-10T02:18:41.465441+00:00",
+      "elapsedSeconds": 0.282,
+      "bytes": 25895,
+      "sha256": "0514d40aff44cf1ce46dad1c8bcb318994641c39ab4665cddcde09846e95df3d",
+      "file": "live-response-02.xml"
+    }
+  ]
+}

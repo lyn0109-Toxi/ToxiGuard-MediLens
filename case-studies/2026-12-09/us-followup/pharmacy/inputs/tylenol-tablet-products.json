@@ -1,0 +1,556 @@
+[
+  {
+    "id": "103d109d-f520-409c-8da2-eb6b0fbec891:50580-937",
+    "setid": "103d109d-f520-409c-8da2-eb6b0fbec891",
+    "market": "US",
+    "name": {
+      "en": "Tylenol Extra Strength",
+      "ko": "Tylenol Extra Strength"
+    },
+    "form": {
+      "en": "TABLET, FILM COATED · ORAL",
+      "ko": "TABLET, FILM COATED · ORAL"
+    },
+    "strength": {
+      "en": "ACETAMINOPHEN: 500 mg / 1 unit",
+      "ko": "ACETAMINOPHEN: 500 mg / 1 unit"
+    },
+    "art": "tablet",
+    "terms": [
+      "Tylenol Extra Strength",
+      "Acetaminophen",
+      "50580-937"
+    ],
+    "sourceName": "DailyMed · SPL v16",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+    "ingredients": [
+      {
+        "name": {
+          "en": "ACETAMINOPHEN",
+          "ko": "ACETAMINOPHEN"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "500 mg / 1 unit",
+          "ko": "500 mg / 1 unit"
+        },
+        "amountStatus": "confirmed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "500",
+            "unit": "mg"
+          },
+          "denominator": {
+            "value": "1",
+            "unit": "1"
+          }
+        },
+        "unii": "362O9ITL9D",
+        "splClass": "ACTIB",
+        "strengthBasis": "ACETAMINOPHEN",
+        "activeMoieties": [
+          "ACETAMINOPHEN"
+        ],
+        "referenceSubstance": "",
+        "declarations": [
+          {
+            "amount": "500",
+            "unit": "mg",
+            "basis": "1 unit",
+            "equivalent": "",
+            "note": "SPL structured quantity; original numerator and denominator retained.",
+            "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891"
+          }
+        ]
+      },
+      {
+        "name": {
+          "en": "CARNAUBA WAX",
+          "ko": "CARNAUBA WAX"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "R12CBM0EIZ",
+        "splClass": "IACT",
+        "strengthBasis": "CARNAUBA WAX",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "STARCH, CORN",
+          "ko": "STARCH, CORN"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "O8232NY3SJ",
+        "splClass": "IACT",
+        "strengthBasis": "STARCH, CORN",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "FD&C RED NO. 40",
+          "ko": "FD&C RED NO. 40"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "WZB9127XOA",
+        "splClass": "IACT",
+        "strengthBasis": "FD&C RED NO. 40",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "ALUMINUM OXIDE",
+          "ko": "ALUMINUM OXIDE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "LMI26O6933",
+        "splClass": "IACT",
+        "strengthBasis": "ALUMINUM OXIDE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "HYPROMELLOSE, UNSPECIFIED",
+          "ko": "HYPROMELLOSE, UNSPECIFIED"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "3NXW29V3WO",
+        "splClass": "IACT",
+        "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "MAGNESIUM STEARATE",
+          "ko": "MAGNESIUM STEARATE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "70097M6I30",
+        "splClass": "IACT",
+        "strengthBasis": "MAGNESIUM STEARATE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+          "ko": "POLYETHYLENE GLYCOL, UNSPECIFIED"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "3WJQ0SDW1A",
+        "splClass": "IACT",
+        "strengthBasis": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "POWDERED CELLULOSE",
+          "ko": "POWDERED CELLULOSE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "SMD1X3XO9M",
+        "splClass": "IACT",
+        "strengthBasis": "POWDERED CELLULOSE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "PROPYLENE GLYCOL",
+          "ko": "PROPYLENE GLYCOL"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "6DC9Q167V3",
+        "splClass": "IACT",
+        "strengthBasis": "PROPYLENE GLYCOL",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "SHELLAC",
+          "ko": "SHELLAC"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "46N107B71O",
+        "splClass": "IACT",
+        "strengthBasis": "SHELLAC",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "SODIUM STARCH GLYCOLATE TYPE A",
+          "ko": "SODIUM STARCH GLYCOLATE TYPE A"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "H8AV0SQX4D",
+        "splClass": "IACT",
+        "strengthBasis": "SODIUM STARCH GLYCOLATE TYPE A",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "TITANIUM DIOXIDE",
+          "ko": "TITANIUM DIOXIDE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "15FIX9V2JP",
+        "splClass": "IACT",
+        "strengthBasis": "TITANIUM DIOXIDE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "food",
+        "text": {
+          "en": "Liver warning\nThis product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+          "ko": "Liver warning\nThis product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+        "sectionTitle": "Liver warning",
+        "sectionCode": "42229-5",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "Do not use\nwith any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. if you are allergic to acetaminophen or any of the inactive ingredients in this product",
+          "ko": "Do not use\nwith any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. if you are allergic to acetaminophen or any of the inactive ingredients in this product"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. if you are allergic to acetaminophen or any of the inactive ingredients in this product",
+        "sectionTitle": "Do not use",
+        "sectionCode": "50570-1",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - ASK DOCTOR/PHARMACIST SECTION\nAsk a doctor or pharmacist before use if you are taking the blood thinning drug warfarin",
+          "ko": "OTC - ASK DOCTOR/PHARMACIST SECTION\nAsk a doctor or pharmacist before use if you are taking the blood thinning drug warfarin"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin",
+        "sectionTitle": "OTC - ASK DOCTOR/PHARMACIST SECTION",
+        "sectionCode": "50568-5",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "Liver warning\nThis product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+          "ko": "Liver warning\nThis product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+        "sectionTitle": "Liver warning",
+        "sectionCode": "42229-5",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "SPL UNCLASSIFIED SECTION\nAllergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away.",
+          "ko": "SPL UNCLASSIFIED SECTION\nAllergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "Allergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away.",
+        "sectionTitle": "SPL UNCLASSIFIED SECTION",
+        "sectionCode": "42229-5",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - ASK DOCTOR SECTION\nAsk a doctor before use if you have liver disease",
+          "ko": "OTC - ASK DOCTOR SECTION\nAsk a doctor before use if you have liver disease"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "Ask a doctor before use if you have liver disease",
+        "sectionTitle": "OTC - ASK DOCTOR SECTION",
+        "sectionCode": "50569-3",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - PREGNANCY OR BREAST FEEDING SECTION\nIf pregnant or breast-feeding, ask a health professional before use.",
+          "ko": "OTC - PREGNANCY OR BREAST FEEDING SECTION\nIf pregnant or breast-feeding, ask a health professional before use."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "If pregnant or breast-feeding, ask a health professional before use.",
+        "sectionTitle": "OTC - PREGNANCY OR BREAST FEEDING SECTION",
+        "sectionCode": "53414-9",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION\nKeep out of reach of children.",
+          "ko": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION\nKeep out of reach of children."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "Keep out of reach of children.",
+        "sectionTitle": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION",
+        "sectionCode": "50565-1",
+        "sectionId": "",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "Overdose warning\nIn case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+          "ko": "Overdose warning\nIn case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "sectionTitle": "Overdose warning",
+        "sectionCode": "42229-5",
+        "sectionId": "odw",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "Stop use and ask a doctor if\npain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days new symptoms occur redness or swelling is present These could be signs of a serious condition.",
+          "ko": "Stop use and ask a doctor if\npain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days new symptoms occur redness or swelling is present These could be signs of a serious condition."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+        "sourceText": "pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days new symptoms occur redness or swelling is present These could be signs of a serious condition.",
+        "sectionTitle": "Stop use and ask a doctor if",
+        "sectionCode": "50566-9",
+        "sectionId": "",
+        "scope": "label-wide"
+      }
+    ],
+    "labelStatus": "verified",
+    "maker": "Kenvue Brands LLC",
+    "makerRole": "labeler",
+    "ndc": "50580-937",
+    "packageNdcs": [
+      "50580-937-01",
+      "50580-937-02",
+      "50580-937-03",
+      "50580-937-04",
+      "50580-937-05",
+      "50580-937-06",
+      "50580-937-07",
+      "50580-937-10",
+      "50580-937-15",
+      "50580-937-19",
+      "50580-937-20",
+      "50580-937-23",
+      "50580-937-25",
+      "50580-937-37",
+      "50580-937-50",
+      "50580-937-51",
+      "50580-937-66"
+    ],
+    "identityBasis": "product NDC",
+    "sourceProductCode": "50580-937",
+    "routes": [
+      "ORAL"
+    ],
+    "sourceForm": "TABLET, FILM COATED",
+    "release": "unspecified",
+    "labelVersion": "16",
+    "labelEffectiveDate": "20260722",
+    "retrievedAt": "2026-12-10T02:20:59.414459+00:00",
+    "labelProductCount": 1,
+    "labelScope": {
+      "en": "Sections belong to this product label; original patient groups and treatment conditions remain applicable.",
+      "ko": "Sections belong to this product label; original patient groups and treatment conditions remain applicable."
+    },
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "boxedWarnings": [],
+    "inactiveNarrative": [
+      {
+        "title": "Inactive ingredients",
+        "text": "carnauba wax [contains one or more of these ingredients], corn starch , FD&C red no. 40 aluminum lake, hypromellose, magnesium stearate, modified starch , polyethylene glycol , powdered cellulose, pregelatinized starch, propylene glycol, shellac, sodium starch glycolate, titanium dioxide",
+        "original_xml": "<ns0:text xmlns:ns0=\"urn:hl7-org:v3\">\n                  <ns0:paragraph>carnauba wax\n       \n \n  <ns0:footnote ID=\"ft1\">contains one or more of these ingredients</ns0:footnote>, corn starch\n       \n \n  <ns0:footnoteRef IDREF=\"ft1\" />, FD&amp;C red no. 40 aluminum lake, hypromellose, magnesium stearate, modified starch\n       \n \n  <ns0:footnoteRef IDREF=\"ft1\" />, polyethylene glycol\n       \n \n  <ns0:footnoteRef IDREF=\"ft1\" />, powdered cellulose, pregelatinized starch, propylene glycol, shellac, sodium starch glycolate, titanium dioxide\n      \n\n </ns0:paragraph>\n               </ns0:text>\n               "
+      }
+    ],
+    "indication": {
+      "en": "Uses\ntemporarily relieves minor aches and pains due to: the common cold headache backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+      "ko": "Uses\ntemporarily relieves minor aches and pains due to: the common cold headache backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever"
+    },
+    "indicationSourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891"
+  }
+]

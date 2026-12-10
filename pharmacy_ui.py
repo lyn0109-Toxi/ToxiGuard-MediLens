@@ -16,6 +16,7 @@ from pharmacy import (
     add_learning, amount_text, compare_ingredients, earn_quiz, empty_learning,
     food_guidance, learning_key, localized, medicine_tour_steps, product_key,
     question_card, restore_learning, has_explicit_non_oral_form, non_oral_food_note,
+    is_safe_source_url,
 )
 
 ART = Path(__file__).parent / 'assets' / 'mobile' / 'play'
@@ -60,11 +61,12 @@ def _dirty():
 
 
 def _source(url, lang, key=None):
-    parsed = urlparse(url) if isinstance(url, str) else None
-    if parsed and parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password:
-        ko_label = '제품 레이블 보기' if parsed.hostname == 'dailymed.nlm.nih.gov' else '제품 허가자료 보기'
-        st.link_button(_t(lang, ko_label, "Read the product label"), url,
-                       icon=":material/open_in_new:", key=key)
+    if not is_safe_source_url(url):
+        return
+    parsed = urlparse(url)
+    ko_label = '제품 레이블 보기' if parsed.hostname == 'dailymed.nlm.nih.gov' else '제품 허가자료 보기'
+    st.link_button(_t(lang, ko_label, "Read the product label"), url,
+                   icon=":material/open_in_new:", key=key)
 
 
 def _progress():

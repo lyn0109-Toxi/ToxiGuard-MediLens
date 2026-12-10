@@ -1,0 +1,465 @@
+[
+  {
+    "id": "3162733b-9382-39f1-e063-6294a90ac420:50580-139",
+    "setid": "3162733b-9382-39f1-e063-6294a90ac420",
+    "market": "US",
+    "name": {
+      "en": "CHILDRENS TYLENOL",
+      "ko": "CHILDRENS TYLENOL"
+    },
+    "form": {
+      "en": "SUSPENSION · ORAL",
+      "ko": "SUSPENSION · ORAL"
+    },
+    "strength": {
+      "en": "ACETAMINOPHEN: 160 mg / 5 mL",
+      "ko": "ACETAMINOPHEN: 160 mg / 5 mL"
+    },
+    "art": "neutral",
+    "terms": [
+      "CHILDRENS TYLENOL",
+      "Acetaminophen",
+      "50580-139"
+    ],
+    "sourceName": "DailyMed · SPL v3",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+    "ingredients": [
+      {
+        "name": {
+          "en": "SUCROSE",
+          "ko": "SUCROSE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "C151H8M554",
+        "splClass": "IACT",
+        "strengthBasis": "SUCROSE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "XANTHAN GUM",
+          "ko": "XANTHAN GUM"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "TTV12P4NEE",
+        "splClass": "IACT",
+        "strengthBasis": "XANTHAN GUM",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "MICROCRYSTALLINE CELLULOSE",
+          "ko": "MICROCRYSTALLINE CELLULOSE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "OP1R32D61U",
+        "splClass": "IACT",
+        "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "POTASSIUM SORBATE",
+          "ko": "POTASSIUM SORBATE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "1VPU26JZZ4",
+        "splClass": "IACT",
+        "strengthBasis": "POTASSIUM SORBATE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "SUCRALOSE",
+          "ko": "SUCRALOSE"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "96K6UQ3ZD4",
+        "splClass": "IACT",
+        "strengthBasis": "SUCRALOSE",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "ACETAMINOPHEN",
+          "ko": "ACETAMINOPHEN"
+        },
+        "kind": "active",
+        "amount": {
+          "en": "160 mg / 5 mL",
+          "ko": "160 mg / 5 mL"
+        },
+        "amountStatus": "confirmed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "160",
+            "unit": "mg"
+          },
+          "denominator": {
+            "value": "5",
+            "unit": "mL"
+          }
+        },
+        "unii": "362O9ITL9D",
+        "splClass": "ACTIB",
+        "strengthBasis": "ACETAMINOPHEN",
+        "activeMoieties": [
+          "ACETAMINOPHEN"
+        ],
+        "referenceSubstance": "",
+        "declarations": [
+          {
+            "amount": "160",
+            "unit": "mg",
+            "basis": "5 mL",
+            "equivalent": "",
+            "note": "SPL structured quantity; original numerator and denominator retained.",
+            "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420"
+          }
+        ]
+      },
+      {
+        "name": {
+          "en": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+          "ko": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "K679OBS311",
+        "splClass": "IACT",
+        "strengthBasis": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "ANHYDROUS CITRIC ACID",
+          "ko": "ANHYDROUS CITRIC ACID"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "XF417D3PSL",
+        "splClass": "IACT",
+        "strengthBasis": "ANHYDROUS CITRIC ACID",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "GLYCERIN",
+          "ko": "GLYCERIN"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "PDC6A3C0OX",
+        "splClass": "IACT",
+        "strengthBasis": "GLYCERIN",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "SORBITOL SOLUTION",
+          "ko": "SORBITOL SOLUTION"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "8KW3E207O2",
+        "splClass": "IACT",
+        "strengthBasis": "SORBITOL SOLUTION",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      },
+      {
+        "name": {
+          "en": "WATER",
+          "ko": "WATER"
+        },
+        "kind": "excipient",
+        "amount": null,
+        "amountStatus": "not-published",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "quantity": {
+          "numerator": {
+            "value": "",
+            "unit": ""
+          },
+          "denominator": {
+            "value": "",
+            "unit": ""
+          }
+        },
+        "unii": "059QF0KO0R",
+        "splClass": "IACT",
+        "strengthBasis": "WATER",
+        "activeMoieties": [],
+        "referenceSubstance": ""
+      }
+    ],
+    "summaries": [
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - DO NOT USE SECTION\nDo not use ■ with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. ■ if your child is allergic to acetaminophen or any of the inactive ingredients in this product",
+          "ko": "OTC - DO NOT USE SECTION\nDo not use ■ with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. ■ if your child is allergic to acetaminophen or any of the inactive ingredients in this product"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Do not use ■ with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. ■ if your child is allergic to acetaminophen or any of the inactive ingredients in this product",
+        "sectionTitle": "OTC - DO NOT USE SECTION",
+        "sectionCode": "50570-1",
+        "sectionId": "id_link_31b4a530-c3eb-9759-e063-6294a90ad7d8",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - ASK DOCTOR/PHARMACIST SECTION\nAsk a doctor or pharmacist before use if your child is taking the blood thinning drug warfarin",
+          "ko": "OTC - ASK DOCTOR/PHARMACIST SECTION\nAsk a doctor or pharmacist before use if your child is taking the blood thinning drug warfarin"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Ask a doctor or pharmacist before use if your child is taking the blood thinning drug warfarin",
+        "sectionTitle": "OTC - ASK DOCTOR/PHARMACIST SECTION",
+        "sectionCode": "50568-5",
+        "sectionId": "id_link_31b4bd7a-a71c-e956-e063-6394a90a7661",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "Liver warning\nLiver warning: This product contains acetaminophen. Severe liver damage may occur if your child takes ■ more than 5 doses in 24 hours, which is the maximum daily amount ■ with other drugs containing acetaminophen Allergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: ■ skin reddening ■ blisters ■ rash If a skin reaction occurs, stop use and seek medical help right away. Sore throat warning: if sore throat is severe, persists for more than 2 days, is accompanied or followed by fever, headache, rash, nausea, or vomiting, consult a doctor promptly.",
+          "ko": "Liver warning\nLiver warning: This product contains acetaminophen. Severe liver damage may occur if your child takes ■ more than 5 doses in 24 hours, which is the maximum daily amount ■ with other drugs containing acetaminophen Allergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: ■ skin reddening ■ blisters ■ rash If a skin reaction occurs, stop use and seek medical help right away. Sore throat warning: if sore throat is severe, persists for more than 2 days, is accompanied or followed by fever, headache, rash, nausea, or vomiting, consult a doctor promptly."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Liver warning: This product contains acetaminophen. Severe liver damage may occur if your child takes ■ more than 5 doses in 24 hours, which is the maximum daily amount ■ with other drugs containing acetaminophen Allergy alert: acetaminophen may cause severe skin reactions. Symptoms may include: ■ skin reddening ■ blisters ■ rash If a skin reaction occurs, stop use and seek medical help right away. Sore throat warning: if sore throat is severe, persists for more than 2 days, is accompanied or followed by fever, headache, rash, nausea, or vomiting, consult a doctor promptly.",
+        "sectionTitle": "Liver warning",
+        "sectionCode": "42229-5",
+        "sectionId": "id_link_31b5d601-4f3c-b6cd-e063-6294a90af9cf",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - ASK DOCTOR SECTION\nAsk a doctor before use if your child has liver disease",
+          "ko": "OTC - ASK DOCTOR SECTION\nAsk a doctor before use if your child has liver disease"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Ask a doctor before use if your child has liver disease",
+        "sectionTitle": "OTC - ASK DOCTOR SECTION",
+        "sectionCode": "50569-3",
+        "sectionId": "id_link_31b4b10a-5250-e1c4-e063-6394a90ae3da",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - WHEN USING SECTION\nWhen using this product do not exceed recommended dose (see overdose warning)",
+          "ko": "OTC - WHEN USING SECTION\nWhen using this product do not exceed recommended dose (see overdose warning)"
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "When using this product do not exceed recommended dose (see overdose warning)",
+        "sectionTitle": "OTC - WHEN USING SECTION",
+        "sectionCode": "50567-7",
+        "sectionId": "id_link_31b4c345-e64b-c0ac-e063-6294a90a7037",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION\nKeep out of reach of children.",
+          "ko": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION\nKeep out of reach of children."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Keep out of reach of children.",
+        "sectionTitle": "OTC - KEEP OUT OF REACH OF CHILDREN SECTION",
+        "sectionCode": "50565-1",
+        "sectionId": "id_link_31b4c988-a21b-f291-e063-6394a90ab3f6",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OVERDOSAGE SECTION\nOverdose warning: In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+          "ko": "OVERDOSAGE SECTION\nOverdose warning: In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Overdose warning: In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222) Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "sectionTitle": "OVERDOSAGE SECTION",
+        "sectionCode": "34088-5",
+        "sectionId": "id_link_31b4da2c-5adc-d175-e063-6294a90a1ddd",
+        "scope": "label-wide"
+      },
+      {
+        "kind": "precaution",
+        "text": {
+          "en": "OTC - STOP USE SECTION\nStop use and ask a doctor if ■ pain gets worse or lasts more than 5 days ■ fever gets worse or lasts more than 3 days ■ new symptoms occur ■ redness or swelling is present These could be signs of a serious condition.",
+          "ko": "OTC - STOP USE SECTION\nStop use and ask a doctor if ■ pain gets worse or lasts more than 5 days ■ fever gets worse or lasts more than 3 days ■ new symptoms occur ■ redness or swelling is present These could be signs of a serious condition."
+        },
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+        "sourceText": "Stop use and ask a doctor if ■ pain gets worse or lasts more than 5 days ■ fever gets worse or lasts more than 3 days ■ new symptoms occur ■ redness or swelling is present These could be signs of a serious condition.",
+        "sectionTitle": "OTC - STOP USE SECTION",
+        "sectionCode": "50566-9",
+        "sectionId": "id_link_31b4c8c7-5d69-f2bb-e063-6394a90aab45",
+        "scope": "label-wide"
+      }
+    ],
+    "labelStatus": "verified",
+    "maker": "Kenvue Brands LLC",
+    "makerRole": "labeler",
+    "ndc": "50580-139",
+    "packageNdcs": [
+      "50580-139-04",
+      "50580-139-08"
+    ],
+    "identityBasis": "product NDC",
+    "sourceProductCode": "50580-139",
+    "routes": [
+      "ORAL"
+    ],
+    "sourceForm": "SUSPENSION",
+    "release": "unspecified",
+    "labelVersion": "3",
+    "labelEffectiveDate": "20260612",
+    "retrievedAt": "2026-12-10T02:22:49.318019+00:00",
+    "labelProductCount": 1,
+    "labelScope": {
+      "en": "Sections belong to this product label; original patient groups and treatment conditions remain applicable.",
+      "ko": "Sections belong to this product label; original patient groups and treatment conditions remain applicable."
+    },
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "boxedWarnings": [],
+    "inactiveNarrative": [
+      {
+        "title": "Inactive ingredients",
+        "text": "anhydrous citric acid, flavors, glycerin, microcrystalline cellulose and carboxymethylcellulose sodium, potassium sorbate, purified water, sorbitol solution, sucralose, sucrose, xanthan gum",
+        "original_xml": "<ns0:text xmlns:ns0=\"urn:hl7-org:v3\">\n                  <ns0:paragraph>anhydrous citric acid, flavors, glycerin, microcrystalline cellulose and carboxymethylcellulose sodium, potassium sorbate, purified water, sorbitol solution, sucralose, sucrose, xanthan gum</ns0:paragraph>\n               </ns0:text>\n               "
+      }
+    ],
+    "indication": {
+      "en": "Uses\nUses temporarily: ■ reduces fever ■ relieves minor aches and pains due to: -the common cold -flu -headache -sore throat -toothache",
+      "ko": "Uses\nUses temporarily: ■ reduces fever ■ relieves minor aches and pains due to: -the common cold -flu -headache -sore throat -toothache"
+    },
+    "indicationSourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420"
+  }
+]

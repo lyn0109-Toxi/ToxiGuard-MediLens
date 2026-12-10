@@ -1,0 +1,308 @@
+{
+  "case": "children-tylenol",
+  "query": "Childrens Tylenol",
+  "setid": "3162733b-9382-39f1-e063-6294a90ac420",
+  "labelTitle": "CHILDRENS TYLENOL (ACETAMINOPHEN) SUSPENSION [KENVUE BRANDS LLC]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": false,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+  "products": [
+    {
+      "id": "3162733b-9382-39f1-e063-6294a90ac420:50580-139",
+      "ndc": "50580-139",
+      "packageNdcs": [
+        "50580-139-04",
+        "50580-139-08"
+      ],
+      "name": "CHILDRENS TYLENOL",
+      "form": "SUSPENSION · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "unspecified",
+      "strength": "ACETAMINOPHEN: 160 mg / 5 mL",
+      "ingredients": [
+        {
+          "name": "SUCROSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SUCROSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "XANTHAN GUM",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "XANTHAN GUM",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MICROCRYSTALLINE CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POTASSIUM SORBATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POTASSIUM SORBATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SUCRALOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SUCRALOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ACETAMINOPHEN",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "160 mg / 5 mL",
+            "ko": "160 mg / 5 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "160",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "5",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "ACETAMINOPHEN",
+          "declarations": [
+            {
+              "amount": "160",
+              "unit": "mg",
+              "basis": "5 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ANHYDROUS CITRIC ACID",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ANHYDROUS CITRIC ACID",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "GLYCERIN",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "GLYCERIN",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SORBITOL SOLUTION",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SORBITOL SOLUTION",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "WATER",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "WATER",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 10
+      },
+      "boxedCount": 0,
+      "indicationChars": 135,
+      "summaryCount": 8,
+      "summaryChars": 1566,
+      "inactiveNarrativeCount": 1,
+      "walletBytes": 16283,
+      "walletFile": "children-tylenol-wallet-50580-139.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "Uses",
+          "chars": 130
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3162733b-9382-39f1-e063-6294a90ac420.xml",
+    "observedAt": "2026-12-10T02:22:49.318019+00:00",
+    "bytes": 31827,
+    "sha256": "956f3c39b967edc1bd62867db386531e8e2f57ad203ca132cbdf7a72c10aee0d"
+  },
+  "parsedProducts": 1,
+  "exactProducts": 1,
+  "labelVersion": "3",
+  "effectiveDate": "20260612",
+  "sourceSectionCount": 17,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "IACT": 10,
+    "ACTIB": 1
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 11,
+    "fullIndicationBodies": 1,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "case": "prednisolone-acetate",
+  "query": "Prednisolone acetate",
+  "setid": "00a5aa88-e361-4ea7-8922-530c738b726e",
+  "labelTitle": "PRED FORTE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": true,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e",
+  "products": [
+    {
+      "id": "00a5aa88-e361-4ea7-8922-530c738b726e:11980-180",
+      "ndc": "11980-180",
+      "packageNdcs": [
+        "11980-180-01",
+        "11980-180-05",
+        "11980-180-06",
+        "11980-180-10",
+        "11980-180-11",
+        "11980-180-15"
+      ],
+      "name": "PRED FORTE",
+      "form": "SUSPENSION/ DROPS · OPHTHALMIC",
+      "routes": [
+        "OPHTHALMIC"
+      ],
+      "release": "unspecified",
+      "strength": "PREDNISOLONE ACETATE: 10 mg / 1 mL",
+      "ingredients": [
+        {
+          "name": "PREDNISOLONE ACETATE",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "10 mg / 1 mL",
+            "ko": "10 mg / 1 mL"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "10",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "mL"
+            }
+          },
+          "strengthBasis": "PREDNISOLONE ACETATE",
+          "declarations": [
+            {
+              "amount": "10",
+              "unit": "mg",
+              "basis": "1 mL",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "BENZALKONIUM CHLORIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "BENZALKONIUM CHLORIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "BORIC ACID",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "BORIC ACID",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "EDETATE DISODIUM",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "EDETATE DISODIUM",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE, UNSPECIFIED",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYSORBATE 80",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYSORBATE 80",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "WATER",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "WATER",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM BISULFITE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM BISULFITE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM CHLORIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM CHLORIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM CITRATE, UNSPECIFIED FORM",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM CITRATE, UNSPECIFIED FORM",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 9
+      },
+      "boxedCount": 0,
+      "indicationChars": 184,
+      "summaryCount": 4,
+      "summaryChars": 4537,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 22634,
+      "walletFile": "prednisolone-acetate-wallet-11980-180.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "INDICATIONS AND USAGE",
+          "chars": 162
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/00a5aa88-e361-4ea7-8922-530c738b726e.xml",
+    "observedAt": "2026-12-10T02:21:01.009824+00:00",
+    "bytes": 48896,
+    "sha256": "4cf4b1573904f87de291135ee377ada6e39e67d3ba1562bb1b0a1c57dcf89c2f"
+  },
+  "parsedProducts": 1,
+  "exactProducts": 1,
+  "labelVersion": "16",
+  "effectiveDate": "20240202",
+  "sourceSectionCount": 19,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "ACTIB": 1,
+    "IACT": 9
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 10,
+    "fullIndicationBodies": 1,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

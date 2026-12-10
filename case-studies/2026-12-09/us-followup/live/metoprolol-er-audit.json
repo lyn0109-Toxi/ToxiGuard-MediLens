@@ -1,0 +1,1269 @@
+{
+  "case": "metoprolol-er",
+  "query": "Metoprolol succinate",
+  "setid": "aec38606-2009-4933-b9d7-5031be85e898",
+  "labelTitle": "METOPROLOL SUCCINATE TABLET, FILM COATED, EXTENDED RELEASE [GRANULES INDIA LIMITED]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": true,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898",
+  "products": [
+    {
+      "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-140",
+      "ndc": "62207-140",
+      "packageNdcs": [
+        "62207-140-49",
+        "62207-140-54"
+      ],
+      "name": "Metoprolol Succinate",
+      "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "extended",
+      "strength": "METOPROLOL SUCCINATE: 25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+      "ingredients": [
+        {
+          "name": "METOPROLOL SUCCINATE",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+            "ko": "25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "25",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "1"
+            }
+          },
+          "strengthBasis": "METOPROLOL TARTRATE",
+          "declarations": [
+            {
+              "amount": "25",
+              "unit": "mg",
+              "basis": "1 unit",
+              "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ACETYLTRIBUTYL CITRATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARNAUBA WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARNAUBA WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SILICON DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SILICON DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ETHYLCELLULOSE (10 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "GLYCERYL DIBEHENATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "GLYCERYL DIBEHENATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MICROCRYSTALLINE CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 6000",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM STEARYL FUMARATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM STEARYL FUMARATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "TITANIUM DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "TITANIUM DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 400",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 400",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 12
+      },
+      "boxedCount": 0,
+      "indicationChars": 2963,
+      "summaryCount": 19,
+      "summaryChars": 13545,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 62734,
+      "walletFile": "metoprolol-er-wallet-62207-140.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Hypertension",
+          "chars": 2566
+        },
+        {
+          "title": "1.2 Angina Pectoris",
+          "chars": 166
+        },
+        {
+          "title": "1.3 Heart Failure",
+          "chars": 172
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    },
+    {
+      "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-141",
+      "ndc": "62207-141",
+      "packageNdcs": [
+        "62207-141-49",
+        "62207-141-54"
+      ],
+      "name": "Metoprolol Succinate",
+      "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "extended",
+      "strength": "METOPROLOL SUCCINATE: 50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+      "ingredients": [
+        {
+          "name": "METOPROLOL SUCCINATE",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+            "ko": "50 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "50",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "1"
+            }
+          },
+          "strengthBasis": "METOPROLOL TARTRATE",
+          "declarations": [
+            {
+              "amount": "50",
+              "unit": "mg",
+              "basis": "1 unit",
+              "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM STEARYL FUMARATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM STEARYL FUMARATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ACETYLTRIBUTYL CITRATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARNAUBA WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARNAUBA WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SILICON DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SILICON DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ETHYLCELLULOSE (10 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "GLYCERYL DIBEHENATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "GLYCERYL DIBEHENATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MICROCRYSTALLINE CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 6000",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "TITANIUM DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "TITANIUM DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 400",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 400",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 12
+      },
+      "boxedCount": 0,
+      "indicationChars": 2963,
+      "summaryCount": 19,
+      "summaryChars": 13545,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 62734,
+      "walletFile": "metoprolol-er-wallet-62207-141.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Hypertension",
+          "chars": 2566
+        },
+        {
+          "title": "1.2 Angina Pectoris",
+          "chars": 166
+        },
+        {
+          "title": "1.3 Heart Failure",
+          "chars": 172
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    },
+    {
+      "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-142",
+      "ndc": "62207-142",
+      "packageNdcs": [
+        "62207-142-49",
+        "62207-142-54"
+      ],
+      "name": "Metoprolol Succinate",
+      "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "extended",
+      "strength": "METOPROLOL SUCCINATE: 100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+      "ingredients": [
+        {
+          "name": "METOPROLOL SUCCINATE",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+            "ko": "100 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "100",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "1"
+            }
+          },
+          "strengthBasis": "METOPROLOL TARTRATE",
+          "declarations": [
+            {
+              "amount": "100",
+              "unit": "mg",
+              "basis": "1 unit",
+              "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 400",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 400",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ACETYLTRIBUTYL CITRATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARNAUBA WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARNAUBA WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SILICON DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SILICON DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ETHYLCELLULOSE (10 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "GLYCERYL DIBEHENATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "GLYCERYL DIBEHENATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MICROCRYSTALLINE CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 6000",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM STEARYL FUMARATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM STEARYL FUMARATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "TITANIUM DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "TITANIUM DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 12
+      },
+      "boxedCount": 0,
+      "indicationChars": 2963,
+      "summaryCount": 19,
+      "summaryChars": 13545,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 62740,
+      "walletFile": "metoprolol-er-wallet-62207-142.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Hypertension",
+          "chars": 2566
+        },
+        {
+          "title": "1.2 Angina Pectoris",
+          "chars": 166
+        },
+        {
+          "title": "1.3 Heart Failure",
+          "chars": 172
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    },
+    {
+      "id": "aec38606-2009-4933-b9d7-5031be85e898:62207-143",
+      "ndc": "62207-143",
+      "packageNdcs": [
+        "62207-143-49",
+        "62207-143-54"
+      ],
+      "name": "Metoprolol Succinate",
+      "form": "TABLET, FILM COATED, EXTENDED RELEASE · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "extended",
+      "strength": "METOPROLOL SUCCINATE: 200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+      "ingredients": [
+        {
+          "name": "METOPROLOL SUCCINATE",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)",
+            "ko": "200 mg / 1 unit (amount basis: METOPROLOL TARTRATE)"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "200",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "1"
+            }
+          },
+          "strengthBasis": "METOPROLOL TARTRATE",
+          "declarations": [
+            {
+              "amount": "200",
+              "unit": "mg",
+              "basis": "1 unit",
+              "equivalent": "Amount basis substance: METOPROLOL TARTRATE",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ACETYLTRIBUTYL CITRATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ACETYLTRIBUTYL CITRATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARNAUBA WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARNAUBA WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SILICON DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SILICON DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ETHYLCELLULOSE (10 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ETHYLCELLULOSE (10 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "GLYCERYL DIBEHENATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "GLYCERYL DIBEHENATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYDROXYPROPYL CELLULOSE (110000 WAMW)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE 2910 (6 MPA.S)",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MICROCRYSTALLINE CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MICROCRYSTALLINE CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 6000",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 6000",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM STEARYL FUMARATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM STEARYL FUMARATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "TITANIUM DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "TITANIUM DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL 400",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL 400",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 12
+      },
+      "boxedCount": 0,
+      "indicationChars": 2963,
+      "summaryCount": 19,
+      "summaryChars": 13545,
+      "inactiveNarrativeCount": 0,
+      "walletBytes": 62740,
+      "walletFile": "metoprolol-er-wallet-62207-143.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "1.1 Hypertension",
+          "chars": 2566
+        },
+        {
+          "title": "1.2 Angina Pectoris",
+          "chars": 166
+        },
+        {
+          "title": "1.3 Heart Failure",
+          "chars": 172
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aec38606-2009-4933-b9d7-5031be85e898.xml",
+    "observedAt": "2026-12-10T02:20:59.927645+00:00",
+    "bytes": 181345,
+    "sha256": "d06d45debe88f79d58f80fad476d612024fa3e2fa764cb0e986188db60109a9e"
+  },
+  "parsedProducts": 4,
+  "exactProducts": 4,
+  "labelVersion": "2",
+  "effectiveDate": "20261007",
+  "sourceSectionCount": 45,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "ACTIR": 4,
+    "IACT": 48
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 52,
+    "fullIndicationBodies": 3,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

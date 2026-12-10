@@ -1,0 +1,361 @@
+{
+  "case": "tylenol-tablet",
+  "query": "Tylenol Extra Strength",
+  "setid": "103d109d-f520-409c-8da2-eb6b0fbec891",
+  "labelTitle": "TYLENOL EXTRA STRENGTH (ACETAMINOPHEN) TABLET, FILM COATED [KENVUE BRANDS LLC]",
+  "candidateFound": true,
+  "page": 1,
+  "hasMore": true,
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+  "products": [
+    {
+      "id": "103d109d-f520-409c-8da2-eb6b0fbec891:50580-937",
+      "ndc": "50580-937",
+      "packageNdcs": [
+        "50580-937-01",
+        "50580-937-02",
+        "50580-937-03",
+        "50580-937-04",
+        "50580-937-05",
+        "50580-937-06",
+        "50580-937-07",
+        "50580-937-10",
+        "50580-937-15",
+        "50580-937-19",
+        "50580-937-20",
+        "50580-937-23",
+        "50580-937-25",
+        "50580-937-37",
+        "50580-937-50",
+        "50580-937-51",
+        "50580-937-66"
+      ],
+      "name": "Tylenol Extra Strength",
+      "form": "TABLET, FILM COATED · ORAL",
+      "routes": [
+        "ORAL"
+      ],
+      "release": "unspecified",
+      "strength": "ACETAMINOPHEN: 500 mg / 1 unit",
+      "ingredients": [
+        {
+          "name": "ACETAMINOPHEN",
+          "kind": "active",
+          "status": "confirmed",
+          "amount": {
+            "en": "500 mg / 1 unit",
+            "ko": "500 mg / 1 unit"
+          },
+          "quantity": {
+            "numerator": {
+              "value": "500",
+              "unit": "mg"
+            },
+            "denominator": {
+              "value": "1",
+              "unit": "1"
+            }
+          },
+          "strengthBasis": "ACETAMINOPHEN",
+          "declarations": [
+            {
+              "amount": "500",
+              "unit": "mg",
+              "basis": "1 unit",
+              "equivalent": "",
+              "note": "SPL structured quantity; original numerator and denominator retained.",
+              "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891"
+            }
+          ],
+          "quantityOrigin": null
+        },
+        {
+          "name": "CARNAUBA WAX",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "CARNAUBA WAX",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "STARCH, CORN",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "STARCH, CORN",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "FD&C RED NO. 40",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "FD&C RED NO. 40",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "ALUMINUM OXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "ALUMINUM OXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "HYPROMELLOSE, UNSPECIFIED",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "HYPROMELLOSE, UNSPECIFIED",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "MAGNESIUM STEARATE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "MAGNESIUM STEARATE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POLYETHYLENE GLYCOL, UNSPECIFIED",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "POWDERED CELLULOSE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "POWDERED CELLULOSE",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "PROPYLENE GLYCOL",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "PROPYLENE GLYCOL",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SHELLAC",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SHELLAC",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "SODIUM STARCH GLYCOLATE TYPE A",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "SODIUM STARCH GLYCOLATE TYPE A",
+          "declarations": [],
+          "quantityOrigin": null
+        },
+        {
+          "name": "TITANIUM DIOXIDE",
+          "kind": "excipient",
+          "status": "not-published",
+          "amount": null,
+          "quantity": {
+            "numerator": {
+              "value": "",
+              "unit": ""
+            },
+            "denominator": {
+              "value": "",
+              "unit": ""
+            }
+          },
+          "strengthBasis": "TITANIUM DIOXIDE",
+          "declarations": [],
+          "quantityOrigin": null
+        }
+      ],
+      "excipientStatus": {
+        "not-published": 12
+      },
+      "boxedCount": 0,
+      "indicationChars": 198,
+      "summaryCount": 10,
+      "summaryChars": 1532,
+      "inactiveNarrativeCount": 1,
+      "walletBytes": 18252,
+      "walletFile": "tylenol-tablet-wallet-50580-937.json",
+      "summariesFullSourcePreserved": true,
+      "quantitiesExactSourcePreserved": true,
+      "walletRoundTrip": true,
+      "indicationSections": [
+        {
+          "title": "Uses",
+          "chars": 193
+        }
+      ],
+      "fullIndicationConditionsPreserved": true,
+      "sourceXmlQuantitiesVerified": true
+    }
+  ],
+  "checks": [
+    "exact search label selection",
+    "separate structured product identities",
+    "complete numerator/denominator before confirmed",
+    "basis inline when substance differs",
+    "raw quantities and declarations unchanged",
+    "full selected source section text retained",
+    "all boxed sections retained",
+    "full indication text retained",
+    "valid_wallet → save_product → JSON → valid_wallet exact round trip"
+  ],
+  "issues": [],
+  "outcome": "loaded",
+  "sourceObserved": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/103d109d-f520-409c-8da2-eb6b0fbec891.xml",
+    "observedAt": "2026-12-10T02:20:59.414459+00:00",
+    "bytes": 61612,
+    "sha256": "e04bb147cf015bfcdfaa3f47b5fc80b59a8b679d8f04e5133cd2a30afab9f648"
+  },
+  "parsedProducts": 1,
+  "exactProducts": 1,
+  "labelVersion": "16",
+  "effectiveDate": "20260722",
+  "sourceSectionCount": 18,
+  "partProducts": 0,
+  "activeClassCounts": {
+    "ACTIB": 1,
+    "IACT": 12
+  },
+  "postFixRevalidation": {
+    "passed": true,
+    "network": false,
+    "sourceHashVerified": true,
+    "sourceXmlQuantityRows": 13,
+    "fullIndicationBodies": 1,
+    "allProductsSavedAndRestoredIndividually": true
+  }
+}

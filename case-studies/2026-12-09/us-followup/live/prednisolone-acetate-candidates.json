@@ -1,0 +1,506 @@
+{
+  "products": [
+    {
+      "id": "dd32d625-fb2f-4c51-89fe-cdccdf0201b9",
+      "setid": "dd32d625-fb2f-4c51-89fe-cdccdf0201b9",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd32d625-fb2f-4c51-89fe-cdccdf0201b9",
+      "labelVersion": "7",
+      "publishedDate": "Aug 05, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "3011a244-24a4-46ef-979a-b5d9e7076246",
+      "setid": "3011a244-24a4-46ef-979a-b5d9e7076246",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]"
+      },
+      "maker": "SPORTPHARM LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3011a244-24a4-46ef-979a-b5d9e7076246",
+      "labelVersion": "1",
+      "publishedDate": "Jul 24, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "02fc6f0b-d053-49e1-82de-f272dd05d529",
+      "setid": "02fc6f0b-d053-49e1-82de-f272dd05d529",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SPORTPHARM LLC]"
+      },
+      "maker": "SPORTPHARM LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02fc6f0b-d053-49e1-82de-f272dd05d529",
+      "labelVersion": "2",
+      "publishedDate": "Apr 27, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "f0e1b691-73ff-49ee-8a3c-71769b284ab8",
+      "setid": "f0e1b691-73ff-49ee-8a3c-71769b284ab8",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e1b691-73ff-49ee-8a3c-71769b284ab8",
+      "labelVersion": "3",
+      "publishedDate": "Mar 04, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "4fcce64a-94ea-4031-ad5a-c4eddc73a910",
+      "setid": "4fcce64a-94ea-4031-ad5a-c4eddc73a910",
+      "market": "US",
+      "name": {
+        "en": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]",
+        "ko": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]"
+      },
+      "maker": "ALLERGAN, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4fcce64a-94ea-4031-ad5a-c4eddc73a910",
+      "labelVersion": "16",
+      "publishedDate": "Jan 15, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "00a5aa88-e361-4ea7-8922-530c738b726e",
+      "setid": "00a5aa88-e361-4ea7-8922-530c738b726e",
+      "market": "US",
+      "name": {
+        "en": "PRED FORTE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]",
+        "ko": "PRED FORTE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [ALLERGAN, INC.]"
+      },
+      "maker": "ALLERGAN, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a5aa88-e361-4ea7-8922-530c738b726e",
+      "labelVersion": "16",
+      "publishedDate": "Jan 09, 2026",
+      "isLabel": true
+    },
+    {
+      "id": "3dd0195c-8522-bbf9-e063-6394a90a9f3e",
+      "setid": "3dd0195c-8522-bbf9-e063-6394a90a9f3e",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3dd0195c-8522-bbf9-e063-6394a90a9f3e",
+      "labelVersion": "2",
+      "publishedDate": "Dec 03, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "1474d1df-70b6-4b1e-86d1-3349aa6d42fb",
+      "setid": "1474d1df-70b6-4b1e-86d1-3349aa6d42fb",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [PACIFIC PHARMA, INC.]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [PACIFIC PHARMA, INC.]"
+      },
+      "maker": "PACIFIC PHARMA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1474d1df-70b6-4b1e-86d1-3349aa6d42fb",
+      "labelVersion": "11",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "75fbeab1-ce8d-4999-a875-472174be5cc6",
+      "setid": "75fbeab1-ce8d-4999-a875-472174be5cc6",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [LUPIN PHARMACEUTICALS, INC.]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [LUPIN PHARMACEUTICALS, INC.]"
+      },
+      "maker": "LUPIN PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75fbeab1-ce8d-4999-a875-472174be5cc6",
+      "labelVersion": "6",
+      "publishedDate": "Nov 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "8d8e8f9b-4d65-426f-8c57-451001cdd849",
+      "setid": "8d8e8f9b-4d65-426f-8c57-451001cdd849",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [AMNEAL PHARMACEUTICALS NY LLC]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [AMNEAL PHARMACEUTICALS NY LLC]"
+      },
+      "maker": "AMNEAL PHARMACEUTICALS NY LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d8e8f9b-4d65-426f-8c57-451001cdd849",
+      "labelVersion": "7",
+      "publishedDate": "Jun 13, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "2df9064c-0527-4c21-e063-6294a90a56d8",
+      "setid": "2df9064c-0527-4c21-e063-6294a90a56d8",
+      "market": "US",
+      "name": {
+        "en": "STRENZA PLUS (MOXIFLOXACIN 0.5%, BROMFENAC 0.09%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]",
+        "ko": "STRENZA PLUS (MOXIFLOXACIN 0.5%, BROMFENAC 0.09%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]"
+      },
+      "maker": "BRISK PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2df9064c-0527-4c21-e063-6294a90a56d8",
+      "labelVersion": "1",
+      "publishedDate": "Feb 17, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "05d205c7-8f51-46b9-a6c5-4199bc432b26",
+      "setid": "05d205c7-8f51-46b9-a6c5-4199bc432b26",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SANDOZ INC]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [SANDOZ INC]"
+      },
+      "maker": "SANDOZ INC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d205c7-8f51-46b9-a6c5-4199bc432b26",
+      "labelVersion": "7",
+      "publishedDate": "Jan 08, 2025",
+      "isLabel": true
+    },
+    {
+      "id": "249b0f15-9c13-90e2-e063-6394a90a1fd5",
+      "setid": "249b0f15-9c13-90e2-e063-6394a90a1fd5",
+      "market": "US",
+      "name": {
+        "en": "STRENZA (MOXIFLOXACIN 0.5%, KETOROLAC TROMETHAMINE 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]",
+        "ko": "STRENZA (MOXIFLOXACIN 0.5%, KETOROLAC TROMETHAMINE 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS]"
+      },
+      "maker": "BRISK PHARMACEUTICALS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=249b0f15-9c13-90e2-e063-6394a90a1fd5",
+      "labelVersion": "1",
+      "publishedDate": "Oct 23, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "388abc87-cd5a-4e88-8675-7bf0c5ce7af5",
+      "setid": "388abc87-cd5a-4e88-8675-7bf0c5ce7af5",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=388abc87-cd5a-4e88-8675-7bf0c5ce7af5",
+      "labelVersion": "8",
+      "publishedDate": "Oct 15, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "1fbfceac-51ba-5d82-e063-6394a90a71ee",
+      "setid": "1fbfceac-51ba-5d82-e063-6394a90a71ee",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1fbfceac-51ba-5d82-e063-6394a90a71ee",
+      "labelVersion": "1",
+      "publishedDate": "Aug 16, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "ab72cf3d-7660-41b1-e053-2995a90a7f44",
+      "setid": "ab72cf3d-7660-41b1-e053-2995a90a7f44",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [NUCARE PHARMACEUTICALS,INC.]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [NUCARE PHARMACEUTICALS,INC.]"
+      },
+      "maker": "NUCARE PHARMACEUTICALS,INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab72cf3d-7660-41b1-e053-2995a90a7f44",
+      "labelVersion": "3",
+      "publishedDate": "Jul 19, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "1cfb4f31-b1d9-2287-e063-6394a90a9a4d",
+      "setid": "1cfb4f31-b1d9-2287-e063-6394a90a9a4d",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [REDPHARM DRUG]"
+      },
+      "maker": "REDPHARM DRUG",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cfb4f31-b1d9-2287-e063-6394a90a9a4d",
+      "labelVersion": "1",
+      "publishedDate": "Jul 12, 2024",
+      "isLabel": true
+    },
+    {
+      "id": "ff8c2515-bbff-48d3-b4d7-daa6d1fdf4c4",
+      "setid": "ff8c2515-bbff-48d3-b4d7-daa6d1fdf4c4",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE POWDER [AX PHARMACEUTICAL CORP]",
+        "ko": "PREDNISOLONE ACETATE POWDER [AX PHARMACEUTICAL CORP]"
+      },
+      "maker": "AX PHARMACEUTICAL CORP",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff8c2515-bbff-48d3-b4d7-daa6d1fdf4c4",
+      "labelVersion": "2",
+      "publishedDate": "Dec 07, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "b1d30a4f-4941-45a5-bd24-fea07f1bfc87",
+      "setid": "b1d30a4f-4941-45a5-bd24-fea07f1bfc87",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1d30a4f-4941-45a5-bd24-fea07f1bfc87",
+      "labelVersion": "14",
+      "publishedDate": "May 02, 2023",
+      "isLabel": true
+    },
+    {
+      "id": "d8ab8c22-4667-4577-a0b7-166c86477a4e",
+      "setid": "d8ab8c22-4667-4577-a0b7-166c86477a4e",
+      "market": "US",
+      "name": {
+        "en": "SUROLAN (MICONAZOLE NITRATE, POLYMYXIN B SULFATE, PREDNISOLONE ACETATE) SOLUTION/ DROPS [ELANCO US INC.]",
+        "ko": "SUROLAN (MICONAZOLE NITRATE, POLYMYXIN B SULFATE, PREDNISOLONE ACETATE) SOLUTION/ DROPS [ELANCO US INC.]"
+      },
+      "maker": "ELANCO US INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8ab8c22-4667-4577-a0b7-166c86477a4e",
+      "labelVersion": "3",
+      "publishedDate": "Nov 11, 2022",
+      "isLabel": true
+    },
+    {
+      "id": "232e40a5-17c5-4cf3-9e3b-110a194ad4be",
+      "setid": "232e40a5-17c5-4cf3-9e3b-110a194ad4be",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [ASCLEMED USA, INC.]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [ASCLEMED USA, INC.]"
+      },
+      "maker": "ASCLEMED USA, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=232e40a5-17c5-4cf3-9e3b-110a194ad4be",
+      "labelVersion": "1",
+      "publishedDate": "Dec 01, 2021",
+      "isLabel": true
+    },
+    {
+      "id": "ca7a8de8-9185-e89f-e053-2995a90a5e04",
+      "setid": "ca7a8de8-9185-e89f-e053-2995a90a5e04",
+      "market": "US",
+      "name": {
+        "en": "IXOBA M (MOXIFLOXACIN 0.5%, KETOROLAC 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS, INC.]",
+        "ko": "IXOBA M (MOXIFLOXACIN 0.5%, KETOROLAC 0.5%, PREDNISOLONE ACETATE 1%) KIT [BRISK PHARMACEUTICALS, INC.]"
+      },
+      "maker": "BRISK PHARMACEUTICALS, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ca7a8de8-9185-e89f-e053-2995a90a5e04",
+      "labelVersion": "2",
+      "publishedDate": "Nov 04, 2021",
+      "isLabel": true
+    },
+    {
+      "id": "48d8fd35-51e7-4592-b901-46dd7e8e32b8",
+      "setid": "48d8fd35-51e7-4592-b901-46dd7e8e32b8",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]",
+        "ko": "PREDNISOLONE ACETATE (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [A-S MEDICATION SOLUTIONS]"
+      },
+      "maker": "A-S MEDICATION SOLUTIONS",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48d8fd35-51e7-4592-b901-46dd7e8e32b8",
+      "labelVersion": "9",
+      "publishedDate": "Jul 14, 2020",
+      "isLabel": true
+    },
+    {
+      "id": "96232353-7a98-374d-e053-2a95a90a0569",
+      "setid": "96232353-7a98-374d-e053-2a95a90a0569",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [DIRECT RX]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION/ DROPS [DIRECT RX]"
+      },
+      "maker": "DIRECT RX",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96232353-7a98-374d-e053-2a95a90a0569",
+      "labelVersion": "1",
+      "publishedDate": "Nov 25, 2019",
+      "isLabel": true
+    },
+    {
+      "id": "6bb6cbee-6651-7e5a-e053-2991aa0a66dd",
+      "setid": "6bb6cbee-6651-7e5a-e053-2991aa0a66dd",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE PF SUSPENSION/ DROPS [IMPRIMISRX NJ]",
+        "ko": "PREDNISOLONE ACETATE PF SUSPENSION/ DROPS [IMPRIMISRX NJ]"
+      },
+      "maker": "IMPRIMISRX NJ",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6bb6cbee-6651-7e5a-e053-2991aa0a66dd",
+      "labelVersion": "1",
+      "publishedDate": "May 08, 2018",
+      "isLabel": true
+    },
+    {
+      "id": "66638e3d-e2a9-e7c5-e053-2a91aa0ae8c0",
+      "setid": "66638e3d-e2a9-e7c5-e053-2a91aa0ae8c0",
+      "market": "US",
+      "name": {
+        "en": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMISRX NJ]",
+        "ko": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMISRX NJ]"
+      },
+      "maker": "IMPRIMISRX NJ",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66638e3d-e2a9-e7c5-e053-2a91aa0ae8c0",
+      "labelVersion": "1",
+      "publishedDate": "Mar 02, 2018",
+      "isLabel": true
+    },
+    {
+      "id": "63254869-67d5-0900-e053-2a91aa0af95c",
+      "setid": "63254869-67d5-0900-e053-2a91aa0af95c",
+      "market": "US",
+      "name": {
+        "en": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMIS NJOF, LLC]",
+        "ko": "PRED-BROM (PREDNISOLONE ACETATE-BROMFENAC) SUSPENSION/ DROPS [IMPRIMIS NJOF, LLC]"
+      },
+      "maker": "IMPRIMIS NJOF, LLC",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63254869-67d5-0900-e053-2a91aa0af95c",
+      "labelVersion": "2",
+      "publishedDate": "Jan 22, 2018",
+      "isLabel": true
+    },
+    {
+      "id": "69465827-dd70-483e-84c7-ced49af5d189",
+      "setid": "69465827-dd70-483e-84c7-ced49af5d189",
+      "market": "US",
+      "name": {
+        "en": "BLEPHAMIDE (SULFACETAMIDE SODIUM AND PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]",
+        "ko": "BLEPHAMIDE (SULFACETAMIDE SODIUM AND PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]"
+      },
+      "maker": "PHYSICIANS TOTAL CARE, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69465827-dd70-483e-84c7-ced49af5d189",
+      "labelVersion": "1",
+      "publishedDate": "Nov 15, 2013",
+      "isLabel": true
+    },
+    {
+      "id": "4c1ec8d2-9128-402e-a723-87dc7b444655",
+      "setid": "4c1ec8d2-9128-402e-a723-87dc7b444655",
+      "market": "US",
+      "name": {
+        "en": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]",
+        "ko": "PRED MILD (PREDNISOLONE ACETATE) SUSPENSION/ DROPS [PHYSICIANS TOTAL CARE, INC.]"
+      },
+      "maker": "PHYSICIANS TOTAL CARE, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c1ec8d2-9128-402e-a723-87dc7b444655",
+      "labelVersion": "1",
+      "publishedDate": "Mar 04, 2013",
+      "isLabel": true
+    },
+    {
+      "id": "b17d2a0e-5f89-4253-9a8a-bb6ec59919fe",
+      "setid": "b17d2a0e-5f89-4253-9a8a-bb6ec59919fe",
+      "market": "US",
+      "name": {
+        "en": "PREDNISOLONE ACETATE SUSPENSION [PHYSICIANS TOTAL CARE, INC.]",
+        "ko": "PREDNISOLONE ACETATE SUSPENSION [PHYSICIANS TOTAL CARE, INC.]"
+      },
+      "maker": "PHYSICIANS TOTAL CARE, INC.",
+      "makerRole": "labeler",
+      "sourceName": "DailyMed · SPL",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b17d2a0e-5f89-4253-9a8a-bb6ec59919fe",
+      "labelVersion": "2",
+      "publishedDate": "Oct 24, 2012",
+      "isLabel": true
+    }
+  ],
+  "page": 1,
+  "hasMore": true,
+  "metadata": {
+    "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+    "elements_per_page": 30,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Prednisolone+acetate&name_type=generic&pagesize=30&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Prednisolone+acetate&name_type=generic&pagesize=30&page=2",
+    "total_elements": 33,
+    "total_pages": 2,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2,
+    "observedAt": "2026-12-10T02:19:34.238242+00:00",
+    "scopeNote": {
+      "ko": "DailyMed에 공개된 SPL 라벨을 검색합니다. 미국의 모든 허가·유통 품목을 포괄하거나 FDA 승인 여부를 판정하는 검색은 아닙니다.",
+      "en": "Searches published DailyMed SPL labels. This is not a complete U.S. approval or marketed-product database and does not establish FDA approval."
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Prednisolone+acetate&name_type=generic&pagesize=30&page=1",
+    "searchType": "generic",
+    "labelCandidates": true
+  }
+}

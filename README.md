@@ -2,6 +2,18 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## U.S. case-study follow-up · December 9, 2026
+
+The [follow-up study](case-studies/2026-12-09/us-followup/README.md) checks seven current
+DailyMed labels containing 14 separate NDC products, plus an unsupported nested kit.
+It preserves all 162 source quantity rows and tests the wallet, care, food notes,
+comparison, passport, quizzes, question cards and backup. The update retains nested
+indication sections and patient/regimen conditions, rejects conflicting package NDC
+evidence, validates restored market/set ID/NDC/source identities, and distinguishes
+unsupported kit structures from source outages. Older saved examples remain readable.
+The deployed web suite passes 378 tests and 264 subtests. Physical phone-camera
+capture remains outside this case study.
+
 ## Korean and U.S. products in the visual mobile workspace · December 9, 2026
 
 The default **Medicine & my wallet** workspace now has a direct **Korea / United

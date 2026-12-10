@@ -1,0 +1,25 @@
+{
+  "supportedLabels": 7,
+  "supportedProducts": 14,
+  "unsupportedKits": 1,
+  "allQuantityRows": 162,
+  "representativeWalletEntries": 7,
+  "representativeWalletBytes": 580037,
+  "allVariantWalletCapacity": {
+    "entriesBeforeLimit": 12,
+    "nextNdc": "0409-0365",
+    "message": "Wallet storage is full"
+  },
+  "dailyMedMaxConcurrency": 2,
+  "postFixValidationUsesCapturedExactBytes": true,
+  "checks": [
+    "raw XML numerator/denominator exact",
+    "no guessed missing quantity",
+    "ACTIR/ACTIM basis visible in amount and strength",
+    "all child indication conditions retained",
+    "summary full original text retained",
+    "all supported products individually valid/save/export/restore",
+    "seven-route/form representatives saved/restored together",
+    "KIT PARTS never merged into medicine"
+  ]
+}
