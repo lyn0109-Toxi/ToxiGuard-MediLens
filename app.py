@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+# Mobile activity release 2026-12-09: comparison navigation, passport recovery, question shortcuts.
+
 import json
 import ssl
 import urllib.parse
