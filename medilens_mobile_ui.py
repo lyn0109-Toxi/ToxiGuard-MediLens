@@ -584,8 +584,8 @@ def _wallet(lang):
                 state['profile'] = {'vegetarian': vegetarian, 'foodAllergies': allergies, 'careNeeds': needs}
                 mark_dirty()
                 st.rerun()
-        backup = {'wallet': state, 'learning': st.session_state.ml_learning, 'adventure': st.session_state.ml_adventure}
-        st.download_button(tr('지갑·도감·탐험 백업 다운로드', 'Download wallet, passport & adventure backup'), json.dumps(backup, ensure_ascii=False, indent=2), file_name='medilens-device-backup.json', mime='application/json')
+        backup = {'wallet': state, 'learning': st.session_state.ml_learning}
+        st.download_button(tr('지갑·도감 백업 다운로드', 'Download wallet & passport backup'), json.dumps(backup, ensure_ascii=False, indent=2), file_name='medilens-device-backup.json', mime='application/json')
         upload = st.file_uploader(tr('내 백업 파일 복원', 'Restore your backup'), type=['json'], max_upload_size=2, key='ml_restore_file')
         if st.button(tr('백업 복원', 'Restore backup'), disabled=upload is None, key='ml_restore'):
             try:
@@ -595,9 +595,6 @@ def _wallet(lang):
                 learning = restore_learning(json.dumps(data.get('learning', {'version': 1, 'entries': [], 'earnedQuizIds': []}), ensure_ascii=False))
                 st.session_state['ml_wallet'] = restored
                 st.session_state['ml_learning'] = learning
-                if 'adventure' in data:
-                    from medilens_adventure import restore_adventure
-                    st.session_state['ml_adventure'] = restore_adventure(data['adventure'])
                 mark_dirty()
                 st.rerun()
             except (ValueError, KeyError, TypeError):
@@ -629,15 +626,12 @@ def render_mobile(lang):
     st.markdown('<span class="ml-motion-os-note">' + tr('기기의 동작 줄이기 설정에 따라 움직임을 멈췄어요.',
                 'Motion is paused by your device’s reduced-motion setting.') + '</span>', unsafe_allow_html=True)
     st.caption(tr('한국 MFDS · 미국 DailyMed · 모바일의 기능을 한곳에', 'Korean MFDS · U.S. DailyMed · your mobile features together'))
-    view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport', 'adventure'], default='search', required=True,
-                                format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport'), 'adventure': tr('탐험 지도', 'Adventure map')}[v], key='ml_mobile_view')
+    view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport'], default='search', required=True,
+                                format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view')
     if view == 'wallet':
         _wallet(lang)
     elif view == 'passport':
         render_passport(lang)
-    elif view == 'adventure':
-        from medilens_adventure_ui import render_adventure
-        render_adventure(lang)
     else:
         if st.session_state.get('ml_mobile_product'):
             with st.expander(tr('다른 약 찾기 · 국가 변경', 'Find another medicine · change market')):

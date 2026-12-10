@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# Mobile activity release 2026-12-10: six-area adventure, discovery cards and source-linked events.
+# Mobile activity release 2026-12-09: comparison navigation, passport recovery, question shortcuts.
 
 import json
 import ssl

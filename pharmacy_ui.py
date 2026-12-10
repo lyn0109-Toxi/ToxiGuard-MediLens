@@ -482,9 +482,6 @@ def render_passport(lang="ko", *, key_prefix="ml_passport", product=None):
                   f"{len(progress['entries'])} / 300 ingredients explored · {len(progress['earnedQuizIds'])} knowledge stickers"))
     st.caption(_t(lang, "성분명·역할과 지식 스티커를 저장해요. 제품별 함량과 복용 기록은 도감에 저장하지 않아요.",
                   "Save names, roles and knowledge stickers. Product quantities and dose-taking records do not belong in the passport."))
-    from medilens_adventure_ui import open_adventure
-    st.button(_t(lang, '탐험 지도 · 18개 이벤트와 수집 카드', 'Adventure map · 18 events and discovery cards'),
-              key=f'{key_prefix}_adventure', on_click=open_adventure, icon=':material/explore:', width='stretch')
     if product is not None:
         known = {learning_key(item) for item in progress['entries']}
         remaining = len({learning_key(item) for item in product.get('ingredients', [])} - known)

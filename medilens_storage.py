@@ -1,4 +1,4 @@
-"""Browser-local persistence for the wallet, passport and learning adventure.
+"""Browser-local persistence for the wallet and learning passport.
 
 Only this browser's state is restored. Streamlit receives it for rendering; no
 database, shared server file or third-party storage is used.
@@ -198,18 +198,14 @@ def mark_dirty():
 
 
 def render_storage(lang):
-    from medilens_adventure import empty_adventure, restore_adventure
-
     st.session_state.setdefault('ml_wallet', empty_wallet())
     st.session_state.setdefault('ml_learning', {'version': 1, 'entries': [], 'earnedQuizIds': []})
-    st.session_state.setdefault('ml_adventure', empty_adventure())
     if st.session_state.get('ml_storage_session_only'):
         st.caption('현재 세션에서만 사용 중입니다. 백업을 내려받아 보관하세요.' if lang == 'ko'
                    else 'Using session storage only. Download a backup to keep your data.')
         return True
     pending = st.session_state.get('ml_storage_pending')
-    payload = {'wallet': st.session_state.ml_wallet, 'learning': st.session_state.ml_learning,
-               'adventure': st.session_state.ml_adventure}
+    payload = {'wallet': st.session_state.ml_wallet, 'learning': st.session_state.ml_learning}
     result = _bridge(command=pending, payload=payload if pending else None,
                      key='ml_device_storage_' + str(st.session_state.get('ml_storage_revision', 0)), default=None)
     if not isinstance(result, dict):
@@ -242,11 +238,6 @@ def render_storage(lang):
                 if learning is not None:
                     from pharmacy import restore_learning
                     st.session_state['ml_learning'] = restore_learning(json.dumps(learning, ensure_ascii=False))
-                # Older device data has no adventure field. Preserve the
-                # current session's progress rather than resetting it.
-                if 'adventure' in saved:
-                    st.session_state['ml_adventure'] = restore_adventure(
-                        json.dumps(saved['adventure'], ensure_ascii=False))
             except (ValueError, TypeError, KeyError):
                 st.session_state['ml_storage_invalid'] = True
             st.rerun()
