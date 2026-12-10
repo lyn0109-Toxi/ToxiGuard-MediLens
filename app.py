@@ -1821,6 +1821,7 @@ def render_brand() -> str:
                 "safety_age", "ml_search_mode", "ml_scan_method", "ml_mobile_view", "ml_mobile_mode",
                 "ml_mobile_query", "ml_mobile_kind", "ml_mobile_source", "ml_mobile_scan_method", "ml_mobile_code",
                 "ml_mobile_market", "ml_us_kind", "ml_us_scan_method", "ml_us_code",
+                "medilens_background_motion", "ml_mobile_motion_enabled",
             } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:",
                                  "ml_pharmacy_feature_", "ml_pharmacy_food_", "ml_compare_product_", "ml_question_selection_", "ml_us_product_choice_", "ml_us_label_choice_")):
                 st.session_state[key] = st.session_state[key]
@@ -1849,10 +1850,10 @@ def render_brand() -> str:
         st.badge("RxNorm concept", icon=":material/hub:", color="blue")
         st.badge("SPL source", icon=":material/source:", color="gray")
     motion = st.sidebar.toggle(
-        "배경 움직임" if lang == "ko" else "Background motion",
+        "화면 움직임" if lang == "ko" else "Illustration motion",
         value=True,
         key="medilens_background_motion",
-        help="배경과 노라의 움직임을 켜거나 끕니다." if lang == "ko" else "Pause or resume the background and NORA.",
+        help="노라·성분·배경의 움직임을 함께 켜거나 끕니다. 기기의 동작 줄이기 설정을 따릅니다." if lang == "ko" else "Pause or resume NORA, ingredient illustrations and the background. Respects your device’s reduced-motion setting.",
     )
     artwork = b64encode((ASSET_DIR / "medilens-digital-background.png").read_bytes()).decode("ascii")
     style = Path(__file__).with_name("medilens_brand.css").read_text()

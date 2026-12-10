@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Chicago",
+  "observedAtUTC": "2026-12-10T03:16:29.929201+00:00",
+  "before": {
+    "activityArtwork": "Static articles without click handlers; actual radio inside a closed expander",
+    "visibleMotion": "Hero/activity images had no animation; ingredient motion hidden behind expander and 2px drift over 9 seconds"
+  },
+  "changes": [
+    "Whole illustrated native buttons open five activities directly, with selected state",
+    "Three native tour-step buttons preserve whole original source content",
+    "Always-visible interactive ingredient playground, six entries per page, original evidence, keyboard selection, shuffle and pause/resume",
+    "4.4s visible illustration float; text stays stationary",
+    "One motion preference in sidebar and mobile controls, OS reduced-motion respected",
+    "Modern automatically sized iframe and tested Streamlit 1.57 legacy renderer fallback"
+  ],
+  "tests": {
+    "command": "python -m pytest -q tests/",
+    "passed": 395,
+    "subtestsPassed": 278,
+    "durationSeconds": 62.72,
+    "legacyPlayground": "Streamlit1.57: 9 passed +5subtests; modern1.68 also passes"
+  },
+  "localBrowser": {
+    "origin": "http://127.0.0.1:8533",
+    "product": "KR:202106092 saved catalog example, explicitly labeled as sample",
+    "activitiesOpened": [
+      "tour",
+      "compare",
+      "passport",
+      "food",
+      "questions"
+    ],
+    "wholeCardButtonHeightPx": 218,
+    "wholeCardVisualHeightPx": 218,
+    "imageTouch": "Actual observed image-center coordinate opened Explore on390px",
+    "tourStep": "2 / 3 Precautions opened with whole source note",
+    "heroMotion": {
+      "firstTransform": "matrix(0.999423, 0.033957, -0.033957, 0.999423, 0, -6.86492)",
+      "laterTransform": "matrix(0.999865, -0.0164104, 0.0164104, 0.999865, 0, 0.350725)",
+      "state": "running; paused after mobile toggle"
+    },
+    "playground": {
+      "ingredientSelection": "Sodium starch glycolate selected; correct unverified state and original source",
+      "keyboardArrowRight": "Selected next ingredient",
+      "pagination": "2 / 2, 8 ingredients; correct second-page evidence",
+      "shuffle": "Changes positions while retaining original evidence and paused preference",
+      "localPause": "Computed animationPlayState=paused",
+      "globalPause": "Both ingredient .art and activity .ml-pharmacy-launch-art report paused",
+      "viewport": "390x844",
+      "iframeBodyClientWidth": 358,
+      "iframeBodyScrollWidth": 358,
+      "iframeContentHeightPx": 701,
+      "consoleErrors": []
+    },
+    "language": "Korean switch retained product and selected activity, localized the playground"
+  },
+  "publicBrowser": "Pending deployment verification; final evidence retained in MOBILE_INTERACTION_2026-12-09_DEPLOYED.json",
+  "sourceSha256": {
+    "app.py": "b1f6b4044d678fdeafb74f029a5cd09410cae6199d8f966ef32b1d06dac37156",
+    "medilens_mobile_ui.py": "2c8169a4ba9c358584b689ef21d52c79519873d01b6b758d497ca6f980854b56",
+    "medilens_mobile.css": "cba32cdcc21166de11a50098606521ae0b60a71ce0a180dd23683fb16f117007",
+    "pharmacy_ui.py": "017bc01d5db18c6e127523154c4586a07e3d10436d9b8e15416d9f53b52a6ec8",
+    "medilens_brand.css": "9b0e856b4691cc8c605d92ab673c7b8262c856a0068a406c579222e7698b9c23",
+    "medilens_playground.py": "8fe4334db5dd553c88f2ccffc2bd79205fe655c78253c39fead565ec8cdb80c7",
+    "tests/test_pharmacy.py": "25f472a2afcfd12f9fd3a3663e01b186d898f22ed0b27eeff1b13f7db63f762c",
+    "tests/test_pharmacy_launchers.py": "934ca179101bfb737c83b999c92d52204bffec2a41f734e6bd9929ac4ee4f6a5",
+    "tests/test_mobile_motion_contract.py": "7031a0dbc85346d74304399844925cf7b52823af493b0abdfbdd36b1b12abbb0",
+    "tests/test_medilens_playground.py": "4fa4ca1a7a94e09b1693da55da40f86c1d8a4467ad00201be73dbf50ae519f9e"
+  }
+}

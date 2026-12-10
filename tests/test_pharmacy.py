@@ -143,6 +143,9 @@ class PharmacyTests(TestCase):
 
 
 class PharmacyUITests(TestCase):
+    def launch(self, app, feature):
+        return next(button for button in app.button if button.key.startswith(f'ml_pharmacy_open_{feature}_')).click().run()
+
     def app(self):
         return AppTest.from_string(
             "import streamlit as st\n"
@@ -154,16 +157,17 @@ class PharmacyUITests(TestCase):
     def test_food_to_question_and_tour_to_passport(self):
         app = self.app()
         self.assertFalse(app.exception)
-        app.button[0].click().run()
+        self.launch(app, 'food')
+        next(button for button in app.button if button.key.startswith('ml_food_ask_')).click().run()
         self.assertFalse(app.exception)
-        self.assertTrue(any(item.value == "questions" for item in app.radio))
+        self.assertTrue(any(item.value == "약사 질문" for item in app.subheader))
         self.assertEqual(len(app.multiselect[0].value), 1)
         self.assertTrue(any("약사님, 함께 확인해 주세요" in item.value for item in app.markdown))
-        app.radio[0].set_value("tour").run()
+        self.launch(app, 'tour')
         self.assertFalse(app.exception)
         next(button for button in app.button if "전체 성분" in button.label).click().run()
         self.assertEqual(len(app.session_state["ml_learning"]["entries"]), 2)
-        app.radio[0].set_value("passport").run()
+        self.launch(app, 'passport')
         self.assertFalse(app.exception)
         quiz_answer = next(item for item in app.radio if "0이라는" in item.label)
         quiz_answer.set_value("not-stated").run()
@@ -173,13 +177,14 @@ class PharmacyUITests(TestCase):
 
     def test_feature_switch_keeps_food_topic_and_question_selection(self):
         app = self.app()
-        app.radio[1].set_value("alcohol").run()
-        app.button[0].click().run()
+        self.launch(app, 'food')
+        app.radio[0].set_value("alcohol").run()
+        next(button for button in app.button if button.key.startswith('ml_food_ask_')).click().run()
         extra = app.multiselect[0].value[0]
         app.multiselect[0].set_value([extra, "effects"]).run()
-        app.radio[0].set_value("food").run()
-        self.assertEqual(app.radio[1].value, "alcohol")
-        app.radio[0].set_value("questions").run()
+        self.launch(app, 'food')
+        self.assertEqual(app.radio[0].value, "alcohol")
+        self.launch(app, 'questions')
         self.assertEqual(app.multiselect[0].value, [extra, "effects"])
         self.assertFalse(app.exception)
 
@@ -194,7 +199,7 @@ class PharmacyUITests(TestCase):
             'from pharmacy_ui import remember_product, render_pharmacy\n'
             f'remember_product({us!r})\nrender_pharmacy({kr!r}, "en")'
         ).run()
-        app.radio[0].set_value('compare').run()
+        self.launch(app, 'compare')
         self.assertFalse(app.exception)
         texts = '\n'.join(item.value for item in app.markdown)
         self.assertIn('325 mg per caplet', texts)
@@ -212,6 +217,7 @@ class PharmacyUITests(TestCase):
         original = 'This source explicitly records a grapefruit precaution for its stated patient group.'
         item['summaries'] = [{'kind': 'food', 'text': {'ko': original, 'en': original}, 'sourceUrl': item['sourceUrl']}]
         app = AppTest.from_string(f'from pharmacy_ui import render_pharmacy\nrender_pharmacy({item!r}, "en")').run()
+        self.launch(app, 'food')
         self.assertFalse(app.exception)
         self.assertTrue(any('injection' in note.value for note in app.info))
         self.assertTrue(any(original in note.value for note in app.markdown))

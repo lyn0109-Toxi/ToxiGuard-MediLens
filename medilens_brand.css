@@ -33,14 +33,13 @@
     pointer-events: none;
     background: var(--medilens-nora) center / contain no-repeat;
     filter: drop-shadow(0 2px 2px #2b556433);
-    animation: medilens-nora-greet 14s .4s ease-in-out infinite;
+    animation: medilens-nora-greet 4.8s ease-in-out infinite;
     animation-play-state: var(--medilens-motion, paused);
 }
 
 @keyframes medilens-nora-greet {
-    0%, 8%, 100% { transform: none; }
-    2% { transform: translateY(-3px) rotate(-4deg); }
-    5% { transform: translateY(-1px) rotate(4deg); }
+    0%,100% { transform: translateY(2px) rotate(-3deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
 }
 
 .st-key-medilens-masthead {

@@ -423,19 +423,9 @@ def _product(product, lang):
             st.caption(tr('첨가제 목록을 확인하지 못했습니다.', 'An excipient list was not verified.'))
         st.caption(tr('미공개는 0이 아닙니다. 표시 기준과 원문 함량을 그대로 보존합니다.', 'Undisclosed does not mean zero. Original amounts and their stated bases are preserved.'))
     render_pharmacy(product, lang)
-    with st.expander(tr('성분 놀이터 · 그림 펼치기', 'Ingredient playground · explore')):
-        st.caption(tr('성분 구성 안내 그림입니다. 실제 분자 결합이나 함량 비율을 나타내지 않습니다.', 'A composition guide, not an actual molecular structure or amount ratio.'))
-        pages = max(1, (len(ingredients) + 5) // 6)
-        page = st.number_input(tr('성분 페이지', 'Ingredient page'), min_value=1, max_value=pages, value=1, key='ml_orbit_' + key) if pages > 1 else 1
-        cards = []
-        for ingredient in ingredients[(page-1)*6:page*6]:
-            active = ingredient['kind'] == 'active'
-            number = int(hashlib.sha256(local(ingredient['name'], 'ko').encode()).hexdigest(), 16) % (2 if active else 4) + 1
-            path = ART / 'ingredients' / f'compound-{"active" if active else "excipient"}-{number:02d}.png'
-            status, badge = _status(ingredient, lang)
-            amount = local(ingredient.get('amount'), lang) or badge
-            cards.append(f'<article class="ml-ingredient-node {status}"><img alt="" src="{image_uri(str(path))}"><strong>{escape(local(ingredient["name"], lang))}</strong><span>{escape(amount)}</span></article>')
-        st.markdown('<div class="ml-ingredient-orbit">' + ''.join(cards) + '</div>', unsafe_allow_html=True)
+    with st.container(key='ml_playground_section'):
+        from medilens_playground import render_playground
+        render_playground(product, lang, bool(st.session_state.get('medilens_background_motion', True)))
     with st.expander('성분표 · 함량과 원문 근거' if lang == 'ko' else 'Ingredient table · amounts & sources'):
         excipient_tab, active_tab = st.tabs([tr('부형제·첨가제 함량', 'Excipient amounts'), tr('주성분', 'Active ingredients')])
         for tab, kind in [(excipient_tab, 'excipient'), (active_tab, 'active')]:
@@ -604,6 +594,10 @@ def _wallet(lang):
                 st.error(tr('유효한 MediLENS 백업을 선택하세요.', 'Choose a valid MediLENS backup.'))
 
 
+def _sync_mobile_motion():
+    st.session_state['medilens_background_motion'] = st.session_state['ml_mobile_motion_enabled']
+
+
 def render_mobile(lang):
     from pharmacy_ui import render_passport
     tr = lambda k, e: k if lang == 'ko' else e
@@ -614,7 +608,16 @@ def render_mobile(lang):
         st.session_state['ml_mobile_view'] = requested_view
     if requested_market := st.session_state.pop('ml_mobile_requested_market', None):
         st.session_state['ml_mobile_market'] = requested_market
-    st.html('<style>' + (ROOT / 'medilens_mobile.css').read_text() + '</style>')
+    motion_enabled = bool(st.session_state.get('medilens_background_motion', True))
+    motion_state = 'running' if motion_enabled else 'paused'
+    st.html('<style>.stApp{--medilens-motion:' + motion_state + ';}' + (ROOT / 'medilens_mobile.css').read_text() + '</style>')
+    st.session_state['ml_mobile_motion_enabled'] = motion_enabled
+    with st.container(key='ml_motion_controls', horizontal=True, vertical_alignment='center', horizontal_alignment='distribute'):
+        st.markdown('<span class="ml-motion-label"><span class="ml-motion-dot" aria-hidden="true"></span>'
+                    + tr('노라와 함께 살펴봐요', 'Explore with Nora') + '</span>', unsafe_allow_html=True)
+        st.toggle(tr('움직임 켜기', 'Animate illustrations'), key='ml_mobile_motion_enabled', on_change=_sync_mobile_motion)
+    st.markdown('<span class="ml-motion-os-note">' + tr('기기의 동작 줄이기 설정에 따라 움직임을 멈췄어요.',
+                'Motion is paused by your device’s reduced-motion setting.') + '</span>', unsafe_allow_html=True)
     st.caption(tr('한국 MFDS · 미국 DailyMed · 모바일의 기능을 한곳에', 'Korean MFDS · U.S. DailyMed · your mobile features together'))
     view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport'], default='search', required=True,
                                 format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view')

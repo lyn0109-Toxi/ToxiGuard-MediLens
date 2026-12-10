@@ -25,6 +25,11 @@ ACTIVITY_ART = {
     'compare': ('compare-pair-v3.png', '성분 비교', 'Compare', '제품별 이름과 함량을 나란히', 'Keep each product’s names and amounts separate'),
     'passport': ('passport-book-v3.png', '성분 도감', 'Passport', '알아본 성분과 지식 스티커', 'Ingredients explored and knowledge stickers'),
 }
+FEATURES = {
+    'tour': ('약 탐험', 'Explore'), 'compare': ('성분 비교', 'Compare'),
+    'passport': ('성분 도감', 'Passport'), 'food': ('음식·좋은 식사', 'Food & meals'),
+    'questions': ('약사 질문', 'Questions'),
+}
 
 
 @lru_cache(maxsize=12)
@@ -98,6 +103,47 @@ def _remember_choice(widget_key, saved_key):
     st.session_state[saved_key] = st.session_state[widget_key]
 
 
+def _select_feature(key, feature):
+    st.session_state[f'ml_pharmacy_feature_{key}'] = feature
+
+
+def _select_tour_step(key, step):
+    st.session_state[f'ml_pharmacy_tour_step_{key}'] = step
+
+
+def _launchers(product, lang, selected):
+    key = _key(product)
+    with st.container(key=f'ml_pharmacy_launch_grid_{key}'):
+        with st.container(key=f'ml_pharmacy_featured_{key}'):
+            for column, feature in zip(st.columns(3), ('tour', 'compare', 'passport')):
+                filename, ko, en, note_ko, note_en = ACTIVITY_ART[feature]
+                active = selected == feature
+                with column:
+                    with st.container(key=f'ml_pharmacy_launch_{feature}_{key}'):
+                        path = ART / filename
+                        art = ('<img class="ml-pharmacy-launch-art" alt="" src="' + _image_uri(str(path)) + '">' if path.is_file() else '')
+                        st.markdown('<div class="ml-pharmacy-launch-visual" aria-hidden="true" data-feature="'
+                                    + feature + '" data-active="' + str(active).lower() + '">'
+                                    + art + '<div class="ml-pharmacy-launch-copy"><h4>' + escape(_t(lang, ko, en))
+                                    + '</h4><p>' + escape(_t(lang, note_ko, note_en)) + '</p></div>'
+                                    + '<span class="ml-pharmacy-launch-status">' + escape(_t(lang, '열려 있어요', 'Open') if active else _t(lang, '눌러서 열기', 'Open activity'))
+                                    + '</span></div>', unsafe_allow_html=True)
+                        st.button(_t(lang, ko, en), key=f'ml_pharmacy_open_{feature}_{key}',
+                                  on_click=_select_feature, args=(key, feature),
+                                  type='primary' if active else 'secondary', width='stretch',
+                                  help=_t(lang, note_ko, note_en))
+        with st.container(key=f'ml_pharmacy_secondary_{key}'):
+            for column, feature in zip(st.columns(2), ('food', 'questions')):
+                with column:
+                    with st.container(key=f'ml_pharmacy_launch_{feature}_{key}'):
+                        label = (_t(lang, '음식·생활 주의', 'Food & everyday precautions')
+                                 if feature == 'food' and has_explicit_non_oral_form(product) else _t(lang, *FEATURES[feature]))
+                        st.button(label, key=f'ml_pharmacy_open_{feature}_{key}',
+                                  on_click=_select_feature, args=(key, feature), width='stretch',
+                                  type='primary' if selected == feature else 'secondary',
+                                  icon=':material/restaurant:' if feature == 'food' else ':material/chat_bubble:')
+
+
 def _food(product, lang):
     key = _key(product)
     non_oral = has_explicit_non_oral_form(product)
@@ -151,17 +197,30 @@ def _food(product, lang):
 
 def _tour(product, lang):
     key = _key(product)
+    steps = medicine_tour_steps(product, lang)
+    selected = st.session_state.get(f'ml_pharmacy_tour_step_{key}', 'ingredients')
+    labels = {'ingredients': ('성분', 'Ingredients'), 'cautions': ('부작용·주의', 'Precautions'), 'food': ('음식', 'Food')}
+    with st.container(key=f'ml_pharmacy_tour_steps_{key}'):
+        for index, (column, step) in enumerate(zip(st.columns(3), steps)):
+            with column:
+                st.button(str(index + 1) + ' · ' + _t(lang, *labels[step['id']]),
+                          key=f'ml_pharmacy_tour_step_open_{step["id"]}_{key}',
+                          type='primary' if selected == step['id'] else 'secondary', width='stretch',
+                          on_click=_select_tour_step, args=(key, step['id']))
     st.caption(_t(lang, ('레이블' if product.get('market') == 'US' else '허가자료') + '의 환자군·병용요법·발생 빈도는 원문의 해당 조건에서 확인하세요.',
                   'Patient groups, treatment regimens and reported rates apply only in their original label context.'))
-    for index, step in enumerate(medicine_tour_steps(product, lang)):
-        with st.container(border=True):
-            st.markdown(f"#### {index + 1} · {step['title']}")
-            if step["needsVerification"]:
-                st.caption(_t(lang, "원문 확인이 필요해요", "Check the original label"))
-            for text in step["body"]:
-                st.write(text)
-            for source_index, url in enumerate(step["sources"]):
-                _source(url, lang, f"ml_tour_source_{key}_{index}_{source_index}")
+    index, step = next((index, step) for index, step in enumerate(steps) if step['id'] == selected)
+    with st.container(border=True, key=f'ml_pharmacy_tour_page_{key}'):
+        st.caption(_t(lang, f'노라와 한 걸음 · {index + 1} / {len(steps)}', f'One step with Nora · {index + 1} / {len(steps)}'))
+        st.markdown(f"#### {index + 1} · {step['title']}")
+        if step["needsVerification"]:
+            st.caption(_t(lang, "원문 확인이 필요해요", "Check the original label"))
+        for text in step["body"]:
+            st.write(text)
+        for source_index, url in enumerate(step["sources"]):
+            _source(url, lang, f"ml_tour_source_{key}_{index}_{source_index}")
+    if selected != 'ingredients':
+        return
     st.markdown("#### " + _t(lang, "성분을 도감에 담아 보세요", "Discover ingredients for your passport"))
     progress = _progress()
     known = {learning_key(item) for item in progress["entries"]}
@@ -331,15 +390,15 @@ def render_pharmacy(product, lang="ko"):
     remember_product(product)
     key = _key(product)
     st.markdown('<style>.ml-pharmacist-card{padding:1.5rem;border:1px solid #c5dfd4;border-radius:20px;background:#f5fbf8;color:#234740}.ml-pharmacist-card li{font-size:1.2rem;line-height:1.7;margin:.7rem 0}.ml-pharmacist-card h2{font-size:1.4rem}</style>', unsafe_allow_html=True)
-    if cards := activity_cards_html(lang):
-        st.markdown(cards, unsafe_allow_html=True)
-    with st.expander(_t(lang, "노라의 작은 약국 · 기능 열기", "Nora's little pharmacy · open activities")):
-        features = {"food": ("음식·좋은 식사", "Food & meals"), "tour": ("약 탐험", "Explore"),
-                    "compare": ("성분 비교", "Compare"), "passport": ("성분 도감", "Passport"),
-                    "questions": ("약사 질문", "Questions")}
-        selected = st.radio(_t(lang, "궁금한 것부터 살펴봐요", "Follow your curiosity"), features,
-                            horizontal=True, format_func=lambda value: _t(lang, *features[value]),
-                            key=f"ml_pharmacy_feature_{key}")
+    selected = st.session_state.get(f'ml_pharmacy_feature_{key}')
+    st.markdown('### ' + _t(lang, "노라의 작은 약국", "Nora's little pharmacy"))
+    _launchers(product, lang, selected)
+    if selected not in FEATURES:
+        st.caption(_t(lang, '활동 카드를 눌러 시작해요. 선택한 내용이 바로 아래에 열려요.',
+                      'Choose an activity card. It opens directly below.'))
+        return
+    with st.container(key=f'ml_pharmacy_panel_{key}', border=True):
+        st.subheader(_t(lang, *FEATURES[selected]))
         if selected == "food":
             _food(product, lang)
         elif selected == "tour":

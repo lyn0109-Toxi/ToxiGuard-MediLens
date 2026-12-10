@@ -2,6 +2,26 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Interactive mobile illustrations · December 9, 2026
+
+Activity artwork now has a real native button covering the entire card. Explore,
+comparison, passport, food notes and questions open directly below the cards with
+a visible selected state. Explore uses three short steps while retaining each
+complete source statement and link.
+
+The ingredient playground is always visible on a product: tap or keyboard-select
+a character to inspect its original name, role, amount, basis and evidence, move
+through six ingredients per page, shuffle the positions, or pause/resume motion.
+Illustrations float visibly while names, quantities and precautions remain still.
+The mobile motion switch and sidebar share one preference; device reduced-motion
+settings override decorative movement. Original PNGs are reused without assigning
+chemical meaning to their size or movement.
+
+Validation: 395 web tests and 278 subtests passed. Real browser checks cover all
+five activity buttons, whole-card touch area, tour steps, moving/paused transforms,
+ingredient selection, keyboard navigation and pagination at 390px width. See
+[interaction and motion QA](review/MOBILE_INTERACTION_2026-12-09.json).
+
 ## U.S. case-study follow-up · December 9, 2026
 
 The [follow-up study](case-studies/2026-12-09/us-followup/README.md) checks seven current
