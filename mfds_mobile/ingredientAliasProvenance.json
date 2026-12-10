@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "scope": "Search-name identity only. No amount, therapeutic equivalence, grade, salt, hydrate or cross-market product identity is inferred.",
+  "snapshotScope": "The existing official roster remains dated 2026-12-07; aliases do not add products or change its metadata.",
+  "groups": {
+    "tacrolimus-hydrate": {
+      "aliases": [
+        "타크로리무스수화물",
+        "Tacrolimus hydrate"
+      ],
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/searchDrug?ingrEngName=Tacrolimus+hydrate&searchYn=true&makeMaterialGb=01",
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202007585"
+      ],
+      "evidence": "The exact English active-name search returned current records whose Korean active roster is 타크로리무스수화물. Detail202007585 declares hydrate 0.51mg and a separate tacrolimus 0.5mg equivalent.",
+      "excluded": [
+        "Tacrolimus",
+        "타크로리무스"
+      ]
+    },
+    "semaglutide": {
+      "aliases": [
+        "세마글루티드",
+        "Semaglutide"
+      ],
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/searchDrug?ingrEngName=Semaglutide&searchYn=true&makeMaterialGb=01",
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202201737"
+      ],
+      "evidence": "The exact English active-name search returned eight current records with the Korean active roster 세마글루티드; the detail confirms that registered name."
+    },
+    "fexofenadine-hydrochloride": {
+      "aliases": [
+        "펙소페나딘염산염",
+        "Fexofenadine hydrochloride",
+        "Fexofenadine HCl"
+      ],
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016",
+        "https://nedrug.mfds.go.kr/bbs/33/315"
+      ],
+      "evidence": "The bundled official MFDS standard-name worksheet pairs 펙소페나딘염산염 with Fexofenadine Hydrochloride. HCl is the pre-existing reviewed query spelling in server/official/mfds_public.py.",
+      "excluded": [
+        "Fexofenadine",
+        "펙소페나딘"
+      ]
+    },
+    "titanium-dioxide": {
+      "aliases": [
+        "이산화티타늄",
+        "Titanium dioxide",
+        "이산화티탄",
+        "산화티탄"
+      ],
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=199801016",
+        "https://www.ibric.org/bric/trend/bio-news.do?articleNo=8715889&attachNo=1045172&mode=download",
+        "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2000000009411"
+      ],
+      "evidence": "The MFDS-authored 2007 pharmaceutical excipient evaluation guideline lists Titanium Dioxide as 산화티탄. The official regulatory monograph names Titanium Dioxide 이산화티탄; current MFDS 199801016 lists 산화티탄. This is name identity evidence, not a current-law or safety assertion.",
+      "excluded": [
+        "산화티탄혼합물",
+        "titanium dioxide nanoparticle grades not explicitly named"
+      ]
+    },
+    "macrogol-4000": {
+      "aliases": [
+        "폴리에틸렌글리콜 4000",
+        "Polyethylene Glycol 4000",
+        "마크로골 4000",
+        "Macrogol 4000",
+        "폴리에칠렌글리콜 4000"
+      ],
+      "sourceUrls": [
+        "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202501826",
+        "https://nedrug.mfds.go.kr/bbs/33/315"
+      ],
+      "evidence": "The bundled official standard-name worksheet pairs the Korean and English polyethylene glycol 4000 names. MFDS 202501826 has polyethylene glycol 4000 as its active and explicitly calls it macrogol(polyethylene glycol). The numeric 4000 grade is retained.",
+      "excluded": [
+        "Macrogol 400",
+        "Polyethylene Glycol 400",
+        "Macrogol 40000",
+        "unqualified Macrogol"
+      ]
+    }
+  }
+}

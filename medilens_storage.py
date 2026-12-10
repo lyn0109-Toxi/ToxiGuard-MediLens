@@ -69,6 +69,17 @@ def valid_wallet(value):
             raise ValueError('Invalid label status')
         if 'maker' in product and not _text(product['maker'], 1000):
             raise ValueError('Invalid manufacturer')
+        if 'indication' in product and not _localized(product['indication'], 100_000, required=True):
+            raise ValueError('Invalid approved-use evidence')
+        if 'indicationSourceUrl' in product and not _source(product['indicationSourceUrl']):
+            raise ValueError('Invalid approved-use source')
+        if 'indicationExcerpt' in product and not isinstance(product['indicationExcerpt'], bool):
+            raise ValueError('Invalid approved-use excerpt flag')
+        if product.get('indicationExcerpt') and not product.get('indication'):
+            raise ValueError('Excerpt requires approved-use evidence')
+        if 'routes' in product and (not isinstance(product['routes'], list) or len(product['routes']) > 100
+                                    or not all(_text(route, 500, required=True) for route in product['routes'])):
+            raise ValueError('Invalid source route')
         if (not isinstance(product.get('ingredients'), list) or len(product['ingredients']) > 1000
                 or not isinstance(product.get('summaries', []), list) or len(product.get('summaries', [])) > 200):
             raise ValueError('Invalid evidence')

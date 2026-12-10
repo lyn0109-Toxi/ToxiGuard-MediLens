@@ -1820,8 +1820,9 @@ def render_brand() -> str:
                 "medilens_workspace", "composition_country", "composition_organization_role", "composition_name_type",
                 "safety_age", "ml_search_mode", "ml_scan_method", "ml_mobile_view", "ml_mobile_mode",
                 "ml_mobile_query", "ml_mobile_kind", "ml_mobile_source", "ml_mobile_scan_method", "ml_mobile_code",
+                "ml_mobile_market", "ml_us_kind", "ml_us_scan_method", "ml_us_code",
             } or key.startswith(("amount_basis_", "composition_product_", "ml_scan_pick_", "ml_mfds_public:",
-                                 "ml_pharmacy_feature_", "ml_pharmacy_food_", "ml_compare_product_", "ml_question_selection_")):
+                                 "ml_pharmacy_feature_", "ml_pharmacy_food_", "ml_compare_product_", "ml_question_selection_", "ml_us_product_choice_", "ml_us_label_choice_")):
                 st.session_state[key] = st.session_state[key]
 
     with st.container(

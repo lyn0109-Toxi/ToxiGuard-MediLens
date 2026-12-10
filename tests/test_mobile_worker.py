@@ -237,7 +237,11 @@ class WorkerTests(TestCase):
         combo = {**acetaminophen, 'ITEM_SEQ': '202106095', 'ITEM_NAME': '겹침정500밀리그램(아세트아미노펜)',
                  'ACTIVE_NAMES': ('아세트아미노펜', '카페인')}
         with mock.patch.object(worker, 'public_search', return_value=([combo], True)):
-            rows, more = worker.search_products('acetaminophen 500mg', 'generic', 2, '')
+            with mock.patch.object(worker, 'load_detail', return_value={
+                    'name': combo['ITEM_NAME'], 'maker': combo['ENTP_NAME'], 'form': 'TABLET',
+                    'actives': [ingredient('아세트아미노펜', '300', 'mg', '1', '정'),
+                                ingredient('카페인', '500', 'mg', '1', '정')]}):
+                rows, more = worker.search_products('acetaminophen 500mg', 'generic', 2, '')
         self.assertEqual(rows, [])
         self.assertTrue(more)
 

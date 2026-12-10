@@ -7,11 +7,10 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlencode
-
-
-
-
 from .transport import build_opener
+
+
+
 from .mfds_live import BASE, CODE, MAX_BYTES, PAGE_SIZE, MFDSUnavailable, NoRedirect, active_strengths, normalized
 from .mfds_public import search as public_search
 from .mfds_public_detail import _basis, _compact_basis, load_detail
@@ -35,6 +34,8 @@ FORMS = {
     'INJECTION VIAL': ('Injection vial', '바이알 주사제', 'vial'),
     'INJECTION PEN': ('Prefilled injection pen', '프리필드펜 주사제', 'neutral'),
     'ORAL LIQUID': ('Oral liquid', '경구용 액제', 'neutral'),
+    'ORAL SUSPENSION': ('Oral suspension', '경구용 현탁액', 'neutral'),
+    'INTRAVENOUS SOLUTION': ('Intravenous solution', '정맥주사용 용액', 'neutral'),
     'OPHTHALMIC DROPS': ('Eye drops', '점안액', 'neutral'),
     'TOPICAL CREAM': ('Topical cream', '외용 크림제', 'neutral'),
     'TOPICAL OINTMENT': ('Topical ointment', '외용 연고제', 'neutral'),
@@ -174,15 +175,27 @@ def verify_declared_strength(candidate, parsed):
     except MFDSUnavailable:
         return None
     if (normalized(detail['name']) != normalized(candidate['name']['ko'])
-            or normalized(detail['maker']) != normalized(candidate['maker'])
-            or len(detail['actives']) != 1):
+            or normalized(detail['maker']) != normalized(candidate['maker'])):
         return None
-    active = detail['actives'][0]
-    if normalized(active['name']) != normalized(candidate['activeNames'][0]):
+    declared = detail['actives']
+    registered_names = {material_key(name) for name in candidate['activeNames']}
+    if not declared or {material_key(item['name']) for item in declared} != registered_names:
         return None
+    # An exact registry match identifies a chemical name, not a product-title
+    # number. For a combination product, resolve that same named ingredient
+    # through reviewed bilingual names before looking at its own declarations.
+    targets = {material_key(name)
+               for term in (parsed.name, *candidate.get('matchedActiveNames', ()))
+               for name in (known_material(term) or (term,))}
+    matching = [item for item in declared if material_key(item['name']) in targets]
+    if not matching and len(declared) == 1 and candidate.get('match') == 'exact':
+        matching = declared
+    if len(matching) != 1:
+        return None
+    active = matching[0]
     if parsed.form:
         known_form = {'TABLET': 'tablet', 'CAPSULE': 'capsule', 'INJECTION VIAL': 'injection',
-                      'INJECTION PEN': 'injection'}.get(detail.get('form'))
+                      'INJECTION PEN': 'injection', 'INTRAVENOUS SOLUTION': 'injection'}.get(detail.get('form'))
         if known_form and known_form != parsed.form:
             return []
         if not known_form and not any(FORM_TITLE[parsed.form].search(clean_title(title))
@@ -216,11 +229,13 @@ def verify_declared_strength(candidate, parsed):
 def filter_active_strengths(rows, parsed, strength_check):
     if len(parsed.strength.amounts) != 1:
         return []
-    eligible = [row for row in rows if len(row['activeNames']) == 1 and row.get('matchedActiveNames')]
+    eligible = [row for row in rows if row.get('activeNames') and row.get('matchedActiveNames')]
     exact = [row for row in eligible if row['match'] == 'exact']
-    matched = {row['id']: row for row in eligible if row['match'] == 'related' and title_matches(row, parsed)}
+    # Related salts/hydrates stay useful in an unqualified name search. A title
+    # strength is not evidence of the requested chemical's declared quantity.
+    matched = {}
     checks = sorted(exact, key=lambda row: not title_matches(row, parsed))[:MAX_STRENGTH_DETAILS]
-    unverified = len(exact) - len(checks)
+    unverified = len(eligible) - len(checks)
     if checks:
         with ThreadPoolExecutor(max_workers=MAX_STRENGTH_DETAILS) as executor:
             found = executor.map(verify_declared_strength, checks, [parsed] * len(checks))

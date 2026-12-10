@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "date": "2026-12-09",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "processing": "Generated alpha-preserving PNG originals copied unchanged into the project.",
+  "assets": [
+    {
+      "key": "ingredient-island-v3",
+      "prompt": "Use case: stylized-concept. Asset type: polished decorative PNG illustration inside an adult-friendly Korean medicine-information mobile app. Visual language: tactile soft 3D toy-like forms, frosted translucent material, delicate soft studio highlights, restrained pastel mint, pale lavender and ice blue, rounded edges, friendly quiet delight. Clear bold silhouette readable when reduced to 80 pixels. Actual transparent alpha background, no ground/background rectangle, no hard shadow, centered isolated cutout with 12% generous clear margin. No text, letters, numbers, logos, watermark, medical advice, check marks, safety or efficacy symbols. This is a decorative visual metaphor, not a real chemical structure, medicine identification or a safety decision. Primary request: a miniature floating lavender rounded island with three simple translucent mint and lavender spherical ingredient explorers, two tiny curious dot eyes on the foremost sphere, and one oversized small ice-blue magnifying glass leaning alongside. One tiny pale yellow star as a playful accent. Simplify to these few shapes. No pills, no capsule, no syringe, no foliage, no busy cluster. Slightly elevated three-quarter view. Visually suggest exploring and noticing details.",
+      "file": "ingredient-island-v3.png"
+    },
+    {
+      "key": "compare-pair-v3",
+      "prompt": "Use case: stylized-concept. Asset type: polished decorative PNG illustration inside an adult-friendly Korean medicine-information mobile app. Visual language: tactile soft 3D toy-like forms, frosted translucent material, delicate soft studio highlights, restrained pastel mint, pale lavender and ice blue, rounded edges, friendly quiet delight. Clear bold silhouette readable when reduced to 80 pixels. Actual transparent alpha background, no ground/background rectangle, no hard shadow, centered isolated cutout with 12% generous clear margin. No text, letters, numbers, logos, watermark, medical advice, check marks, safety or efficacy symbols. This is a decorative visual metaphor, not a real chemical structure, medicine identification or a safety decision. Primary request: two softly translucent rounded specimen tiles standing side by side like friendly comparison partners, left mint and right lavender, each with one identical pale-blue frosted sphere nestled into the tile. A small soft arc between them visually suggests comparing, with a single tiny pale-yellow glint above the center. Two tiny curious dot eyes may be on the front tiles. Simple pair, no medicine, no pills, no checkmark, no heart, no green safety signal. Front three-quarter view, balanced and compact.",
+      "file": "compare-pair-v3.png"
+    },
+    {
+      "key": "passport-book-v3",
+      "prompt": "Use case: stylized-concept. Asset type: polished decorative PNG illustration inside an adult-friendly Korean medicine-information mobile app. Visual language: tactile soft 3D toy-like forms, frosted translucent material, delicate soft studio highlights, restrained pastel mint, pale lavender and ice blue, rounded edges, friendly quiet delight. Clear bold silhouette readable when reduced to 80 pixels. Actual transparent alpha background, no ground/background rectangle, no hard shadow, centered isolated cutout with 12% generous clear margin. No text, letters, numbers, logos, watermark, medical advice, check marks, safety or efficacy symbols. This is a decorative visual metaphor, not a real chemical structure, medicine identification or a safety decision. Primary request: a small charming open lavender pocket field-guide book with rounded mint cover edges and cream blank pages. Two playful simple frosted spherical ingredient stickers, mint and ice blue, on the right page, one small pale-yellow star sticker on left. No typography or writing, only these three decorative stickers. A short lavender ribbon bookmark. Gentle three-quarter view, tactile miniature style, minimal details and uncluttered silhouette. No pills, no medical cross, no badges suggesting medicine use achievements.",
+      "file": "passport-book-v3.png"
+    }
+  ],
+  "constraints": [
+    "Decorative metaphors only, not real chemical structures or product identification.",
+    "No medicine-taking rewards, clinical safety badges, dosage text or text baked into images.",
+    "All functional labels remain accessible native text."
+  ]
+}

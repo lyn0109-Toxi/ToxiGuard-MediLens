@@ -6,6 +6,7 @@ import re
 import unicodedata
 
 from medilens_storage import empty_wallet, valid_wallet
+from pharmacy import has_explicit_non_oral_form, prepare_ingredient_identity
 
 
 def local(value, lang='ko'):
@@ -53,10 +54,12 @@ MEALS = [
 
 def daily_care(state, lang, today):
     active = [e for e in state['entries'] if e['active']]
-    notes, grouped, names, food_texts = [], {}, {}, []
+    notes, grouped, records, food_texts = [], {}, [], []
+    with_notes = 0
     for entry in active:
         product = entry['product']
         summaries = [s for s in product.get('summaries', []) if local(s.get('text'), lang).strip()]
+        with_notes += bool(summaries)
         for summary in summaries:
             text = local(summary['text'], lang)
             key = (summary['kind'], text)
@@ -69,11 +72,8 @@ def daily_care(state, lang, today):
                 food_texts.extend(local(summary['text'], language) for language in ('ko', 'en'))
         ingredients = [i for i in product['ingredients'] if i['kind'] == 'active']
         for ingredient in ingredients:
-            for language in ('ko', 'en'):
-                name = normalize_name(ingredient['name'].get(language, ''))
-                if name:
-                    group = names.setdefault((language, name), {'ingredient': ingredient, 'entries': {}})
-                    group['entries'][entry['key']] = entry
+            records.append({'entry': entry, 'ingredient': ingredient,
+                            'identity': prepare_ingredient_identity(ingredient)})
         if not summaries or product.get('labelStatus') == 'partial' or not ingredients or not any(s['kind'] == 'food' for s in summaries):
             if not summaries:
                 text = '저장 자료에 확인된 주의·음식 요약이 없습니다.' if lang == 'ko' else 'This saved record has no verified precaution or food summary.'
@@ -84,19 +84,61 @@ def daily_care(state, lang, today):
             else:
                 text = '저장 자료에서 음식 안내를 확인하지 못했습니다.' if lang == 'ko' else 'Food guidance was not verified in this saved record.'
             notes.append({'kind': 'unverified', 'text': text, 'products': [local(product['name'], lang)], 'sources': [product['sourceUrl']]})
-    duplicates, seen = [], set()
-    for group in names.values():
-        keys = frozenset(group['entries'])
-        ingredient = group['ingredient']
-        identity = (keys, tuple(sorted(normalize_name(v) for v in ingredient['name'].values())))
-        if len(keys) > 1 and identity not in seen:
-            seen.add(identity)
-            duplicates.append({'ingredient': local(ingredient['name'], lang), 'entries': list(group['entries'].values())})
+    # Union only exact names or members explicitly listed in the reviewed rule.
+    # Every resulting row still points at its original product and evidence.
+    parents = list(range(len(records)))
+
+    def find(index):
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def join(left, right):
+        parents[find(right)] = find(left)
+
+    exact_index, reviewed_index, reviewed_connections = {}, {}, []
+    for index, record in enumerate(records):
+        for key in record['identity']['exactKeys']:
+            if key in exact_index:
+                join(exact_index[key], index)
+            else:
+                exact_index[key] = index
+        for membership in record['identity']['reviewed']:
+            rule = membership['relationship']
+            old = reviewed_index.setdefault(rule['id'], [])
+            if old:
+                join(old[0], index)
+                if not records[old[0]]['identity']['exactKeys'].intersection(record['identity']['exactKeys']):
+                    reviewed_connections.append((index, rule))
+            old.append(index)
+    groups = {}
+    for index, record in enumerate(records):
+        groups.setdefault(find(index), []).append(record)
+    duplicates = []
+    for root, group in groups.items():
+        entries = {row['entry']['key']: row['entry'] for row in group}
+        if len(entries) < 2:
+            continue
+        rule = next((rule for index, rule in reviewed_connections if find(index) == root), None)
+        names = list(dict.fromkeys(local(row['ingredient']['name'], lang) for row in group))
+        duplicates.append({
+            'ingredient': ' / '.join(names), 'entries': list(entries.values()),
+            'match': {'kind': 'reviewed', 'relationship': rule} if rule else {'kind': 'exact'},
+            'explanation': local(rule['explanation'], lang) if rule else '',
+            'records': [{'entry': row['entry'], 'ingredient': row['ingredient'],
+                         'form': row['entry']['product'].get('form'), 'amount': row['ingredient'].get('amount'),
+                         'sourceUrl': row['ingredient'].get('sourceUrl') or row['entry']['product']['sourceUrl']}
+                        for row in group],
+        })
     menus, status = [], 'empty-wallet'
+    only_non_oral = bool(active) and all(has_explicit_non_oral_form(entry['product']) for entry in active)
     if active:
         profile = state['profile']
         if profile['careNeeds']:
             status = 'needs-review'
+        elif only_non_oral:
+            status = 'no-matching-menu'
         else:
             menus = [m for m in MEALS if (not profile['vegetarian'] or m['vegetarian'])
                      and not set(m['allergens']).intersection(profile['foodAllergies'])
@@ -106,4 +148,13 @@ def daily_care(state, lang, today):
                 seed = today + ':' + '|'.join(sorted(e['key'] for e in active))
                 offset = int(hashlib.sha256(seed.encode()).hexdigest(), 16) % len(menus)
                 menus = menus[offset:] + menus[:offset]
-    return {'activeCount': len(active), 'notes': notes, 'duplicates': duplicates, 'menus': menus, 'menuStatus': status}
+    reasons = {
+        'empty-wallet': ('사용 중인 약을 지갑에 담으면 저장된 주의사항을 확인할 수 있습니다.', 'Save the medicines you currently use to review their recorded precautions.'),
+        'needs-review': ('선택한 건강 상태·치료식은 개별 식단 검토가 필요해 자동 메뉴를 보류합니다. 의료진·영양사와 확인하세요.', 'Your selected health needs or prescribed diet require individual nutrition review. Automatic meal ideas are paused; consult your care team or dietitian.'),
+        'no-matching-menu': (('먹지 않는 제형으로 명시된 제품만 등록되어 있습니다. 이 제품들과 연계한 식사 메뉴를 제안하지 않습니다. 제품별 사용 주의와 원문을 확인하세요.', 'Your current products have explicitly non-oral forms. Meal ideas are not linked to them. Review each product’s precautions and label.') if only_non_oral else
+                             ('식품 제외 조건 또는 저장한 음식 안내로 제시할 메뉴가 없습니다. 원문과 실제 재료를 확인하세요.', 'Your exclusions or saved food guidance leave no available menu ideas. Review the original labels and actual ingredients.')),
+        'general': ('일반 식사 아이디어이며 약효·부작용 개선이나 약·음식 궁합을 확인한 메뉴가 아닙니다. 실제 재료·소스·양념·교차접촉은 따로 확인하세요.', 'General meal ideas do not establish improved drug effects, side effects or food compatibility. Check actual ingredients, sauces, seasonings and cross-contact separately.'),
+    }
+    return {'activeCount': len(active), 'notes': notes, 'duplicates': duplicates, 'menus': menus, 'menuStatus': status,
+            'menuReason': reasons[status][0 if lang == 'ko' else 1], 'onlyNonOral': only_non_oral,
+            'duplicateCount': len(duplicates), 'summaryCoverage': {'withNotes': with_notes, 'withoutNotes': len(active) - with_notes}}

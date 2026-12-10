@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request
 
 from .transport import build_opener
+
 from .mfds_live import BASIS, CODE, MFDSUnavailable, UNITS
 
 
@@ -56,6 +57,13 @@ _OCULAR_OINTMENT = re.compile(r'(?:점안|안과용|안)\s*연고')
 _DRY_SYRUP = re.compile(r'건조\s*시럽')
 _POWDER_APPEARANCE = re.compile(r'분말|과립')
 _VIAL_APPEARANCE = re.compile(r'바이알|(?<![A-Za-z])vial(?![A-Za-z])', re.I)
+_SUSPENSION = re.compile(r'현탁액(?:제)?')
+_INJECTION_TITLE = re.compile(r'주사|바이알주|[가-힣A-Za-z0-9]주(?=\s|\(|$)')
+_EXPLICIT_IV = re.compile(r'^(?:이\s*약(?:은|을)\s*)?정맥\s*주사한다\.?$')
+_EXPLICIT_ORAL = re.compile(
+    r'^(?:이\s*약(?:은|을)?|다음\s*1회\s*권장용량을)\s+[^.]{0,240}'
+    r'(?:복용한다|경구\s*투여한다)\.?$'
+)
 _LABEL_LAYOUT = {
     'scroll_03': ('indications', '효능효과', '_ee_doc'),
     'scroll_04': ('directions', '용법용량', '_ud_doc'),
@@ -351,7 +359,7 @@ def _basis(value, lang):
     return '', '', ''
 
 
-def _display_form(product_name, appearances, basis_form):
+def _display_form(product_name, appearances, basis_form, *, directions=()):
     """Classify explicitly stated forms without using a liquid strength as route evidence."""
     name = unicodedata.normalize('NFKC', product_name)
     appearance = unicodedata.normalize('NFKC', appearances[0]) if len(appearances) == 1 else ''
@@ -362,8 +370,19 @@ def _display_form(product_name, appearances, basis_form):
         forms.discard('ORAL LIQUID')
     if powder and _DRY_SYRUP.search(name):
         forms.add('DRY SYRUP')
-    if '주사' in name and _VIAL_APPEARANCE.search(appearance):
+    if (_VIAL_APPEARANCE.search(appearance)
+            and ('주사액' in appearance or '바이알주' in name
+                 or '주사' in name)):
         forms.add('INJECTION VIAL')
+    if (_SUSPENSION.search(name) and _SUSPENSION.search(appearance)
+            and not re.search(r'점안|주사', name + appearance)
+            and any(_EXPLICIT_ORAL.search(text) for text in directions)):
+        forms.discard('ORAL LIQUID')
+        forms.add('ORAL SUSPENSION')
+    if (_INJECTION_TITLE.search(name) and '액' in appearance and not powder
+            and any(_EXPLICIT_IV.fullmatch(text) for text in directions)):
+        if 'INJECTION VIAL' not in forms:
+            forms.add('INTRAVENOUS SOLUTION')
     if _OINTMENT_APPEARANCE.search(appearance) and not (_OCULAR_OINTMENT.search(name) or _OCULAR_OINTMENT.search(appearance)):
         forms.add('TOPICAL OINTMENT')
     if _TABLET_APPEARANCE.search(appearance):
@@ -601,6 +620,9 @@ def parse_detail(raw, item_code, lang):
     sections = source.sections
     if sections:
         detail['label_sections'] = sections
+        directions = [block['text'] for section in sections if section['kind'] == 'directions'
+                      for block in section.get('blocks', ())]
+        detail['form'] = _display_form(name[0], identity.get('성상', ()), basis_form, directions=directions)
         _add_ethanol_declaration(excipients, sections, lang)
     return detail
 

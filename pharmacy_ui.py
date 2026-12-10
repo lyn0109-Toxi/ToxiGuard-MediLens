@@ -1,9 +1,12 @@
 """Nora's little pharmacy: product-bound activities and an ingredient passport."""
 from __future__ import annotations
 
+from base64 import b64encode
+from functools import lru_cache
 from hashlib import sha256
 from html import escape
 import json
+from pathlib import Path
 from urllib.parse import urlparse
 
 import streamlit as st
@@ -12,8 +15,35 @@ from pharmacy import (
     GENERAL_FOOD_IDEAS, NUTRITION_SOURCE, QUESTION_OPTIONS, QUIZZES,
     add_learning, amount_text, compare_ingredients, earn_quiz, empty_learning,
     food_guidance, learning_key, localized, medicine_tour_steps, product_key,
-    question_card, restore_learning,
+    question_card, restore_learning, has_explicit_non_oral_form, non_oral_food_note,
 )
+
+ART = Path(__file__).parent / 'assets' / 'mobile' / 'play'
+ACTIVITY_ART = {
+    'tour': ('ingredient-island-v3.png', '약 탐험', 'Explore', '성분과 근거를 살펴봐요', 'Meet ingredients and their evidence'),
+    'compare': ('compare-pair-v3.png', '성분 비교', 'Compare', '제품별 이름과 함량을 나란히', 'Keep each product’s names and amounts separate'),
+    'passport': ('passport-book-v3.png', '성분 도감', 'Passport', '알아본 성분과 지식 스티커', 'Ingredients explored and knowledge stickers'),
+}
+
+
+@lru_cache(maxsize=12)
+def _image_uri(path):
+    return 'data:image/png;base64,' + b64encode(Path(path).read_bytes()).decode('ascii')
+
+
+def activity_cards_html(lang='ko', feature=None):
+    cards = []
+    for key, (filename, ko, en, note_ko, note_en) in ACTIVITY_ART.items():
+        if feature and feature != key:
+            continue
+        path = ART / filename
+        if not path.is_file():
+            continue
+        cards.append('<article class="ml-pharmacy-card" data-activity="' + key + '">'
+                     + '<img class="ml-pharmacy-art" alt="" src="' + _image_uri(str(path)) + '">'
+                     + '<div><h4>' + escape(_t(lang, ko, en)) + '</h4><p>'
+                     + escape(_t(lang, note_ko, note_en)) + '</p></div></article>')
+    return '<div class="ml-pharmacy-cards">' + ''.join(cards) + '</div>' if cards else ''
 
 
 def _t(lang, ko, en):
@@ -30,8 +60,10 @@ def _dirty():
 
 
 def _source(url, lang, key=None):
-    if isinstance(url, str) and urlparse(url).scheme in ("https", "http"):
-        st.link_button(_t(lang, "제품 허가자료 보기", "Read the product label"), url,
+    parsed = urlparse(url) if isinstance(url, str) else None
+    if parsed and parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password:
+        ko_label = '제품 레이블 보기' if parsed.hostname == 'dailymed.nlm.nih.gov' else '제품 허가자료 보기'
+        st.link_button(_t(lang, ko_label, "Read the product label"), url,
                        icon=":material/open_in_new:", key=key)
 
 
@@ -66,9 +98,14 @@ def _remember_choice(widget_key, saved_key):
 
 def _food(product, lang):
     key = _key(product)
+    non_oral = has_explicit_non_oral_form(product)
+    us = product.get('market') == 'US'
     choices = {"goodfoods": ("좋은 음식", "Meal ideas"), "coffee": ("커피", "Coffee"),
                "milk": ("우유", "Milk"), "grapefruit": ("자몽", "Grapefruit"),
                "alcohol": ("술", "Alcohol"), "meal": ("식사", "Meals")}
+    if non_oral:
+        choices['goodfoods'] = ('제품 안내', 'Product guidance')
+        st.info(non_oral_food_note(lang, product.get('market')))
     saved_key = f"ml_pharmacy_food_saved_{key}"
     widget_key = f"ml_pharmacy_food_{key}"
     mode = st.radio(_t(lang, "음식·음료를 골라 주세요", "Choose a food or drink"), choices,
@@ -76,10 +113,11 @@ def _food(product, lang):
                     index=list(choices).index(st.session_state.get(saved_key, "goodfoods")),
                     key=widget_key, on_change=_remember_choice, args=(widget_key, saved_key))
     general = mode == "goodfoods"
-    guidance = food_guidance(product, "meal" if general else mode, lang)
+    guidance = food_guidance(product, ("all" if non_oral else "meal") if general else mode, lang)
     with st.container(border=True):
-        st.subheader(_t(lang, "이 약에 확인된 식사 안내", "Meal guidance found for this product") if general
-                     else _t(lang, "허가자료 음식 안내", "Food notes from this product's label"))
+        st.subheader((_t(lang, "이 제품의 음식·생활 관련 레이블" if us else "이 제품의 음식·생활 관련 허가자료", "Food & everyday precautions in this label") if non_oral else
+                      _t(lang, "이 약에 확인된 식사 안내", "Meal guidance found for this product")) if general
+                     else _t(lang, "레이블 음식 안내" if us else "허가자료 음식 안내", "Food notes from this product's label"))
         if guidance["status"] == "label":
             for i, statement in enumerate(guidance["statements"]):
                 st.write(statement["text"])
@@ -87,10 +125,10 @@ def _food(product, lang):
         else:
             st.info(_t(lang, "자료 확인 필요 · 현재 자료에서 이 항목의 안내를 확인하지 못했어요.",
                        "More information needed · No guidance about this topic was verified in this record."))
-            st.caption(_t(lang, "안내가 없다고 함께 먹어도 안전하다는 뜻은 아니에요.",
-                          "Missing guidance does not establish that the combination is safe."))
+            st.caption(_t(lang, "안내가 없다고 음식·음료와 관련한 주의가 없다는 뜻은 아니에요.",
+                          "Missing guidance does not establish that there are no food or drink precautions."))
             _source(product.get("sourceUrl"), lang, f"ml_food_source_{key}")
-    if general:
+    if general and not non_oral:
         st.markdown("#### " + _t(lang, "일반 식생활 아이디어", "General meal ideas"))
         st.caption(_t(lang, "약효를 높이거나 부작용을 치료하는 추천 음식이 아니에요. 알레르기·식사 제한·치료식은 의료진과 확인해 주세요.",
                       "General nutrition ideas do not establish benefit with this medicine. Ask your care team about allergies, restrictions or prescribed diets."))
@@ -100,7 +138,8 @@ def _food(product, lang):
                     st.markdown("**" + localized(title, lang) + "**")
                     st.write(localized(description, lang))
         st.link_button("MedlinePlus · Nutrition", NUTRITION_SOURCE, key=f"ml_food_general_source_{key}")
-    question = (_t(lang, "이 약을 사용할 때 제 식사나 식단에서 확인할 점이 있나요?",
+    question = (_t(lang, "이 제품을 사용할 때 음식·음료·생활에서 확인할 주의가 있나요?", "Which food, drink or everyday precautions should I check for this product?") if general and non_oral else
+                _t(lang, "이 약을 사용할 때 제 식사나 식단에서 확인할 점이 있나요?",
                    "What should I check about meals or my diet with this medicine?") if general else
                 _t(lang, f"이 약을 사용할 때 {choices[mode][0]} 관련해서 주의할 점이 있나요?",
                    f"What should I check about {choices[mode][1].lower()} with this medicine?"))
@@ -110,6 +149,8 @@ def _food(product, lang):
 
 def _tour(product, lang):
     key = _key(product)
+    st.caption(_t(lang, ('레이블' if product.get('market') == 'US' else '허가자료') + '의 환자군·병용요법·발생 빈도는 원문의 해당 조건에서 확인하세요.',
+                  'Patient groups, treatment regimens and reported rates apply only in their original label context.'))
     for index, step in enumerate(medicine_tour_steps(product, lang)):
         with st.container(border=True):
             st.markdown(f"#### {index + 1} · {step['title']}")
@@ -170,22 +211,37 @@ def _compare(product, lang):
                           key=widget_key, on_change=_remember_choice, args=(widget_key, saved_key))
     other = candidates[chosen]
     comparison = compare_ingredients(product, other)
-    st.caption(_t(lang, "같은 이름·같은 역할로 기록된 성분만 연결합니다. 염·수화물·별칭을 임의로 같게 처리하거나 함량을 더하지 않습니다.",
-                  "Matches require the same recorded name and role. Salts, hydrates and aliases are not merged, and quantities are not added."))
+    st.caption(_t(lang, "같은 기록명·역할 또는 명시된 검토 관계만 연결합니다. 염·수화물·별칭을 일괄 제거하지 않으며 함량을 더하지 않습니다.",
+                  "Connect exact recorded names and roles or explicitly reviewed relationships. Salt, hydrate and alias qualifiers are preserved; quantities are not added."))
     left, right = st.columns(2)
     left.metric(_t(lang, "공통 주성분", "Shared actives"), comparison["activeCount"])
     right.metric(_t(lang, "공통 첨가제", "Shared excipients"), comparison["excipientCount"])
     for index, pair in enumerate(comparison["shared"]):
         with st.container(border=True):
             st.markdown("**" + localized(pair["left"].get("name"), lang) + "**")
+            if pair['match']['kind'] == 'reviewed':
+                relationship = pair['match']['relationship']
+                st.info(_t(lang, '검토한 성분 관계 · ', 'Reviewed ingredient connection · ') + localized(relationship['explanation'], lang))
+                with st.expander(_t(lang, '이 연결의 검토 근거', 'Evidence for this reviewed connection')):
+                    st.caption(relationship['reviewedOn'])
+                    for source_index, source in enumerate(relationship['sources']):
+                        _source(source['url'], lang, f'ml_compare_review_{key}_{index}_{source_index}')
             for side, column, current in zip(("left", "right"), st.columns(2), (product, other)):
                 with column:
                     st.caption(localized(current.get("name"), lang))
+                    st.caption(' · '.join(filter(None, [current.get('market'), localized(current.get('form'), lang)])))
+                    st.write(localized(pair[side].get('name'), lang))
                     st.write(amount_text(pair[side], lang))
                     if pair[side].get("note"):
                         st.caption(localized(pair[side]["note"], lang))
                     _source(pair[side].get("sourceUrl") or current.get("sourceUrl"), lang,
                             f"ml_compare_source_{key}_{index}_{side}")
+                    declarations = pair[side].get('declarations') or []
+                    if declarations:
+                        with st.expander(_t(lang, '원문 함량·표시 기준', 'Original declarations & bases')):
+                            for declaration_index, declaration in enumerate(declarations):
+                                st.write({field: value for field, value in declaration.items() if field != 'sourceUrl'})
+                                _source(declaration.get('sourceUrl'), lang, f'ml_compare_declaration_{key}_{index}_{side}_{declaration_index}')
     if not comparison["shared"]:
         st.info(_t(lang, "현재 기록에서 같은 성분 이름을 찾지 못했어요.", "No identical recorded ingredient names were found."))
     st.warning(_t(lang, "이름이 겹치지 않아도 병용 안전을 뜻하지 않습니다. 함께 사용할지는 약사에게 확인하세요.",
@@ -209,6 +265,8 @@ def _clear_learning():
 def render_passport(lang="ko", *, key_prefix="ml_passport"):
     """May also be called from the home view, outside a selected product."""
     progress = _progress()
+    if cards := activity_cards_html(lang, feature='passport'):
+        st.markdown(cards, unsafe_allow_html=True)
     st.subheader(_t(lang, "나의 성분 도감", "My ingredient passport"))
     st.caption(_t(lang, "성분명·역할과 지식 스티커를 저장해요. 제품별 함량과 복용 기록은 도감에 저장하지 않아요.",
                   "Save names, roles and knowledge stickers. Product quantities and dose-taking records do not belong in the passport."))
@@ -271,7 +329,9 @@ def render_pharmacy(product, lang="ko"):
     remember_product(product)
     key = _key(product)
     st.markdown('<style>.ml-pharmacist-card{padding:1.5rem;border:1px solid #c5dfd4;border-radius:20px;background:#f5fbf8;color:#234740}.ml-pharmacist-card li{font-size:1.2rem;line-height:1.7;margin:.7rem 0}.ml-pharmacist-card h2{font-size:1.4rem}</style>', unsafe_allow_html=True)
-    with st.expander(_t(lang, "노라의 작은 약국 · 음식·탐험·비교·도감·약사 질문", "Nora's little pharmacy · Food, explore, compare, passport & questions")):
+    if cards := activity_cards_html(lang):
+        st.markdown(cards, unsafe_allow_html=True)
+    with st.expander(_t(lang, "노라의 작은 약국 · 기능 열기", "Nora's little pharmacy · open activities")):
         features = {"food": ("음식·좋은 식사", "Food & meals"), "tour": ("약 탐험", "Explore"),
                     "compare": ("성분 비교", "Compare"), "passport": ("성분 도감", "Passport"),
                     "questions": ("약사 질문", "Questions")}

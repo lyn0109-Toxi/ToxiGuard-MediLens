@@ -2,6 +2,42 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Korean and U.S. products in the visual mobile workspace · December 9, 2026
+
+The default **Medicine & my wallet** workspace now has a direct **Korea / United
+States** selector. U.S. brand and active-ingredient searches use the public
+DailyMed SPL service. Choose a label, then confirm the exact product's form,
+declared strength and NDC before opening or saving it. Multiple products in one
+SPL are kept separate; public SPL coverage does not establish FDA approval or
+complete U.S. market coverage. English source terms remain in their original language.
+
+- The same wallet, food notes, ingredient comparison, learning passport and
+  pharmacist question card work with Korean and U.S. records. Original amounts,
+  denominators, strength-basis substances, source links and label-wide scope remain
+  visible. Unpublished excipient amounts are never treated as zero.
+- Exact U.S. package NDC lookup, supported NDC-embedded barcodes and camera/photo
+  decoding reuse the existing strict package matcher. An unverified package is
+  never substituted with a nearby product. Camera/photo pixels are processed on
+  this app's server, not sent to DailyMed, and are not saved as an image file.
+- New mobile PNGs illustrate the search, activity, passport and care views.
+  Search results use a compact label chooser, and opening a product folds the
+  search panel. Ingredient pictures, tables and complete source notes expand on
+  demand. Boxed warnings have a visible source-backed notice.
+- Reviewed acetaminophen/micronized and explicitly listed Korean/English name
+  connections are marked separately from exact recorded names. Other salts,
+  hydrates and grades remain distinct. Per-product quantities are not added and
+  combination safety is not assessed. Explicit non-oral records do not generate
+  linked general meal ideas; individual diet-review settings take priority.
+
+Implementation: `medilens_us.py`, `medilens_mobile_ui.py`, `medilens_graphics.py`,
+`medilens_wallet.py` and `pharmacy.py`/`pharmacy_ui.py`. Reused transparent PNGs and
+their original generation prompts are in `assets/mobile/play/` and
+`assets/mobile/illustrations/nora-v3-manifest.json`. Public source captures and
+SHA-256 records for Tylenol, Allegra and Tacrolimus are in
+`tests/fixtures/medilens_us/`. Run the deployed web suite with
+`python -m pytest -q tests/`; the separately staged native-mobile project has its
+own test command and import layout.
+
 ## Mobile features on the web · December 8, 2026
 
 The default **Medicine & my wallet** workspace now carries the features from the

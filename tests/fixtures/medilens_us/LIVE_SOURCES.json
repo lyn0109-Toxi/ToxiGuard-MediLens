@@ -1,0 +1,126 @@
+[
+  {
+    "query": "Tylenol",
+    "searchUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol&name_type=both&pagesize=30&page=1",
+    "metadata": {
+      "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+      "elements_per_page": 30,
+      "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol&name_type=both&pagesize=30&page=1",
+      "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tylenol&name_type=both&pagesize=30&page=2",
+      "total_elements": 120,
+      "total_pages": 4,
+      "current_page": 1,
+      "previous_page": "null",
+      "previous_page_url": "null",
+      "next_page": 2
+    },
+    "selected": {
+      "spl_version": 5,
+      "published_date": "Dec 07, 2026",
+      "title": "TYLENOL SINUS SEVERE (ACETAMINOPHEN) TABLET, COATED [R J GENERAL CORPORATION]",
+      "setid": "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d"
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2cbf7954-b28f-4d7b-b142-6c6c5c58b25d.xml",
+    "retrievedAt": "2026-12-10T01:46:05.787015+00:00",
+    "sha256": "a9c832790c9ae40de3ed7c2e1483888bb9fac0296bac20fd3070d821025d83e1",
+    "bytes": 35654,
+    "products": [
+      {
+        "name": "TYLENOL SINUS SEVERE",
+        "ndc": "70264-026",
+        "form": "TABLET, COATED",
+        "routes": [
+          "ORAL"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Allegra",
+    "searchUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Allegra&name_type=both&pagesize=30&page=1",
+    "metadata": {
+      "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+      "elements_per_page": 30,
+      "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Allegra&name_type=both&pagesize=30&page=1",
+      "next_page_url": "null",
+      "total_elements": 18,
+      "total_pages": 1,
+      "current_page": 1,
+      "previous_page": "null",
+      "previous_page_url": "null",
+      "next_page": "null"
+    },
+    "selected": {
+      "spl_version": 3,
+      "published_date": "Jun 03, 2026",
+      "title": "ALLEGRA ALLERGY 24 HOUR (FEXOFENADINE HYDROCHLORIDE) TABLET, FILM COATED [SELECT CONSUMER GROUP]",
+      "setid": "2de81a41-8488-7e39-e063-6294a90a394b"
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2de81a41-8488-7e39-e063-6294a90a394b.xml",
+    "retrievedAt": "2026-12-10T01:46:05.751717+00:00",
+    "sha256": "0a547e2cb47c422d14f111759e90be6c4327b8b186c3d30e5371620efbffde7b",
+    "bytes": 22432,
+    "products": [
+      {
+        "name": "Allegra Allergy 24 hour",
+        "ndc": "85237-1920",
+        "form": "TABLET, FILM COATED",
+        "routes": [
+          "ORAL"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Tacrolimus",
+    "searchUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=both&pagesize=30&page=1",
+    "metadata": {
+      "db_published_date": "Dec 08, 2026 09:54:31PM EST",
+      "elements_per_page": 30,
+      "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=both&pagesize=30&page=1",
+      "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=Tacrolimus&name_type=both&pagesize=30&page=2",
+      "total_elements": 63,
+      "total_pages": 3,
+      "current_page": 1,
+      "previous_page": "null",
+      "previous_page_url": "null",
+      "next_page": 2
+    },
+    "selected": {
+      "spl_version": 14,
+      "published_date": "Dec 03, 2026",
+      "title": "TACROLIMUS CAPSULE [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+      "setid": "34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/34ec4989-6933-4237-ae1e-50a0cb90a2fe.xml",
+    "retrievedAt": "2026-12-10T01:46:05.904725+00:00",
+    "sha256": "ce05348acdee5b908a5e6cf7b436f83846f621e3cd3f1a3564ea502afcad28bf",
+    "bytes": 615941,
+    "products": [
+      {
+        "name": "Tacrolimus",
+        "ndc": "60429-377",
+        "form": "CAPSULE",
+        "routes": [
+          "ORAL"
+        ]
+      },
+      {
+        "name": "Tacrolimus",
+        "ndc": "60429-378",
+        "form": "CAPSULE",
+        "routes": [
+          "ORAL"
+        ]
+      },
+      {
+        "name": "Tacrolimus",
+        "ndc": "60429-379",
+        "form": "CAPSULE",
+        "routes": [
+          "ORAL"
+        ]
+      }
+    ]
+  }
+]

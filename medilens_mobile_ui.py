@@ -14,6 +14,7 @@ import streamlit as st
 
 from medilens_storage import empty_wallet, mark_dirty, render_storage, valid_wallet
 from medilens_wallet import daily_care, local, product_key, save_product
+from medilens_graphics import heading_html, stats_html, tile_html
 from mfds_mobile import MFDSUnavailable, barcode_matches, get_product, parse_scan, scan_photo, search
 
 ROOT = Path(__file__).parent
@@ -45,9 +46,12 @@ def _open_product(product, saved=False):
     st.session_state['ml_mobile_product'] = copy.deepcopy(product)
     st.session_state['ml_mobile_saved'] = saved
     st.session_state['ml_mobile_requested_view'] = 'search'
+    if product.get('market') in ('KR', 'US'):
+        st.session_state['ml_mobile_requested_market'] = product['market']
 
 
 def _load(code, lang):
+    st.session_state.pop('ml_mobile_product', None)
     try:
         with st.spinner('현재 허가자료 조회 중…' if lang == 'ko' else 'Reading current official label…'):
             product = load_product(code)
@@ -81,6 +85,7 @@ def _scan(lang):
     signature = hashlib.sha256(picture.getvalue()).hexdigest() if picture else code.strip()
     if st.button(tr('코드 확인', 'Check code'), disabled=not bool(code.strip() or picture), type='primary', key='ml_mobile_scan_submit'):
         st.session_state.pop('ml_mobile_scan_results', None)
+        st.session_state.pop('ml_mobile_product', None)
         try:
             with st.status(tr('코드 읽기', 'Reading code'), expanded=True) as status:
                 parsed = scan_photo(picture.getvalue()) if picture else parse_scan(code)
@@ -111,8 +116,21 @@ def _scan(lang):
 
 def _search(lang):
     tr = lambda k, e: k if lang == 'ko' else e
+    market = st.segmented_control(tr('제품 국가', 'Product market'), ['KR', 'US'], default='KR', required=True,
+                                  format_func=lambda v: tr('한국 · 식약처', 'Korea · MFDS') if v == 'KR' else tr('미국 · DailyMed', 'United States · DailyMed'), key='ml_mobile_market')
+    previous_market = st.session_state.get('ml_mobile_last_market')
+    st.session_state['ml_mobile_last_market'] = market
+    if previous_market and previous_market != market:
+        product = st.session_state.get('ml_mobile_product')
+        if product and product.get('market') in ('KR', 'US') and product['market'] != market:
+            st.session_state.pop('ml_mobile_product', None)
+            st.rerun()
     mode = st.segmented_control(tr('찾는 방법', 'Find medicine'), ['name', 'scan'], default='name', required=True,
                                 format_func=lambda x: tr('이름·성분 검색', 'Name / ingredient') if x == 'name' else tr('포장 스캔', 'Package scan'), key='ml_mobile_mode')
+    if market == 'US':
+        _scan_us(lang) if mode == 'scan' else _search_us(lang)
+        _examples(lang, 'US')
+        return
     if mode == 'scan':
         _scan(lang)
     else:
@@ -177,14 +195,167 @@ def _search(lang):
             except (MFDSUnavailable, ValueError):
                 st.warning(tr('이 조회를 완료하지 못했습니다. 검색어를 확인하거나 다른 자료를 선택하세요.',
                               'This search could not be completed. Check the term or choose another data source.'))
-    with st.expander(tr('미국·다른 국가 검색 / 저장된 예시', 'U.S. / other countries / saved examples')):
-        st.caption(tr('사이드바의 ‘성분 분석’에서 DailyMed 실시간 검색과 기존 국가 자료를 볼 수 있습니다. 아래는 모바일 앱에 포함된 예시이며 현재 조회 자료와 구분됩니다.',
-                      'Choose Composition in the sidebar for live DailyMed search and existing country sources. The following mobile samples are saved examples, separate from current records.'))
+    _examples(lang, 'KR')
+
+
+def _examples(lang, market):
+    tr = lambda k, e: k if lang == 'ko' else e
+    with st.expander(tr('저장된 모바일 예시', 'Saved mobile examples')):
+        st.caption(tr('모바일 앱의 저장 예시입니다. 현재 공식 검색 결과와 구분합니다.', 'Saved mobile examples, separate from current official search results.'))
         samples = json.loads((ART / 'catalog.json').read_text())
         for sample in samples:
+            if sample['market'] != market:
+                continue
             if st.button(local(sample['name'], lang) + ' · ' + sample['market'], key='ml_mobile_example_' + sample['id']):
                 _open_product({**sample, 'example': True})
                 st.rerun()
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def find_us_products(query, page, scope):
+    from medilens_us import search_products
+    return search_products(query, page=page, scope=scope)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_us_products(setid):
+    from medilens_us import load_products
+    return load_products(setid)
+
+
+def _choose_us_product(products, lang, identity):
+    tr = lambda k, e: k if lang == 'ko' else e
+    if not products:
+        st.warning(tr('이 레이블에서 제품별 성분·제형을 확인하지 못했습니다. 원문을 확인하세요.', 'Product-level composition and form could not be verified in this label. Check the source.'))
+        return
+    st.markdown('### ' + tr('제형·함량·NDC를 확인해요', 'Confirm form, strength & NDC'))
+    options = {p['id']: p for p in products}
+    def label(code):
+        p = options[code]
+        return ' · '.join(filter(None, [local(p['name'], lang), local(p['form'], lang), local(p['strength'], lang), p.get('ndc')]))
+    selected = st.selectbox(tr('이 레이블의 정확한 제품', 'Exact product in this label'), list(options),
+                            format_func=label, key='ml_us_product_choice_' + identity)
+    product = options[selected]
+    st.caption(tr('제품 단위로 구분합니다. 같은 이름이라도 제형·농도·NDC가 다르면 따로 확인하세요.', 'Each product is separate. Confirm its form, concentration and NDC even when names are similar.'))
+    source_link(tr('선택한 미국 레이블 원문', 'Original selected U.S. label'), product['sourceUrl'])
+    if st.button(tr('이 미국 제품 열기', 'Open this U.S. product'), type='primary', key='ml_us_confirm_' + identity):
+        _open_product(product)
+        st.rerun()
+
+
+def _search_us(lang):
+    from medilens_us import USUnavailable
+    tr = lambda k, e: k if lang == 'ko' else e
+    st.caption(tr('DailyMed 공개 SPL 레이블을 검색합니다. 미국 전체 허가·유통 목록을 뜻하지 않으며, 레이블 원문은 영어로 유지합니다.',
+                  'Search public DailyMed SPL labels. Coverage is not a complete U.S. approval or marketed-product list. Original label text remains in English.'))
+    with st.form('ml_us_search_form'):
+        query = st.text_input(tr('미국 제품명·주성분명', 'U.S. product or active ingredient'), placeholder='Tylenol · Allegra · Tacrolimus',
+                              max_chars=500, key='ml_mobile_query')
+        scopes = {'all': tr('제품·성분', 'Brand & ingredient'), 'active': tr('주성분', 'Active ingredient')}
+        scope = st.segmented_control(tr('미국 검색 범위', 'U.S. search scope'), list(scopes), default='all', required=True,
+                                     format_func=scopes.get, key='ml_us_kind')
+        submitted = st.form_submit_button(tr('미국 의약품 찾기', 'Find U.S. medicine'), type='primary', width='stretch')
+    st.caption(tr('브랜드명이나 성분명으로 찾은 뒤 정확한 함량을 고르세요. 미국 첨가제는 제품 상세에서 확인합니다.',
+                  'Search by brand or ingredient, then choose an exact strength. Review U.S. excipients inside the product record.'))
+    if submitted:
+        for key in ('ml_us_label_products', 'ml_us_label_id', 'ml_mobile_product'):
+            st.session_state.pop(key, None)
+        if not query.strip():
+            st.warning(tr('검색어를 입력하세요.', 'Enter a search term.'))
+            st.session_state.pop('ml_us_search', None)
+        else:
+            st.session_state['ml_us_search'] = (query.strip(), scope)
+            st.session_state['ml_us_page'] = 1
+    request = st.session_state.get('ml_us_search')
+    if request:
+        page = st.session_state.setdefault('ml_us_page', 1)
+        try:
+            with st.spinner(tr('미국 공개 레이블 확인 중…', 'Searching public U.S. labels…')):
+                result = find_us_products(request[0], page, request[1])
+            meta = result.get('metadata', {})
+            if meta.get('observedAt'):
+                st.caption(tr('검색 자료 조회: ', 'Search retrieved: ') + meta['observedAt'])
+            rows = result.get('products', [])
+            if not rows:
+                st.info(tr('일치하는 미국 레이블을 찾지 못했습니다. 함량을 빼고 영문 브랜드명이나 성분명으로 다시 검색하세요.',
+                           'No matching U.S. label found. Try the English brand or ingredient without the strength.'))
+            if rows:
+                candidates = {row['id']: row for row in rows}
+                request_key = hashlib.sha256(repr(request).encode()).hexdigest()[:10]
+                picked = st.selectbox(tr('DailyMed 레이블 선택', 'Choose a DailyMed label'), list(candidates),
+                                      format_func=lambda code: local(candidates[code]['name'], lang),
+                                      key=f'ml_us_label_choice_{request_key}_{page}')
+                row = candidates[picked]
+                st.caption(tr(f'이 페이지 {len(rows)}개 레이블', f'{len(rows)} labels on this page') + ' · SPL ' + row['id'])
+                if row.get('maker'):
+                    st.caption(tr('레이블 표시 업체: ', 'Label-listed organization: ') + row['maker'])
+                if st.button(tr('제품·함량 선택하기', 'Choose product & strength'), key='ml_us_label_' + row['id']):
+                    st.session_state.pop('ml_us_label_products', None)
+                    st.session_state.pop('ml_us_label_id', None)
+                    st.session_state.pop('ml_mobile_product', None)
+                    with st.spinner(tr('제품별 성분 확인 중…', 'Reading product-level composition…')):
+                        st.session_state['ml_us_label_products'] = load_us_products(row['setid'])
+                    st.session_state['ml_us_label_id'] = row['setid']
+            a, b, c = st.columns([1, 2, 1])
+            if a.button(tr('이전', 'Previous'), disabled=page <= 1, key='ml_us_previous'):
+                st.session_state['ml_us_page'] -= 1
+                st.rerun()
+            b.caption(tr(f'미국 레이블 {page} 페이지', f'U.S. labels · page {page}'))
+            if c.button(tr('다음', 'Next'), disabled=not result.get('hasMore'), key='ml_us_next'):
+                st.session_state['ml_us_page'] += 1
+                st.rerun()
+        except (USUnavailable, ValueError):
+            st.error(tr('미국 공식 자료 조회를 완료하지 못했습니다. 잠시 후 다시 검색하거나 DailyMed 원문을 확인하세요.',
+                        'The U.S. source could not be verified. Retry later or consult DailyMed directly.'))
+            source_link('DailyMed', 'https://dailymed.nlm.nih.gov/dailymed/')
+    if st.session_state.get('ml_us_label_id'):
+        _choose_us_product(st.session_state.get('ml_us_label_products', []), lang, st.session_state.ml_us_label_id)
+
+
+def _scan_us(lang):
+    from composition import SourceError, load_label
+    from medilens_us import product_from_record
+    from package_scan import manual_ndc, barcode_ndcs, scan_photo as us_scan_photo, package_matches
+    tr = lambda k, e: k if lang == 'ko' else e
+    st.info(tr('미국 포장의 NDC 또는 지원되는 NDC 바코드를 확인합니다. 정확한 포장 코드가 확인된 제품만 표시합니다.',
+               'Check a U.S. package NDC or supported NDC barcode. Only products with an exact structured package match are shown.'))
+    method = st.radio(tr('미국 코드 입력 방식', 'U.S. code input'), ['manual', 'camera', 'photo'], horizontal=True,
+                      format_func=lambda v: {'manual': tr('코드 입력', 'Enter code'), 'camera': tr('카메라', 'Camera'), 'photo': tr('사진', 'Photo')}[v], key='ml_us_scan_method')
+    code, picture = '', None
+    if method == 'manual':
+        code = st.text_input(tr('포장 NDC(하이픈 포함) 또는 바코드 숫자', 'Package NDC with hyphens, or barcode digits'), max_chars=200, key='ml_us_code')
+    else:
+        st.caption(tr('개인정보 없는 포장만 사용하세요. 사진은 앱 서버에서 코드만 읽고 파일로 저장하지 않습니다.',
+                      'Use packaging without personal details. The app server reads the code without saving an image file.'))
+        picture = (st.camera_input(tr('미국 포장 촬영', 'Photograph U.S. package'), key='ml_us_camera') if method == 'camera'
+                   else st.file_uploader(tr('미국 포장 사진', 'U.S. package photo'), type=['png', 'jpg', 'jpeg', 'webp'], max_upload_size=8, key='ml_us_photo'))
+    signature = hashlib.sha256(picture.getvalue()).hexdigest() if picture else code.strip()
+    if st.button(tr('미국 포장 확인', 'Check U.S. package'), disabled=not signature, type='primary', key='ml_us_scan_submit'):
+        st.session_state.pop('ml_us_scan_results', None)
+        st.session_state.pop('ml_mobile_product', None)
+        try:
+            if picture:
+                candidates = us_scan_photo(picture.getvalue())
+            elif '-' in code:
+                candidates = manual_ndc(code)
+            elif len(code.strip()) == 14 and code.strip().isdigit():
+                candidates = barcode_ndcs('01' + code.strip(), 'DataMatrix', ']d2')
+            else:
+                candidates = barcode_ndcs(code.strip(), 'EAN13' if len(code.strip()) == 13 else 'UPCA')
+            if not candidates:
+                raise ValueError('Unsupported U.S. package code')
+            with st.spinner(tr('미국 포장 NDC 대조 중…', 'Matching exact U.S. package NDC…')):
+                matches = package_matches(candidates, load_label)
+                products = [product_from_record(record, index) for record, index, _ in matches]
+            st.session_state['ml_us_scan_results'] = (signature, list({p['id']: p for p in products}.values()))
+        except (ValueError, ImportError):
+            st.warning(tr('지원되는 미국 포장 코드를 확인하지 못했습니다. 입력값을 확인하거나 이름으로 검색하세요.',
+                          'A supported U.S. package code could not be verified. Check the code or search by name.'))
+        except SourceError:
+            st.error(tr('미국 공식 포장 자료에 연결하지 못했습니다. 다시 시도하세요.', 'The official U.S. package source is unavailable. Retry later.'))
+    result = st.session_state.get('ml_us_scan_results')
+    if result and result[0] == signature:
+        _choose_us_product(result[1], lang, 'package-' + hashlib.sha256(signature.encode()).hexdigest()[:16])
 
 
 def _status(ingredient, lang):
@@ -200,8 +371,14 @@ def _product(product, lang):
     tr = lambda k, e: k if lang == 'ko' else e
     key = product_key(product)
     st.divider()
-    st.subheader(local(product['name'], lang))
-    st.caption(' · '.join(filter(None, [product['market'], product['id'], product.get('maker'), local(product.get('form'), lang), local(product.get('strength'), lang)])))
+    context = ' · '.join(filter(None, [product['market'], local(product.get('form'), lang), local(product.get('strength'), lang)]))
+    st.markdown(heading_html(local(product['name'], lang), context, 'illustrations/nora-molecule-play-v3.png', 'PRODUCT RECORD'), unsafe_allow_html=True)
+    st.caption(' · '.join(filter(None, [product.get('maker'), product.get('ndc') or product['id']])))
+    if product['market'] == 'US':
+        st.caption(tr('DailyMed 공개 SPL 자료입니다. 제품명·제형·NDC를 각각 확인하세요. 원문 용어는 영어로 유지합니다.',
+                      'Public DailyMed SPL record. Confirm its product name, form and NDC. Source terminology remains in English.'))
+        if product.get('labelScope'):
+            st.caption(local(product['labelScope'], lang))
     if st.session_state.get('ml_mobile_saved'):
         st.info(tr('지갑에 저장한 자료입니다. 현재 허가사항은 원문에서 다시 확인하세요.', 'This is a saved wallet record. Check the current label for updates.'))
     if product.get('example'):
@@ -209,8 +386,15 @@ def _product(product, lang):
     if product.get('labelStatus') == 'partial':
         st.warning(tr('허가자료 일부만 확인했습니다. 미확인 성분·주의사항이 있을 수 있습니다.', 'Only part of the label was retrieved. Ingredients or precautions may be missing.'))
     source_link(tr('공식 품목 원문', 'Original product record'), product.get('sourceUrl'))
+    if product.get('boxedWarnings'):
+        st.warning(tr('이 미국 레이블에는 박스 경고가 있습니다. 적용 환자군·요법과 전체 원문을 먼저 확인하세요.',
+                      'This U.S. label contains a boxed warning. Review its patient groups, regimens and full source text.'))
+        with st.expander(tr('박스 경고 원문 확인', 'Read the boxed warning')):
+            for warning in product['boxedWarnings']:
+                st.write(local(warning['text'], lang))
+                source_link(tr('박스 경고 출처', 'Boxed warning source'), warning.get('sourceUrl') or product['sourceUrl'])
     saved = any(e['key'] == key for e in st.session_state.ml_wallet['entries'])
-    if st.button(tr('이 자료로 지갑 갱신' if saved else '복용 중인 나의 지갑에 담기', 'Update wallet record' if saved else 'Save to my medication wallet'), type='primary', key='ml_mobile_save_' + key):
+    if st.button(tr('이 자료로 지갑 갱신' if saved else '사용 중인 나의 지갑에 담기', 'Update wallet record' if saved else 'Save to my medication wallet'), type='primary', key='ml_mobile_save_' + key):
         try:
             st.session_state['ml_wallet'] = save_product(st.session_state.ml_wallet, product)
             mark_dirty()
@@ -223,13 +407,14 @@ def _product(product, lang):
     counts = {status: sum(_status(i, lang)[0] == status for i in excipients) for status in ('confirmed', 'not-published', 'unavailable')}
     with st.container(border=True):
         st.markdown('### ' + tr('첨가제 함량 한눈에', 'Excipient amounts at a glance'))
-        cols = st.columns(3)
-        for col, status, title in zip(cols, counts, [tr('원문 수치 확인', 'Declared amount'), tr('수치 미공개', 'Not published'), tr('조회 필요', 'Lookup needed')]):
-            col.metric(title, counts[status])
+        st.markdown(stats_html([(tr('수치 확인', 'Declared'), counts['confirmed']),
+                                (tr('수치 미공개', 'Not published'), counts['not-published']),
+                                (tr('조회 필요', 'Unverified'), counts['unavailable'])]), unsafe_allow_html=True)
         if not excipients:
             st.caption(tr('첨가제 목록을 확인하지 못했습니다.', 'An excipient list was not verified.'))
         st.caption(tr('미공개는 0이 아닙니다. 표시 기준과 원문 함량을 그대로 보존합니다.', 'Undisclosed does not mean zero. Original amounts and their stated bases are preserved.'))
-    with st.expander(tr('성분 연결 구조 · 펼치기', 'Ingredient composition · expand')):
+    render_pharmacy(product, lang)
+    with st.expander(tr('성분 놀이터 · 그림 펼치기', 'Ingredient playground · explore')):
         st.caption(tr('성분 구성 안내 그림입니다. 실제 분자 결합이나 함량 비율을 나타내지 않습니다.', 'A composition guide, not an actual molecular structure or amount ratio.'))
         pages = max(1, (len(ingredients) + 5) // 6)
         page = st.number_input(tr('성분 페이지', 'Ingredient page'), min_value=1, max_value=pages, value=1, key='ml_orbit_' + key) if pages > 1 else 1
@@ -242,24 +427,57 @@ def _product(product, lang):
             amount = local(ingredient.get('amount'), lang) or badge
             cards.append(f'<article class="ml-ingredient-node {status}"><img alt="" src="{image_uri(str(path))}"><strong>{escape(local(ingredient["name"], lang))}</strong><span>{escape(amount)}</span></article>')
         st.markdown('<div class="ml-ingredient-orbit">' + ''.join(cards) + '</div>', unsafe_allow_html=True)
-    excipient_tab, active_tab = st.tabs([tr('부형제·첨가제 함량', 'Excipient amounts'), tr('주성분', 'Active ingredients')])
-    for tab, kind in [(excipient_tab, 'excipient'), (active_tab, 'active')]:
-        with tab:
-            subset = [i for i in ingredients if i['kind'] == kind]
-            if not subset:
-                st.info(tr('확인된 항목이 없습니다.', 'No verified entries are available.'))
-            for ingredient in subset:
-                status, badge = _status(ingredient, lang)
-                with st.expander(local(ingredient['name'], lang) + ' · ' + (local(ingredient.get('amount'), lang) or badge)):
-                    st.badge(badge, color={'confirmed': 'green', 'not-published': 'gray', 'unavailable': 'orange'}.get(status, 'orange'))
-                    if ingredient.get('amount'):
-                        st.write(local(ingredient['amount'], lang))
-                    if ingredient.get('note'):
-                        st.write(local(ingredient['note'], lang))
-                    for declaration in ingredient.get('declarations', []):
-                        st.write({k: v for k, v in declaration.items() if k != 'sourceUrl' and v})
+    with st.expander('성분표 · 함량과 원문 근거' if lang == 'ko' else 'Ingredient table · amounts & sources'):
+        excipient_tab, active_tab = st.tabs([tr('부형제·첨가제 함량', 'Excipient amounts'), tr('주성분', 'Active ingredients')])
+        for tab, kind in [(excipient_tab, 'excipient'), (active_tab, 'active')]:
+            with tab:
+                subset = [i for i in ingredients if i['kind'] == kind]
+                if not subset:
+                    st.info(tr('확인된 항목이 없습니다.', 'No verified entries are available.'))
+                for ingredient in subset:
+                    status, badge = _status(ingredient, lang)
+                    with st.expander(local(ingredient['name'], lang) + ' · ' + (local(ingredient.get('amount'), lang) or badge)):
+                        st.badge(badge, color={'confirmed': 'green', 'not-published': 'gray', 'unavailable': 'orange'}.get(status, 'orange'))
+                        if ingredient.get('amount'):
+                            st.write(local(ingredient['amount'], lang))
+                        if ingredient.get('note'):
+                            st.write(local(ingredient['note'], lang))
+                        for declaration in ingredient.get('declarations', []):
+                            st.write({k: v for k, v in declaration.items() if k != 'sourceUrl' and v})
                     source_link(tr('성분 원문 근거', 'Original ingredient evidence'), ingredient.get('sourceUrl') or product.get('sourceUrl'))
-    render_pharmacy(product, lang)
+    with st.expander(tr('허가자료 요약 · 주의사항과 원문', 'Label notes · precautions & sources')):
+        st.caption(tr('해당 레이블의 발췌입니다. 환자군·병용요법·발생 빈도는 원문 조건에만 적용됩니다. 전체 원문과 현재 제품을 확인하세요.',
+                      'Label excerpts. Patient groups, regimens and reported rates apply only in their original context. Review the full label for this exact product.'))
+        summaries = product.get('summaries', [])
+        if not summaries:
+            st.info(tr('확인된 주의 요약이 없습니다. 주의할 점이 없다는 뜻은 아닙니다.', 'No precaution summary was verified. This does not mean there are no precautions.'))
+        for n, summary in enumerate(summaries):
+            kinds = {'food': tr('음식·음료', 'Food & drink'), 'adverse': tr('보고된 이상반응', 'Reported reactions'), 'precaution': tr('주의사항', 'Precautions')}
+            st.markdown('**' + kinds.get(summary['kind'], tr('원문', 'Source text')) + '**')
+            st.write(local(summary['text'], lang))
+            source_link(tr(f'원문 근거 {n+1}', f'Source {n+1}'), summary.get('sourceUrl') or product['sourceUrl'])
+
+
+def _care_note(note, title, lang):
+    tr = lambda k, e: k if lang == 'ko' else e
+    with st.container(border=True):
+        st.markdown('**' + title + '**')
+        st.caption(' · '.join(dict.fromkeys(note['products'])))
+        if len(note['text']) <= 300:
+            st.write(note['text'])
+        with st.expander(tr('주의 원문·출처 보기' if len(note['text']) > 300 else '원문 출처 보기',
+                            'Read full note & sources' if len(note['text']) > 300 else 'View sources')):
+            if len(note['text']) > 300:
+                st.write(note['text'])
+            for n, url in enumerate(dict.fromkeys(note['sources'])):
+                source_link(tr(f'원문 근거 {n+1}', f'Source {n+1}'), url)
+
+
+def _meal_card(menu, lang):
+    path = ART / 'wallet' / ('meal-' + menu['id'] + '.png')
+    st.markdown('<article class="ml-meal-card"><img class="ml-meal-art" alt="" src="' + image_uri(str(path))
+                + '"><div><h4>' + escape(local(menu['name'], lang)) + '</h4><p>'
+                + escape(local(menu['ingredients'], lang)) + '</p></div></article>', unsafe_allow_html=True)
 
 
 def _wallet(lang):
@@ -272,34 +490,47 @@ def _wallet(lang):
     with care_tab:
         today = st.session_state.get('ml_local_date') or datetime.now(ZoneInfo('America/Chicago')).date().isoformat()
         plan = daily_care(state, lang, today)
-        st.caption(today + ' · ' + tr(f'복용 중 표시 {plan["activeCount"]}개', f'{plan["activeCount"]} marked as currently used'))
-        st.caption(tr('복용 시각·완료를 확인하거나 병용 안전을 판정하지 않습니다.', 'This does not confirm doses taken or establish combination safety.'))
+        st.markdown(heading_html(tr('오늘의 케어', 'Care for today'), today + ' · ' + tr('한국·미국 저장 자료를 함께 살펴봐요', 'Your saved records together')), unsafe_allow_html=True)
+        st.markdown(stats_html([(tr('사용 중', 'Current medicines'), plan['activeCount']),
+                                (tr('확인할 안내', 'Available notes'), len(plan['notes']))]), unsafe_allow_html=True)
+        st.caption(tr('직접 등록한 목록입니다. 사용 시각·완료나 병용 안전을 판정하지 않습니다.', 'Your own saved list. This does not confirm use or assess combination safety.'))
         for duplicate in plan['duplicates']:
-            st.warning(tr('주성분 이름이 겹쳐요: ', 'Active ingredient name overlaps: ') + duplicate['ingredient'])
-            for entry in duplicate['entries']:
-                st.write(local(entry['product']['name'], lang))
-                source_link(tr('제품 원문', 'Product source'), entry['product']['sourceUrl'])
-            st.caption(tr('함량은 합산하지 않습니다. 함께 사용하는 방법은 약사에게 확인하세요.', 'Amounts are not added. Ask a pharmacist how to use these products.'))
+            st.info(tr('확인할 주성분 연결: ', 'Active ingredient connection to review: ') + duplicate['ingredient'])
+            with st.expander(tr('제품별 제형·함량 확인', 'Review each form & amount')):
+                if duplicate.get('explanation'):
+                    st.write(local(duplicate['explanation'], lang))
+                for record in duplicate.get('records', []):
+                    product = record['entry']['product']
+                    st.markdown('**' + escape(local(product['name'], lang)) + '**')
+                    st.caption(product['market'] + ' · ' + local(product['form'], lang))
+                    st.write(local(record['ingredient']['name'], lang) + ' · ' + local(record.get('amount'), lang))
+                    source_link(tr('원문 함량 근거', 'Original amount source'), record['sourceUrl'])
+                if not duplicate.get('records'):
+                    for entry in duplicate['entries']:
+                        st.write(local(entry['product']['name'], lang))
+                        source_link(tr('제품 원문', 'Product source'), entry['product']['sourceUrl'])
+                st.caption(tr('함량은 합산하지 않습니다. 함께 사용하는 방법은 약사에게 확인하세요.', 'Amounts are not added. Ask a pharmacist how to use these products.'))
         titles = {'food': tr('음식·음료 안내', 'Food & drink'), 'adverse': tr('살펴볼 이상반응', 'Reported reactions'), 'precaution': tr('일상 주의', 'Precautions'), 'unverified': tr('자료 확인 필요', 'Evidence needs review')}
-        for note in plan['notes']:
-            with st.container(border=True):
-                st.markdown('**' + titles[note['kind']] + '**')
-                st.write(note['text'])
-                st.caption(' · '.join(dict.fromkeys(note['products'])))
-                for n, url in enumerate(dict.fromkeys(note['sources'])):
-                    source_link(tr(f'원문 근거 {n+1}', f'Source {n+1}'), url)
+        if any(note['kind'] != 'unverified' for note in plan['notes']):
+            st.caption(tr('저장한 레이블의 발췌입니다. 환자군·병용요법·발생 빈도는 원문의 해당 조건에만 적용됩니다.', 'Saved label excerpts. Patient groups, regimens and reported rates apply only in their original context.'))
+        for note in plan['notes'][:2]:
+            _care_note(note, titles[note['kind']], lang)
+        if len(plan['notes']) > 2:
+            with st.expander(tr(f'다른 안내 {len(plan["notes"])-2}개 보기', f'View {len(plan["notes"])-2} more notes')):
+                for note in plan['notes'][2:]:
+                    _care_note(note, titles[note['kind']], lang)
         st.markdown('### ' + tr('오늘의 일반 식사 아이디어', 'General meal ideas'))
-        reasons = {'empty-wallet': tr('복용 중인 약을 지갑에 담아 주세요.', 'Save the medicines you currently use to your wallet.'),
+        reasons = {'empty-wallet': tr('사용 중인 약을 지갑에 담아 주세요.', 'Save the medicines you currently use to your wallet.'),
                    'needs-review': tr('선택한 건강 상태·치료식에 맞춘 개별 식단 검토가 필요해 자동 메뉴를 보류합니다. 의료진·영양사에게 확인하세요.', 'Your selected health needs require individual nutrition review. Automatic meal ideas are paused; consult your care team or dietitian.'),
                    'no-matching-menu': tr('식품 제외 조건 또는 저장한 음식 안내로 제시할 메뉴가 없습니다.', 'Your exclusions or saved food guidance leave no available menu ideas.'),
                    'general': tr('일반 식사 아이디어이며 약효·부작용 개선이나 약·음식 궁합을 확인한 메뉴가 아닙니다. 실제 소스·양념·교차접촉은 따로 확인하세요.', 'General meal ideas, without a claim of improved drug effects or established compatibility. Check actual sauces, seasonings and cross-contact.')}
-        st.info(reasons[plan['menuStatus']])
+        st.info(local(plan.get('menuReason'), lang) or reasons[plan['menuStatus']])
         if plan['menus']:
-            for col, menu in zip(st.columns(len(plan['menus'])), plan['menus']):
-                with col:
-                    st.markdown(f'<img class="ml-meal-art" alt="" src="{image_uri(str(ART / "wallet" / ("meal-" + menu["id"] + ".png")))}">', unsafe_allow_html=True)
-                    st.markdown('**' + local(menu['name'], lang) + '**')
-                    st.write(local(menu['ingredients'], lang))
+            _meal_card(plan['menus'][0], lang)
+            if len(plan['menus']) > 1:
+                with st.expander(tr('다른 일반 메뉴 보기', 'More general meal ideas')):
+                    for menu in plan['menus'][1:]:
+                        _meal_card(menu, lang)
             source_link('MedlinePlus · Nutrition', 'https://medlineplus.gov/nutrition.html')
     with medicines_tab:
         if not state['entries']:
@@ -309,7 +540,7 @@ def _wallet(lang):
             with st.container(border=True):
                 st.markdown('**' + escape(local(product['name'], lang)) + '**')
                 st.caption(entry['key'] + ' · ' + tr('저장일 (UTC) ', 'Saved (UTC) ') + entry['savedAt'][:10])
-                active = st.toggle(tr('복용 중 · 끄면 보관 중', 'Currently used · off means stored'), value=entry['active'], key='ml_active_' + entry['key'])
+                active = st.toggle(tr('사용 중 · 끄면 보관 중', 'Currently used · off means stored'), value=entry['active'], key='ml_active_' + entry['key'])
                 if active != entry['active']:
                     entry['active'] = active
                     mark_dirty()
@@ -372,8 +603,10 @@ def render_mobile(lang):
         return
     if requested_view := st.session_state.pop('ml_mobile_requested_view', None):
         st.session_state['ml_mobile_view'] = requested_view
+    if requested_market := st.session_state.pop('ml_mobile_requested_market', None):
+        st.session_state['ml_mobile_market'] = requested_market
     st.html('<style>' + (ROOT / 'medilens_mobile.css').read_text() + '</style>')
-    st.caption(tr('모바일의 새로운 기능 · 식약처 공개 허가자료', 'Mobile features · official MFDS public records'))
+    st.caption(tr('한국 MFDS · 미국 DailyMed · 모바일의 기능을 한곳에', 'Korean MFDS · U.S. DailyMed · your mobile features together'))
     view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport'], default='search', required=True,
                                 format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view')
     if view == 'wallet':
@@ -381,7 +614,12 @@ def render_mobile(lang):
     elif view == 'passport':
         render_passport(lang)
     else:
-        st.markdown('## ' + tr('이 약, 무엇으로 이루어졌을까?', 'What is in this medicine?'))
-        _search(lang)
+        if st.session_state.get('ml_mobile_product'):
+            with st.expander(tr('다른 약 찾기 · 국가 변경', 'Find another medicine · change market')):
+                _search(lang)
+        else:
+            st.markdown(heading_html(tr('이 약, 함께 알아봐요', 'Meet your medicine'),
+                                    tr('한국·미국 제품을 찾고, 내 지갑에서 쉽게 살펴봐요.', 'Find Korean or U.S. products and explore them in your wallet.')), unsafe_allow_html=True)
+            _search(lang)
         if product := st.session_state.get('ml_mobile_product'):
             _product(product, lang)

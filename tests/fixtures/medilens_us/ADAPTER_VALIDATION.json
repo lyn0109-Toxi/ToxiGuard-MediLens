@@ -1,0 +1,140 @@
+[
+  {
+    "query": "Tylenol",
+    "status": "passed",
+    "observedAt": "2026-12-10T01:51:51.092779+00:00",
+    "labelCandidateCount": 30,
+    "totalLabelElements": 120,
+    "hasMore": true,
+    "selectedSetid": "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d",
+    "products": [
+      {
+        "id": "2cbf7954-b28f-4d7b-b142-6c6c5c58b25d:70264-026",
+        "name": {
+          "en": "TYLENOL SINUS SEVERE",
+          "ko": "TYLENOL SINUS SEVERE"
+        },
+        "form": {
+          "en": "TABLET, COATED · ORAL",
+          "ko": "TABLET, COATED · ORAL"
+        },
+        "strength": {
+          "en": "ACETAMINOPHEN: 325 mg / 1 unit + GUAIFENESIN: 200 mg / 1 unit + PHENYLEPHRINE HYDROCHLORIDE: 5 mg / 1 unit",
+          "ko": "ACETAMINOPHEN: 325 mg / 1 unit + GUAIFENESIN: 200 mg / 1 unit + PHENYLEPHRINE HYDROCHLORIDE: 5 mg / 1 unit"
+        },
+        "ndc": "70264-026",
+        "activeCount": 3,
+        "excipientCount": 9,
+        "boxedWarningCount": 0,
+        "walletContract": "passed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2cbf7954-b28f-4d7b-b142-6c6c5c58b25d"
+      }
+    ]
+  },
+  {
+    "query": "Allegra",
+    "status": "passed",
+    "observedAt": "2026-12-10T01:51:51.092279+00:00",
+    "labelCandidateCount": 18,
+    "totalLabelElements": 18,
+    "hasMore": false,
+    "selectedSetid": "2de81a41-8488-7e39-e063-6294a90a394b",
+    "products": [
+      {
+        "id": "2de81a41-8488-7e39-e063-6294a90a394b:85237-1920",
+        "name": {
+          "en": "Allegra Allergy 24 hour",
+          "ko": "Allegra Allergy 24 hour"
+        },
+        "form": {
+          "en": "TABLET, FILM COATED · ORAL",
+          "ko": "TABLET, FILM COATED · ORAL"
+        },
+        "strength": {
+          "en": "FEXOFENADINE HYDROCHLORIDE: 180 mg / 1 unit",
+          "ko": "FEXOFENADINE HYDROCHLORIDE: 180 mg / 1 unit"
+        },
+        "ndc": "85237-1920",
+        "activeCount": 1,
+        "excipientCount": 10,
+        "boxedWarningCount": 0,
+        "walletContract": "passed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2de81a41-8488-7e39-e063-6294a90a394b"
+      }
+    ]
+  },
+  {
+    "query": "Tacrolimus",
+    "status": "passed",
+    "observedAt": "2026-12-10T01:51:50.929287+00:00",
+    "labelCandidateCount": 30,
+    "totalLabelElements": 63,
+    "hasMore": true,
+    "selectedSetid": "34ec4989-6933-4237-ae1e-50a0cb90a2fe",
+    "products": [
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-377",
+        "name": {
+          "en": "Tacrolimus",
+          "ko": "Tacrolimus"
+        },
+        "form": {
+          "en": "CAPSULE · ORAL",
+          "ko": "CAPSULE · ORAL"
+        },
+        "strength": {
+          "en": "TACROLIMUS: 0.5 mg / 1 unit",
+          "ko": "TACROLIMUS: 0.5 mg / 1 unit"
+        },
+        "ndc": "60429-377",
+        "activeCount": 1,
+        "excipientCount": 18,
+        "boxedWarningCount": 1,
+        "walletContract": "passed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+      },
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-378",
+        "name": {
+          "en": "Tacrolimus",
+          "ko": "Tacrolimus"
+        },
+        "form": {
+          "en": "CAPSULE · ORAL",
+          "ko": "CAPSULE · ORAL"
+        },
+        "strength": {
+          "en": "TACROLIMUS: 1 mg / 1 unit",
+          "ko": "TACROLIMUS: 1 mg / 1 unit"
+        },
+        "ndc": "60429-378",
+        "activeCount": 1,
+        "excipientCount": 18,
+        "boxedWarningCount": 1,
+        "walletContract": "passed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+      },
+      {
+        "id": "34ec4989-6933-4237-ae1e-50a0cb90a2fe:60429-379",
+        "name": {
+          "en": "Tacrolimus",
+          "ko": "Tacrolimus"
+        },
+        "form": {
+          "en": "CAPSULE · ORAL",
+          "ko": "CAPSULE · ORAL"
+        },
+        "strength": {
+          "en": "TACROLIMUS: 5 mg / 1 unit",
+          "ko": "TACROLIMUS: 5 mg / 1 unit"
+        },
+        "ndc": "60429-379",
+        "activeCount": 1,
+        "excipientCount": 19,
+        "boxedWarningCount": 1,
+        "walletContract": "passed",
+        "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34ec4989-6933-4237-ae1e-50a0cb90a2fe"
+      }
+    ]
+  }
+]

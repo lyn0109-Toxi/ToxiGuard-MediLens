@@ -37,19 +37,96 @@ def same_ingredient(left, right):
     return False
 
 
+# Closed names copied from mobile/ingredientIdentity.ts. This is deliberately
+# not a rule for removing parentheses, salt/hydrate names or material grades.
+REVIEWED_INGREDIENT_RELATIONSHIPS = ({
+    "id": "mfds-acetaminophen-micronized", "kind": "active", "reviewedOn": "2026-12-09",
+    "members": (
+        {"id": "acetaminophen", "names": {"ko": ("아세트아미노펜",), "en": ("Acetaminophen", "아세트아미노펜")}},
+        {"id": "acetaminophen-micronized", "names": {"ko": ("아세트아미노펜(미분화)",), "en": ("아세트아미노펜(미분화)",)}},
+    ),
+    "explanation": {
+        "ko": "검토한 아세트아미노펜·아세트아미노펜(미분화) 표기 및 명시된 한·영문 이름만 연결합니다. 원문 표기·제형·함량·기준은 제품별로 그대로 유지합니다.",
+        "en": "A reviewed connection limited to the listed acetaminophen, micronized acetaminophen and Korean/English names. Original names, forms, amounts and bases remain separate.",
+    },
+    "sources": (
+        {"itemId": "202106092", "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202106092#scroll_02"},
+        {"itemId": "202200525", "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202200525#scroll_02"},
+    ),
+},)
+
+
+def prepare_ingredient_identity(item):
+    names = item.get("name") or {}
+    keys = {(language, normalize_name(names.get(language))) for language in ("ko", "en")
+            if normalize_name(names.get(language))}
+    reviewed = []
+    for rule in REVIEWED_INGREDIENT_RELATIONSHIPS:
+        if item.get("kind") != rule["kind"]:
+            continue
+        member_ids = {member["id"] for member in rule["members"]
+                      if any((language, normalize_name(name)) in keys
+                             for language, values in member["names"].items() for name in values)}
+        if member_ids:
+            reviewed.append({"relationship": rule, "memberIds": member_ids})
+    return {"ingredient": item, "exactKeys": {(item.get("kind"), *key) for key in keys}, "reviewed": reviewed}
+
+
+def match_prepared_ingredients(left, right):
+    if left["ingredient"].get("kind") != right["ingredient"].get("kind"):
+        return None
+    if left["exactKeys"].intersection(right["exactKeys"]):
+        return {"kind": "exact"}
+    for membership in left["reviewed"]:
+        other = next((value for value in right["reviewed"]
+                      if value["relationship"]["id"] == membership["relationship"]["id"]), None)
+        if other:
+            # These translations are expressly listed in the closed rule; no
+            # general synonym expansion or chemical equivalence is inferred.
+            return {"kind": "reviewed", "relationship": membership["relationship"],
+                    "connection": "listed-translation" if membership["memberIds"] == other["memberIds"] else "listed-material-form"}
+    return None
+
+
+def match_ingredient_identity(left, right):
+    return match_prepared_ingredients(prepare_ingredient_identity(left), prepare_ingredient_identity(right))
+
+
 def compare_ingredients(left, right):
     shared = []
+    right_identities = [prepare_ingredient_identity(item) for item in right.get("ingredients", [])]
     for item in left.get("ingredients", []):
-        match = next((other for other in right.get("ingredients", []) if same_ingredient(item, other)), None)
-        if match and not any(same_ingredient(pair["left"], item) for pair in shared):
-            shared.append({"left": item, "right": match})
+        identity = prepare_ingredient_identity(item)
+        matches = [{"left": item, "right": other["ingredient"], "match": match}
+                   for other in right_identities if (match := match_prepared_ingredients(identity, other))]
+        match = next((pair for pair in matches if pair["match"]["kind"] == "exact"), matches[0] if matches else None)
+        if match and not any(match_ingredient_identity(pair["left"], item) for pair in shared):
+            shared.append(match)
     return {
         "shared": shared,
         "activeCount": sum(pair["left"].get("kind") == "active" for pair in shared),
         "excipientCount": sum(pair["left"].get("kind") == "excipient" for pair in shared),
+        "exactCount": sum(pair["match"]["kind"] == "exact" for pair in shared),
+        "reviewedCount": sum(pair["match"]["kind"] == "reviewed" for pair in shared),
         "hasActiveRecords": all(any(item.get("kind") == "active" and localized(item.get("name"))
                                     for item in product.get("ingredients", [])) for product in (left, right)),
     }
+
+
+def has_explicit_non_oral_form(product):
+    """Use an explicit form or recorded route, never a quantity denominator."""
+    form = localized(product.get("form"), "ko") + " " + localized(product.get("form"), "en")
+    routes = product.get("routes") or []
+    if isinstance(routes, list):
+        form += " " + " ".join(route for route in routes if isinstance(route, str))
+    form = unicodedata.normalize("NFKC", form).casefold()
+    return bool(re.search(r"주사|injection|injectable|intravenous|점안|ophthalmic|eye\s*drops|외용|topical|ointment", form))
+
+
+def non_oral_food_note(lang="ko", market=None):
+    source_name = '레이블' if market == 'US' else '허가사항'
+    return ("주사·점안·외용 제형의 자료입니다. 이 제품을 음식과 함께 먹는 방법이나 제품과 연계한 메뉴를 제안하지 않습니다. " + source_name + "의 음식·음료·생활 주의를 확인하세요."
+            if lang == "ko" else "This record has an injection, eye-drop or topical form. It does not give instructions for taking it with food or suggest meals linked to it. Review the food, drink and everyday precautions in its label.")
 
 
 _FOOD_MENTIONS = {
@@ -64,7 +141,7 @@ _FOOD_MENTIONS = {
 def food_guidance(product, category, lang="ko"):
     statements, seen = [], set()
     pattern = _FOOD_MENTIONS.get(category)
-    if pattern is None:
+    if pattern is None and category != "all":
         return {"status": "unverified", "statements": []}
     for summary in product.get("summaries", []):
         if summary.get("kind") != "food":
@@ -72,7 +149,7 @@ def food_guidance(product, category, lang="ko"):
         text = re.sub(r"\s+", " ", localized(summary.get("text"), lang)).strip()
         source = summary.get("sourceUrl") or product.get("sourceUrl") or ""
         key = (text, source)
-        if not text or not source or not pattern.search(text) or key in seen:
+        if not text or not source or (pattern is not None and not pattern.search(text)) or key in seen:
             continue
         seen.add(key)
         statements.append({"text": text, "sourceUrl": source, "sourceName": product.get("sourceName", "")})
@@ -229,24 +306,31 @@ _INGREDIENT_ROLES = [(['acetaminophen', 'paracetamol', '아세트아미노펜', 
    'ko': '클로르페니라민은 콧물과 재채기를 줄이는 항히스타민 성분이에요.'})]
 
 
-def ingredient_explanation(item, lang="ko"):
+def ingredient_explanation(item, lang="ko", product=None):
     normalize_role = lambda value: re.sub(r"[\s-]+", "", unicodedata.normalize("NFKC", value).lower())
     names = item.get("name", {})
     for aliases, description in _INGREDIENT_ROLES:
         known = {normalize_role(alias) for alias in aliases}
         if any(normalize_role(str(names.get(language) or "")) in known for language in ("ko", "en")):
             return localized(description, lang)
+    indication = localized((product or {}).get("indication"), lang)
+    if indication:
+        if (product or {}).get('market') == 'US':
+            heading = "레이블에 기재된 용도" if lang == "ko" else "Uses stated in this product label"
+        else:
+            heading = "이 제품의 허가 효능·효과 발췌" if lang == "ko" else "From the approved uses of this product"
+        return heading + "\n" + indication
     return ""
 
 
 def medicine_tour_steps(product, lang="ko"):
     ko = lang == "ko"
     active = next((item for item in product.get("ingredients", []) if item.get("kind") == "active"), None)
-    role = ingredient_explanation(active, lang) if active else ""
+    role = ingredient_explanation(active, lang, product) if active else ""
     fallback = ("이 자료에서 주성분을 확인하지 못했어요. 제품 원문을 함께 확인해요." if ko else "An active ingredient was not verified here. Check the product label.")
     if active:
         fallback = ((localized(active.get("name"), lang) + "이 주성분으로 표시돼 있어요. 이 제품에서의 역할은 원문을 함께 확인해요.") if ko else (localized(active.get("name"), lang) + " is listed as an active ingredient. Check its use in the product label."))
-    result = [{"id": "ingredients", "title": "어떤 성분이 들어 있을까요?" if ko else "Meet the ingredients", "body": [role or fallback], "needsVerification": not bool(role), "sources": [product.get("sourceUrl", "")]}]
+    result = [{"id": "ingredients", "title": "어떤 성분이 들어 있을까요?" if ko else "Meet the ingredients", "body": [role or fallback], "needsVerification": not bool(role), "sources": [product.get("indicationSourceUrl") or product.get("sourceUrl", "")]}]
     for key, kinds, title in (("cautions", ("adverse", "precaution"), "부작용·주의" if ko else "Side effects & precautions"), ("food", ("food",), "이 제품의 음식 안내" if ko else "This product’s food notes")):
         summaries = [item for item in product.get("summaries", []) if item.get("kind") in kinds and localized(item.get("text"), lang)]
         result.append({"id": key, "title": title, "body": [localized(item["text"], lang) for item in summaries] or ["확인된 요약이 없어요. 제품 원문과 약사에게 확인해 주세요." if ko else "No verified summary is available. Check the label and ask a pharmacist."], "needsVerification": not bool(summaries), "sources": list(dict.fromkeys(item.get("sourceUrl") or product.get("sourceUrl", "") for item in summaries)) or [product.get("sourceUrl", "")]})

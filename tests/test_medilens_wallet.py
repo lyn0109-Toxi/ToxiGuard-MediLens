@@ -74,6 +74,10 @@ class WalletTests(TestCase):
             lambda v: v['entries'][0]['product']['ingredients'][0]['amount'].update(en=12),
             lambda v: v['entries'][0]['product']['summaries'][0]['text'].update(en={}),
             lambda v: v['entries'][0]['product'].update(sourceUrl='javascript:alert(1)'),
+            lambda v: v['entries'][0]['product'].update(indication={'ko': [], 'en': ''}),
+            lambda v: v['entries'][0]['product'].update(indicationSourceUrl='javascript:alert(1)'),
+            lambda v: v['entries'][0]['product'].update(indicationExcerpt='true'),
+            lambda v: v['entries'][0]['product'].update(indicationExcerpt=True),
             lambda v: v['entries'][0]['product']['ingredients'][0]['declarations'][0].update(basis=[]),
             lambda v: v['entries'][0].update(savedAt='yesterday'),
             lambda v: v['profile']['foodAllergies'].append({}),
@@ -144,3 +148,74 @@ class WalletTests(TestCase):
             self.assertEqual(daily_care(state, 'ko', '2026-12-08')['menuStatus'], 'needs-review')
         state['entries'][0]['active'] = False
         self.assertEqual(daily_care(state, 'ko', '2026-12-08')['menuStatus'], 'empty-wallet')
+
+    def test_reviewed_cross_market_duplicate_keeps_each_original_record_and_unit_basis(self):
+        kr = product()
+        kr['ingredients'][0]['name'] = {'ko': '아세트아미노펜(미분화)', 'en': '아세트아미노펜(미분화)'}
+        kr['ingredients'][0]['amount'] = {'ko': '100 mL당 3.2 g', 'en': '3.2 g per 100 mL'}
+        kr['form'] = {'ko': '현탁액', 'en': 'Suspension'}
+        us = product('us-fixture')
+        us.update(market='US', name={'ko': 'Original US caplet', 'en': 'Original US caplet'},
+                  form={'ko': 'CAPLET', 'en': 'CAPLET'}, sourceName='DailyMed',
+                  sourceUrl='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fixture')
+        us['ingredients'][0].update(name={'ko': 'ACETAMINOPHEN', 'en': 'ACETAMINOPHEN'},
+                                    amount={'ko': '325 mg per caplet', 'en': '325 mg per caplet'},
+                                    sourceUrl=us['sourceUrl'])
+        state = save_product(save_product(empty_wallet(), kr), us)
+        before = deepcopy(state)
+        plan = daily_care(state, 'en', '2026-12-09')
+        self.assertEqual(plan['duplicateCount'], 1)
+        duplicate = plan['duplicates'][0]
+        self.assertEqual(duplicate['match']['kind'], 'reviewed')
+        self.assertEqual({entry['key'] for entry in duplicate['entries']}, {'KR:202106092', 'US:us-fixture'})
+        self.assertEqual([row['amount']['en'] for row in duplicate['records']], ['3.2 g per 100 mL', '325 mg per caplet'])
+        self.assertEqual(duplicate['records'][1]['sourceUrl'], us['sourceUrl'])
+        self.assertEqual(duplicate['records'][0]['ingredient']['name']['ko'], '아세트아미노펜(미분화)')
+        self.assertEqual(state, before)
+
+    def test_duplicate_groups_keep_all_products_when_exact_and_reviewed_connections_intersect(self):
+        state = empty_wallet()
+        for index, (ko, en) in enumerate((('아세트아미노펜', '아세트아미노펜'),
+                                          ('아세트아미노펜(미분화)', '아세트아미노펜(미분화)'),
+                                          ('ACETAMINOPHEN', 'ACETAMINOPHEN'))):
+            state = save_product(state, product(str(202000001 + index), ko, en))
+        plan = daily_care(state, 'ko', '2026-12-09')
+        self.assertEqual(len(plan['duplicates']), 1)
+        self.assertEqual(len(plan['duplicates'][0]['entries']), 3)
+        self.assertEqual(len(plan['duplicates'][0]['records']), 3)
+
+    def test_only_explicit_nonoral_forms_suppress_menus_and_clinical_diet_needs_take_precedence(self):
+        injection = product()
+        injection['form'] = {'ko': '주사제', 'en': 'Injection'}
+        injection['summaries'] = []
+        state = save_product(empty_wallet(), injection)
+        plan = daily_care(state, 'en', '2026-12-09')
+        self.assertEqual(plan['menus'], [])
+        self.assertTrue(plan['onlyNonOral'])
+        self.assertIn('non-oral', plan['menuReason'])
+        self.assertEqual(plan['menuStatus'], 'no-matching-menu')
+        state['profile']['careNeeds'] = ['kidney']
+        self.assertEqual(daily_care(state, 'en', '2026-12-09')['menuStatus'], 'needs-review')
+        state['profile']['careNeeds'] = []
+        unknown = product('202000009')
+        unknown['form'] = {'ko': '제형 미확인', 'en': 'Form unverified'}
+        unknown['strength'] = {'ko': '1 mL당 2 mg', 'en': '2 mg per mL'}
+        mixed = save_product(state, unknown)
+        self.assertFalse(daily_care(mixed, 'en', '2026-12-09')['onlyNonOral'])
+        self.assertTrue(daily_care(mixed, 'en', '2026-12-09')['menus'])
+
+    def test_wallet_roundtrip_preserves_active_and_excipient_declarations_and_full_indication(self):
+        item = product()
+        statement = '환자군 및 병용요법의 조건을 포함한 원문 전체입니다.\n' * 100
+        item.update(indication={'ko': statement, 'en': ''},
+                    indicationSourceUrl=item['sourceUrl'] + '#scroll_03', indicationExcerpt=True)
+        item['ingredients'][0]['declarations'].append({
+            'amount': '4.23', 'unit': 'mg', 'basis': '1정 중-속방부', 'equivalent': '원문 환산량',
+            'note': '', 'sourceText': statement, 'sourceUrl': item['sourceUrl'] + '#scroll_02'})
+        item['ingredients'][1]['declarations'] = [{
+            'amount': '0.395', 'unit': 'g', 'basis': '1 mL당', 'equivalent': '', 'note': '',
+            'sourceText': '이것은 함량 표기 경계 검사를 위한 합성 원문입니다.', 'sourceUrl': item['sourceUrl'] + '#scroll_05'}]
+        state = save_product(empty_wallet(), item)
+        restored = valid_wallet(json.loads(json.dumps(state, ensure_ascii=False)))
+        self.assertEqual(restored['entries'][0]['product'], item)
+        self.assertEqual(restored['entries'][0]['product']['indication']['ko'], statement)

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "generator": "Built-in image_gen",
+  "reference": "assets/illustrations/nora-guide-v2.png",
+  "purpose": "Decorative Nora companions for welcome, daily-care and ingredient guide; no medical or safety claims",
+  "assets": [
+    {
+      "name": "daily-wave",
+      "file": "assets/illustrations/nora-daily-wave-v3.png",
+      "source": "assets/illustrations/source/nora-daily-wave-v3.png",
+      "appSize": 384,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production transparent PNG for a modern, cute Korean medicine information app. Image 1 is a character and material reference only. Keep Nora's recognizable rounded translucent ice-blue shield body, pearly pale face, dark navy oval eyes, tiny warm smile, flowing blue lower ribbon, small white mitten hands and soft white feet. Create a NEW pose, not the original pose. Premium softly lit 3D satin-toy illustration, restrained mint and lavender accents, polished smooth surfaces, clear silhouette readable at 80px. Centered single compact character, complete feet/hands visible, square canvas with 12% transparent padding, genuine transparent alpha background. No environment, floor, text, letters, numbers, watermark, red cross, confetti, health-efficacy badge or medical promise. New pose: Nora welcomes the user with one hand making a broad friendly wave beside its face and the other hand holding a small plain mint pocket wallet with a single lavender card peeking out. Slight playful lean and one foot lifted a little, balanced graceful silhouette. Keep the wallet minimal so the face is dominant. Calm, friendly, uncluttered."
+    },
+    {
+      "name": "molecule-play",
+      "file": "assets/illustrations/nora-molecule-play-v3.png",
+      "source": "assets/illustrations/source/nora-molecule-play-v3.png",
+      "appSize": 384,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production transparent PNG for a modern, cute Korean medicine information app. Image 1 is a character and material reference only. Keep Nora's recognizable rounded translucent ice-blue shield body, pearly pale face, dark navy oval eyes, tiny warm smile, flowing blue lower ribbon, small white mitten hands and soft white feet. Create a NEW pose, not the original pose. Premium softly lit 3D satin-toy illustration, restrained mint and lavender accents, polished smooth surfaces, clear silhouette readable at 80px. Centered single compact character, complete feet/hands visible, square canvas with 12% transparent padding, genuine transparent alpha background. No environment, floor, text, letters, numbers, watermark, red cross, confetti, health-efficacy badge or medical promise. New pose: Nora is curiously examining one small mint and lavender decorative three-ball-and-stick compound model floating just above its open mitten hand, while the other hand holds a small rounded clear magnifying glass at chest level. Nora looks pleasantly curious with the same tiny warm smile. One coherent compact subject. The molecule is a decorative motif with no letters, formula, atomic labels or scientific claims. Keep the magnifier simple and visible at 80px. Calm and playful."
+    }
+  ]
+}
