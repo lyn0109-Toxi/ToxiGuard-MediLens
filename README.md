@@ -2,6 +2,25 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Adventure map and discovery cards · December 10, 2026
+
+The mobile workspace now has **Adventure map**: six open areas, 18 short
+Korean/English events, and 18 discovery cards. Choose a place below the original
+island illustration, answer a label-reading question, read its linked FDA/NLM/NIH
+source, then collect one knowledge star and card. Revisiting never duplicates a
+reward. The collection supports search, collected/undiscovered filters and direct
+navigation back to a card's event.
+
+Product ingredient records and the original three quiz stickers stay in the
+ingredient passport. Adventure progress is stored separately on this browser and
+included in device backups; older backups preserve existing adventure progress.
+Map highlights follow the shared motion preference and device reduced-motion
+setting. All six area controls and event choices are native accessible widgets.
+
+Implementation: `medilens_adventure.py`, `medilens_adventure_ui.py` and the scoped
+mobile stylesheet. Original generated PNG and full prompt:
+`assets/mobile/play/adventure-map-v1.png` and `adventure-map-v1.json` in that folder.
+
 ## Complete mobile activity workflows · December 9, 2026
 
 Comparison choices now include strength, form and product ID/NDC. Each product
