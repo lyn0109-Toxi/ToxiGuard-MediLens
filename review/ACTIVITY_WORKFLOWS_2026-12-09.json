@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Chicago",
+  "recordedAtUTC": "2026-12-10T04:58:37.860056+00:00",
+  "baselineCommit": "61c37760a9bc7dca2659eb038cb344011106338b",
+  "changes": [
+    "Exact comparison options with strength, form, market and NDC/ID",
+    "Always-visible product/source summaries and complete unique ingredients; source tables expand on demand",
+    "Empty compare and home passport have working search actions; next product automatically compares with original anchor",
+    "Current product can be added directly to passport; new/already/full feedback and searchable pages",
+    "Wrong quiz feedback survives activity/language changes; correct explanation remains with sticker",
+    "Clearing can be undone, merging subsequent learning; capacity preserves existing records and refuses unsafe over-capacity undo",
+    "Questions use five native quick topics and retain latest three valid selections without stale-extra loss",
+    "Food question action precedes long complete-source expanders",
+    "Comparison question download includes both product identities, strengths/forms and exact source URLs"
+  ],
+  "tests": {
+    "command": "python -m pytest -q tests/",
+    "environment": "Same-source local snapshot outside iCloud, with original git history supplied read-only through GIT_DIR for the existing legacy-safety test",
+    "passed": 416,
+    "subtestsPassed": 283,
+    "durationSeconds": 30.79,
+    "minimumVersion": "Streamlit 1.57: new 21 workflows +5 subtests passed"
+  },
+  "localBrowser": {
+    "origin": "http://127.0.0.1:8534/",
+    "records": "Explicitly labeled saved Korean catalog examples KR:202106092 and KR:202007585; no patient-specific profile",
+    "verified": [
+      "Empty home passport → native find action → search",
+      "Current product → passport add8, new/already feedback, search filter",
+      "Wrong quiz explanation → food activity → passport retains explanation; corrected answer awards sticker",
+      "Clear → undo restores8 ingredients+sticker; browser reload restores them again",
+      "Alcohol source wording → question action → correctly bound card",
+      "Quick topic additions reach3; next replaces oldest; selected topic click removes it",
+      "Empty compare → find another → open Neuromis → automatic comparison with Tylenol",
+      "Zero shared still shows both original products, strengths, sources and all recorded unique ingredients",
+      "Comparison → question → actual browser download"
+    ],
+    "downloadFileVerified": {
+      "bothIDs": [
+        "202007585",
+        "202106092"
+      ],
+      "bothStrengths": [
+        "0.5 mg as tacrolimus per capsule",
+        "500 mg per tablet"
+      ],
+      "bothExactSources": true,
+      "bytes": 763
+    }
+  },
+  "publicBeforeFix": {
+    "origin": "https://toxiguard-medilens.streamlit.app/",
+    "verified": [
+      "Compare button opened a text-only empty state with no action",
+      "Empty passport contained quiz but no direct current-product add or search action",
+      "Wrong quiz explanation visible immediately after submit",
+      "Alcohol label note → question selection → actual download worked"
+    ],
+    "learningDataWritten": false
+  },
+  "publicAfterDeployment": "Recorded separately in ACTIVITY_WORKFLOWS_2026-12-09_DEPLOYED.json",
+  "sourceSha256": {
+    "pharmacy.py": "55d5d12f467570efa0becdd635d56d54bc431e8573c3639b0eda84d6b835d00f",
+    "pharmacy_ui.py": "e18cec37cff695d03042289773238e3b050e5aa7f104c6f5598dbf97addd0c98",
+    "medilens_mobile_ui.py": "886dd9889e9bc7838a36d16e4e969f3f4c28e15346f9669c0b99e6013bb74d77",
+    "tests/test_comparison_workflows.py": "d3e2095c141b80dc6f6a26c2e893a67b741882c9bfeda175e8f9c7ba3b3f2d7f",
+    "tests/test_question_workflows.py": "28da26268b2eace5e85b1431f58f0b716e548253d49fc82a14ddcec637e2ad37",
+    "tests/test_passport_workflows.py": "8f36e917fc051f8ce8dd1a2ed37178683d4abe2191b862e3846aff942fb31115"
+  }
+}

@@ -2,6 +2,25 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Complete mobile activity workflows · December 9, 2026
+
+Comparison choices now include strength, form and product ID/NDC. Each product
+keeps its own identity and source even with no shared ingredients; expandable
+unique-ingredient lists preserve original amounts and declarations. Find-another
+opens search and returns the next product directly to comparison.
+
+The passport can add the current product directly, search learned names, retain
+quiz feedback, and undo clearing without losing later learning. Its 300-entry
+limit preserves existing records. Food questions are available before long source
+notes. Question shortcuts add/remove topics; contextual additions retain the
+latest three without silently losing choices, and comparison downloads preserve
+both products and source URLs.
+
+Validation: 416 web tests and 283 subtests passed; 21 new workflows also pass on
+Streamlit 1.57. Real browser actions cover all four activities, additions, quiz
+answers, undo, reload persistence, search→comparison and actual question-file
+download. Details: [activity workflow QA](review/ACTIVITY_WORKFLOWS_2026-12-09.json).
+
 ## Interactive mobile illustrations · December 9, 2026
 
 Activity artwork now has a real native button covering the entire card. Explore,

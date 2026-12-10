@@ -48,6 +48,13 @@ def _open_product(product, saved=False):
     st.session_state['ml_mobile_requested_view'] = 'search'
     if product.get('market') in ('KR', 'US'):
         st.session_state['ml_mobile_requested_market'] = product['market']
+    anchor = st.session_state.get('ml_pharmacy_compare_anchor')
+    if anchor and anchor != product_key(product):
+        from pharmacy_ui import _key
+        key = _key(product)
+        st.session_state[f'ml_pharmacy_feature_{key}'] = 'compare'
+        st.session_state[f'ml_compare_saved_{key}'] = anchor
+        st.session_state.pop('ml_pharmacy_compare_anchor', None)
 
 
 def _load(code, lang):

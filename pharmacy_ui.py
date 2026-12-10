@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from base64 import b64encode
+import copy
 from functools import lru_cache
 from hashlib import sha256
 from html import escape
@@ -17,6 +18,7 @@ from pharmacy import (
     food_guidance, learning_key, localized, medicine_tour_steps, product_key,
     question_card, restore_learning, has_explicit_non_oral_form, non_oral_food_note,
     is_safe_source_url,
+    match_ingredient_identity,
 )
 
 ART = Path(__file__).parent / 'assets' / 'mobile' / 'play'
@@ -87,16 +89,63 @@ def remember_product(product):
     st.session_state.ml_pharmacy_products = dict(list(products.items())[-100:])
 
 
-def _ask(product, question):
+def _choose_question(product, identifier, text=None, context=None):
     key = _key(product)
-    existing = st.session_state.get(f"ml_pharmacy_extra_{key}", [])
-    st.session_state[f"ml_pharmacy_extra_{key}"] = list(dict.fromkeys(existing + [question]))[-3:]
-    identifier = "extra_" + sha256(question.encode()).hexdigest()[:12]
+    texts = {'extra_' + sha256(value.encode()).hexdigest()[:12]: value
+             for value in st.session_state.get(f'ml_pharmacy_extra_{key}', [])}
+    if text is not None:
+        texts[identifier] = text
+    valid = {item[0] for item in QUESTION_OPTIONS} | set(texts)
+    if identifier not in valid:
+        return
     saved_key = f"ml_question_saved_{key}"
-    selected = st.session_state.get(saved_key, [])
-    st.session_state[saved_key] = [value for value in selected if value != identifier][:2] + [identifier]
+    selected = list(dict.fromkeys(value for value in st.session_state.get(saved_key, []) if value in valid))
+    status = 'already' if identifier in selected else 'replaced' if len(selected) >= 3 else 'added'
+    if identifier not in selected:
+        selected = (selected + [identifier])[-3:]
+    st.session_state[saved_key] = selected
+    retained = [value for value in selected if value in texts]
+    retained += [value for value in reversed(texts) if value not in retained]
+    st.session_state[f'ml_pharmacy_extra_{key}'] = [texts[value] for value in retained[:3]]
+    contexts = dict(st.session_state.get(f'ml_question_context_{key}', {}))
+    if context:
+        contexts[identifier] = copy.deepcopy(context)
+    st.session_state[f'ml_question_context_{key}'] = {value: contexts[value] for value in set(selected) | set(retained[:3]) if value in contexts}
+    st.session_state[f'ml_question_feedback_{key}'] = status
     st.session_state[f"ml_question_revision_{key}"] = st.session_state.get(f"ml_question_revision_{key}", 0) + 1
     st.session_state[f"ml_pharmacy_feature_{key}"] = "questions"
+
+
+def _ask(product, question, context=None):
+    _choose_question(product, 'extra_' + sha256(question.encode()).hexdigest()[:12], question, context)
+
+
+def _toggle_question(product, identifier):
+    key = _key(product)
+    selected = list(st.session_state.get(f'ml_question_saved_{key}', []))
+    if identifier in selected:
+        st.session_state[f'ml_question_saved_{key}'] = [value for value in selected if value != identifier]
+        st.session_state[f'ml_question_feedback_{key}'] = 'removed'
+        st.session_state[f'ml_question_revision_{key}'] = st.session_state.get(f'ml_question_revision_{key}', 0) + 1
+    else:
+        _choose_question(product, identifier)
+
+
+def _find_medicine():
+    st.session_state['ml_mobile_requested_view'] = 'search'
+    st.session_state.pop('ml_mobile_product', None)
+
+
+def _find_comparison_product(product):
+    remember_product(product)
+    st.session_state['ml_pharmacy_compare_anchor'] = product_key(product)
+    _find_medicine()
+
+
+def comparison_product_label(product, lang='ko'):
+    return ' · '.join(str(value) for value in [localized(product.get('name'), lang),
+        localized(product.get('strength'), lang), localized(product.get('form'), lang),
+        product.get('market'), product.get('ndc') or product.get('id')] if value)
 
 
 def _remember_choice(widget_key, saved_key):
@@ -148,7 +197,7 @@ def _food(product, lang):
     key = _key(product)
     non_oral = has_explicit_non_oral_form(product)
     us = product.get('market') == 'US'
-    choices = {"goodfoods": ("좋은 음식", "Meal ideas"), "coffee": ("커피", "Coffee"),
+    choices = {"goodfoods": ("식생활 아이디어", "Meal ideas"), "coffee": ("커피", "Coffee"),
                "milk": ("우유", "Milk"), "grapefruit": ("자몽", "Grapefruit"),
                "alcohol": ("술", "Alcohol"), "meal": ("식사", "Meals")}
     if non_oral:
@@ -161,6 +210,14 @@ def _food(product, lang):
                     index=list(choices).index(st.session_state.get(saved_key, "goodfoods")),
                     key=widget_key, on_change=_remember_choice, args=(widget_key, saved_key))
     general = mode == "goodfoods"
+    question = (_t(lang, '이 제품을 사용할 때 음식·음료·생활에서 확인할 주의가 있나요?',
+                   'Which food, drink or everyday precautions should I check for this product?') if general and non_oral else
+                _t(lang, '이 약을 사용할 때 제 식사나 식단에서 확인할 점이 있나요?',
+                   'What should I check about meals or my diet with this medicine?') if general else
+                _t(lang, f'이 약을 사용할 때 {choices[mode][0]} 관련해서 주의할 점이 있나요?',
+                   f'What should I check about {choices[mode][1].lower()} with this medicine?'))
+    st.button(_t(lang, '이 내용을 약사 질문에 담기', 'Add to pharmacist questions'), key=f'ml_food_ask_{key}',
+              on_click=_ask, args=(product, question), icon=':material/chat_bubble:', width='stretch')
     guidance = food_guidance(product, ("all" if non_oral else "meal") if general else mode, lang)
     with st.container(border=True):
         st.subheader((_t(lang, "이 제품의 음식·생활 관련 레이블" if us else "이 제품의 음식·생활 관련 허가자료", "Food & everyday precautions in this label") if non_oral else
@@ -168,8 +225,13 @@ def _food(product, lang):
                      else _t(lang, "레이블 음식 안내" if us else "허가자료 음식 안내", "Food notes from this product's label"))
         if guidance["status"] == "label":
             for i, statement in enumerate(guidance["statements"]):
-                st.write(statement["text"])
-                _source(statement["sourceUrl"], lang, f"ml_food_source_{key}_{i}")
+                if len(statement['text']) > 400:
+                    with st.expander(_t(lang, f'관련 원문 전체 보기 {i + 1}', f'Read complete label note {i + 1}')):
+                        st.write(statement['text'])
+                        _source(statement['sourceUrl'], lang, f'ml_food_source_{key}_{i}')
+                else:
+                    st.write(statement['text'])
+                    _source(statement['sourceUrl'], lang, f'ml_food_source_{key}_{i}')
         else:
             st.info(_t(lang, "자료 확인 필요 · 현재 자료에서 이 항목의 안내를 확인하지 못했어요.",
                        "More information needed · No guidance about this topic was verified in this record."))
@@ -186,13 +248,6 @@ def _food(product, lang):
                     st.markdown("**" + localized(title, lang) + "**")
                     st.write(localized(description, lang))
         st.link_button("MedlinePlus · Nutrition", NUTRITION_SOURCE, key=f"ml_food_general_source_{key}")
-    question = (_t(lang, "이 제품을 사용할 때 음식·음료·생활에서 확인할 주의가 있나요?", "Which food, drink or everyday precautions should I check for this product?") if general and non_oral else
-                _t(lang, "이 약을 사용할 때 제 식사나 식단에서 확인할 점이 있나요?",
-                   "What should I check about meals or my diet with this medicine?") if general else
-                _t(lang, f"이 약을 사용할 때 {choices[mode][0]} 관련해서 주의할 점이 있나요?",
-                   f"What should I check about {choices[mode][1].lower()} with this medicine?"))
-    st.button(_t(lang, "약사 질문에 추가", "Add to pharmacist questions"), key=f"ml_food_ask_{key}",
-              on_click=_ask, args=(product, question), icon=":material/chat_bubble:")
 
 
 def _tour(product, lang):
@@ -232,19 +287,27 @@ def _tour(product, lang):
                   on_click=_discover, args=(item,))
     st.button(_t(lang, "전체 성분 도감에 담기", "Discover all ingredients"),
               key=f"ml_discover_all_{key}", on_click=_discover_all, args=(product,))
+    st.button(_t(lang, '나의 도감 열기', 'Open my passport'), key=f'ml_tour_passport_{key}',
+              on_click=_select_feature, args=(key, 'passport'))
 
 
 def _discover(item):
-    st.session_state.ml_learning = add_learning(_progress(), item)
-    _dirty()
+    _discover_all({'ingredients': [item]})
 
 
 def _discover_all(product):
     progress = _progress()
+    before = len(progress['entries'])
+    known = {learning_key(item) for item in progress['entries']}
+    unique = {learning_key(item) for item in product.get('ingredients', [])}
     for item in product.get("ingredients", []):
         progress = add_learning(progress, item)
     st.session_state.ml_learning = progress
-    _dirty()
+    added = len(progress['entries']) - before
+    st.session_state['ml_learning_feedback'] = {'added': added, 'already': len(unique & known),
+        'limit': max(0, len(unique - known) - added)}
+    if added:
+        _dirty()
 
 
 def _compare(product, lang):
@@ -262,16 +325,28 @@ def _compare(product, lang):
     if not candidates:
         st.info(_t(lang, "비교할 다른 품목을 검색해서 한 번 열어 주세요. 열어 본 품목의 현재 자료를 비교할 수 있어요.",
                    "Open another product to compare its recorded ingredients here."))
+        st.button(_t(lang, '비교할 다른 약 찾기', 'Find another medicine to compare'), key=f'ml_compare_find_{key}',
+                  on_click=_find_comparison_product, args=(product,), type='primary', width='stretch')
         return
     saved_key = f"ml_compare_saved_{key}"
     widget_key = f"ml_compare_product_{key}"
     previous = st.session_state.get(saved_key)
     chosen = st.selectbox(_t(lang, "비교할 품목", "Compare with"), candidates,
-                          format_func=lambda value: localized(candidates[value].get("name"), lang),
+                          format_func=lambda value: comparison_product_label(candidates[value], lang),
                           index=list(candidates).index(previous) if previous in candidates else 0,
                           key=widget_key, on_change=_remember_choice, args=(widget_key, saved_key))
     other = candidates[chosen]
     comparison = compare_ingredients(product, other)
+    for index, (column, current) in enumerate(zip(st.columns(2), (product, other))):
+        with column:
+            with st.container(border=True, key=f'ml_compare_identity_{key}_{index}'):
+                st.caption(_t(lang, '지금 보고 있는 약' if index == 0 else '비교할 약', 'Current product' if index == 0 else 'Compared product'))
+                st.markdown('**' + localized(current.get('name'), lang) + '**')
+                st.write(localized(current.get('strength'), lang))
+                st.caption(' · '.join(filter(None, [current.get('market'), localized(current.get('form'), lang), current.get('ndc') or current.get('id')])))
+                if current.get('example'):
+                    st.caption(_t(lang, '저장된 예시 자료', 'Saved example record'))
+                _source(current.get('sourceUrl'), lang, f'ml_compare_product_source_{key}_{index}')
     st.caption(_t(lang, "같은 기록명·역할 또는 명시된 검토 관계만 연결합니다. 염·수화물·별칭을 일괄 제거하지 않으며 함량을 더하지 않습니다.",
                   "Connect exact recorded names and roles or explicitly reviewed relationships. Salt, hydrate and alias qualifiers are preserved; quantities are not added."))
     left, right = st.columns(2)
@@ -305,12 +380,33 @@ def _compare(product, lang):
                                 _source(declaration.get('sourceUrl'), lang, f'ml_compare_declaration_{key}_{index}_{side}_{declaration_index}')
     if not comparison["shared"]:
         st.info(_t(lang, "현재 기록에서 같은 성분 이름을 찾지 못했어요.", "No identical recorded ingredient names were found."))
+    for side, current, counterpart in (('left', product, other), ('right', other, product)):
+        unique = [item for item in current.get('ingredients', [])
+                  if not any(match_ingredient_identity(item, other_item) for other_item in counterpart.get('ingredients', []))]
+        if not unique:
+            continue
+        with st.expander(_t(lang, f"{localized(current.get('name'), lang)}에만 기록된 성분 · {len(unique)}개",
+                            f"Recorded only in {localized(current.get('name'), lang)} · {len(unique)}")):
+            for index, item in enumerate(unique):
+                with st.container(border=True):
+                    role = _t(lang, '주성분', 'Active') if item.get('kind') == 'active' else _t(lang, '첨가제', 'Excipient')
+                    st.markdown('**' + localized(item.get('name'), lang) + '** · ' + role)
+                    st.write(amount_text(item, lang))
+                    if item.get('note'):
+                        st.caption(localized(item['note'], lang))
+                    _source(item.get('sourceUrl') or current.get('sourceUrl'), lang, f'ml_compare_unique_{key}_{side}_{index}')
+                    for declaration in item.get('declarations', []):
+                        st.write({field: value for field, value in declaration.items() if field != 'sourceUrl' and value})
+    st.button(_t(lang, '비교할 다른 약 더 찾기', 'Find another medicine to compare'), key=f'ml_compare_find_{key}',
+              on_click=_find_comparison_product, args=(product,), width='stretch')
     st.warning(_t(lang, "이름이 겹치지 않아도 병용 안전을 뜻하지 않습니다. 함께 사용할지는 약사에게 확인하세요.",
                   "A lack of shared names does not establish safe use together. Ask a pharmacist."))
-    question = _t(lang, f"{localized(product.get('name'), lang)}와 {localized(other.get('name'), lang)}의 성분을 함께 확인해 주실 수 있나요?",
-                  f"Could you review the ingredients of {localized(product.get('name'), lang)} and {localized(other.get('name'), lang)} together?")
+    question = _t(lang, f"{comparison_product_label(product, lang)}와 {comparison_product_label(other, lang)}의 성분을 함께 확인해 주실 수 있나요?",
+                  f"Could you review the ingredients of {comparison_product_label(product, lang)} and {comparison_product_label(other, lang)} together?")
+    context = [{field: current.get(field) for field in ('id', 'market', 'name', 'strength', 'form', 'ndc', 'sourceUrl')}
+               for current in (product, other)]
     st.button(_t(lang, "비교 질문을 약사 질문에 추가", "Add a comparison question"),
-              key=f"ml_compare_ask_{key}", on_click=_ask, args=(product, question))
+              key=f"ml_compare_ask_{key}", on_click=_ask, args=(product, question, context))
 
 
 def _earn(quiz_id, answer):
@@ -318,38 +414,120 @@ def _earn(quiz_id, answer):
     _dirty()
 
 
+def _submit_quiz(quiz_id, answer):
+    quiz = next(item for item in QUIZZES if item['id'] == quiz_id)
+    feedback = dict(st.session_state.get('ml_quiz_feedback', {}))
+    feedback[quiz_id] = {'answer': answer, 'correct': answer == quiz['correctId']}
+    st.session_state['ml_quiz_feedback'] = feedback
+    if answer == quiz['correctId']:
+        _earn(quiz_id, answer)
+
+
+def _reset_quiz_feedback(quiz_id):
+    feedback = dict(st.session_state.get('ml_quiz_feedback', {}))
+    feedback.pop(quiz_id, None)
+    st.session_state['ml_quiz_feedback'] = feedback
+
+
 def _clear_learning():
+    st.session_state['ml_learning_undo'] = {'learning': copy.deepcopy(_progress()),
+        'feedback': copy.deepcopy(st.session_state.get('ml_quiz_feedback', {}))}
     st.session_state.ml_learning = empty_learning()
+    st.session_state['ml_quiz_feedback'] = {}
+    st.session_state['ml_quiz_revision'] = st.session_state.get('ml_quiz_revision', 0) + 1
+    st.session_state.pop('ml_learning_feedback', None)
     _dirty()
 
 
-def render_passport(lang="ko", *, key_prefix="ml_passport"):
+def _undo_learning():
+    undo = st.session_state.get('ml_learning_undo')
+    if not undo:
+        return
+    previous, current = undo['learning'], _progress()
+    if len({learning_key(item) for item in previous['entries'] + current['entries']}) > 300:
+        st.session_state['ml_learning_feedback'] = {'undoLimit': True}
+        return
+    restored = copy.deepcopy(previous)
+    for item in current['entries']:
+        restored = add_learning(restored, item)
+    restored['earnedQuizIds'] = list(dict.fromkeys(previous['earnedQuizIds'] + current['earnedQuizIds']))
+    st.session_state.ml_learning = restored
+    st.session_state['ml_quiz_feedback'] = {**undo.get('feedback', {}), **st.session_state.get('ml_quiz_feedback', {})}
+    st.session_state.pop('ml_learning_undo', None)
+    st.session_state.pop('ml_learning_feedback', None)
+    st.session_state['ml_quiz_revision'] = st.session_state.get('ml_quiz_revision', 0) + 1
+    _dirty()
+
+
+def _learning_notice(lang):
+    result = st.session_state.get('ml_learning_feedback')
+    if not result:
+        return
+    if result.get('undoLimit'):
+        st.warning(_t(lang, '합치면 도감 한도 300개를 넘어 되돌리지 못했어요. 현재 기록과 이전 기록은 그대로 보관 중입니다.',
+                      'Restoring would exceed 300 ingredients. Your current and previous records are both retained.'))
+    else:
+        st.success(_t(lang, f"새로 담은 성분 {result['added']}개 · 이미 담긴 성분 {result['already']}개",
+                      f"{result['added']} new ingredients · {result['already']} already in your passport"))
+        if result['limit']:
+            st.warning(_t(lang, f"도감 한도 300개로 {result['limit']}개는 추가하지 않았어요. 기존 기록은 유지합니다.",
+                          f"{result['limit']} ingredients were not added because the 300-entry passport is full. Existing records are preserved."))
+
+
+def render_passport(lang="ko", *, key_prefix="ml_passport", product=None):
     """May also be called from the home view, outside a selected product."""
     progress = _progress()
-    if cards := activity_cards_html(lang, feature='passport'):
-        st.markdown(cards, unsafe_allow_html=True)
     st.subheader(_t(lang, "나의 성분 도감", "My ingredient passport"))
+    st.caption(_t(lang, f"알아본 성분 {len(progress['entries'])} / 300 · 지식 스티커 {len(progress['earnedQuizIds'])}개",
+                  f"{len(progress['entries'])} / 300 ingredients explored · {len(progress['earnedQuizIds'])} knowledge stickers"))
     st.caption(_t(lang, "성분명·역할과 지식 스티커를 저장해요. 제품별 함량과 복용 기록은 도감에 저장하지 않아요.",
                   "Save names, roles and knowledge stickers. Product quantities and dose-taking records do not belong in the passport."))
-    if not progress["entries"]:
+    if product is not None:
+        known = {learning_key(item) for item in progress['entries']}
+        remaining = len({learning_key(item) for item in product.get('ingredients', [])} - known)
+        st.button(_t(lang, f'이 제품 성분 {remaining}개 도감에 담기' if remaining else '이 제품 성분은 모두 담겨 있어요 ✓',
+                     f'Add {remaining} ingredients from this product' if remaining else 'All ingredients from this product are saved ✓'),
+                  key=f'{key_prefix}_add_current', on_click=_discover_all, args=(product,),
+                  disabled=remaining == 0, type='primary', width='stretch')
+    _learning_notice(lang)
+    if st.session_state.get('ml_learning_undo'):
+        st.info(_t(lang, '도감을 비웠어요. 이 세션에서 이전 기록을 되돌릴 수 있어요.',
+                   'The passport was cleared. You can restore the previous records in this session.'))
+        st.button(_t(lang, '도감 비우기 되돌리기', 'Undo clearing passport'), key=f'{key_prefix}_undo', on_click=_undo_learning)
+    if not progress['entries']:
         st.info(_t(lang, "약 탐험에서 성분을 도감에 담아 보세요.", "Discover ingredients in Explore to start your passport."))
-    for item in progress["entries"]:
-        st.write(localized(item.get("name"), lang) + " · " +
-                 (_t(lang, "주성분", "Active") if item.get("kind") == "active" else _t(lang, "첨가제", "Excipient")))
+        if product is None:
+            st.button(_t(lang, '성분을 알아볼 약 찾기', 'Find a medicine to explore'), key=f'{key_prefix}_find', on_click=_find_medicine)
+    else:
+        query = st.text_input(_t(lang, '도감에서 성분 찾기', 'Find an ingredient in your passport'), key=f'{key_prefix}_search')
+        entries = [item for item in progress['entries'] if query.casefold() in localized(item.get('name'), lang).casefold()]
+        pages = max(1, (len(entries) + 11) // 12)
+        page = st.selectbox(_t(lang, '도감 페이지', 'Passport page'), range(pages),
+                            format_func=lambda value: f'{value + 1} / {pages}',
+                            key=f'{key_prefix}_page_' + sha256(query.encode()).hexdigest()[:8]) if pages > 1 else 0
+        if not entries:
+            st.caption(_t(lang, '일치하는 성분이 없어요. 다른 이름으로 찾아보세요.', 'No matching ingredient. Try another recorded name.'))
+        for item in entries[page * 12:(page + 1) * 12]:
+            st.write(localized(item.get('name'), lang) + ' · ' +
+                     (_t(lang, '주성분', 'Active') if item.get('kind') == 'active' else _t(lang, '첨가제', 'Excipient')))
     st.markdown("#### " + _t(lang, "지식 스티커", "Knowledge stickers"))
     for quiz in QUIZZES:
         if quiz["id"] in progress["earnedQuizIds"]:
             st.success("✓ " + localized(quiz["sticker"], lang))
+            st.caption(localized(quiz['explanation'], lang))
             continue
         with st.container(border=True):
+            feedback = st.session_state.get('ml_quiz_feedback', {}).get(quiz['id'])
+            options = [choice[0] for choice in quiz['choices']]
+            previous = feedback.get('answer') if feedback else None
             answer = st.radio(localized(quiz["question"], lang), [choice[0] for choice in quiz["choices"]],
-                              index=None, format_func=lambda value, quiz=quiz: localized(dict(quiz["choices"])[value], lang),
-                              key=f"{key_prefix}_quiz_{quiz['id']}")
-            if st.button(_t(lang, "정답 확인", "Check answer"), disabled=answer is None,
-                         key=f"{key_prefix}_submit_{quiz['id']}"):
-                if answer == quiz["correctId"]:
-                    _earn(quiz["id"], answer)
-                    st.rerun()
+                              index=options.index(previous) if previous in options else None,
+                              format_func=lambda value, quiz=quiz: localized(dict(quiz["choices"])[value], lang),
+                              key=f"{key_prefix}_quiz_{quiz['id']}_{st.session_state.get('ml_quiz_revision', 0)}",
+                              on_change=_reset_quiz_feedback, args=(quiz['id'],))
+            st.button(_t(lang, '정답 확인', 'Check answer'), disabled=answer is None,
+                      key=f"{key_prefix}_submit_{quiz['id']}", on_click=_submit_quiz, args=(quiz['id'], answer))
+            if feedback:
                 st.info(localized(quiz["explanation"], lang))
     if progress["entries"] or progress["earnedQuizIds"]:
         st.button(_t(lang, "도감과 스티커 비우기", "Clear passport and stickers"),
@@ -362,6 +540,26 @@ def _questions(product, lang):
     questions = {identifier: localized(text, lang) for identifier, text in QUESTION_OPTIONS}
     questions.update({"extra_" + sha256(value.encode()).hexdigest()[:12]: value for value in extra})
     saved_key = f"ml_question_saved_{key}"
+    selected_ids = st.session_state.get(saved_key, [])
+    short = {'together': ('다른 약과 함께', 'Other medicines'), 'meals': ('식사 방법', 'Meals'),
+             'avoid': ('음식·음료', 'Food & drink'), 'effects': ('부작용', 'Side effects'),
+             'excipients': ('첨가제·알레르기', 'Excipients & allergies')}
+    st.caption(_t(lang, '버튼으로 질문을 고르세요. 다시 누르면 선택을 해제해요. 최대 3개까지 담을 수 있어요.',
+                  'Tap a topic to add or remove a question. Keep up to three.'))
+    with st.container(key=f'ml_question_quick_{key}', horizontal=True):
+        for identifier, _ in QUESTION_OPTIONS:
+            chosen = identifier in selected_ids
+            st.button(('✓ ' if chosen else '+ ') + _t(lang, *short[identifier]),
+                      key=f'ml_question_add_{identifier}_{key}', type='primary' if chosen else 'secondary',
+                      on_click=_toggle_question, args=(product, identifier), width='content')
+    feedback = st.session_state.get(f'ml_question_feedback_{key}')
+    notices = {'added': ('질문 카드에 담았어요.', 'Added to your question card.'),
+               'already': ('이미 카드에 있는 질문이에요.', 'This question is already in your card.'),
+               'removed': ('질문을 카드에서 뺐어요.', 'Removed from your question card.'),
+               'replaced': ('최대 3개에 맞춰 가장 먼저 고른 질문을 새 질문으로 바꿨어요.',
+                            'Replaced the oldest selected question to keep the latest three.')}
+    if feedback in notices:
+        st.success(_t(lang, *notices[feedback]))
     revision = st.session_state.get(f"ml_question_revision_{key}", 0)
     widget_key = f"ml_question_selection_{key}_{revision}"
     selection = st.multiselect(_t(lang, "약사에게 물어볼 질문을 최대 3개 골라 주세요", "Choose up to three questions for your pharmacist"),
@@ -371,16 +569,30 @@ def _questions(product, lang):
     if not selection:
         st.caption(_t(lang, "질문을 고르면 큰 글씨 카드로 정리해 드려요.", "Choose a question to prepare a clear question card."))
         return
+    st.caption(_t(lang, f'선택한 질문 {len(selection)} / 3', f'Selected questions {len(selection)} / 3'))
     card = question_card(product, [questions[identifier] for identifier in selection], lang)
     heading = _t(lang, "약사님, 함께 확인해 주세요", "Questions for my pharmacist")
     html = (f'<article class="ml-pharmacist-card"><h3>{escape(heading)}</h3>'
             f'<h2>{escape(card["name"])}</h2><p>{escape(card["maker"])} · {escape(card["id"])}</p>'
+            f'<p>{escape(comparison_product_label(product, lang))}</p>'
             f'<p>{escape(card["activeNames"])}</p><ol>'
             + "".join(f"<li>{escape(text)}</li>" for text in card["questions"]) + "</ol></article>")
     st.markdown(html, unsafe_allow_html=True)
+    context_products = {}
+    contexts = st.session_state.get(f'ml_question_context_{key}', {})
+    for identifier in selection:
+        for current in contexts.get(identifier, []):
+            context_products[product_key(current)] = current
+    if context_products:
+        st.markdown('#### ' + _t(lang, '함께 확인할 제품과 원문', 'Products and sources to review together'))
+        for index, current in enumerate(context_products.values()):
+            st.write(comparison_product_label(current, lang))
+            _source(current.get('sourceUrl'), lang, f'ml_question_context_source_{key}_{index}')
     st.caption(_t(lang, "이 화면을 약사에게 보여 주세요. 다른 약·영양제와 알레르기도 함께 알려 주세요.",
                   "Show this screen to your pharmacist, along with your other medicines, supplements and allergies."))
-    content = "\n".join([heading, card["name"], card["maker"], card["id"], card["activeNames"], "", *[f"{i + 1}. {q}" for i, q in enumerate(card["questions"])], "", card["sourceUrl"]])
+    content = "\n".join([heading, card["name"], card["maker"], card["id"], comparison_product_label(product, lang), card["activeNames"], "",
+        *[f"{i + 1}. {q}" for i, q in enumerate(card["questions"])], "", card["sourceUrl"],
+        *['\n' + comparison_product_label(current, lang) + '\n' + str(current.get('sourceUrl') or '') for current in context_products.values()]])
     st.download_button(_t(lang, "질문 카드 저장", "Save question card"), content,
                        file_name="medilens-pharmacist-questions.txt", mime="text/plain", key=f"ml_question_download_{key}")
     _source(card["sourceUrl"], lang, f"ml_question_source_{key}")
@@ -402,10 +614,11 @@ def render_pharmacy(product, lang="ko"):
         if selected == "food":
             _food(product, lang)
         elif selected == "tour":
+            _learning_notice(lang)
             _tour(product, lang)
         elif selected == "compare":
             _compare(product, lang)
         elif selected == "passport":
-            render_passport(lang, key_prefix=f"ml_passport_{key}")
+            render_passport(lang, key_prefix=f"ml_passport_{key}", product=product)
         else:
             _questions(product, lang)

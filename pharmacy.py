@@ -216,7 +216,10 @@ def add_learning(progress, item):
     result = copy.deepcopy(progress)
     cleaned = clean_learning_entry(item)
     if cleaned and not any(learning_key(entry) == learning_key(cleaned) for entry in result["entries"]):
-        result["entries"] = (result["entries"] + [cleaned])[-300:]
+        # Reaching capacity must never silently evict the user's older records.
+        if len(result["entries"]) >= 300:
+            return result
+        result["entries"].append(cleaned)
     return result
 
 
