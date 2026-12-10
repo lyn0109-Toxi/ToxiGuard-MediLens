@@ -155,6 +155,7 @@ def _search(lang):
             else:
                 st.session_state['ml_mobile_search'] = (query.strip(), kind)
                 st.session_state['ml_mobile_pages'] = {'snapshot': 1, 'live': 1}
+                st.rerun()
         request = st.session_state.get('ml_mobile_search')
         if request:
             lookup_source = st.radio(tr('검색 자료', 'Search data'), ['snapshot', 'live'], horizontal=True,
@@ -250,13 +251,21 @@ def _choose_us_product(products, lang, identity):
         st.rerun()
 
 
+def _retry_us_brand(query):
+    st.session_state['ml_us_search'] = (query, 'all')
+    st.session_state['ml_us_kind'] = 'all'
+    st.session_state['ml_us_page'] = 1
+    for key in ('ml_us_label_products', 'ml_us_label_id', 'ml_mobile_product'):
+        st.session_state.pop(key, None)
+
+
 def _search_us(lang):
     from medilens_us import USUnavailable, UnsupportedProductStructure
     tr = lambda k, e: k if lang == 'ko' else e
     st.caption(tr('DailyMed 공개 SPL 레이블을 검색합니다. 미국 전체 허가·유통 목록을 뜻하지 않으며, 레이블 원문은 영어로 유지합니다.',
                   'Search public DailyMed SPL labels. Coverage is not a complete U.S. approval or marketed-product list. Original label text remains in English.'))
     with st.form('ml_us_search_form'):
-        query = st.text_input(tr('미국 제품명·주성분명', 'U.S. product or active ingredient'), placeholder='Tylenol · Allegra · Tacrolimus',
+        query = st.text_input(tr('미국 제품명·주성분명', 'U.S. product or active ingredient'), placeholder='자디앙 / Jardiance · 메트포르민 / Metformin',
                               max_chars=500, key='ml_mobile_query')
         scopes = {'all': tr('제품·성분', 'Brand & ingredient'), 'active': tr('주성분', 'Active ingredient')}
         scope = st.segmented_control(tr('미국 검색 범위', 'U.S. search scope'), list(scopes), default='all', required=True,
@@ -264,6 +273,8 @@ def _search_us(lang):
         submitted = st.form_submit_button(tr('미국 의약품 찾기', 'Find U.S. medicine'), type='primary', width='stretch')
     st.caption(tr('브랜드명이나 성분명으로 찾은 뒤 정확한 함량을 고르세요. 미국 첨가제는 제품 상세에서 확인합니다.',
                   'Search by brand or ingredient, then choose an exact strength. Review U.S. excipients inside the product record.'))
+    st.caption(tr('한글·영문 이름을 입력할 수 있어요. 확인된 한·영 검색명을 연결하며 제품 원문은 그대로 표시합니다.',
+                  'Enter Korean or English names. Reviewed search-name connections do not change the original product records.'))
     if submitted:
         for key in ('ml_us_label_products', 'ml_us_label_id', 'ml_mobile_product'):
             st.session_state.pop(key, None)
@@ -273,6 +284,7 @@ def _search_us(lang):
         else:
             st.session_state['ml_us_search'] = (query.strip(), scope)
             st.session_state['ml_us_page'] = 1
+            st.rerun()
     request = st.session_state.get('ml_us_search')
     if request:
         page = st.session_state.setdefault('ml_us_page', 1)
@@ -280,10 +292,24 @@ def _search_us(lang):
             with st.spinner(tr('미국 공개 레이블 확인 중…', 'Searching public U.S. labels…')):
                 result = find_us_products(request[0], page, request[1])
             meta = result.get('metadata', {})
+            search_name = meta.get('searchName') or {}
+            if search_name.get('changed'):
+                st.info(tr('검색명 연결: ', 'Search name: ') + str(search_name['originalQuery']) + ' → ' + str(search_name['resolvedQuery']))
+                with st.expander(tr('검색명 연결 근거', 'Search-name sources')):
+                    for source in search_name.get('sources', []):
+                        source_link(str(source['title']), source['url'])
+            elif search_name.get('status') == 'scope-mismatch':
+                st.info(tr('입력한 이름은 제품명입니다. 제품·성분 범위로 검색해 보세요.',
+                           'This is a brand name. Search the brand-and-ingredient scope.'))
+                st.button(tr('제품·성분 범위로 다시 검색', 'Search brands and ingredients'), key='ml_us_retry_brand',
+                          on_click=_retry_us_brand, args=(request[0],))
+            elif search_name.get('status') == 'ambiguous':
+                st.warning(tr('이 이름에는 여러 영문 표기가 연결되어 있어 자동으로 바꾸지 않았습니다. 원문의 영문 이름으로 검색하세요.',
+                              'This name has multiple English spellings. Enter the exact English source name.'))
             if meta.get('observedAt'):
                 st.caption(tr('검색 자료 조회: ', 'Search retrieved: ') + meta['observedAt'])
             rows = result.get('products', [])
-            if not rows:
+            if not rows and not meta.get('searchBlocked'):
                 st.info(tr('일치하는 미국 레이블을 찾지 못했습니다. 함량을 빼고 영문 브랜드명이나 성분명으로 다시 검색하세요.',
                            'No matching U.S. label found. Try the English brand or ingredient without the strength.'))
             if rows:

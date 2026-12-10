@@ -13,6 +13,8 @@ BRAND_ALIASES = {
     '타이레놀콜드에스': '타이레놀콜드-에스',  # MFDS 202106954
     '웨고비': '위고비',           # MFDS 202301384 through 202301388
     '아드빌': '애드빌',           # MFDS 200109769, 200610785
+    'lipitor': '리피토',         # MFDS 200711422's English title uses LIPITO; keep source wording.
+    '코자': 'Cozaar',            # Search the registered brand, excluding unrelated 코자미/코자르탄 names.
 }
 ACTIVE_ALIASES = {
     '파라세타몰': '아세트아미노펜',    # Acetaminophen / paracetamol

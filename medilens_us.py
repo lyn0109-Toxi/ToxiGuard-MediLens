@@ -16,6 +16,7 @@ from uuid import UUID
 
 from composition import SourceError, load_label, search_labels
 from label_safety import safety_model
+from medilens_search_names import resolve_search_name
 
 
 class USUnavailable(SourceError):
@@ -89,7 +90,13 @@ def search_products(query, page=1, scope='all'):
     if type(page) is not int or not 1 <= page <= 10000:
         raise ValueError('Enter a valid page number.')
     try:
-        result = search_labels(query.strip(), page=page, name_type=name_types[scope])
+        search_name = resolve_search_name(query.strip(), market='US', scope=scope)
+        if search_name['status'] in ('scope-mismatch', 'ambiguous'):
+            return {'products': [], 'page': page, 'hasMore': False, 'metadata': {
+                'searchName': search_name, 'searchBlocked': True,
+                'scopeNote': copy.deepcopy(SCOPE_NOTE), 'searchType': name_types[scope],
+                'labelCandidates': True}}
+        result = search_labels(search_name['resolvedQuery'], page=page, name_type=name_types[scope])
         metadata = copy.deepcopy(result.get('metadata', {}))
         current = _integer(metadata.get('current_page', page))
         if current != page:
@@ -119,7 +126,8 @@ def search_products(query, page=1, scope='all'):
                              'labelVersion': str(row.get('spl_version') or ''),
                              'publishedDate': str(row.get('published_date') or ''), 'isLabel': True})
         metadata.update(observedAt=datetime.now(timezone.utc).isoformat(), scopeNote=copy.deepcopy(SCOPE_NOTE),
-                        sourceUrl=result.get('url', ''), searchType=name_types[scope], labelCandidates=True)
+                        sourceUrl=result.get('url', ''), searchType=name_types[scope], labelCandidates=True,
+                        searchName=search_name)
         return {'products': products, 'page': page, 'hasMore': has_more, 'metadata': metadata}
     except (SourceError, ValueError, TypeError, KeyError) as exc:
         raise USUnavailable('DailyMed search could not be read or verified. Retry or open the official source.') from exc

@@ -2,6 +2,27 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Bilingual search and patient-case verification · December 10, 2026
+
+Korean and English medicine searches now connect reviewed product names and
+ingredient spellings. U.S. searches show the submitted name, connected English
+name and evidence. The bundled MFDS standard-name pairs retain salt, hydrate and
+grade qualifiers; unknown or ambiguous names are not guessed. Jardiance/자디앙,
+Cozaar/코자, Lipitor/리피토 and the tested diabetes/cardiovascular ingredient names
+are covered. A brand entered in active-ingredient scope has an explicit recovery
+action. These are search connections, not equivalent-product or dose decisions.
+
+Korean search continues to match official Korean and English roster fields. A
+reviewed Lipitor spelling connection also finds the source roster's `LIPITO` entry;
+Cozaar/코자 searches avoid unrelated similarly named brands. Opening a new search
+from a product returns to the stable search layout before fetching results.
+
+A synthetic five-product diabetes/cardiovascular walkthrough verified wallet
+saving, reload recovery, comparison and question export. Diet-review and allergy
+settings now withhold general meal ideas in product Food as well as the wallet.
+Original label text remains available with explicit patient-group context. The
+app does not determine whether the five-product regimen is safe or appropriate.
+
 ## Practical graphics and mobile design · December 10, 2026
 
 The everyday medicine workspace uses compact illustrated service cards and a

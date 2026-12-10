@@ -221,8 +221,10 @@ def _food(product, lang):
     guidance = food_guidance(product, ("all" if non_oral else "meal") if general else mode, lang)
     with st.container(border=True):
         st.subheader((_t(lang, "이 제품의 음식·생활 관련 레이블" if us else "이 제품의 음식·생활 관련 허가자료", "Food & everyday precautions in this label") if non_oral else
-                      _t(lang, "이 약에 확인된 식사 안내", "Meal guidance found for this product")) if general
+                      _t(lang, "레이블에서 찾은 식사 관련 원문", "Meal-related wording in this label")) if general
                      else _t(lang, "레이블 음식 안내" if us else "허가자료 음식 안내", "Food notes from this product's label"))
+        st.caption(_t(lang, '원문에 기재된 소아·성인 등 대상군과 용법 조건을 함께 확인하세요. 개인 맞춤 복약 지시가 아닙니다.',
+                      'Check the original patient group, including pediatric or adult use, and all directions. This is not a personalized instruction.'))
         if guidance["status"] == "label":
             for i, statement in enumerate(guidance["statements"]):
                 if len(statement['text']) > 400:
@@ -239,6 +241,11 @@ def _food(product, lang):
                           "Missing guidance does not establish that there are no food or drink precautions."))
             _source(product.get("sourceUrl"), lang, f"ml_food_source_{key}")
     if general and not non_oral:
+        profile = st.session_state.get('ml_wallet', {}).get('profile', {})
+        if profile.get('careNeeds') or profile.get('foodAllergies'):
+            st.info(_t(lang, '설정한 건강 상태·식품 알레르기는 개별 식단 검토가 필요해 일반 식생활 아이디어를 보류합니다. 의료진·영양사와 확인하세요.',
+                       'Your health or food-allergy settings need individual diet review. General meal ideas are withheld; check with your care team.'))
+            return
         st.markdown("#### " + _t(lang, "일반 식생활 아이디어", "General meal ideas"))
         st.caption(_t(lang, "약효를 높이거나 부작용을 치료하는 추천 음식이 아니에요. 알레르기·식사 제한·치료식은 의료진과 확인해 주세요.",
                       "General nutrition ideas do not establish benefit with this medicine. Ask your care team about allergies, restrictions or prescribed diets."))

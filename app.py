@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# Mobile design release 2026-12-10: practical graphics, compact actions and readable ingredient details.
+# Mobile search release 2026-12-10: bilingual names, stable search navigation and consistent diet settings.
 
 import json
 import ssl
