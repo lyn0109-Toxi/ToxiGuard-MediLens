@@ -4,10 +4,12 @@ Synthetic progress only; these tests do not read a browser or a patient's data.
 """
 from copy import deepcopy
 from unittest import TestCase
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
 from medilens_adventure import CODEX, DISTRICTS, EVENTS, empty_adventure, resolve_event
+from medilens_storage import empty_wallet
 
 
 def expedition_app(*, progress=None):
@@ -34,6 +36,27 @@ def select_event(app, event):
 def answer_event(app, event, answer):
     app.radio(key='ml_adventure_answer_' + event['id']).set_value(answer).run()
     app.button(key='ml_adventure_submit_' + event['id']).click().run()
+
+
+class DelayedDeviceBridge:
+    """Emulate the component delivering its write acknowledgement on a later rerun."""
+    def __init__(self):
+        self.saved = {'wallet': empty_wallet(),
+                      'learning': {'version': 1, 'entries': [], 'earnedQuizIds': []},
+                      'adventure': empty_adventure()}
+        self.pending = None
+        self.acknowledged = []
+
+    def __call__(self, *, command, payload, **kwargs):
+        if command:
+            if self.pending != command:
+                self.pending = command
+                previous = deepcopy(self.saved)
+                self.saved = deepcopy(payload)
+                return {'data': previous, 'today': '2026-12-10'}
+            self.acknowledged.append(command)
+            return {'ack': command, 'today': '2026-12-10'}
+        return {'data': deepcopy(self.saved), 'today': '2026-12-10'}
 
 
 class AdventureWidgetTests(TestCase):
@@ -185,4 +208,51 @@ class AdventureWidgetTests(TestCase):
         app.segmented_control(key='ml_mobile_view').set_value('passport').run()
         self.healthy(app)
         self.assertTrue(app.button(key='ml_passport_adventure'))
+
+    def test_reward_explanation_stays_on_completed_event_through_storage_ack_and_later_reruns(self):
+        bridge = DelayedDeviceBridge()
+        with patch('medilens_storage._bridge', side_effect=bridge):
+            app = AppTest.from_string(
+                'import streamlit as st\n'
+                'from medilens_storage import render_storage\n'
+                'from medilens_adventure_ui import render_adventure\n'
+                'lang = st.selectbox("Test language", ["ko", "en"], key="test_language")\n'
+                'if render_storage(lang):\n'
+                '    render_adventure(lang)\n', default_timeout=10,
+            ).run()
+            event = EVENTS[0]
+            answer_event(app, event, event['correctId'])
+            self.healthy(app)
+            self.assertTrue(app.session_state['ml_storage_pending'])
+            self.assertFalse(bridge.acknowledged)
+            for phase in ('awaiting acknowledgement', 'acknowledged', 'unrelated rerun'):
+                with self.subTest(phase=phase):
+                    self.healthy(app)
+                    self.assertEqual(app.selectbox(key='ml_adventure_event_camp').value, event['id'])
+                    self.assertEqual(app.session_state['ml_adventure']['completedEventIds'], [event['id']])
+                    self.assertEqual(app.session_state['ml_adventure']['unlockedCodexIds'], list(event['codexIds']))
+                    self.assertIn(event['title']['ko'], screen_text(app))
+                    self.assertIn(event['explanation']['ko'], screen_text(app))
+                    self.assertIn('지식별 +1', screen_text(app))
+                    self.assertIn(event['sourceUrl'], [link.proto.url for link in app.get('link_button')])
+                    app.run()
+            self.assertTrue(bridge.acknowledged)
+            self.assertEqual(bridge.saved['adventure'], app.session_state['ml_adventure'])
+            app.selectbox(key='test_language').set_value('en').run()
+            self.healthy(app)
+            self.assertEqual(app.selectbox(key='ml_adventure_event_camp').value, event['id'])
+            self.assertIn(event['explanation']['en'], screen_text(app))
+            self.assertIn('Knowledge star +1', screen_text(app))
+            # Hiding the map genuinely disposes its widget state, just as a
+            # browser-side identity change can. The completed selection and
+            # reward explanation must survive the next widget mount too.
+            app.segmented_control(key='ml_adventure_mode').set_value('codex').run()
+            app.segmented_control(key='ml_adventure_mode').set_value('map').run()
+            self.healthy(app)
+            self.assertEqual(app.selectbox(key='ml_adventure_event_camp').value, event['id'])
+            self.assertIn(event['explanation']['en'], screen_text(app))
+            self.assertIn('Knowledge star +1', screen_text(app))
+            app.button(key='ml_adventure_next').click().run()
+            self.healthy(app)
+            self.assertEqual(app.selectbox(key='ml_adventure_event_camp').value, 'camp-source')
 

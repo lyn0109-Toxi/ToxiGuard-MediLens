@@ -46,9 +46,16 @@ def _open_event(event_id):
     st.session_state['ml_adventure_requested_event'] = event_id
 
 
+def _remember_event(district_id, widget_key):
+    # Completion badges and translated option labels can recreate a selectbox.
+    # Its durable selection must outlive the transient widget and storage ack.
+    st.session_state['ml_adventure_selected_' + district_id] = st.session_state[widget_key]
+
+
 def _check_event(event_id, answer):
     before = _progress()
     event = next(item for item in EVENTS if item['id'] == event_id)
+    st.session_state['ml_adventure_selected_' + event['districtId']] = event_id
     correct = answer == event['correctId']
     feedback = dict(st.session_state.get('ml_adventure_feedback', {}))
     feedback[event_id] = {'answer': answer, 'correct': correct,
@@ -85,15 +92,19 @@ def _event_view(lang, district, progress):
     events = [item for item in EVENTS if item['districtId'] == district['id']]
     ids = [item['id'] for item in events]
     widget_key = 'ml_adventure_event_' + district['id']
+    saved_key = 'ml_adventure_selected_' + district['id']
     requested = st.session_state.pop('ml_adventure_requested_event', None)
     if requested in ids:
-        st.session_state[widget_key] = requested
-    if st.session_state.get(widget_key) not in ids:
-        st.session_state[widget_key] = next((eid for eid in ids if eid not in progress['completedEventIds']), ids[0])
+        st.session_state[saved_key] = requested
+    selected = st.session_state.get(saved_key, st.session_state.get(widget_key))
+    if selected not in ids:
+        selected = next((eid for eid in ids if eid not in progress['completedEventIds']), ids[0])
+    st.session_state[saved_key] = selected
+    st.session_state[widget_key] = selected
     chosen = st.selectbox(_t(lang, '이 구역 이벤트', 'Events in this area'), ids,
                           format_func=lambda eid: ('✓ ' if eid in progress['completedEventIds'] else '')
                           + localized(next(item for item in events if item['id'] == eid)['title'], lang),
-                          key=widget_key)
+                          key=widget_key, on_change=_remember_event, args=(district['id'], widget_key))
     event = next(item for item in events if item['id'] == chosen)
     complete = chosen in progress['completedEventIds']
     with st.container(border=True, key='ml_adventure_event_panel'):
