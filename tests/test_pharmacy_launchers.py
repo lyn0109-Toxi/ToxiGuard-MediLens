@@ -40,7 +40,7 @@ class PharmacyLauncherTests(TestCase):
 
     def test_every_launcher_directly_opens_its_visible_content_and_selected_state(self):
         app = create_app()
-        expected = {'tour': '약 탐험', 'compare': '성분 비교', 'passport': '성분 도감',
+        expected = {'tour': '약 정보', 'compare': '성분 비교', 'passport': '성분 도감',
                     'food': '음식·좋은 식사', 'questions': '약사 질문'}
         for feature, heading in expected.items():
             with self.subTest(feature=feature):
@@ -87,7 +87,7 @@ class PharmacyLauncherTests(TestCase):
         next(button for button in app.button if button.key.startswith('ml_pharmacy_tour_step_open_cautions_')).click().run()
         app.selectbox(key='test_language').select('en').run()
         self.assertFalse(app.exception)
-        self.assertTrue(any(item.value == 'Explore' for item in app.subheader))
+        self.assertTrue(any(item.value == 'Medicine guide' for item in app.subheader))
         self.assertEqual(next(button for button in app.button if button.key.startswith('ml_pharmacy_tour_step_open_cautions_')).proto.type, 'primary')
         app.selectbox(key='test_product').select('second').run()
         self.assertTrue(any('Choose an activity card' in item.value for item in app.caption))
@@ -95,7 +95,7 @@ class PharmacyLauncherTests(TestCase):
         self.assertTrue(any(item.value == 'Compare' for item in app.subheader))
         self.assertIn('250 mg per tablet', '\n'.join(item.value for item in app.markdown))
         app.selectbox(key='test_product').select('first').run()
-        self.assertTrue(any(item.value == 'Explore' for item in app.subheader))
+        self.assertTrue(any(item.value == 'Medicine guide' for item in app.subheader))
         launch(app, 'food')
         self.assertEqual(app.radio[0].value, 'alcohol')
         launch(app, 'questions')

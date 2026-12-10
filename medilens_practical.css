@@ -1,0 +1,100 @@
+/* Practical mobile surfaces. Evidence text, numerical values and hit areas stay still. */
+.stApp:has(.st-key-ml_mobile_view)::before{opacity:.28}
+.stApp:has(.st-key-ml_mobile_view) .st-key-medilens-masthead{min-height:66px;border-radius:18px;box-shadow:0 4px 16px #14313f0d}
+.stApp:has(.st-key-ml_mobile_view) .medilens-wordmark{font-size:clamp(1.55rem,2.6vw,2rem)}
+.ml-illustrated-heading{padding:20px 22px;margin:6px 0 14px;gap:18px;border-radius:19px;background:linear-gradient(115deg,#edf6f2,#f7faf9);border-color:#d9e8e0;box-shadow:none}
+.ml-illustrated-heading::before{width:130px;height:130px;right:-35px;top:-65px;background:#deefea80}
+.ml-illustrated-heading h2{font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.4;margin:5px 0 6px;letter-spacing:-.025em;color:#203f38}
+.ml-illustrated-heading p{font-size:.92rem;line-height:1.65;color:#465f58}
+.ml-illustrated-heading img{width:92px;height:92px;filter:drop-shadow(0 3px 3px #2d55430d)}
+.ml-heading-product{padding:17px 20px;background:#fff;border-color:#dce5e1;align-items:flex-start}
+.ml-heading-product h2{font-size:clamp(1.2rem,2.3vw,1.6rem);overflow-wrap:anywhere}
+.ml-heading-product img{width:66px;height:66px}
+.ml-heading-product p{font-size:.9rem;color:#3d5e53}
+.ml-eyebrow{font-size:.66rem;letter-spacing:.09em;color:#5a7068}
+.ml-stat-grid{margin:10px 0 12px;border-radius:14px;border-color:#e0e8e3;background:#fbfdfc;flex-wrap:nowrap}
+.ml-stat-grid>div{padding:12px 14px;min-width:0;flex:1 1 0;overflow-wrap:anywhere}
+.ml-stat-grid span{font-size:.82rem;line-height:1.5;color:#4d635b}
+.ml-stat-grid strong{font-size:1.55rem;line-height:1.6;font-weight:720;color:#264e40;font-variant-numeric:tabular-nums}
+
+/* Native buttons still cover the complete card, including the illustrated area. */
+[class*="st-key-ml_pharmacy_launch_tour_"],
+[class*="st-key-ml_pharmacy_launch_compare_"],
+[class*="st-key-ml_pharmacy_launch_passport_"]{min-height:148px;border-radius:17px}
+.ml-pharmacy-launch-visual{min-height:148px;padding:15px 14px 30px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;background:#fff;border:1px solid #d9e5df;border-radius:17px}
+.ml-pharmacy-launch-visual[data-feature="compare"],
+.ml-pharmacy-launch-visual[data-feature="passport"]{background:#fff;border-color:#d9e5df}
+.ml-pharmacy-launch-visual[data-active="true"]{background:#f0f8f4;border-color:#3b8b70;box-shadow:inset 0 0 0 1px #3b8b70}
+.ml-pharmacy-launch-art{width:48px;height:58px;margin:0;pointer-events:none;object-fit:contain}
+.ml-pharmacy-launch-copy{min-width:0}
+.ml-pharmacy-launch-copy h4{font-size:.97rem;margin:0 0 4px;line-height:1.4;color:#24473c;overflow-wrap:anywhere}
+.ml-pharmacy-launch-copy p{font-size:.79rem;margin:0;line-height:1.5;color:#51675d;overflow-wrap:anywhere}
+.ml-pharmacy-launch-status{bottom:10px;left:73px;font-size:.7rem;color:#567263;font-weight:650}
+[class*="st-key-ml_pharmacy_open_tour_"] button,
+[class*="st-key-ml_pharmacy_open_compare_"] button,
+[class*="st-key-ml_pharmacy_open_passport_"] button{border-radius:17px;transition:box-shadow .18s ease,background-color .18s ease}
+[class*="st-key-ml_pharmacy_open_tour_"] button:hover,
+[class*="st-key-ml_pharmacy_open_compare_"] button:hover,
+[class*="st-key-ml_pharmacy_open_passport_"] button:hover{background:#25835d06!important;box-shadow:inset 0 0 0 2px #25835d55}
+[class*="st-key-ml_pharmacy_open_tour_"] button:active,
+[class*="st-key-ml_pharmacy_open_compare_"] button:active,
+[class*="st-key-ml_pharmacy_open_passport_"] button:active{background:#25835d13!important;box-shadow:inset 0 0 0 2px #25835d99}
+[class*="st-key-ml_pharmacy_secondary_"] button{border-radius:13px;min-height:48px;transition:background-color .18s ease,border-color .18s ease}
+[class*="st-key-ml_pharmacy_panel_"]{background:#fff;border-radius:18px!important;padding:20px!important;box-shadow:0 4px 16px #274e3d06}
+[class*="st-key-ml_pharmacy_panel_"] [data-testid="stCaptionContainer"]{color:#50645b}
+[class*="st-key-ml_compare_identity_"]{border-radius:15px!important;background:#fafcfb}
+.ml-pharmacist-card{border-radius:18px!important;background:#f6faf7!important;padding:22px!important}
+.ml-pharmacist-card h3{font-size:1.2rem;line-height:1.5;color:#28483b}
+.ml-pharmacist-card h2{font-size:1.15rem!important;overflow-wrap:anywhere;line-height:1.6}
+.ml-pharmacist-card li{font-size:1.02rem!important;line-height:1.75!important;margin:.75rem 0!important}
+.ml-pharmacist-card p{font-size:.88rem;line-height:1.65;overflow-wrap:anywhere}
+[class*="st-key-ml_question_quick_"]{gap:8px}
+[class*="st-key-ml_question_quick_"] button{border-radius:12px;min-height:44px;font-size:.85rem}
+.ml-meal-card{border-radius:18px;padding:18px;gap:16px;border-color:#e1e8de;background:#fffefa}
+.ml-meal-card .ml-meal-art{width:112px;height:116px}
+.ml-meal-card p{font-size:.92rem;line-height:1.75}
+
+/* Quiet decoration makes the interaction visible without displacing information. */
+.ml-illustrated-heading img,.ml-pharmacy-art,.ml-activity-tile img,.ml-meal-art,.ml-pharmacy-launch-art{
+ animation:ml-practical-float 7.5s ease-in-out infinite;
+ animation-play-state:var(--medilens-motion,running);will-change:transform;
+}
+@keyframes ml-practical-float{0%,100%{transform:translateY(1px) rotate(-.5deg)}50%{transform:translateY(-3px) rotate(.5deg)}}
+.st-key-ml_motion_controls{padding:6px 12px;border-radius:14px;border-color:#dfe9e3;background:#ffffffbf;margin:2px 0;box-shadow:none}
+.st-key-ml_mobile_view button{min-height:44px;white-space:normal;line-height:1.4}
+.st-key-ml_mobile_view [data-testid="stButtonGroup"]{flex-wrap:wrap;max-width:100%}
+.st-key-ml_mobile_search_form,.st-key-ml_us_search_form{padding:14px!important;border:1px solid #dce7e0!important;border-radius:17px;background:#fff}
+.st-key-ml_mobile_search_form input,.st-key-ml_us_search_form input{font-size:16px;min-height:44px}
+.st-key-ml_mobile_search_form button,.st-key-ml_us_search_form button{min-height:46px;border-radius:12px}
+.st-key-ml_playground_section{margin:16px 0}
+
+@media(max-width:650px){
+ .ml-illustrated-heading{padding:17px;gap:12px;border-radius:17px;margin-bottom:12px}
+ .ml-illustrated-heading h2{font-size:1.3rem}.ml-illustrated-heading p{font-size:.86rem}
+ .ml-illustrated-heading img{width:70px;height:78px}
+ .ml-heading-product{padding:15px}.ml-heading-product img{width:48px;height:54px}.ml-heading-product h2{font-size:1.2rem}.ml-heading-product p{font-size:.84rem}
+ .ml-stat-grid>div{padding:10px 9px;min-width:0}.ml-stat-grid span{font-size:.78rem}.ml-stat-grid strong{font-size:1.4rem}
+ [class*="st-key-ml_pharmacy_featured_"] [data-testid="stHorizontalBlock"]{flex-direction:column;gap:9px}
+ [class*="st-key-ml_pharmacy_featured_"] [data-testid="stColumn"],
+ [class*="st-key-ml_pharmacy_featured_"] [data-testid="stColumn"]:last-child{width:100%!important;min-width:0!important;flex:1 1 100%!important}
+ [class*="st-key-ml_pharmacy_launch_tour_"],
+ [class*="st-key-ml_pharmacy_launch_compare_"],
+ [class*="st-key-ml_pharmacy_launch_passport_"]{min-height:96px}
+ .ml-pharmacy-launch-visual,
+ [class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-visual{min-height:96px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:11px;padding:13px 14px 27px;align-items:center}
+ .ml-pharmacy-launch-art,
+ [class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-art{width:46px;height:50px;margin:0;grid-row:auto}
+ .ml-pharmacy-launch-copy h4{font-size:1rem;margin-bottom:3px}
+ .ml-pharmacy-launch-copy p,
+ [class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-copy p{font-size:.8rem;margin:0;line-height:1.5}
+ .ml-pharmacy-launch-status,
+ [class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-status{left:71px;bottom:9px;font-size:.7rem}
+ [class*="st-key-ml_pharmacy_secondary_"] button p{font-size:.85rem;overflow-wrap:anywhere}
+ [class*="st-key-ml_pharmacy_panel_"]{padding:15px!important}
+ .ml-pharmacist-card{padding:17px!important}.ml-pharmacist-card h3{font-size:1.12rem}.ml-pharmacist-card li{font-size:1rem!important}
+ .ml-meal-card{padding:16px}.ml-meal-card .ml-meal-art{width:100%;height:110px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ml-illustrated-heading img,.ml-pharmacy-art,.ml-activity-tile img,.ml-meal-art,.ml-pharmacy-launch-art{animation:none;will-change:auto}
+ [class*="st-key-ml_pharmacy_open_"] button,[class*="st-key-ml_pharmacy_secondary_"] button{transition:none}
+}

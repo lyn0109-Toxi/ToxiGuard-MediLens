@@ -98,7 +98,7 @@ def build_playground_html(product, lang='ko', motion_enabled=True):
 def render_playground(product, lang='ko', motion_enabled=True):
     """Render with automatic content height when supported by Streamlit."""
     html = build_playground_html(product, lang, motion_enabled)
-    title = '움직이는 성분 놀이터와 원문 근거' if lang == 'ko' else 'Animated ingredient playground and source evidence'
+    title = '성분 한눈에와 원문 근거' if lang == 'ko' else 'Ingredient overview and source evidence'
     frame = getattr(st, 'iframe', None)
     try:
         modern_frame = callable(frame) and 'alt' in inspect.signature(frame).parameters
@@ -115,28 +115,30 @@ _DOCUMENT = r'''<!doctype html>
 <html lang="__LANG__"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#283b45;background:transparent;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;padding:2px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.62}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #5949a1;outline-offset:3px}
-.playground{max-width:760px;margin:0 auto;padding:16px 12px 14px;border:1px solid #d7e6e3;border-radius:25px;background:linear-gradient(145deg,#eefaf6 0%,#faf9ff 62%,#fff7ed 100%);overflow:hidden}
-.eyebrow{margin:0 0 5px;color:#527066;font-size:10px;font-weight:800;letter-spacing:.16em}.title{font-size:clamp(20px,5.7vw,27px);line-height:1.22;letter-spacing:-.04em;margin:0}.intro{font-size:12px;line-height:1.6;margin:7px 0 12px;color:#53666e}
-.controls{display:flex;gap:8px;flex-wrap:wrap}.control{min-height:44px;padding:10px 14px;border:1px solid #cbd8de;border-radius:15px;background:#fff;font-size:12px;font-weight:750;box-shadow:0 2px 0 #203f4910}.control.primary{background:#304d46;color:#fff;border-color:#304d46}.motion-note{font-size:11px;color:#53666e;min-height:17px;line-height:1.45;margin:7px 0 0}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:17px 0 12px;min-height:12px}
-.ingredient{min-height:151px;min-width:0;padding:9px 5px 10px;border:1px solid #deebe6;background:#ffffffc9;border-radius:23px;display:flex;align-items:center;flex-direction:column;gap:5px;box-shadow:0 4px 12px #35564b08;position:relative}
-.ingredient[aria-pressed="true"]{border:2px solid #587e72;padding:8px 4px 9px;background:#fff;box-shadow:0 4px 15px #365a511a}
-.ingredient.excipient[aria-pressed="true"]{border-color:#8070a6}.art{display:block;width:clamp(64px,19vw,88px);height:clamp(64px,19vw,88px);object-fit:contain;pointer-events:none;animation:float var(--duration,4.4s) ease-in-out infinite;animation-delay:var(--delay,0s);animation-play-state:paused;transform-origin:50% 60%}
-.playing .art{animation-play-state:running}@keyframes float{0%,100%{transform:translate(-3px,3px) rotate(-5deg)}50%{transform:translate(4px,-8px) rotate(5deg)}}
-.kind{font-size:9px;font-weight:800;color:#286b58;background:#e4f5ec;padding:3px 7px;border-radius:20px}.excipient .kind{color:#655185;background:#efebf9}.unverified .kind{color:#62636c;background:#eeeef3}
-.ingredient-name{font-weight:750;font-size:11px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}.ingredient-state{font-size:9px;line-height:1.3;color:#60716d}.ingredient-state.unavailable{color:#88501c}
-.pages{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 12px}.page-button{min-width:44px;min-height:44px;border:1px solid #d4dfdf;background:#fff;border-radius:14px;font-size:19px}.page-label{font-size:11px;color:#52666d;line-height:1.5;text-align:center;min-width:106px}
-.detail{background:#fff;border:1px solid #e0e8e7;border-radius:20px;padding:15px;overflow-wrap:anywhere}.detail-eyebrow{font-size:10px;font-weight:800;letter-spacing:.07em;color:#60716d;margin:0 0 6px}.detail h3{font-size:18px;line-height:1.35;letter-spacing:-.025em;margin:0 0 9px}.detail-kind{font-size:11px;color:#53666e}.amount{font-size:15px;font-weight:750;line-height:1.6;white-space:pre-wrap;margin:9px 0}.status{display:inline-block;padding:5px 9px;border-radius:9px;background:#f0f4f2;font-size:11px;color:#53666e}.status.unavailable{background:#fff2e6;color:#88501c}.status.confirmed{background:#e8f4ed;color:#296347}.note,.record-line{white-space:pre-wrap;font-size:12px;line-height:1.65;margin:9px 0 0;color:#52636c}.record-label{font-weight:750}.source{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:#305e6a;font-size:12px;font-weight:750;text-underline-offset:3px}.missing-source{font-size:11px;color:#68737a;margin:11px 0 0}
-details{margin-top:10px;border-top:1px solid #e8edeb;padding-top:7px}summary{min-height:44px;display:list-item;padding:12px 0;font-size:12px;font-weight:750;cursor:pointer}.declaration{padding:9px 0 12px;border-top:1px dashed #e1e7e7}.declaration:first-child{border-top:0}.source-text{font-size:11px;line-height:1.65;white-space:pre-wrap;color:#5b6a71}
-.legend{font-size:10px;line-height:1.7;color:#62716f;margin:11px 3px 0}.empty{font-size:13px;line-height:1.7;color:#53666e;margin:20px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:340px){.playground{padding:13px 9px}.board{gap:6px}.control{padding:10px 11px;font-size:11px}.ingredient{border-radius:19px}.ingredient-name{font-size:10px}.detail{padding:12px}}
-@media(prefers-reduced-motion:reduce){.art{animation:none!important;transform:none!important}*{scroll-behavior:auto!important}}
+:root{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#243f3b;background:transparent;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;padding:3px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.56}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #207363;outline-offset:3px}
+.playground{max-width:760px;margin:0 auto;padding:22px 20px 18px;border:1px solid #d6e5df;border-radius:22px;background:linear-gradient(155deg,#f5faf7,#fff 72%);overflow:hidden}
+.eyebrow{margin:0 0 7px;color:#587267;font-size:12px;font-weight:750;letter-spacing:.1em}.title{font-size:clamp(23px,5.7vw,29px);line-height:1.3;letter-spacing:-.035em;margin:0}.intro{font-size:15px;line-height:1.65;margin:9px 0 15px;color:#516961}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.control{min-height:44px;padding:10px 15px;border:1px solid #c9dbd2;border-radius:12px;background:#fff;font-size:14px;font-weight:650}.control.primary{background:#335f52;color:#fff;border-color:#335f52}.motion-note{font-size:12px;color:#5d7169;min-height:19px;line-height:1.55;margin:9px 0 0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 0 15px;min-height:12px}
+.ingredient{min-height:178px;min-width:0;padding:15px 10px 12px;border:1px solid #d9e5df;background:#fff;border-radius:16px;display:flex;align-items:center;flex-direction:column;gap:8px;box-shadow:0 2px 8px #254c3e05;position:relative;text-align:center;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+.ingredient[aria-pressed="true"]{border:2px solid #377361;padding:14px 9px 11px;background:#f2f9f5;box-shadow:0 0 0 2px #37736112}.ingredient[aria-pressed="true"]::after{content:"✓";position:absolute;top:9px;right:9px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:#fff;background:#377361;font-size:13px;font-weight:800}
+.ingredient.excipient[aria-pressed="true"]{border-color:#74618f;background:#f7f5fa}.ingredient.excipient[aria-pressed="true"]::after{background:#74618f}.art{display:block;width:80px;height:80px;object-fit:contain;pointer-events:none;animation:float var(--duration,9s) ease-in-out infinite;animation-delay:var(--delay,0s);animation-play-state:paused;transform-origin:50% 60%}
+.playing .art{animation-play-state:running}@keyframes float{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+.kind{font-size:12px;font-weight:700;color:#346650;background:#edf5ef;padding:3px 9px;border-radius:20px}.excipient .kind{color:#6a587e;background:#f1edf6}.unverified .kind{color:#62636c;background:#eeeef3}
+.ingredient-name{font-weight:700;font-size:14px;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}.ingredient-state{font-size:12px;line-height:1.45;color:#5c7065}.ingredient-state.unavailable{color:#8b591e}
+.pages{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px}.page-button{min-width:44px;min-height:44px;border:1px solid #d0dfd7;background:#fff;border-radius:12px;font-size:22px}.page-label{font-size:13px;color:#52695f;line-height:1.5;text-align:center;min-width:106px}
+.detail{background:#fff;border:1px solid #d9e5de;border-radius:16px;padding:20px;overflow-wrap:anywhere}.detail-eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;color:#5f7468;margin:0 0 8px}.detail h3{font-size:21px;line-height:1.4;letter-spacing:-.025em;margin:0 0 11px}.detail-kind{font-size:14px;color:#52695f}.amount{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-wrap;margin:12px 0}.status{display:inline-block;padding:6px 10px;border-radius:8px;background:#f0f4f2;font-size:13px;color:#53685e}.status.unavailable{background:#fff3e6;color:#88551f}.status.confirmed{background:#edf6ef;color:#356b4b}.note,.record-line{white-space:pre-wrap;font-size:16px;line-height:1.7;margin:12px 0 0;color:#4e655b}.record-label{font-weight:700}.source{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;color:#2f6e61;font-size:15px;font-weight:700;text-underline-offset:3px}.missing-source{font-size:14px;color:#63736a;margin:12px 0 0}
+details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min-height:44px;display:list-item;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}.declaration{padding:12px 0 15px;border-top:1px dashed #dae5de}.declaration:first-child{border-top:0}.source-text{font-size:16px;line-height:1.7;white-space:pre-wrap;color:#52675d}
+.legend{font-size:12px;line-height:1.75;color:#5f7167;margin:14px 3px 0}.empty{font-size:15px;line-height:1.7;color:#53685e;margin:20px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(hover:hover){.ingredient:hover{border-color:#8dae9d;box-shadow:0 4px 12px #335f5212}.ingredient[aria-pressed="true"]:hover{border-color:#377361}.ingredient.excipient[aria-pressed="true"]:hover{border-color:#74618f}.control:hover,.page-button:not(:disabled):hover{box-shadow:0 2px 8px #335f5214}}
+@media(max-width:650px){.playground{padding:18px 14px 16px;border-radius:18px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:17px}.ingredient{min-height:176px;padding-left:8px;padding-right:8px}.ingredient[aria-pressed="true"]{padding-left:7px;padding-right:7px}.art{width:76px;height:76px}.detail{padding:16px}.detail h3{font-size:20px}.intro{font-size:14px}.control{font-size:13px;padding:10px 12px}}
+@media(max-width:340px){.playground{padding:15px 10px}.board{gap:8px}.control{padding:10px 11px}.ingredient-name{font-size:13px}.art{width:68px;height:68px}.detail{padding:14px}}
+@media(prefers-reduced-motion:reduce){.art{animation:none!important;transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 <main class="playground" id="playground" aria-labelledby="playground-title">
-<p class="eyebrow">INGREDIENT PLAYGROUND</p><h2 class="title" id="playground-title"></h2><p class="intro" id="intro"></p>
+<p class="eyebrow">INGREDIENT OVERVIEW</p><h2 class="title" id="playground-title"></h2><p class="intro" id="intro"></p>
 <div class="controls"><button type="button" class="control primary" id="motion"></button><button type="button" class="control" id="shuffle"></button></div>
 <p class="motion-note" id="motion-reason" role="status"></p>
 <div class="board" id="board" role="group"></div>
@@ -160,9 +162,9 @@ details{margin-top:10px;border-top:1px solid #e8edeb;padding-top:7px}summary{min
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const state = {page:0, selected:data.ingredients.length ? 0 : null, userPaused:false, order:[]};
   const pageSize=6, pageCount=Math.max(1,Math.ceil(data.ingredients.length/pageSize));
-  el('playground-title').textContent=tr('둥실둥실, 성분 놀이터','A little ingredient playground');
-  el('intro').textContent=tr('궁금한 성분을 톡! 원문에 적힌 함량과 기준을 살펴봐요.','Tap a floating ingredient to explore its original amount and basis.');
-  el('shuffle').textContent=tr('↻ 다시 섞기','↻ Shuffle');
+  el('playground-title').textContent=tr('성분 한눈에','Ingredient overview');
+  el('intro').textContent=tr('성분을 누르면 아래에서 원문 함량과 기준을 확인할 수 있어요.','Select an ingredient to read its original amount and basis below.');
+  el('shuffle').textContent=tr('↻ 보기 순서 바꾸기','↻ Reorder cards');
   el('previous').textContent='‹'; el('next').textContent='›';
   el('previous').setAttribute('aria-label',tr('이전 성분 페이지','Previous ingredient page'));
   el('next').setAttribute('aria-label',tr('다음 성분 페이지','Next ingredient page'));
@@ -238,13 +240,14 @@ details{margin-top:10px;border-top:1px solid #e8edeb;padding-top:7px}summary{min
       button.setAttribute('aria-label',(item.name || tr('이름 미확인','Name unverified'))+' · '+words[item.kind]+' · '+words[item.status]);
       button.setAttribute('aria-pressed',String(state.selected===index));
       const image=make('img',undefined,'art');image.src=data.artwork[item.asset];image.alt='';image.setAttribute('aria-hidden','true');image.draggable=false;
-      image.style.setProperty('--duration',(4.1+(position%3)*.65)+'s');image.style.setProperty('--delay',(-position*.7)+'s');
+      image.style.setProperty('--duration',(8.5+(position%3)*.9)+'s');image.style.setProperty('--delay',(-position*1.1)+'s');
       button.appendChild(image);button.appendChild(make('span',words[item.kind],'kind'));
       button.appendChild(make('span',item.name || tr('이름 미확인','Name unverified'),'ingredient-name'));
       button.appendChild(make('span',words[item.status],'ingredient-state '+item.status));
       button.addEventListener('click',()=>choose(index));
       button.addEventListener('keydown',event=>{
-        const shift={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3};
+        const columns=window.matchMedia('(max-width:650px)').matches?2:3;
+        const shift={ArrowRight:1,ArrowLeft:-1,ArrowDown:columns,ArrowUp:-columns};
         if(!(event.key in shift) && event.key!=='Home' && event.key!=='End')return;
         event.preventDefault();
         const next=event.key==='Home'?0:event.key==='End'?state.order.length-1:Math.max(0,Math.min(state.order.length-1,position+shift[event.key]));

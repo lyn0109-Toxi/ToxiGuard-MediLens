@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "path": "medicine-guide-v4.png",
+      "prompt": "Use case: stylized-concept. Asset type: compact decorative PNG illustration for a practical everyday medicine information mobile application, MediLENS. Primary request: a sophisticated friendly miniature editorial illustration of one frosted teal magnifying lens checking a clean cream medicine-information sheet next to a small plain unbranded white medicine box. Teal/mint, warm white, restrained pale blue accents, soft matte 3D materials, crisp well-separated shapes, restrained soft shadows, professional approachable pharmacy app rather than a game. No characters, no fantasy, no islands, no treasure, no scores, no badges. No text, letters, numbers, symbols that imply clinical safety, dosage claims, logos, or watermark. The paper may have three subtle abstract horizontal rules. Whole objects fully in frame, centered balanced composition, large simple forms recognizable as a 64px UI illustration, generous transparent negative space around the objects. Square canvas. Truly transparent alpha background."
+    },
+    {
+      "path": "medicine-compare-v4.png",
+      "prompt": "Use case: stylized-concept. Asset type: compact transparent PNG decorative illustration for MediLENS, a practical everyday medicine information application. Create two separate clean cream medicine-label cards standing side by side, each with a simple teal header strip and three abstract horizontal muted gray lines. A slender frosted teal magnifying lens rests in front between them, visually suggesting careful comparison while the two cards stay clearly separate. Polished miniature editorial 3D, soft matte ceramic/frosted glass, restrained mint and warm white palette with one pale blue accent, gently lit, small soft shadows, no background. Large recognizable forms suitable for a 56px mobile action-card illustration, square centered composition with all objects fully in frame and clear transparent space around. No text, numbers, readable letters, tick marks, risk scores, scales, badges, logos, characters, fantasy, game objects, treasure, watermark, or medical safety claims. Truly transparent alpha background."
+    }
+  ],
+  "use": "Decorative service graphics for the practical medicine information application. Not product photos or clinical safety indications."
+}

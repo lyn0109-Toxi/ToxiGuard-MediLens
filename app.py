@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# Mobile activity release 2026-12-09: comparison navigation, passport recovery, question shortcuts.
+# Mobile design release 2026-12-10: practical graphics, compact actions and readable ingredient details.
 
 import json
 import ssl

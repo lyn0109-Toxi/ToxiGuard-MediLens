@@ -12,11 +12,12 @@ def image_uri(path):
     return 'data:image/png;base64,' + b64encode(Path(path).read_bytes()).decode('ascii')
 
 
-def heading_html(title, caption, image='illustrations/nora-daily-wave-v3.png', eyebrow='MEDILENS'):
+def heading_html(title, caption, image='play/medicine-guide-v4.png', eyebrow='MEDILENS'):
     src = image_uri(str(ART / image))
-    return ('<section class="ml-illustrated-heading"><div><span class="ml-eyebrow">'
+    variant = ' ml-heading-product' if eyebrow == 'PRODUCT RECORD' else ' ml-heading-service'
+    return ('<section class="ml-illustrated-heading' + variant + '"><div><span class="ml-eyebrow">'
             + escape(eyebrow) + '</span><h2>' + escape(title) + '</h2><p>'
-            + escape(caption) + '</p></div><img alt="" aria-hidden="true" src="' + src + '"></section>')
+            + escape(caption) + '</p></div><img alt="" aria-hidden="true" decoding="async" src="' + src + '"></section>')
 
 
 def tile_html(title, caption, image):

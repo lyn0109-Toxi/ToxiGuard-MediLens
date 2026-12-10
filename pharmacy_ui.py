@@ -23,12 +23,12 @@ from pharmacy import (
 
 ART = Path(__file__).parent / 'assets' / 'mobile' / 'play'
 ACTIVITY_ART = {
-    'tour': ('ingredient-island-v3.png', '약 탐험', 'Explore', '성분과 근거를 살펴봐요', 'Meet ingredients and their evidence'),
-    'compare': ('compare-pair-v3.png', '성분 비교', 'Compare', '제품별 이름과 함량을 나란히', 'Keep each product’s names and amounts separate'),
+    'tour': ('medicine-guide-v4.png', '약 정보', 'Medicine guide', '성분·음식·주의사항 확인', 'Ingredients, food notes and precautions'),
+    'compare': ('medicine-compare-v4.png', '성분 비교', 'Compare', '제품별 성분과 함량 비교', 'Compare each product’s ingredients and amounts'),
     'passport': ('passport-book-v3.png', '성분 도감', 'Passport', '알아본 성분과 지식 스티커', 'Ingredients explored and knowledge stickers'),
 }
 FEATURES = {
-    'tour': ('약 탐험', 'Explore'), 'compare': ('성분 비교', 'Compare'),
+    'tour': ('약 정보', 'Medicine guide'), 'compare': ('성분 비교', 'Compare'),
     'passport': ('성분 도감', 'Passport'), 'food': ('음식·좋은 식사', 'Food & meals'),
     'questions': ('약사 질문', 'Questions'),
 }
@@ -603,7 +603,7 @@ def render_pharmacy(product, lang="ko"):
     key = _key(product)
     st.markdown('<style>.ml-pharmacist-card{padding:1.5rem;border:1px solid #c5dfd4;border-radius:20px;background:#f5fbf8;color:#234740}.ml-pharmacist-card li{font-size:1.2rem;line-height:1.7;margin:.7rem 0}.ml-pharmacist-card h2{font-size:1.4rem}</style>', unsafe_allow_html=True)
     selected = st.session_state.get(f'ml_pharmacy_feature_{key}')
-    st.markdown('### ' + _t(lang, "노라의 작은 약국", "Nora's little pharmacy"))
+    st.markdown('### ' + _t(lang, "필요한 정보 바로 보기", "Useful information"))
     _launchers(product, lang, selected)
     if selected not in FEATURES:
         st.caption(_t(lang, '활동 카드를 눌러 시작해요. 선택한 내용이 바로 아래에 열려요.',

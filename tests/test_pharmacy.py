@@ -228,7 +228,7 @@ class PharmacyUITests(TestCase):
         from pharmacy_ui import activity_cards_html
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ('ingredient-island-v3.png', 'compare-pair-v3.png', 'passport-book-v3.png'):
+            for name in ('medicine-guide-v4.png', 'medicine-compare-v4.png', 'passport-book-v3.png'):
                 (root / name).write_bytes(b'fixture-for-html-only')
             with patch('pharmacy_ui.ART', root):
                 html = activity_cards_html('en')

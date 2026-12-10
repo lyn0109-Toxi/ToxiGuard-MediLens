@@ -387,7 +387,7 @@ def _product(product, lang):
     key = product_key(product)
     st.divider()
     context = ' · '.join(filter(None, [product['market'], local(product.get('form'), lang), local(product.get('strength'), lang)]))
-    st.markdown(heading_html(local(product['name'], lang), context, 'illustrations/nora-molecule-play-v3.png', 'PRODUCT RECORD'), unsafe_allow_html=True)
+    st.markdown(heading_html(local(product['name'], lang), context, 'play/medicine-guide-v4.png', 'PRODUCT RECORD'), unsafe_allow_html=True)
     st.caption(' · '.join(filter(None, [product.get('maker'), product.get('ndc') or product['id']])))
     if product['market'] == 'US':
         st.caption(tr('DailyMed 공개 SPL 자료입니다. 제품명·제형·NDC를 각각 확인하세요. 원문 용어는 영어로 유지합니다.',
@@ -617,7 +617,9 @@ def render_mobile(lang):
         st.session_state['ml_mobile_market'] = requested_market
     motion_enabled = bool(st.session_state.get('medilens_background_motion', True))
     motion_state = 'running' if motion_enabled else 'paused'
-    st.html('<style>.stApp{--medilens-motion:' + motion_state + ';}' + (ROOT / 'medilens_mobile.css').read_text() + '</style>')
+    st.html('<style>.stApp{--medilens-motion:' + motion_state + ';}'
+            + (ROOT / 'medilens_mobile.css').read_text()
+            + (ROOT / 'medilens_practical.css').read_text() + '</style>')
     st.session_state['ml_mobile_motion_enabled'] = motion_enabled
     with st.container(key='ml_motion_controls', horizontal=True, vertical_alignment='center', horizontal_alignment='distribute'):
         st.markdown('<span class="ml-motion-label"><span class="ml-motion-dot" aria-hidden="true"></span>'

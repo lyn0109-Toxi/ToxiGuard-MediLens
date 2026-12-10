@@ -2,6 +2,24 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Practical graphics and mobile design · December 10, 2026
+
+The everyday medicine workspace uses compact illustrated service cards and a
+smaller product header, prioritizing names, strengths, forms and sources. Two
+new transparent PNGs illustrate label lookup and product comparison. The existing
+`tour` action is labeled **Medicine guide / 약 정보**; its native controls and
+source-bound content stay intact.
+
+**Ingredient overview / 성분 한눈에** shows two columns on phones, larger readable
+names and details, and a clear selected state. Arrow keys follow the displayed
+column count. Only decorative artwork moves gently; source text and touch targets
+stay still. The shared motion preference and reduced-motion setting remain in
+force. No game maps, events, reward progression or new collection features are
+included.
+
+Source: `medilens_practical.css`, `medilens_graphics.py`, `medilens_playground.py`.
+PNG assets and exact generation prompts: `assets/mobile/play/practical-v4.json`.
+
 ## Complete mobile activity workflows · December 9, 2026
 
 Comparison choices now include strength, form and product ID/NDC. Each product

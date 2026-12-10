@@ -81,7 +81,7 @@ Object.entries(input.ids).forEach(([id,tag])=>{const e=new Element(tag);e.id=id;
 registry['playground-data'].textContent=JSON.stringify(input.data);
 const media={matches:!!input.reduced,listeners:[],addEventListener(name,fn){this.listeners.push(fn);}};
 const document={getElementById:id=>registry[id],createElement:tag=>new Element(tag)};
-vm.runInNewContext(input.program,{document,window:{matchMedia:()=>media},console,Math,JSON,Array,Number,String,Set});
+vm.runInNewContext(input.program,{document,window:{matchMedia:query=>query.includes('max-width')?{matches:!!input.narrow}:media},console,Math,JSON,Array,Number,String,Set});
 function snapshot(){
  const board=registry.board.children.filter(x=>x.tagName==='BUTTON');
  const detail=registry['ingredient-detail'];
@@ -105,10 +105,10 @@ process.stdout.write(JSON.stringify(snapshots));
 '''
 
 
-def execute(html, actions=(), reduced=False):
+def execute(html, actions=(), reduced=False, narrow=False):
     doc = Document(html)
     result = subprocess.run(['node', '-e', _DOM_RUNNER], input=json.dumps({
-        'ids': doc.ids, 'data': doc.data, 'program': doc.program, 'actions': actions, 'reduced': reduced}),
+        'ids': doc.ids, 'data': doc.data, 'program': doc.program, 'actions': actions, 'reduced': reduced, 'narrow': narrow}),
         text=True, capture_output=True, timeout=10, check=True)
     return json.loads(result.stdout)
 
@@ -172,7 +172,7 @@ class PlaygroundSourceTests(TestCase):
             playground.render_playground(product(1), 'en', False)
             self.assertEqual(len(calls), 1)
             self.assertEqual(calls[0][1]['height'], 'content')
-            self.assertIn('ingredient playground', calls[0][1]['alt'])
+            self.assertIn('Ingredient overview', calls[0][1]['alt'])
             self.assertFalse(Document(calls[0][0]).data['motionEnabled'])
             legacy.assert_not_called()
         with patch.object(playground.st, 'iframe', None, create=True), patch.object(playground.components, 'html') as legacy:
@@ -214,6 +214,17 @@ class PlaygroundInteractionTests(TestCase):
         self.assertEqual(snapshots[5]['selected'], [0])
         self.assertIn('Original ingredient records are unchanged.', snapshots[5]['announcement'])
         self.assertTrue(all(link['rel'] == 'noopener noreferrer' and link['target'] == '_blank' for link in snapshots[0]['links']))
+
+    def test_vertical_keyboard_navigation_matches_two_column_mobile_and_three_column_desktop(self):
+        html = playground.build_playground_html(product(6), 'en')
+        desktop = execute(html, [{'key': 'ArrowDown'}, {'index': 3, 'key': 'ArrowUp'}])
+        mobile = execute(html, [{'key': 'ArrowDown'}, {'index': 2, 'key': 'ArrowUp'}], narrow=True)
+        self.assertEqual(desktop[1]['selected'], [3])
+        self.assertEqual(desktop[1]['focus'], '3')
+        self.assertEqual(mobile[1]['selected'], [2])
+        self.assertEqual(mobile[1]['focus'], '2')
+        self.assertEqual(desktop[2]['selected'], [0])
+        self.assertEqual(mobile[2]['selected'], [0])
 
     def test_pause_resume_and_os_changes_respect_both_user_and_app_settings(self):
         html = playground.build_playground_html(product(1), 'en', True)
