@@ -16,6 +16,29 @@ from medilens_regional import (
     related_matches, render_regional,
 )
 
+def render_conditional_narrative(record, source, lang):
+    """Expose complete label-level wording without assigning ingredient scope."""
+    sections = record.get('inactive_narrative', []) if isinstance(record, dict) else []
+    if not isinstance(sections, (list, tuple)):
+        return
+    pattern = re.compile(r'\b(?:may|might)\s+(?:also\s+)?contain\b|\boptional\b|\bif\s+present\b', re.I)
+    matches = [s for s in sections if isinstance(s, dict) and isinstance(s.get('text'), str)
+               and pattern.search(s['text'])]
+    if not matches:
+        return
+    ko = lang == 'ko'
+    st.warning('레이블 수준 첨가제 원문에 조건 관련 문구가 있습니다. 조건의 범위와 선택한 제품·제형에 적용되는지는 원문에서 확인하세요. 구조화된 성분 항목과 레이블 서술은 별도로 검토해야 합니다.' if ko else
+               'The label-level inactive-ingredient wording contains conditional language. Check the original for its scope and whether it applies to the selected product and formulation. Review structured ingredient entries separately from label narrative.')
+    for section in matches:
+        title = section.get('title')
+        if isinstance(title, str) and title.strip():
+            st.text(title)
+        st.text(section['text'])
+    if isinstance(source, str) and source.strip():
+        st.link_button('선택한 DailyMed 원문 레이블' if ko else 'Selected original DailyMed label', source)
+    else:
+        st.caption('선택한 레이블의 원문 링크가 없습니다.' if ko else 'The selected label source link is unavailable.')
+
 @st.cache_data(ttl=3600, show_spinner=False)
 def search(name, org, role, page, *, name_type='both'):
     if name_type == 'both':
@@ -245,6 +268,7 @@ def render_composition(lang):
     basis = st.radio(tr('함량 표시 기준', 'Amount display basis'), ['label','normalized'], horizontal=True, format_func=lambda v: tr('레이블 원문 기준', 'Original label denominator') if v == 'label' else tr('1정·1 mL 기준', 'Per unit / mL'), key='amount_basis_'+record['setid'])
     st.caption(tr('레이블의 분모는 함량 표시 기준이며 복용량 권장이 아닙니다. 단위가 호환되는 성분만 같은 차트에 표시합니다.', 'The label denominator is a strength basis, not a dosing recommendation. Only compatible units share a chart.'))
     render_map(p, record, lang, basis)
+    render_conditional_narrative(record, source, lang)
     st.markdown(
         '<div id="medilens-label-safety" class="composition-section-anchor" tabindex="-1"></div>'
         + safety_html(record, p, lang),
