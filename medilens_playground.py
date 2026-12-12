@@ -127,28 +127,30 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #20
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 0 15px;min-height:12px}
 .ingredient{min-height:178px;min-width:0;padding:15px 10px 12px;border:1px solid #d9e5df;background:#fff;border-radius:16px;display:flex;align-items:center;flex-direction:column;gap:8px;box-shadow:0 2px 8px #254c3e05;position:relative;text-align:center;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
 .ingredient[aria-pressed="true"]{border:2px solid #377361;padding:14px 9px 11px;background:#f2f9f5;box-shadow:0 0 0 2px #37736112}.ingredient[aria-pressed="true"]::after{content:"✓";position:absolute;top:9px;right:9px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:#fff;background:#377361;font-size:13px;font-weight:800}
-.ingredient.excipient[aria-pressed="true"]{border-color:#74618f;background:#f7f5fa}.ingredient.excipient[aria-pressed="true"]::after{background:#74618f}.art{display:block;width:80px;height:80px;object-fit:contain;pointer-events:none;animation:float var(--duration,9s) ease-in-out infinite;animation-delay:var(--delay,0s);animation-play-state:paused;transform-origin:50% 60%}
-.playing .art{animation-play-state:running}@keyframes float{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+.ingredient.excipient[aria-pressed="true"]{border-color:#74618f;background:#f7f5fa}.ingredient.excipient[aria-pressed="true"]::after{background:#74618f}.art{display:block;width:94px;height:94px;object-fit:contain;pointer-events:none;animation:float var(--duration,4.8s) ease-in-out infinite;animation-delay:var(--delay,0s);animation-play-state:paused;transform-origin:50% 60%;filter:drop-shadow(0 7px 5px #49625412)}
+.playing .art{animation-play-state:running}@keyframes float{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 .kind{font-size:12px;font-weight:700;color:#346650;background:#edf5ef;padding:3px 9px;border-radius:20px}.excipient .kind{color:#6a587e;background:#f1edf6}.unverified .kind{color:#62636c;background:#eeeef3}
 .ingredient-name{font-weight:700;font-size:14px;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}.ingredient-state{font-size:12px;line-height:1.45;color:#5c7065}.ingredient-state.unavailable{color:#8b591e}
 .pages{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px}.page-button{min-width:44px;min-height:44px;border:1px solid #d0dfd7;background:#fff;border-radius:12px;font-size:22px}.page-label{font-size:13px;color:#52695f;line-height:1.5;text-align:center;min-width:106px}
 .detail{background:#fff;border:1px solid #d9e5de;border-radius:16px;padding:20px;overflow-wrap:anywhere}.detail-eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;color:#5f7468;margin:0 0 8px}.detail h3{font-size:21px;line-height:1.4;letter-spacing:-.025em;margin:0 0 11px}.detail-kind{font-size:14px;color:#52695f}.amount{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-wrap;margin:12px 0}.status{display:inline-block;padding:6px 10px;border-radius:8px;background:#f0f4f2;font-size:13px;color:#53685e}.status.unavailable{background:#fff3e6;color:#88551f}.status.confirmed{background:#edf6ef;color:#356b4b}.note,.record-line{white-space:pre-wrap;font-size:16px;line-height:1.7;margin:12px 0 0;color:#4e655b}.record-label{font-weight:700}.source{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;color:#2f6e61;font-size:15px;font-weight:700;text-underline-offset:3px}.missing-source{font-size:14px;color:#63736a;margin:12px 0 0}
 .brief{margin:14px 0;padding:15px;border-radius:13px;background:#edf6f1;border:1px solid #dceae2}.brief h4{font-size:16px;margin:0 0 7px;line-height:1.5}.brief p{font-size:15px;line-height:1.7;margin:0}.brief .brief-scope{font-size:12px;color:#5d7066;line-height:1.65;margin-top:8px}.brief .source{font-size:13px;padding-bottom:0}.brief.unverified,.brief.listed-excipient{background:#f3f2f7;border-color:#e5e2ec}.playing .brief{animation:reveal .2s ease-out}@keyframes reveal{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.playground{background:radial-gradient(ellipse at 8% 0,#e6f4eb,transparent 55%),linear-gradient(145deg,#fafdfb,#f8f6fc);padding:20px;border-radius:24px}.eyebrow{display:none}.intro{font-size:13px;margin:6px 0 0}.heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.controls{flex-wrap:nowrap;gap:6px}.control{width:44px;min-width:44px;padding:0;font-size:20px;display:grid;place-items:center;border-radius:50%;background:#ffffffd9}.control.primary{background:#315d50}.motion-note{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);margin:-1px}
+.board{gap:12px;padding:20px 0 14px}.ingredient{min-height:182px;padding:29px 10px 12px;gap:7px;background:#ffffffd4;border-radius:22px;overflow:hidden}.ingredient[aria-pressed="true"]{padding:28px 9px 11px;background:#edf8f1;box-shadow:0 5px 18px #46765b14}.ingredient::before{content:"";position:absolute;top:34px;left:50%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:radial-gradient(circle,#deeee9cc,transparent 72%);pointer-events:none}.ingredient.excipient::before{background:radial-gradient(circle,#ebe4f7cc,transparent 72%)}.ingredient[aria-pressed="true"]::after{top:auto;bottom:8px;right:8px;width:18px;height:18px;font-size:11px}.kind{position:absolute;top:10px;left:10px;padding:2px 7px;font-size:10px}.ingredient-state{position:absolute;top:9px;right:10px;min-width:20px;min-height:20px;display:grid;place-items:center;border-radius:6px;font-size:11px;font-weight:750;color:#68766f;background:#eff3f0}.ingredient-state.unavailable{background:#fff2e3;color:#8b591e}.ingredient-name{-webkit-line-clamp:2;font-size:13px;line-height:1.4;min-height:36px;position:relative}.pages{margin-bottom:12px}.page-label{font-size:12px}.page-button{border-radius:50%}
+.detail{border-radius:22px;padding:17px;background:#fff}.detail-eyebrow,.detail-kind{display:none}.detail h3{font-size:16px;margin:0;letter-spacing:-.01em}.brief{display:flex;align-items:center;gap:14px;padding:14px 10px;border:0;border-radius:18px;margin:12px 0;background:linear-gradient(105deg,#eef7f1,#f7faf7)}.brief.listed-excipient,.brief.unverified{background:linear-gradient(105deg,#f1edf8,#faf9fc)}.brief .selected-art{width:100px;height:100px;flex:0 0 100px;object-fit:contain}.brief-copy{min-width:0}.brief h4{font-size:21px;letter-spacing:-.025em;margin:0 0 7px;line-height:1.35}.brief .brief-scope{display:inline-block;font-size:11px;line-height:1.5;padding:3px 7px;background:#ffffffb8;border-radius:20px;margin:0}.amount{font-size:17px;margin:10px 0;line-height:1.65}.status{font-size:12px;padding:4px 8px}.role-more{margin-top:12px}.role-more summary{display:flex;align-items:center;justify-content:space-between}.role-more summary::after{content:"+";font-size:19px;color:#5a7668}.role-more[open] summary::after{content:"−"}.role-copy{font-size:14px;line-height:1.8;margin:10px 0}.display-guide{border:0;margin:10px 2px 0;padding:0}.display-guide summary{font-size:11px;font-weight:500;color:#6b7b72;min-height:36px;padding:9px 0}.display-guide .legend{margin:2px 0 8px}.playing .brief .selected-art{animation:float 4.8s ease-in-out infinite}.playing .ingredient[aria-pressed="true"]::before{animation:glow 3.4s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.17);opacity:.55}}
 details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min-height:44px;display:list-item;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}.declaration{padding:12px 0 15px;border-top:1px dashed #dae5de}.declaration:first-child{border-top:0}.source-text{font-size:16px;line-height:1.7;white-space:pre-wrap;color:#52675d}
 .legend{font-size:12px;line-height:1.75;color:#5f7167;margin:14px 3px 0}.empty{font-size:15px;line-height:1.7;color:#53685e;margin:20px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(hover:hover){.ingredient:hover{border-color:#8dae9d;box-shadow:0 4px 12px #335f5212}.ingredient[aria-pressed="true"]:hover{border-color:#377361}.ingredient.excipient[aria-pressed="true"]:hover{border-color:#74618f}.control:hover,.page-button:not(:disabled):hover{box-shadow:0 2px 8px #335f5214}}
-@media(max-width:650px){.playground{padding:18px 14px 16px;border-radius:18px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:17px}.ingredient{min-height:176px;padding-left:8px;padding-right:8px}.ingredient[aria-pressed="true"]{padding-left:7px;padding-right:7px}.art{width:76px;height:76px}.detail{padding:16px}.detail h3{font-size:20px}.intro{font-size:14px}.control{font-size:13px;padding:10px 12px}}
+@media(max-width:650px){.playground{padding:17px 12px 14px;border-radius:22px}.title{font-size:22px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:16px}.ingredient{min-height:176px;padding-left:8px;padding-right:8px}.ingredient[aria-pressed="true"]{padding-left:7px;padding-right:7px}.art{width:88px;height:88px}.detail{padding:15px}.detail h3{font-size:16px}.intro{font-size:12px}.control{font-size:19px;padding:0}.brief .selected-art{width:82px;height:90px;flex-basis:82px}.brief{gap:9px;padding:12px 8px}.brief h4{font-size:20px}.brief .brief-scope{font-size:10px}.record-line{font-size:13px}}
 @media(max-width:340px){.playground{padding:15px 10px}.board{gap:8px}.control{padding:10px 11px}.ingredient-name{font-size:13px}.art{width:68px;height:68px}.detail{padding:14px}}
 @media(prefers-reduced-motion:reduce){.art{animation:none!important;transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 <main class="playground" id="playground" aria-labelledby="playground-title">
-<p class="eyebrow">INGREDIENT OVERVIEW</p><h2 class="title" id="playground-title"></h2><p class="intro" id="intro"></p>
-<div class="controls"><button type="button" class="control primary" id="motion"></button><button type="button" class="control" id="shuffle"></button></div>
+<p class="eyebrow">INGREDIENT OVERVIEW</p><div class="heading-row"><h2 class="title" id="playground-title"></h2><div class="controls"><button type="button" class="control primary" id="motion"></button><button type="button" class="control" id="shuffle"></button></div></div><p class="intro" id="intro"></p>
 <p class="motion-note" id="motion-reason" role="status"></p>
 <div class="board" id="board" role="group"></div>
 <nav class="pages" id="pages"><button type="button" class="page-button" id="previous"></button><span class="page-label" id="page-label"></span><button type="button" class="page-button" id="next"></button></nav>
 <section class="detail" id="ingredient-detail" aria-labelledby="detail-name"></section>
-<p class="legend" id="legend"></p><p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+<details class="display-guide"><summary id="display-guide-label"></summary><p class="legend" id="legend"></p></details><p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script type="application/json" id="playground-data">__PAYLOAD__</script>
 <script>
@@ -167,8 +169,9 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
   const state = {page:0, selected:data.ingredients.length ? 0 : null, userPaused:false, order:[]};
   const pageSize=6, pageCount=Math.max(1,Math.ceil(data.ingredients.length/pageSize));
   el('playground-title').textContent=tr('성분 한눈에','Ingredient overview');
-  el('intro').textContent=tr('성분을 눌러 효능·역할을 짧게 보고, 원문 함량도 확인해요.','Tap an ingredient for a brief role explanation and its original amount.');
-  el('shuffle').textContent=tr('↻ 보기 순서 바꾸기','↻ Reorder cards');
+  el('intro').textContent=tr('성분을 눌러보세요','Tap an ingredient');
+  el('shuffle').textContent='↻';el('shuffle').setAttribute('aria-label',tr('↻ 보기 순서 바꾸기','↻ Reorder cards'));el('shuffle').setAttribute('title',tr('보기 순서 바꾸기','Reorder cards'));
+  el('display-guide-label').textContent=tr('개념 그림 · 미공개 ≠ 0','Concept art · Unpublished ≠ 0');
   el('previous').textContent='‹'; el('next').textContent='›';
   el('previous').setAttribute('aria-label',tr('이전 성분 페이지','Previous ingredient page'));
   el('next').setAttribute('aria-label',tr('다음 성분 페이지','Next ingredient page'));
@@ -180,7 +183,9 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     el('playground').classList.toggle('playing',!paused);
     el('motion').disabled=!data.motionEnabled || media.matches || !data.ingredients.length;
     el('motion').setAttribute('aria-pressed',String(paused));
-    el('motion').textContent=paused ? tr('▶ 다시 움직이기','▶ Resume motion') : tr('Ⅱ 잠깐 멈추기','Ⅱ Pause motion');
+    el('motion').textContent=paused ? '▶' : 'Ⅱ';
+    el('motion').setAttribute('aria-label',paused ? tr('▶ 다시 움직이기','▶ Resume motion') : tr('Ⅱ 잠깐 멈추기','Ⅱ Pause motion'));
+    el('motion').setAttribute('title',paused ? tr('움직임 재개','Resume motion') : tr('움직임 멈춤','Pause motion'));
     el('motion-reason').textContent=!data.motionEnabled ? tr('앱에서 동작을 꺼두었어요.','Motion is turned off in the app.')
       : media.matches ? tr('기기의 동작 줄이기 설정을 따르고 있어요.','Paused to respect your device’s reduced-motion setting.')
       : !data.ingredients.length ? tr('표시할 성분이 없어 움직임을 쉬고 있어요.','Motion is paused because no ingredients are available.')
@@ -205,15 +210,17 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     box.appendChild(make('span',words[item.kind],'detail-kind'));
     const brief=item.brief;
     if(brief){
-      const panel=make('div',undefined,'brief '+brief.scope);
-      panel.appendChild(make('h4',brief.title));panel.appendChild(make('p',brief.text));
-      panel.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명이에요. 이 제품의 용도·대상군은 레이블에서 확인해요.','General ingredient education. Check the product label for uses and patient groups.'):tr('이 제품에 기재된 역할 범위에서 안내해요.','Based on the role recorded for this product.'),'brief-scope'));
-      if(brief.sourceUrl){const a=make('a',tr('설명 근거 ↗','Explanation source ↗'),'source');a.href=brief.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';panel.appendChild(a);}
-      box.appendChild(panel);
+      const panel=make('div',undefined,'brief '+brief.scope),copy=make('div',undefined,'brief-copy');
+      const image=make('img',undefined,'selected-art');image.src=data.artwork[item.asset];image.alt='';image.setAttribute('aria-hidden','true');panel.appendChild(image);
+      copy.appendChild(make('h4',brief.title));
+      copy.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명','General ingredient role'):brief.scope==='listed-excipient'?tr('세부 기능 미확인','Specific function unverified'):tr('설명 확인 필요','Role needs review'),'brief-scope'));panel.appendChild(copy);box.appendChild(panel);
     }
-    box.appendChild(make('p',item.amount || words[item.status],'amount'));
+    if(item.amount)box.appendChild(make('p',item.amount,'amount'));
     box.appendChild(make('span',words[item.status],'status '+item.status));
-    line(box,tr('함량 기준 물질','Amount basis substance'),item.strengthBasis);
+    const explanation=make('details',undefined,'role-more');explanation.appendChild(make('summary',tr('설명·근거','Explanation & evidence')));
+    if(brief){explanation.appendChild(make('p',brief.text,'role-copy'));explanation.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명이에요. 이 제품의 용도·대상군은 레이블에서 확인해요.','General ingredient education. Check the product label for uses and patient groups.'):tr('이 제품에 기재된 역할 범위에서 안내해요.','Based on the role recorded for this product.'),'role-copy'));
+      if(brief.sourceUrl){const a=make('a',tr('설명 근거 ↗','Explanation source ↗'),'source');a.href=brief.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';explanation.appendChild(a);}}
+    line(explanation,tr('함량 기준 물질','Amount basis substance'),item.strengthBasis);
     const recorded=make('details');recorded.appendChild(make('summary',tr('함량·원문 기록 자세히','Amount & original record details')));
     if(item.note)recorded.appendChild(make('p',item.note,'note'));
     const quantity=item.quantity || {};
@@ -221,9 +228,9 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
       const q=quantity[side];
       if(q && (q.value || q.unit))line(recorded,side==='numerator'?tr('원문 분자','Original numerator'):tr('원문 분모','Original denominator'),[q.value,q.unit].filter(Boolean).join(' '));
     });
-    box.appendChild(recorded);
-    source(box,item.sourceUrl);
-    if(!item.sourceUrl)box.appendChild(make('p',tr('이 항목의 원문 링크를 확인하지 못했어요.','An original source link was not verified.'),'missing-source'));
+    explanation.appendChild(recorded);
+    source(explanation,item.sourceUrl);
+    if(!item.sourceUrl)explanation.appendChild(make('p',tr('이 항목의 원문 링크를 확인하지 못했어요.','An original source link was not verified.'),'missing-source'));
     if(item.declarations.length){
       const more=make('details');more.appendChild(make('summary',tr('기재 근거 더 보기','Explore recorded evidence')));
       item.declarations.forEach(d=>{
@@ -234,8 +241,9 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
         if(d.note)record.appendChild(make('p',d.note,'note'));
         if(d.sourceText)record.appendChild(make('p',d.sourceText,'source-text'));
         source(record,d.sourceUrl);more.appendChild(record);
-      });box.appendChild(more);
+      });explanation.appendChild(more);
     }
+    box.appendChild(explanation);
   }
   function choose(index, announce=true, reveal=false) {
     state.selected=index;
@@ -256,10 +264,10 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
       button.setAttribute('aria-label',(item.name || tr('이름 미확인','Name unverified'))+' · '+words[item.kind]+' · '+words[item.status]);
       button.setAttribute('aria-pressed',String(state.selected===index));
       const image=make('img',undefined,'art');image.src=data.artwork[item.asset];image.alt='';image.setAttribute('aria-hidden','true');image.draggable=false;
-      image.style.setProperty('--duration',(8.5+(position%3)*.9)+'s');image.style.setProperty('--delay',(-position*1.1)+'s');
+      image.style.setProperty('--duration',(4.5+(position%3)*.5)+'s');image.style.setProperty('--delay',(-position*1.1)+'s');
       button.appendChild(image);button.appendChild(make('span',words[item.kind],'kind'));
       button.appendChild(make('span',item.name || tr('이름 미확인','Name unverified'),'ingredient-name'));
-      button.appendChild(make('span',words[item.status],'ingredient-state '+item.status));
+      const status=make('span',item.status==='confirmed'?'123':item.status==='not-published'?'—':'?','ingredient-state '+item.status);status.setAttribute('title',words[item.status]);status.setAttribute('aria-hidden','true');button.appendChild(status);
       button.addEventListener('click',()=>choose(index,true,true));
       button.addEventListener('keydown',event=>{
         const columns=window.matchMedia('(max-width:650px)').matches?2:3;

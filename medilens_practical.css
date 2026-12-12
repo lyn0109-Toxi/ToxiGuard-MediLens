@@ -98,3 +98,36 @@
  .ml-illustrated-heading img,.ml-pharmacy-art,.ml-activity-tile img,.ml-meal-art,.ml-pharmacy-launch-art{animation:none;will-change:auto}
  [class*="st-key-ml_pharmacy_open_"] button,[class*="st-key-ml_pharmacy_secondary_"] button{transition:none}
 }
+
+/* Picture-led detail views: quiet metadata, compact factual badges. */
+.ml-heading-product{border-radius:22px;padding:16px 18px;background:linear-gradient(115deg,#edf7f1,#fbfdfc);align-items:center;gap:16px}
+.ml-heading-product .ml-eyebrow{display:none}
+.ml-heading-product img{width:88px;height:94px;flex:0 0 88px}
+.ml-heading-product h2{margin:0 0 7px;font-size:1.5rem;line-height:1.3}
+.ml-heading-product p{margin:0;font-size:.82rem;line-height:1.6}
+.ml-amount-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:3px 0 12px}
+.ml-amount-item{display:grid;grid-template-columns:25px auto;grid-template-rows:auto auto;align-items:center;justify-content:center;column-gap:7px;padding:9px 6px;border-radius:15px;background:#edf5f0;border:1px solid #deebe2;min-width:0}
+.ml-amount-symbol{display:grid;place-items:center;grid-row:1/3;width:25px;height:29px;border-radius:9px;background:#ffffffd1;color:#477960;font-size:10px;font-weight:750}
+.ml-amount-number{font-size:19px;font-weight:750;line-height:1.2;color:#294d3d;font-variant-numeric:tabular-nums}
+.ml-amount-label{font-size:10px;line-height:1.5;color:#5c7265;overflow-wrap:anywhere}
+.ml-amount-item[data-state="not-published"]{background:#f3f0f8;border-color:#e6e0ee}.ml-amount-item[data-state="not-published"] .ml-amount-symbol{color:#79628d}
+.ml-amount-item[data-state="unavailable"]{background:#faf5ed;border-color:#ebe4d7}.ml-amount-item[data-state="unavailable"] .ml-amount-symbol{color:#8b713e}
+.ml-amount-glance>p{grid-column:1/-1;font-size:11px;line-height:1.4;color:#687b70;margin:0 2px}
+.ml-pharmacy-launch-copy p,.ml-pharmacy-launch-status{display:none}
+.ml-pharmacy-launch-visual{min-height:116px;grid-template-columns:66px minmax(0,1fr);padding:14px;gap:14px}
+.ml-pharmacy-launch-art{width:66px;height:72px}
+[class*="st-key-ml_pharmacy_launch_tour_"],[class*="st-key-ml_pharmacy_launch_compare_"],[class*="st-key-ml_pharmacy_launch_passport_"]{min-height:116px}
+.ml-illustrated-heading img,.ml-pharmacy-art,.ml-activity-tile img,.ml-meal-art,.ml-pharmacy-launch-art{animation-duration:4.8s}
+@keyframes ml-practical-float{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media(max-width:650px){
+ .ml-heading-product{padding:14px;gap:10px}.ml-heading-product h2{font-size:1.25rem}.ml-heading-product img{width:70px;height:82px;flex-basis:70px}.ml-heading-product p{font-size:.78rem}
+ .ml-amount-item{column-gap:5px;padding:8px 5px}.ml-amount-symbol{width:22px;height:27px}.ml-amount-number{font-size:18px}.ml-amount-label{font-size:9px}
+ [class*="st-key-ml_pharmacy_featured_"] [data-testid="stHorizontalBlock"]{flex-direction:row;gap:7px;flex-wrap:nowrap}
+ [class*="st-key-ml_pharmacy_featured_"] [data-testid="stColumn"],[class*="st-key-ml_pharmacy_featured_"] [data-testid="stColumn"]:last-child{width:0!important;min-width:0!important;flex:1 1 0!important}
+ [class*="st-key-ml_pharmacy_launch_tour_"],[class*="st-key-ml_pharmacy_launch_compare_"],[class*="st-key-ml_pharmacy_launch_passport_"]{min-height:128px}
+ .ml-pharmacy-launch-visual,[class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-visual{min-height:128px;display:flex;flex-direction:column;gap:9px;padding:10px 5px;justify-content:center}
+ .ml-pharmacy-launch-art,[class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-art{width:60px;height:64px;flex:0 0 64px}
+ .ml-pharmacy-launch-copy h4{font-size:.8rem;text-align:center;margin:0}.ml-pharmacy-launch-copy p,[class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-copy p{display:none}
+ .ml-pharmacy-launch-status,[class*="st-key-ml_pharmacy_launch_passport_"] .ml-pharmacy-launch-status{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ml-illustrated-heading img,.ml-pharmacy-art,.ml-activity-tile img,.ml-meal-art,.ml-pharmacy-launch-art{animation:none!important}}

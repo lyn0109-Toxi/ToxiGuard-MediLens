@@ -14,7 +14,7 @@ import streamlit as st
 
 from medilens_storage import empty_wallet, mark_dirty, render_storage, valid_wallet
 from medilens_wallet import daily_care, local, product_key, save_product
-from medilens_graphics import heading_html, stats_html, tile_html
+from medilens_graphics import heading_html, stats_html, tile_html, amount_glance_html
 from mfds_mobile import MFDSUnavailable, barcode_matches, get_product, parse_scan, scan_photo, search
 
 ROOT = Path(__file__).parent
@@ -414,19 +414,24 @@ def _product(product, lang):
     st.divider()
     context = ' · '.join(filter(None, [product['market'], local(product.get('form'), lang), local(product.get('strength'), lang)]))
     st.markdown(heading_html(local(product['name'], lang), context, 'play/medicine-guide-v4.png', 'PRODUCT RECORD'), unsafe_allow_html=True)
-    st.caption(' · '.join(filter(None, [product.get('maker'), product.get('ndc') or product['id']])))
-    if product['market'] == 'US':
-        st.caption(tr('DailyMed 공개 SPL 자료입니다. 제품명·제형·NDC를 각각 확인하세요. 원문 용어는 영어로 유지합니다.',
-                      'Public DailyMed SPL record. Confirm its product name, form and NDC. Source terminology remains in English.'))
-        if product.get('labelScope'):
-            st.caption(local(product['labelScope'], lang))
+    if product['market'] == 'US' and type(product.get('labelProductCount')) is int and product['labelProductCount'] > 1:
+        st.caption(tr('레이블 전체 기준 · NDC ', 'Label-wide evidence · NDC ') + str(product.get('ndc') or product['id']))
+    elif product.get('ndc'):
+        st.caption('NDC ' + str(product['ndc']))
+    with st.expander(tr('제품·출처 정보', 'Product & source details')):
+        st.caption(' · '.join(filter(None, [product.get('maker'), product.get('ndc') or product['id']])))
+        if product['market'] == 'US':
+            st.caption(tr('DailyMed 공개 SPL 자료입니다. 제품명·제형·NDC를 각각 확인하세요. 원문 용어는 영어로 유지합니다.',
+                          'Public DailyMed SPL record. Confirm its product name, form and NDC. Source terminology remains in English.'))
+            if product.get('labelScope'):
+                st.caption(local(product['labelScope'], lang))
+        source_link(tr('공식 품목 원문', 'Original product record'), product.get('sourceUrl'))
     if st.session_state.get('ml_mobile_saved'):
         st.info(tr('지갑에 저장한 자료입니다. 현재 허가사항은 원문에서 다시 확인하세요.', 'This is a saved wallet record. Check the current label for updates.'))
     if product.get('example'):
         st.info(tr('모바일 앱에 포함된 저장 예시입니다. 현재 공식 조회 결과가 아닙니다.', 'Saved mobile sample. This is separate from a current official lookup.'))
     if product.get('labelStatus') == 'partial':
         st.warning(tr('허가자료 일부만 확인했습니다. 미확인 성분·주의사항이 있을 수 있습니다.', 'Only part of the label was retrieved. Ingredients or precautions may be missing.'))
-    source_link(tr('공식 품목 원문', 'Original product record'), product.get('sourceUrl'))
     if product.get('boxedWarnings'):
         st.warning(tr('이 미국 레이블에는 박스 경고가 있습니다. 적용 환자군·요법과 전체 원문을 먼저 확인하세요.',
                       'This U.S. label contains a boxed warning. Review its patient groups, regimens and full source text.'))
@@ -447,14 +452,9 @@ def _product(product, lang):
     ingredients = product.get('ingredients', [])
     excipients = [i for i in ingredients if i['kind'] == 'excipient']
     counts = {status: sum(_status(i, lang)[0] == status for i in excipients) for status in ('confirmed', 'not-published', 'unavailable')}
-    with st.container(border=True):
-        st.markdown('### ' + tr('첨가제 함량 한눈에', 'Excipient amounts at a glance'))
-        st.markdown(stats_html([(tr('수치 확인', 'Declared'), counts['confirmed']),
-                                (tr('수치 미공개', 'Not published'), counts['not-published']),
-                                (tr('조회 필요', 'Unverified'), counts['unavailable'])]), unsafe_allow_html=True)
-        if not excipients:
-            st.caption(tr('첨가제 목록을 확인하지 못했습니다.', 'An excipient list was not verified.'))
-        st.caption(tr('미공개는 0이 아닙니다. 표시 기준과 원문 함량을 그대로 보존합니다.', 'Undisclosed does not mean zero. Original amounts and their stated bases are preserved.'))
+    st.markdown(amount_glance_html(counts, lang), unsafe_allow_html=True)
+    if not excipients:
+        st.caption(tr('첨가제 목록 미확인', 'Excipient list unverified'))
     from medilens_playground import render_playground
     motion = bool(st.session_state.get('medilens_background_motion', True))
     if product['market'] == 'US':

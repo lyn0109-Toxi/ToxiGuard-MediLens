@@ -82,7 +82,7 @@ class Element {
  set id(value){this._id=value;registry[value]=this;}get id(){return this._id;}
  set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent).join('');}
  set innerHTML(value){throw new Error('Source data must not enter innerHTML');}
- appendChild(child){this.children.push(child);return child;}replaceChildren(){this.children=[];this._text='';}
+ appendChild(child){child.parent=this;this.children.push(child);return child;}replaceChildren(){this.children=[];this._text='';}
  get firstChild(){return this.children[0]||null;}get options(){return this.children.filter(x=>x.tagName==='OPTION');}
  setAttribute(name,value){this.attrs[name]=String(value);}getAttribute(name){return this.attrs[name];}
  addEventListener(name,callback){this.events[name]=callback;}focus(){active=this;}
@@ -96,16 +96,19 @@ const media={matches:!!input.reduced,listeners:[],addEventListener(name,fn){this
 const document={getElementById:id=>registry[id],createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag)};
 vm.runInNewContext(input.program,{document,window:{matchMedia:query=>query.includes('max-width')?{matches:!!input.narrow}:media},console,Math,JSON,Array,Number,String,Set});
 function walk(node,fn){fn(node);node.children.forEach(child=>walk(child,fn));}
-function visibleText(node){if(node.hidden)return '';if(node.tagName==='DETAILS'&&!node.open)return node.children.filter(x=>x.tagName==='SUMMARY').map(visibleText).join('');return node._text+node.children.map(visibleText).join('');}
-function snapshot(){const cards=registry.cards.children,detail=registry.detail;const originals=[],links=[],disclosures=[],buttons=[];let picker=null;
- walk(detail,node=>{if(node.className==='original')originals.push(node.textContent);if(node.tagName==='A')links.push({href:node.href,rel:node.rel,target:node.target});if(node.tagName==='DETAILS')disclosures.push({open:node.open,text:node.textContent});if(node.tagName==='BUTTON')buttons.push(node);if(node.tagName==='SELECT')picker=node;});
- return {kinds:cards.map(node=>node.dataset.kind),selected:cards.filter(node=>node.attrs['aria-pressed']==='true').map(node=>node.dataset.kind),labels:cards.map(node=>node.textContent),detailVisible:visibleText(detail),originals,disclosures,links,
+function visibleText(node){if(node.hidden||node.className.split(' ').includes('sr-only'))return '';if(node.tagName==='DETAILS'&&!node.open)return node.children.filter(x=>x.tagName==='SUMMARY').map(visibleText).join('');return node._text+node.children.map(visibleText).join('');}
+function exposed(node){for(let current=node;current;current=current.parent){if(current.hidden)return false;if(current.parent?.tagName==='DETAILS'&&!current.parent.open&&current.tagName!=='SUMMARY')return false;}return true;}
+function snapshot(){const cards=registry.cards.children,detail=registry.detail;const originals=[],links=[],disclosures=[],buttons=[],symptoms=[];let picker=null;
+ walk(detail,node=>{if(node.className==='original')originals.push(node.textContent);if(node.tagName==='A')links.push({href:node.href,rel:node.rel,target:node.target});if(node.tagName==='DETAILS')disclosures.push({id:node.id,open:node.open,text:node.textContent});if(node.tagName==='BUTTON')buttons.push(node);if(node.tagName==='SELECT')picker=node;if(node.className==='symptom'){let svgs=0;walk(node,n=>{if(n.tagName==='SVG')svgs++;});symptoms.push({text:node.textContent,svgs});}});
+ return {kinds:cards.map(node=>node.dataset.kind),selected:cards.filter(node=>node.attrs['aria-pressed']==='true').map(node=>node.dataset.kind),labels:cards.map(node=>node.textContent),accessibleLabels:cards.map(node=>node.attrs['aria-label']),detailVisible:visibleText(detail),overviewVisible:visibleText(registry.overview),originals,disclosures,links,symptoms,
  sourceValue:picker?picker.value:null,sourceOptions:picker?picker.options.map(node=>({text:node.textContent,value:node.value})):[],
+ sourcePickerVisible:picker?exposed(picker):false,
  previousDisabled:buttons.find(node=>['Previous source passage','이전 원문'].includes(node.attrs['aria-label']))?.disabled??null,nextDisabled:buttons.find(node=>['Next source passage','다음 원문'].includes(node.attrs['aria-label']))?.disabled??null,
- playing:registry.overview.className.includes('playing'),motionDisabled:registry.motion.disabled,motionPressed:registry.motion.attrs['aria-pressed'],motionNote:registry['motion-note'].textContent,announcement:registry.announcement.textContent,focus:active?.dataset.kind??null,focusId:active?.id??null};}
+ playing:registry.overview.className.includes('playing'),motionDisabled:registry.motion.disabled,motionPressed:registry.motion.attrs['aria-pressed'],motionLabel:registry.motion.attrs['aria-label'],motionVisible:visibleText(registry.motion),motionNote:registry['motion-note'].textContent,announcement:registry.announcement.textContent,focus:active?.dataset.kind??null,focusId:active?.id??null};}
 const snapshots=[snapshot()];
 for(const action of input.actions||[]){
  if(action==='motion')registry.motion.click();
+ else if(action==='details')registry['source-details'].open=true;
  else if(action==='expand')registry['source-disclosure'].open=true;
  else if(action==='next'||action==='previous'){const ko=input.data.lang==='ko',name=action==='next'?(ko?'다음 원문':'Next source passage'):(ko?'이전 원문':'Previous source passage');let button;walk(registry.evidence,node=>{if(node.attrs['aria-label']===name)button=node;});button.click();}
  else if('select' in action)registry.cards.children[action.select].click();
@@ -171,20 +174,35 @@ class GraphicSourceTests(TestCase):
 class GraphicInteractionTests(TestCase):
     def test_cards_switch_compact_briefs_and_keep_full_originals_in_closed_disclosures(self):
         source = product()
-        snapshots = execute(graphics.build_label_graphics_html(source, 'en'),
-                            [{'select': 1}, 'expand', {'select': 3}])
-        initial, adverse, expanded, interactions = snapshots
+        html = graphics.build_label_graphics_html(source, 'en')
+        full_brief = Document(html).data['cards'][1]['body']
+        snapshots = execute(html,
+                            [{'select': 1}, 'details', 'expand', {'select': 3}])
+        initial, adverse, opened, expanded, interactions = snapshots
         self.assertEqual(initial['kinds'], ['boxed', 'adverse', 'do_not_use', 'interactions', 'stop_use', 'precautions'])
         self.assertEqual(initial['selected'], ['boxed'])
         self.assertIn('BOXED WARNING', initial['disclosures'][0]['text'])
         self.assertEqual(initial['disclosures'][0]['open'], False)
-        self.assertIn('Source passages: 1', initial['labels'][0])
-        self.assertIn('Counts refer to source passages', initial['motionNote'])
+        self.assertIn('Sources 1', initial['labels'][0])
+        self.assertIn('Boxed warning · source passages 1', initial['accessibleLabels'][0])
+        self.assertEqual(initial['motionNote'], '')
+        self.assertEqual(initial['motionVisible'], '')
+        self.assertEqual(initial['motionLabel'], 'Pause motion')
         self.assertEqual(adverse['selected'], ['adverse'])
-        self.assertIn('Topics mentioned in the source', adverse['detailVisible'])
+        self.assertIn('Source topics · not frequency or personal risk', adverse['detailVisible'])
+        self.assertEqual(adverse['symptoms'], [{'text': 'nausea', 'svgs': 1}, {'text': 'dizziness', 'svgs': 1}])
         self.assertNotIn('END OF SOURCE', adverse['detailVisible'])
+        self.assertNotIn(full_brief, adverse['detailVisible'])
+        self.assertNotIn('Choose a source passage', adverse['detailVisible'])
+        self.assertNotIn('not an exhaustive list', adverse['detailVisible'])
         self.assertEqual(adverse['originals'], [source['summaries'][1]['text']['en']])
-        self.assertFalse(adverse['disclosures'][0]['open'])
+        self.assertTrue(all(not disclosure['open'] for disclosure in adverse['disclosures']))
+        self.assertFalse(adverse['sourcePickerVisible'])
+        self.assertTrue(opened['sourcePickerVisible'])
+        self.assertIn(full_brief, opened['detailVisible'])
+        self.assertIn('not an exhaustive list', opened['detailVisible'])
+        self.assertNotIn('END OF SOURCE', opened['detailVisible'])
+        self.assertLess(len(adverse['overviewVisible']), 450)
         self.assertIn('END OF SOURCE 0', expanded['detailVisible'])
         self.assertEqual(interactions['selected'], ['interactions'])
         self.assertIn('Check the named other medicines', interactions['originals'][0])
@@ -195,14 +213,16 @@ class GraphicInteractionTests(TestCase):
     def test_large_labels_render_one_original_at_a_time_and_all_sources_are_selectable(self):
         source = product(225)
         snapshots = execute(graphics.build_label_graphics_html(source, 'en'),
-                            [{'select': 1}, 'next', 'previous', {'source': 224}, 'expand'])
-        first, next_source, previous, last, expanded = snapshots[1:]
+                            [{'select': 1}, 'details', 'next', 'previous', {'source': 224}, 'expand'])
+        first, opened, next_source, previous, last, expanded = snapshots[1:]
         self.assertEqual(len(first['sourceOptions']), 225)
         self.assertEqual(first['sourceOptions'][-1]['value'], '224')
         self.assertEqual(len(first['originals']), 1)
         self.assertTrue(first['previousDisabled'])
         self.assertFalse(first['nextDisabled'])
         self.assertEqual(first['sourceValue'], '0')
+        self.assertFalse(first['sourcePickerVisible'])
+        self.assertTrue(opened['sourcePickerVisible'])
         self.assertEqual(next_source['sourceValue'], '1')
         self.assertEqual(next_source['originals'], [source['summaries'][2]['text']['en']])
         self.assertIn('Source 2 / 225', next_source['announcement'])
@@ -214,7 +234,8 @@ class GraphicInteractionTests(TestCase):
         self.assertEqual(last['announcement'], 'Source 225 / 225')
         self.assertTrue(last['nextDisabled'])
         self.assertEqual(last['originals'], [source['summaries'][225]['text']['en']])
-        self.assertFalse(last['disclosures'][0]['open'])
+        self.assertTrue(next(item for item in last['disclosures'] if item['id'] == 'source-details')['open'])
+        self.assertFalse(next(item for item in last['disclosures'] if item['id'] == 'source-disclosure')['open'])
         self.assertEqual(len(last['originals']), 1)
         self.assertIn('END OF SOURCE 224', expanded['detailVisible'])
 
@@ -238,6 +259,8 @@ class GraphicInteractionTests(TestCase):
         self.assertTrue(snapshots[0]['playing'])
         self.assertFalse(snapshots[1]['playing'])
         self.assertEqual(snapshots[1]['motionPressed'], 'true')
+        self.assertEqual(snapshots[1]['motionLabel'], 'Resume motion')
+        self.assertIn('paused', snapshots[1]['motionNote'])
         self.assertTrue(snapshots[2]['playing'])
         self.assertFalse(snapshots[3]['playing'])
         self.assertTrue(snapshots[3]['motionDisabled'])
@@ -253,18 +276,23 @@ class GraphicInteractionTests(TestCase):
         manually_paused = execute(html, ['motion', {'reduce': True}, {'reduce': False}])
         self.assertFalse(manually_paused[-1]['playing'])
         self.assertIn('@media(prefers-reduced-motion:reduce)', html)
+        self.assertIn('translateY(-8px)', html)
+        self.assertIn('graphic-orbit', html)
+        self.assertIn('animation-play-state:paused', html)
 
     def test_korean_navigation_is_brief_while_the_complete_english_original_is_preserved(self):
         source = product()
         result = execute(graphics.build_label_graphics_html(source, 'ko'),
-                         [{'select': 1}, 'next', 'expand'])
-        self.assertIn('원문에서 언급한 주제', result[1]['detailVisible'])
+                         [{'select': 1}, 'details', 'next', 'expand'])
+        self.assertIn('원문 주제 · 빈도·개인 위험 예측 아님', result[1]['detailVisible'])
         self.assertIn('메스꺼움', result[1]['detailVisible'])
+        self.assertIn('원문·상세', result[1]['detailVisible'])
+        self.assertIn('이상반응 원문 · 원문 3', result[1]['accessibleLabels'][1])
         self.assertNotIn('END OF SOURCE', result[1]['detailVisible'])
-        self.assertEqual(result[2]['sourceValue'], '1')
-        self.assertEqual(result[2]['announcement'], '원문 2 / 3')
-        self.assertEqual(result[2]['originals'], [source['summaries'][2]['text']['en']])
-        self.assertIn('END OF SOURCE 1', result[3]['detailVisible'])
+        self.assertEqual(result[3]['sourceValue'], '1')
+        self.assertEqual(result[3]['announcement'], '원문 2 / 3')
+        self.assertEqual(result[3]['originals'], [source['summaries'][2]['text']['en']])
+        self.assertIn('END OF SOURCE 1', result[4]['detailVisible'])
 
     def test_empty_data_has_review_state_and_no_false_original_or_source_link(self):
         result = execute(graphics.build_label_graphics_html({}, 'en'))[0]

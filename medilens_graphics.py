@@ -30,3 +30,19 @@ def stats_html(items):
     return '<div class="ml-stat-grid">' + ''.join(
         '<div><span>' + escape(str(label)) + '</span><strong>' + escape(str(value)) + '</strong></div>'
         for label, value in items) + '</div>'
+
+
+def amount_glance_html(counts, lang='ko'):
+    """Equal-sized evidence badges; counts are ingredient records, not risk."""
+    ko = lang == 'ko'
+    items = [('confirmed', '123', '수치 확인', 'Declared'),
+             ('not-published', '—', '미공개', 'Unpublished'),
+             ('unavailable', '?', '조회 필요', 'Unverified')]
+    cards = ''.join('<div class="ml-amount-item" data-state="' + state + '">'
+                    + '<span class="ml-amount-symbol" aria-hidden="true">' + symbol + '</span>'
+                    + '<span class="ml-amount-number">' + escape(str(counts.get(state, 0))) + '</span>'
+                    + '<span class="ml-amount-label">' + (k if ko else e) + '</span></div>'
+                    for state, symbol, k, e in items)
+    return ('<section class="ml-amount-glance" aria-label="'
+            + ('첨가제 함량 상태' if ko else 'Excipient amount evidence') + '">' + cards
+            + '<p>' + ('첨가제 · 미공개 ≠ 0' if ko else 'Excipients · Unpublished ≠ 0') + '</p></section>')

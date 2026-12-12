@@ -70,11 +70,11 @@ class Element {
  set id(value){this._id=value;registry[value]=this;}get id(){return this._id;}
  set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent).join('');}
  set innerHTML(value){throw new Error('Unsafe innerHTML rendering');}
- appendChild(child){this.children.push(child);return child;}replaceChildren(){this.children=[];this._text='';}
+ appendChild(child){child.parent=this;this.children.push(child);return child;}replaceChildren(){this.children=[];this._text='';}
  get firstChild(){return this.children[0]||null;}
  setAttribute(name,value){this.attrs[name]=String(value);}getAttribute(name){return this.attrs[name];}
  addEventListener(name,callback){this.events[name]=callback;}focus(){active=this;}
- click(){if(!this.disabled && this.events.click)this.events.click({});}
+ click(){if(this.disabled)return;if(this.tagName==='SUMMARY'&&this.parent&&this.parent.tagName==='DETAILS')this.parent.open=!this.parent.open;if(this.events.click)this.events.click({});}
  key(key){if(this.events.keydown)this.events.keydown({key,preventDefault(){}});}
 }
 Object.entries(input.ids).forEach(([id,tag])=>{const e=new Element(tag);e.id=id;});
@@ -86,7 +86,8 @@ function snapshot(){
  const board=registry.board.children.filter(x=>x.tagName==='BUTTON');
  const detail=registry['ingredient-detail'];
  const links=[];function visit(node){if(node.tagName==='A')links.push({href:node.href,rel:node.rel,target:node.target});node.children.forEach(visit);}visit(detail);
- return {indices:board.map(x=>Number(x.dataset.index)),selected:board.filter(x=>x.attrs['aria-pressed']==='true').map(x=>Number(x.dataset.index)),
+ function visible(node){if(node.hidden||node.attrs['aria-hidden']==='true')return '';if(node.tagName==='DETAILS'&&!node.open)return node.children.filter(x=>x.tagName==='SUMMARY').map(visible).join('');return node._text+node.children.map(visible).join('');}
+ return {indices:board.map(x=>Number(x.dataset.index)),selected:board.filter(x=>x.attrs['aria-pressed']==='true').map(x=>Number(x.dataset.index)),detailVisible:visible(detail),
   labels:board.map(x=>x.attrs['aria-label']),detail:detail.textContent,page:registry['page-label'].textContent,
   previousDisabled:registry.previous.disabled,nextDisabled:registry.next.disabled,motionDisabled:registry.motion.disabled,
   motionPressed:registry.motion.attrs['aria-pressed'],playing:registry.playground.className.includes('playing'),
@@ -99,6 +100,7 @@ for(const action of input.actions||[]){
  else if('reduce' in action){media.matches=action.reduce;media.listeners.forEach(fn=>fn());}
  else if('select' in action)registry.board.children[action.select].click();
  else if('key' in action)registry.board.children[action.index||0].key(action.key);
+ else if('disclosure' in action){const all=[];function visit(n){if(n.tagName==='DETAILS')all.push(n);n.children.forEach(visit);}visit(registry['ingredient-detail']);all[action.disclosure].children[0].click();}
  snapshots.push(snapshot());
 }
 process.stdout.write(JSON.stringify(snapshots));
@@ -195,6 +197,30 @@ class PlaygroundSourceTests(TestCase):
 
 @skipUnless(shutil.which('node'), 'Node is needed to execute the actual vanilla-JS interactions')
 class PlaygroundInteractionTests(TestCase):
+    def test_role_hero_is_brief_and_full_explanation_opens_without_losing_amount_basis(self):
+        source = product(1)
+        source['ingredients'][0]['name'] = {'ko': '메트포르민염산염', 'en': 'METFORMIN HYDROCHLORIDE'}
+        html = playground.build_playground_html(source, 'en')
+        brief = Document(html).data['ingredients'][0]['brief']
+        compact, expanded = execute(html, [{'disclosure': 0}])
+        self.assertIn('Blood sugar control', compact['detailVisible'])
+        self.assertNotIn(brief['text'], compact['detailVisible'])
+        self.assertIn('25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)', compact['detailVisible'])
+        self.assertIn(brief['text'], expanded['detailVisible'])
+        self.assertIn('General ingredient education', expanded['detailVisible'])
+        self.assertIn('The full original statement, with its conditions.', compact['detail'])
+        self.assertLess(len(compact['detailVisible']), len(expanded['detailVisible']))
+
+    def test_unpublished_amount_is_shown_once_and_icon_controls_keep_full_accessible_names(self):
+        source = product(1)
+        source['ingredients'][0].update(kind='excipient', amount=None, amountStatus='not-published')
+        html = playground.build_playground_html(source, 'en')
+        snapshot = execute(html)[0]
+        self.assertEqual(snapshot['detailVisible'].count('Amount not published'), 1)
+        self.assertIn('Inactive ingredient', snapshot['detailVisible'])
+        self.assertIn("setAttribute('aria-label'", Document(html).program)
+        self.assertIn('Concept art', Document(html).program)
+
     def test_select_keyboard_paging_and_shuffle_reveal_only_the_original_records(self):
         html = playground.build_playground_html(product(), 'en')
         snapshots = execute(html, [{'key': 'ArrowRight'}, {'key': 'End'}, 'next', 'previous', 'shuffle'])
