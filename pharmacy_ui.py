@@ -277,8 +277,34 @@ def _tour(product, lang):
         st.markdown(f"#### {index + 1} · {step['title']}")
         if step["needsVerification"]:
             st.caption(_t(lang, "원문 확인이 필요해요", "Check the original label"))
-        for text in step["body"]:
-            st.write(text)
+        if product.get('market') == 'US' and selected == 'cautions':
+            from medilens_label_graphics import render_label_graphics
+            render_label_graphics(product, lang, bool(st.session_state.get('medilens_background_motion', True)))
+        elif product.get('market') == 'US' and selected == 'ingredients':
+            from ingredient_briefs import ingredient_brief
+            for ingredient_index, item in enumerate(product.get('ingredients', [])):
+                if item.get('kind') != 'active':
+                    continue
+                brief = ingredient_brief(item, product, lang)
+                st.write(localized(item.get('name'), lang) + ' · ' + brief['title'])
+                st.write(brief['text'])
+                if brief['sourceUrl']:
+                    st.link_button(_t(lang, '성분 설명 근거', 'Ingredient explanation source'), brief['sourceUrl'],
+                                   key=f'ml_tour_brief_{key}_{ingredient_index}')
+            st.caption(_t(lang, '일반 성분 설명입니다. 복합제 전체 용도를 개별 성분의 효능으로 해석하지 마세요.',
+                          'General ingredient education. A combination product’s uses are not assigned to each ingredient.'))
+            if localized(product.get('indication'), lang):
+                with st.expander(_t(lang, '이 제품의 용도 원문', 'Uses stated in this product label')):
+                    st.write(localized(product['indication'], lang))
+        elif product.get('market') == 'US':
+            st.caption(_t(lang, '해당 제품의 안내 원문을 필요한 만큼 펼쳐 보세요.',
+                          'Expand the product’s source passages as needed.'))
+            for source_index, text in enumerate(step['body']):
+                with st.expander(_t(lang, f'관련 원문 {source_index + 1}', f'Source passage {source_index + 1}')):
+                    st.write(text)
+        else:
+            for text in step["body"]:
+                st.write(text)
         for source_index, url in enumerate(step["sources"]):
             _source(url, lang, f"ml_tour_source_{key}_{index}_{source_index}")
     if selected != 'ingredients':

@@ -455,10 +455,21 @@ def _product(product, lang):
         if not excipients:
             st.caption(tr('첨가제 목록을 확인하지 못했습니다.', 'An excipient list was not verified.'))
         st.caption(tr('미공개는 0이 아닙니다. 표시 기준과 원문 함량을 그대로 보존합니다.', 'Undisclosed does not mean zero. Original amounts and their stated bases are preserved.'))
-    render_pharmacy(product, lang)
-    with st.container(key='ml_playground_section'):
-        from medilens_playground import render_playground
-        render_playground(product, lang, bool(st.session_state.get('medilens_background_motion', True)))
+    from medilens_playground import render_playground
+    motion = bool(st.session_state.get('medilens_background_motion', True))
+    if product['market'] == 'US':
+        ingredient_view, caution_view = st.tabs([tr('성분·효능', 'Ingredients & roles'), tr('부작용·주의', 'Side effects & precautions')])
+        with ingredient_view:
+            with st.container(key='ml_playground_section'):
+                render_playground(product, lang, motion)
+        with caution_view:
+            from medilens_label_graphics import render_label_graphics
+            render_label_graphics(product, lang, motion)
+        render_pharmacy(product, lang)
+    else:
+        render_pharmacy(product, lang)
+        with st.container(key='ml_playground_section'):
+            render_playground(product, lang, motion)
     with st.expander('성분표 · 함량과 원문 근거' if lang == 'ko' else 'Ingredient table · amounts & sources'):
         excipient_tab, active_tab = st.tabs([tr('부형제·첨가제 함량', 'Excipient amounts'), tr('주성분', 'Active ingredients')])
         for tab, kind in [(excipient_tab, 'excipient'), (active_tab, 'active')]:

@@ -15,6 +15,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 from pharmacy import is_safe_source_url
+from ingredient_briefs import ingredient_brief
 
 
 _ART = Path(__file__).with_name('assets') / 'mobile' / 'ingredients'
@@ -76,7 +77,9 @@ def _payload(product, lang, motion_enabled):
                 if isinstance(raw, dict):
                     quantity[side] = {key: raw.get(key, '') if isinstance(raw.get(key, ''), str) else ''
                                       for key in ('value', 'unit')}
-        rows.append({'name': name, 'kind': kind, 'amount': amount, 'status': status,
+        brief = ingredient_brief(ingredient, product, lang)
+        brief['sourceUrl'] = _source(brief.get('sourceUrl'))
+        rows.append({'name': name, 'kind': kind, 'amount': amount, 'status': status, 'brief': brief,
                      'note': _local(ingredient.get('note'), lang), 'quantity': quantity,
                      'strengthBasis': _local(ingredient.get('strengthBasis'), lang),
                      'declarations': declarations, 'asset': asset,
@@ -130,6 +133,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #20
 .ingredient-name{font-weight:700;font-size:14px;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}.ingredient-state{font-size:12px;line-height:1.45;color:#5c7065}.ingredient-state.unavailable{color:#8b591e}
 .pages{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px}.page-button{min-width:44px;min-height:44px;border:1px solid #d0dfd7;background:#fff;border-radius:12px;font-size:22px}.page-label{font-size:13px;color:#52695f;line-height:1.5;text-align:center;min-width:106px}
 .detail{background:#fff;border:1px solid #d9e5de;border-radius:16px;padding:20px;overflow-wrap:anywhere}.detail-eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;color:#5f7468;margin:0 0 8px}.detail h3{font-size:21px;line-height:1.4;letter-spacing:-.025em;margin:0 0 11px}.detail-kind{font-size:14px;color:#52695f}.amount{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-wrap;margin:12px 0}.status{display:inline-block;padding:6px 10px;border-radius:8px;background:#f0f4f2;font-size:13px;color:#53685e}.status.unavailable{background:#fff3e6;color:#88551f}.status.confirmed{background:#edf6ef;color:#356b4b}.note,.record-line{white-space:pre-wrap;font-size:16px;line-height:1.7;margin:12px 0 0;color:#4e655b}.record-label{font-weight:700}.source{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;color:#2f6e61;font-size:15px;font-weight:700;text-underline-offset:3px}.missing-source{font-size:14px;color:#63736a;margin:12px 0 0}
+.brief{margin:14px 0;padding:15px;border-radius:13px;background:#edf6f1;border:1px solid #dceae2}.brief h4{font-size:16px;margin:0 0 7px;line-height:1.5}.brief p{font-size:15px;line-height:1.7;margin:0}.brief .brief-scope{font-size:12px;color:#5d7066;line-height:1.65;margin-top:8px}.brief .source{font-size:13px;padding-bottom:0}.brief.unverified,.brief.listed-excipient{background:#f3f2f7;border-color:#e5e2ec}.playing .brief{animation:reveal .2s ease-out}@keyframes reveal{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min-height:44px;display:list-item;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}.declaration{padding:12px 0 15px;border-top:1px dashed #dae5de}.declaration:first-child{border-top:0}.source-text{font-size:16px;line-height:1.7;white-space:pre-wrap;color:#52675d}
 .legend{font-size:12px;line-height:1.75;color:#5f7167;margin:14px 3px 0}.empty{font-size:15px;line-height:1.7;color:#53685e;margin:20px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(hover:hover){.ingredient:hover{border-color:#8dae9d;box-shadow:0 4px 12px #335f5212}.ingredient[aria-pressed="true"]:hover{border-color:#377361}.ingredient.excipient[aria-pressed="true"]:hover{border-color:#74618f}.control:hover,.page-button:not(:disabled):hover{box-shadow:0 2px 8px #335f5214}}
@@ -163,7 +167,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
   const state = {page:0, selected:data.ingredients.length ? 0 : null, userPaused:false, order:[]};
   const pageSize=6, pageCount=Math.max(1,Math.ceil(data.ingredients.length/pageSize));
   el('playground-title').textContent=tr('성분 한눈에','Ingredient overview');
-  el('intro').textContent=tr('성분을 누르면 아래에서 원문 함량과 기준을 확인할 수 있어요.','Select an ingredient to read its original amount and basis below.');
+  el('intro').textContent=tr('성분을 눌러 효능·역할을 짧게 보고, 원문 함량도 확인해요.','Tap an ingredient for a brief role explanation and its original amount.');
   el('shuffle').textContent=tr('↻ 보기 순서 바꾸기','↻ Reorder cards');
   el('previous').textContent='‹'; el('next').textContent='›';
   el('previous').setAttribute('aria-label',tr('이전 성분 페이지','Previous ingredient page'));
@@ -199,15 +203,25 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     box.appendChild(make('p',tr('선택한 성분 · 원문 기록','SELECTED INGREDIENT · SOURCE RECORD'),'detail-eyebrow'));
     const heading=make('h3',item.name || tr('이름 미확인','Name unverified'));heading.id='detail-name';box.appendChild(heading);
     box.appendChild(make('span',words[item.kind],'detail-kind'));
+    const brief=item.brief;
+    if(brief){
+      const panel=make('div',undefined,'brief '+brief.scope);
+      panel.appendChild(make('h4',brief.title));panel.appendChild(make('p',brief.text));
+      panel.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명이에요. 이 제품의 용도·대상군은 레이블에서 확인해요.','General ingredient education. Check the product label for uses and patient groups.'):tr('이 제품에 기재된 역할 범위에서 안내해요.','Based on the role recorded for this product.'),'brief-scope'));
+      if(brief.sourceUrl){const a=make('a',tr('설명 근거 ↗','Explanation source ↗'),'source');a.href=brief.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';panel.appendChild(a);}
+      box.appendChild(panel);
+    }
     box.appendChild(make('p',item.amount || words[item.status],'amount'));
     box.appendChild(make('span',words[item.status],'status '+item.status));
     line(box,tr('함량 기준 물질','Amount basis substance'),item.strengthBasis);
-    if(item.note)box.appendChild(make('p',item.note,'note'));
+    const recorded=make('details');recorded.appendChild(make('summary',tr('함량·원문 기록 자세히','Amount & original record details')));
+    if(item.note)recorded.appendChild(make('p',item.note,'note'));
     const quantity=item.quantity || {};
     ['numerator','denominator'].forEach(side=>{
       const q=quantity[side];
-      if(q && (q.value || q.unit))line(box,side==='numerator'?tr('원문 분자','Original numerator'):tr('원문 분모','Original denominator'),[q.value,q.unit].filter(Boolean).join(' '));
+      if(q && (q.value || q.unit))line(recorded,side==='numerator'?tr('원문 분자','Original numerator'):tr('원문 분모','Original denominator'),[q.value,q.unit].filter(Boolean).join(' '));
     });
+    box.appendChild(recorded);
     source(box,item.sourceUrl);
     if(!item.sourceUrl)box.appendChild(make('p',tr('이 항목의 원문 링크를 확인하지 못했어요.','An original source link was not verified.'),'missing-source'));
     if(item.declarations.length){
@@ -223,11 +237,13 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
       });box.appendChild(more);
     }
   }
-  function choose(index, announce=true) {
+  function choose(index, announce=true, reveal=false) {
     state.selected=index;
     Array.from(el('board').children).forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.index)===index)));
     detail();
     if(announce)el('announcement').textContent=data.ingredients[index].name+' · '+tr('선택했어요','selected');
+    const panel=el('ingredient-detail');
+    if(reveal && typeof panel.scrollIntoView==='function')panel.scrollIntoView({block:'nearest',behavior:(!data.motionEnabled || media.matches || state.userPaused)?'auto':'smooth'});
   }
   function render(shuffle=false) {
     const start=state.page*pageSize, end=Math.min(start+pageSize,data.ingredients.length);
@@ -244,7 +260,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
       button.appendChild(image);button.appendChild(make('span',words[item.kind],'kind'));
       button.appendChild(make('span',item.name || tr('이름 미확인','Name unverified'),'ingredient-name'));
       button.appendChild(make('span',words[item.status],'ingredient-state '+item.status));
-      button.addEventListener('click',()=>choose(index));
+      button.addEventListener('click',()=>choose(index,true,true));
       button.addEventListener('keydown',event=>{
         const columns=window.matchMedia('(max-width:650px)').matches?2:3;
         const shift={ArrowRight:1,ArrowLeft:-1,ArrowDown:columns,ArrowUp:-columns};

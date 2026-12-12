@@ -1,0 +1,143 @@
+"""Compact source navigation must not become a clinical risk assessment."""
+from copy import deepcopy
+from pathlib import Path
+from unittest import TestCase
+
+from medilens_label_topics import build_label_topics
+
+
+SOURCE = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=exact-product'
+
+
+def entry(text, *, kind='adverse', code='34084-4', identifier='source-1', **extra):
+    return {'kind': kind, 'sectionCode': code, 'sectionId': identifier,
+            'sectionTitle': 'Original heading', 'text': {'en': text, 'ko': text},
+            'sourceText': text, 'sourceUrl': SOURCE, 'scope': 'label-wide', **extra}
+
+
+class LabelTopicTests(TestCase):
+    def test_source_words_are_nonexhaustive_navigation_not_rates_or_risk(self):
+        raw = 'Adults with condition X: nausea 28%, diarrhea 19%, dizziness 12%; comparator: 5%, 4%, 3%.'
+        result = build_label_topics({'summaries': [entry(raw)]}, 'en')
+        card = result['cards'][0]
+        self.assertEqual(card['id'], 'adverse')
+        self.assertEqual(card['topics'], ['diarrhea', 'nausea', 'dizziness'])
+        self.assertIn('topics and sources', card['body'])
+        self.assertNotIn('%', card['body'])
+        self.assertNotIn('common', card['body'].lower())
+        self.assertNotIn('safe', card['body'].lower())
+        self.assertEqual(card['entries'][0]['text'], raw)
+        self.assertEqual(card['entries'][0]['sourceText'], raw)
+        self.assertIn('not an exhaustive list', result['scopeNote'])
+        self.assertEqual(result['counts']['adverse'], 1)
+
+    def test_plainly_negated_or_reference_only_mentions_are_not_index_words(self):
+        texts = [
+            'No nausea was reported. Without headache or rash.',
+            'See nausea and vomiting in the prescribing information.',
+            'Dizziness was not reported.',
+            'Patients did not experience diarrhea.',
+        ]
+        for text in texts:
+            with self.subTest(text=text):
+                result = build_label_topics({'summaries': [entry(text)]}, 'en')
+                self.assertEqual(result['cards'][0]['topics'], [])
+                self.assertEqual(result['cards'][0]['entries'][0]['sourceText'], text)
+        mixed = 'No nausea was reported. Dizziness and rash were reported in a separate study group.'
+        card = build_label_topics({'summaries': [entry(mixed)]}, 'en')['cards'][0]
+        self.assertEqual(card['topics'], ['dizziness', 'rash'])
+
+    def test_categories_keep_boxed_interactions_stop_use_and_adverse_separate(self):
+        warning = entry('Full boxed warning with regimen conditions.', kind='precaution',
+                        code='34066-1', boxedWarning=True)
+        items = [warning,
+                 entry('rash', identifier='adverse'),
+                 entry('Do not use in condition Y.', kind='precaution', code='50570-1'),
+                 entry('Ask before combining treatment Z.', kind='precaution', code='34073-7'),
+                 entry('Stop use and ask if condition Q occurs.', kind='precaution', code='50566-9'),
+                 entry('A warning about specific patient groups.', kind='precaution', code='34071-1'),
+                 entry('Original food conditions.', kind='food', code='34068-7')]
+        result = build_label_topics({'summaries': items, 'boxedWarnings': [warning]}, 'ko')
+        self.assertEqual([card['id'] for card in result['cards']],
+                         ['boxed', 'adverse', 'do_not_use', 'interactions', 'stop_use', 'precautions'])
+        self.assertEqual(result['sourceCount'], 6)
+        self.assertEqual(result['counts'], {'boxed': 1, 'adverse': 1, 'do_not_use': 1,
+                                           'interactions': 1, 'stop_use': 1, 'precautions': 1})
+        self.assertTrue(result['cards'][0]['entries'][0]['boxedWarning'])
+        self.assertEqual(result['cards'][2]['topics'], [])
+        self.assertEqual(result['cards'][2]['entries'][0]['sourceText'], items[2]['sourceText'])
+
+    def test_all_original_records_are_retained_without_clipping_or_mutation(self):
+        items = [entry(('Complete condition and patient group. ' * 400) + str(n),
+                       identifier=f'source-{n}') for n in range(225)]
+        product = {'summaries': items, 'sourceUrl': SOURCE}
+        before = deepcopy(product)
+        result = build_label_topics(product, 'en')
+        entries = result['cards'][0]['entries']
+        self.assertEqual(len(entries), 225)
+        self.assertEqual(result['sourceCount'], 225)
+        self.assertEqual([row['sourceText'] for row in entries], [row['sourceText'] for row in items])
+        self.assertEqual([row['text'] for row in entries], [row['text']['en'] for row in items])
+        self.assertEqual(len({row['id'] for row in entries}), 225)
+        self.assertEqual(product, before)
+        self.assertLessEqual(len(result['cards'][0]['body']), 220)
+
+    def test_missing_empty_and_hostile_values_do_not_create_evidence_or_executable_urls(self):
+        for product in (None, {}, {'summaries': [None, entry(' ')]}, {'summaries': 'not a record list'}):
+            with self.subTest(product=product):
+                result = build_label_topics(product)
+                self.assertFalse(result['available'])
+                self.assertEqual(result['sourceCount'], 0)
+                self.assertEqual(result['cards'][0]['id'], 'unverified')
+                self.assertEqual(result['cards'][0]['entries'], [])
+        hostile = entry('</script><img src=x onerror=alert(1)> nausea')
+        hostile['sourceUrl'] = 'javascript:alert(1)'
+        result = build_label_topics({'summaries': [hostile], 'sourceUrl': 'https://user:pass@example.com/'})
+        self.assertEqual(result['cards'][0]['entries'][0]['sourceUrl'], '')
+        self.assertEqual(result['cards'][0]['entries'][0]['sourceText'], hostile['sourceText'])
+        # This is a data model; its consumer must render source strings as text.
+        self.assertNotIn('</script>', result['cards'][0]['body'])
+
+    def test_bodies_are_brief_and_unknown_terms_do_not_become_diagnoses(self):
+        words = ('Kidney transplantation and heart disease were inclusion criteria. '
+                 'Nausea, diarrhea, vomiting, headache, dizziness, fatigue, rash, itching, '
+                 'constipation, insomnia, drowsiness, tremor and muscle pain are discussed.')
+        for lang, limit in (('ko', 160), ('en', 220)):
+            with self.subTest(lang=lang):
+                result = build_label_topics({'summaries': [entry(words)]}, lang)
+                card = result['cards'][0]
+                self.assertEqual(len(card['topics']), 6)
+                self.assertNotIn('kidney', ' '.join(card['topics']).lower())
+                self.assertNotIn('heart', ' '.join(card['topics']).lower())
+                self.assertLessEqual(len(card['body']), limit)
+                self.assertEqual(card['entries'][0]['sourceText'], words)
+
+
+class ActualLabelTopicTests(TestCase):
+    def test_actual_tacrolimus_metoprolol_otc_and_ophthalmic_labels_keep_every_safety_record(self):
+        from composition import parse_spl
+        from medilens_us import products_from_record
+        fixtures = Path(__file__).with_name('fixtures')
+        names = ('medilens_us/tacrolimus.xml', 'metoprolol-er.xml',
+                 'medilens_us/tylenol.xml', 'artificial-tears.xml')
+        for name in names:
+            with self.subTest(name=name):
+                product = products_from_record(parse_spl((fixtures / name).read_bytes()))[0]
+                before = deepcopy(product)
+                result = build_label_topics(product, 'en')
+                originals = [item for item in product['summaries'] if item['kind'] in ('adverse', 'precaution')]
+                saved = [row for card in result['cards'] for row in card['entries']]
+                self.assertTrue(result['available'])
+                for item in originals:
+                    self.assertTrue(any(row['sourceText'] == item['sourceText'] and
+                                        row['text'] == item['text']['en'] and
+                                        row['sectionId'] == item['sectionId']
+                                        for row in saved))
+                self.assertTrue(all(len(card['body']) <= 220 for card in result['cards']))
+                self.assertEqual(result['counts']['boxed'], len(product['boxedWarnings']))
+                self.assertEqual(product, before)
+                if 'tacrolimus' in name:
+                    adverse = next(card for card in result['cards'] if card['id'] == 'adverse')
+                    longest = max((row['sourceText'] for row in adverse['entries']), key=len)
+                    self.assertGreater(len(longest), 6000)
+                    self.assertIn('Kidney Transplantation', longest)
