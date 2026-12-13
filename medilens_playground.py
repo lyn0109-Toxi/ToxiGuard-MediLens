@@ -94,6 +94,10 @@ def _payload(product, lang, motion_enabled):
                     quantity[side] = {key: raw.get(key, '') if isinstance(raw.get(key, ''), str) else ''
                                       for key in ('value', 'unit')}
         brief = ingredient_brief(ingredient, product, lang)
+        if kind == 'active' and not reviewed and brief.get('scope') == 'general-ingredient':
+            # Conflicting reviewed KO/EN names cannot fall back to whichever
+            # general role happened to be encountered first.
+            brief = {key: mechanism[key] for key in ('title', 'scope', 'sourceUrl')} | {'text': mechanism['summary']}
         brief['sourceUrl'] = _source(brief.get('sourceUrl'))
         rows.append({'name': name, 'kind': kind, 'amount': amount, 'status': status, 'brief': brief,
                      'mechanism': mechanism if reviewed else None,

@@ -38,7 +38,7 @@
 .step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf5f0;color:#416653;border:1px solid #c8ddce;font-weight:800;font-size:12px;position:relative}
 .step-number::after{content:'';position:absolute;inset:-3px;border:2px solid #6b9c83;border-radius:50%;opacity:0}
 .playing .step-number::after{animation:step-emphasis 6s ease-in-out infinite;animation-delay:var(--step-delay,0s)}
-.step-label{font-size:12px;line-height:1.55;font-weight:650;color:#456352;overflow-wrap:anywhere}
+.step-label{font-size:12px;line-height:1.55;font-weight:650;color:#456352;word-break:keep-all;overflow-wrap:anywhere}
 .mechanism-caption{font-size:11px;color:#63766d;line-height:1.6;margin:12px 0 0}
 @keyframes glucose-out{0%{transform:translate(0,-7px);opacity:0}18%{opacity:1}85%{transform:translate(2px,54px);opacity:1}100%{transform:translate(2px,62px);opacity:0}}
 @keyframes glucose-in{0%{transform:translateX(-10px);opacity:0}18%{opacity:1}86%{transform:translateX(96px);opacity:1}100%{transform:translateX(103px);opacity:0}}

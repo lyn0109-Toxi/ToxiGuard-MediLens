@@ -78,6 +78,18 @@ class BodyActionGraphicsTests(TestCase):
         self.assertIn('@media(prefers-reduced-motion:reduce)', css)
         self.assertNotIn('__MECHANISM_CSS__', html)
 
+    def test_conflicting_translated_names_do_not_select_an_arbitrary_role_or_body_action(self):
+        source = action_product(['METFORMIN HYDROCHLORIDE'])
+        source['ingredients'][0]['name'] = {'ko': '메트포르민염산염', 'en': 'ATORVASTATIN CALCIUM'}
+        html = build_playground_html(source, 'en')
+        row = Document(html).data['ingredients'][0]
+        self.assertIsNone(row['mechanism'])
+        self.assertEqual(row['brief']['scope'], 'unverified')
+        visible = execute(html)[0]['detailVisible']
+        self.assertNotIn('Blood sugar control', visible)
+        self.assertNotIn('Cholesterol control', visible)
+        self.assertIn('not verified', visible)
+
     def test_artwork_loader_does_not_accept_remote_or_traversal_paths(self):
         for name in ('../../kidney-v1.png', 'https://example.com/kidney-v1.png', 'kidney-v2.png'):
             with self.subTest(name=name):
