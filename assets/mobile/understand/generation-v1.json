@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-12",
+  "mode": "built-in image_gen",
+  "purpose": "General ingredient-role illustrations for the MediLENS practical mobile medicine app",
+  "notes": [
+    "Actual transparent PNGs; alpha preserved; no in-image text.",
+    "Educational category metaphors only; not exact dosage-form diagrams, molecular structures, composition ratios, efficacy strength or patient risk.",
+    "Images copied unchanged from the built-in generated image directory; no external model, CLI fallback or post-generation image editing."
+  ],
+  "assets": [
+    {
+      "file": "role-active-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/understand/role-active-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bytes": 1146920,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "2b22690358ae76c1f614bafa7f31f11f2eef6c9ba884711ede3dd7c6f3fcc63f",
+      "prompt": "Use case: scientific-educational.\nAsset type: one square transparent PNG illustration for a real everyday medicine-information mobile app, shown small inside an ingredient role card.\nPrimary request: a clear friendly visual metaphor for an ACTIVE INGREDIENT, the part of a medicine that provides its intended pharmacological action. Show one large simple mint-and-cream medicine capsule beside two broad soft lilac focus rings with a small warm cream sun-like central spot. This is a general category illustration only, not a claim of effectiveness, clinical outcome, molecular structure or drug strength.\nStyle/medium: polished softly rounded clay / tactile 3D editorial health illustration, sparse and easy to recognize for non-experts, subtle matte texture, soft studio light, mint green, warm off-white, pale lilac; crisp edges and sufficient contrast on a white app background.\nComposition: centered single compact subject group, square canvas, generous clear margins, large readable silhouettes, approximately three objects only, no scene, no border, no card background.\nText: none, no letters, no numbers, no labels.\nConstraints: genuine transparent background with preserved alpha, not a white or checkerboard backdrop. No humans, no face, no organs, no medical efficacy arrow, no percentages, no check mark, no red emergency symbol, no dart or arrow, no game objects, no mascot, no reward, no syringe, no logo, no watermark. No molecule balls or bonds."
+    },
+    {
+      "file": "role-excipient-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/understand/role-excipient-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bytes": 1100175,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "8487cd6a0d134b87f6f5eabe2ff03652aa8cc9cd16a58c427030822e635525ad",
+      "prompt": "Use case: scientific-educational.\nAsset type: one square transparent PNG illustration for a real everyday medicine-information mobile app, shown in an ingredient-role explanation card.\nPrimary request: an immediately understandable general visual metaphor for an EXCIPIENT, a formulation helper, rather than a separate therapeutic ingredient. Show a simple cream tablet in three-quarter view, one clean cutaway edge revealing two softly rounded mint and pale lilac supporting layers. A soft lilac cradle-like cushion under the tablet and two small mint ingredient droplets gently suggest ingredients helping form and support a medicine. Keep the tablet as the single dominant object. This is a conceptual role illustration only, not a measured cross-section or exact formulation of any product.\nStyle/medium: polished softly rounded clay / tactile 3D editorial health illustration, matte finish, subtle soft studio lighting, coherent mint green / warm off-white / pale lilac palette, sparse and legible for non-experts at small mobile size.\nComposition: centered compact isolated subject group, square canvas with generous clear margins. Balanced silhouette. No scene, border or card background.\nText: none, no letters, numbers or labels.\nConstraints: genuine transparent background and alpha; no white or checkerboard backdrop. No human, face, mascot, organs, pill-bottle branding, red emergency symbol, therapeutic target, clinical action arrow, efficacy check mark, benefit badge, measured ratios, molecule balls or bonds, game items, reward, logo or watermark. Not an anatomy or chemical diagram."
+    }
+  ]
+}

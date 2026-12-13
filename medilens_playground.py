@@ -19,6 +19,7 @@ from ingredient_briefs import ingredient_brief
 
 
 _ART = Path(__file__).with_name('assets') / 'mobile' / 'ingredients'
+_ROLE_ART = Path(__file__).with_name('assets') / 'mobile' / 'understand'
 
 
 def _local(value, lang):
@@ -39,9 +40,13 @@ def _image(name):
     # Names are selected from this fixed local asset set, never from source text.
     allowed = {f'compound-active-{n:02d}.png' for n in (1, 2)} | {
         f'compound-excipient-{n:02d}.png' for n in (1, 2, 3, 4)}
-    if name not in allowed:
+    if name in {'role-active-v1.png', 'role-excipient-v1.png'}:
+        path = _ROLE_ART / name
+    elif name in allowed:
+        path = _ART / name
+    else:
         raise ValueError('Unknown playground artwork')
-    return 'data:image/png;base64,' + base64.b64encode((_ART / name).read_bytes()).decode('ascii')
+    return 'data:image/png;base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
 
 
 def _payload(product, lang, motion_enabled):
@@ -58,9 +63,8 @@ def _payload(product, lang, motion_enabled):
                   else 'unavailable')
         kind = ingredient.get('kind')
         kind = kind if kind in ('active', 'excipient') else 'unverified'
-        family, count = ('active', 2) if kind == 'active' else ('excipient', 4)
-        variant = int(hashlib.sha256(name.encode()).hexdigest(), 16) % count + 1
-        asset = f'compound-{family}-{variant:02d}.png'
+        asset = ('role-active-v1.png' if kind == 'active' else 'role-excipient-v1.png'
+                 if kind == 'excipient' else 'compound-excipient-01.png')
         artwork.setdefault(asset, _image(asset))
         declarations = []
         for declaration in ingredient.get('declarations', []):
@@ -111,7 +115,7 @@ def render_playground(product, lang='ko', motion_enabled=True):
         frame(html, width='stretch', height='content', alt=title)
     else:
         # Streamlit 1.57 supports the same interactions; long evidence can scroll.
-        components.html(html, height=880, scrolling=True)
+        components.html(html, height=680, scrolling=True)
 
 
 _DOCUMENT = r'''<!doctype html>
@@ -135,6 +139,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #20
 .detail{background:#fff;border:1px solid #d9e5de;border-radius:16px;padding:20px;overflow-wrap:anywhere}.detail-eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;color:#5f7468;margin:0 0 8px}.detail h3{font-size:21px;line-height:1.4;letter-spacing:-.025em;margin:0 0 11px}.detail-kind{font-size:14px;color:#52695f}.amount{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-wrap;margin:12px 0}.status{display:inline-block;padding:6px 10px;border-radius:8px;background:#f0f4f2;font-size:13px;color:#53685e}.status.unavailable{background:#fff3e6;color:#88551f}.status.confirmed{background:#edf6ef;color:#356b4b}.note,.record-line{white-space:pre-wrap;font-size:16px;line-height:1.7;margin:12px 0 0;color:#4e655b}.record-label{font-weight:700}.source{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;color:#2f6e61;font-size:15px;font-weight:700;text-underline-offset:3px}.missing-source{font-size:14px;color:#63736a;margin:12px 0 0}
 .brief{margin:14px 0;padding:15px;border-radius:13px;background:#edf6f1;border:1px solid #dceae2}.brief h4{font-size:16px;margin:0 0 7px;line-height:1.5}.brief p{font-size:15px;line-height:1.7;margin:0}.brief .brief-scope{font-size:12px;color:#5d7066;line-height:1.65;margin-top:8px}.brief .source{font-size:13px;padding-bottom:0}.brief.unverified,.brief.listed-excipient{background:#f3f2f7;border-color:#e5e2ec}.playing .brief{animation:reveal .2s ease-out}@keyframes reveal{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .playground{background:radial-gradient(ellipse at 8% 0,#e6f4eb,transparent 55%),linear-gradient(145deg,#fafdfb,#f8f6fc);padding:20px;border-radius:24px}.eyebrow{display:none}.intro{font-size:13px;margin:6px 0 0}.heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.controls{flex-wrap:nowrap;gap:6px}.control{width:44px;min-width:44px;padding:0;font-size:20px;display:grid;place-items:center;border-radius:50%;background:#ffffffd9}.control.primary{background:#315d50}.motion-note{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);margin:-1px}
+.simple-selector{border:1px solid #d9e5de;background:#ffffffb8;border-radius:17px;padding:0 13px;margin-top:12px}.simple-selector>summary{font-size:14px;font-weight:700;min-height:48px;line-height:1.5}.simple-selector .board{padding-top:12px}.detail{margin-top:13px}.brief{display:flex;flex-direction:column;gap:2px;padding:10px 13px 15px;text-align:center;background:linear-gradient(150deg,#edf7f1,#fafdfb)}.brief .selected-art{width:162px;height:162px;flex:0 0 162px}.brief-copy{width:100%}.brief h4{font-size:24px;line-height:1.4;margin:5px 0 8px}.brief .brief-scope{font-size:11px}.plain-explanation{font-size:15px;line-height:1.75;margin:10px 0 0;color:#38594b;overflow-wrap:anywhere}.kind-explainer{font-size:12px;line-height:1.5;color:#577362;margin:0 0 4px}.illustration-note{font-size:11px;color:#637a6a;line-height:1.5;margin:8px 0 0}.simple-selector .art{width:76px;height:76px}.simple-selector .ingredient{min-height:160px}.simple-selector .ingredient::before{display:none}
 .board{gap:12px;padding:20px 0 14px}.ingredient{min-height:182px;padding:29px 10px 12px;gap:7px;background:#ffffffd4;border-radius:22px;overflow:hidden}.ingredient[aria-pressed="true"]{padding:28px 9px 11px;background:#edf8f1;box-shadow:0 5px 18px #46765b14}.ingredient::before{content:"";position:absolute;top:34px;left:50%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:radial-gradient(circle,#deeee9cc,transparent 72%);pointer-events:none}.ingredient.excipient::before{background:radial-gradient(circle,#ebe4f7cc,transparent 72%)}.ingredient[aria-pressed="true"]::after{top:auto;bottom:8px;right:8px;width:18px;height:18px;font-size:11px}.kind{position:absolute;top:10px;left:10px;padding:2px 7px;font-size:10px}.ingredient-state{position:absolute;top:9px;right:10px;min-width:20px;min-height:20px;display:grid;place-items:center;border-radius:6px;font-size:11px;font-weight:750;color:#68766f;background:#eff3f0}.ingredient-state.unavailable{background:#fff2e3;color:#8b591e}.ingredient-name{-webkit-line-clamp:2;font-size:13px;line-height:1.4;min-height:36px;position:relative}.pages{margin-bottom:12px}.page-label{font-size:12px}.page-button{border-radius:50%}
 .detail{border-radius:22px;padding:17px;background:#fff}.detail-eyebrow,.detail-kind{display:none}.detail h3{font-size:16px;margin:0;letter-spacing:-.01em}.brief{display:flex;align-items:center;gap:14px;padding:14px 10px;border:0;border-radius:18px;margin:12px 0;background:linear-gradient(105deg,#eef7f1,#f7faf7)}.brief.listed-excipient,.brief.unverified{background:linear-gradient(105deg,#f1edf8,#faf9fc)}.brief .selected-art{width:100px;height:100px;flex:0 0 100px;object-fit:contain}.brief-copy{min-width:0}.brief h4{font-size:21px;letter-spacing:-.025em;margin:0 0 7px;line-height:1.35}.brief .brief-scope{display:inline-block;font-size:11px;line-height:1.5;padding:3px 7px;background:#ffffffb8;border-radius:20px;margin:0}.amount{font-size:17px;margin:10px 0;line-height:1.65}.status{font-size:12px;padding:4px 8px}.role-more{margin-top:12px}.role-more summary{display:flex;align-items:center;justify-content:space-between}.role-more summary::after{content:"+";font-size:19px;color:#5a7668}.role-more[open] summary::after{content:"−"}.role-copy{font-size:14px;line-height:1.8;margin:10px 0}.display-guide{border:0;margin:10px 2px 0;padding:0}.display-guide summary{font-size:11px;font-weight:500;color:#6b7b72;min-height:36px;padding:9px 0}.display-guide .legend{margin:2px 0 8px}.playing .brief .selected-art{animation:float 4.8s ease-in-out infinite}.playing .ingredient[aria-pressed="true"]::before{animation:glow 3.4s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.17);opacity:.55}}
 details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min-height:44px;display:list-item;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}.declaration{padding:12px 0 15px;border-top:1px dashed #dae5de}.declaration:first-child{border-top:0}.source-text{font-size:16px;line-height:1.7;white-space:pre-wrap;color:#52675d}
@@ -142,14 +147,18 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
 @media(hover:hover){.ingredient:hover{border-color:#8dae9d;box-shadow:0 4px 12px #335f5212}.ingredient[aria-pressed="true"]:hover{border-color:#377361}.ingredient.excipient[aria-pressed="true"]:hover{border-color:#74618f}.control:hover,.page-button:not(:disabled):hover{box-shadow:0 2px 8px #335f5214}}
 @media(max-width:650px){.playground{padding:17px 12px 14px;border-radius:22px}.title{font-size:22px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:16px}.ingredient{min-height:176px;padding-left:8px;padding-right:8px}.ingredient[aria-pressed="true"]{padding-left:7px;padding-right:7px}.art{width:88px;height:88px}.detail{padding:15px}.detail h3{font-size:16px}.intro{font-size:12px}.control{font-size:19px;padding:0}.brief .selected-art{width:82px;height:90px;flex-basis:82px}.brief{gap:9px;padding:12px 8px}.brief h4{font-size:20px}.brief .brief-scope{font-size:10px}.record-line{font-size:13px}}
 @media(max-width:340px){.playground{padding:15px 10px}.board{gap:8px}.control{padding:10px 11px}.ingredient-name{font-size:13px}.art{width:68px;height:68px}.detail{padding:14px}}
+@media(max-width:650px){.brief{display:flex;flex-direction:column;gap:2px;padding:8px 12px 14px}.brief .selected-art{width:150px;height:150px;flex-basis:150px}.brief h4{font-size:23px}.brief .brief-scope{font-size:11px}.plain-explanation{font-size:14px}.detail h3{font-size:14px}.simple-selector .art{width:74px;height:74px}.simple-selector .ingredient{min-height:158px}.simple-selector .board{gap:8px}.heading-row .title{font-size:21px}.controls .control{width:40px;min-width:40px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.art{animation:none!important;transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 <main class="playground" id="playground" aria-labelledby="playground-title">
-<p class="eyebrow">INGREDIENT OVERVIEW</p><div class="heading-row"><h2 class="title" id="playground-title"></h2><div class="controls"><button type="button" class="control primary" id="motion"></button><button type="button" class="control" id="shuffle"></button></div></div><p class="intro" id="intro"></p>
+<p class="eyebrow">INGREDIENT OVERVIEW</p><div class="heading-row"><h2 class="title" id="playground-title"></h2><div class="controls"><button type="button" class="control primary" id="motion"></button></div></div><p class="intro" id="intro"></p>
 <p class="motion-note" id="motion-reason" role="status"></p>
+<section class="detail" id="ingredient-detail" aria-labelledby="detail-name"></section>
+<details class="simple-selector" id="ingredient-selector"><summary id="selector-label"></summary>
+<div class="controls"><button type="button" class="control" id="shuffle"></button></div>
 <div class="board" id="board" role="group"></div>
 <nav class="pages" id="pages"><button type="button" class="page-button" id="previous"></button><span class="page-label" id="page-label"></span><button type="button" class="page-button" id="next"></button></nav>
-<section class="detail" id="ingredient-detail" aria-labelledby="detail-name"></section>
+</details>
 <details class="display-guide"><summary id="display-guide-label"></summary><p class="legend" id="legend"></p></details><p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script type="application/json" id="playground-data">__PAYLOAD__</script>
@@ -166,10 +175,12 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     confirmed:tr('원문 수치 확인','Declared amount'), 'not-published':tr('수치 미공개','Amount not published'), unavailable:tr('조회 필요','Amount unverified')
   };
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const state = {page:0, selected:data.ingredients.length ? 0 : null, userPaused:false, order:[]};
   const pageSize=6, pageCount=Math.max(1,Math.ceil(data.ingredients.length/pageSize));
-  el('playground-title').textContent=tr('성분 한눈에','Ingredient overview');
-  el('intro').textContent=tr('성분을 눌러보세요','Tap an ingredient');
+  const firstActive=data.ingredients.findIndex(item=>item.kind==='active'), initial=firstActive>=0?firstActive:data.ingredients.length?0:null;
+  const state = {page:initial===null?0:Math.floor(initial/pageSize), selected:initial, userPaused:false, order:[]};
+  el('playground-title').textContent=tr('성분이 하는 일','What ingredients do');
+  el('intro').textContent=tr('그림으로 먼저 알아봐요','Start with the picture');
+  el('selector-label').textContent=tr('다른 성분 보기','Choose another ingredient')+' · '+data.ingredients.length;
   el('shuffle').textContent='↻';el('shuffle').setAttribute('aria-label',tr('↻ 보기 순서 바꾸기','↻ Reorder cards'));el('shuffle').setAttribute('title',tr('보기 순서 바꾸기','Reorder cards'));
   el('display-guide-label').textContent=tr('개념 그림 · 미공개 ≠ 0','Concept art · Unpublished ≠ 0');
   el('previous').textContent='‹'; el('next').textContent='›';
@@ -177,7 +188,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
   el('next').setAttribute('aria-label',tr('다음 성분 페이지','Next ingredient page'));
   el('pages').setAttribute('aria-label',tr('성분 페이지 이동','Ingredient pages'));
   el('board').setAttribute('aria-label',tr('성분 선택','Choose an ingredient'));
-  el('legend').textContent=tr('상상으로 그린 성분 그림이에요. 실제 분자 구조·결합·함량 비율을 나타내지 않아요. 수치 미공개는 0이나 성분이 없다는 뜻이 아니에요.','Conceptual artwork: not actual molecular structures, bonds or amount ratios. An unpublished amount does not mean zero or absent.');
+  el('legend').textContent=tr('역할 이해를 돕는 그림이에요. 실제 제품의 모습·단면·분자 구조·성분 비율을 나타내지 않아요. 수치 미공개는 0이나 성분이 없다는 뜻이 아니에요.','Illustrations explain general roles, not the actual product appearance, cross-section, molecular structure or ingredient ratios. An unpublished amount does not mean zero or absent.');
   function motion() {
     const paused=!data.motionEnabled || media.matches || state.userPaused || !data.ingredients.length;
     el('playground').classList.toggle('playing',!paused);
@@ -212,8 +223,11 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     if(brief){
       const panel=make('div',undefined,'brief '+brief.scope),copy=make('div',undefined,'brief-copy');
       const image=make('img',undefined,'selected-art');image.src=data.artwork[item.asset];image.alt='';image.setAttribute('aria-hidden','true');panel.appendChild(image);
+      copy.appendChild(make('p',item.kind==='active'?tr('주성분 · 약의 작용을 담당해요','Active · provides the medicine’s action'):item.kind==='excipient'?tr('첨가제 · 약을 만드는 데 함께 쓰여요','Inactive · helps form the medicine'):tr('역할 확인이 필요해요','Role needs review'),'kind-explainer'));
       copy.appendChild(make('h4',brief.title));
       copy.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명','General ingredient role'):brief.scope==='listed-excipient'?tr('세부 기능 미확인','Specific function unverified'):tr('설명 확인 필요','Role needs review'),'brief-scope'));panel.appendChild(copy);box.appendChild(panel);
+      copy.appendChild(make('p',item.kind==='excipient'?tr('이 제품에서 이 성분이 하는 구체적인 일은 원문을 확인해요.','Check the label for this ingredient’s specific function in the product.'):brief.text,'plain-explanation'));
+      box.appendChild(make('p',tr('역할 설명용 그림 · 실제 모양·제형 아님','Role illustration · not the actual product or dosage form'),'illustration-note'));
     }
     if(item.amount)box.appendChild(make('p',item.amount,'amount'));
     box.appendChild(make('span',words[item.status],'status '+item.status));
@@ -251,7 +265,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     detail();
     if(announce)el('announcement').textContent=data.ingredients[index].name+' · '+tr('선택했어요','selected');
     const panel=el('ingredient-detail');
-    if(reveal && typeof panel.scrollIntoView==='function')panel.scrollIntoView({block:'nearest',behavior:(!data.motionEnabled || media.matches || state.userPaused)?'auto':'smooth'});
+    if(reveal){el('ingredient-selector').open=false;if(typeof panel.scrollIntoView==='function')panel.scrollIntoView({block:'nearest',behavior:(!data.motionEnabled || media.matches || state.userPaused)?'auto':'smooth'});}
   }
   function render(shuffle=false) {
     const start=state.page*pageSize, end=Math.min(start+pageSize,data.ingredients.length);

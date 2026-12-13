@@ -92,7 +92,7 @@ function snapshot(){
   previousDisabled:registry.previous.disabled,nextDisabled:registry.next.disabled,motionDisabled:registry.motion.disabled,
   motionPressed:registry.motion.attrs['aria-pressed'],playing:registry.playground.className.includes('playing'),
   reason:registry['motion-reason'].textContent,announcement:registry.announcement.textContent,
-  focus:active && active.dataset.index,links,shuffleDisabled:registry.shuffle.disabled};
+  focus:active && active.dataset.index,links,shuffleDisabled:registry.shuffle.disabled,selectorOpen:registry['ingredient-selector'].open===true};
 }
 const snapshots=[snapshot()];
 for(const action of input.actions||[]){
@@ -101,6 +101,7 @@ for(const action of input.actions||[]){
  else if('select' in action)registry.board.children[action.select].click();
  else if('key' in action)registry.board.children[action.index||0].key(action.key);
  else if('disclosure' in action){const all=[];function visit(n){if(n.tagName==='DETAILS')all.push(n);n.children.forEach(visit);}visit(registry['ingredient-detail']);all[action.disclosure].children[0].click();}
+ else if('selector' in action)registry['ingredient-selector'].open=action.selector;
  snapshots.push(snapshot());
 }
 process.stdout.write(JSON.stringify(snapshots));
@@ -180,7 +181,7 @@ class PlaygroundSourceTests(TestCase):
         with patch.object(playground.st, 'iframe', None, create=True), patch.object(playground.components, 'html') as legacy:
             playground.render_playground(product(1), 'ko', True)
             self.assertTrue(legacy.call_args.kwargs['scrolling'])
-            self.assertGreaterEqual(legacy.call_args.kwargs['height'], 800)
+            self.assertGreaterEqual(legacy.call_args.kwargs['height'], 600)
 
     def test_old_iframe_alias_without_alt_uses_the_legacy_renderer(self):
         # Some supported releases expose st.iframe as an older alias. Its mere
@@ -204,7 +205,8 @@ class PlaygroundInteractionTests(TestCase):
         brief = Document(html).data['ingredients'][0]['brief']
         compact, expanded = execute(html, [{'disclosure': 0}])
         self.assertIn('Blood sugar control', compact['detailVisible'])
-        self.assertNotIn(brief['text'], compact['detailVisible'])
+        self.assertIn(brief['text'], compact['detailVisible'])
+        self.assertNotIn('General ingredient education', compact['detailVisible'])
         self.assertIn('25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)', compact['detailVisible'])
         self.assertIn(brief['text'], expanded['detailVisible'])
         self.assertIn('General ingredient education', expanded['detailVisible'])
@@ -220,6 +222,28 @@ class PlaygroundInteractionTests(TestCase):
         self.assertIn('Inactive ingredient', snapshot['detailVisible'])
         self.assertIn("setAttribute('aria-label'", Document(html).program)
         self.assertIn('Concept art', Document(html).program)
+
+    def test_first_active_picture_precedes_the_optional_full_ingredient_list(self):
+        source = product(8)
+        source['ingredients'][0]['kind'] = 'excipient'
+        source['ingredients'][6]['kind'] = 'active'
+        html = playground.build_playground_html(source, 'en')
+        self.assertLess(html.index('id="ingredient-detail"'), html.index('id="ingredient-selector"'))
+        initial, opened, chosen = execute(html, [{'selector': True}, {'select': 1}])
+        self.assertEqual(initial['selected'], [6])
+        self.assertEqual(initial['indices'], [6, 7])
+        self.assertFalse(initial['selectorOpen'])
+        self.assertTrue(opened['selectorOpen'])
+        self.assertEqual(chosen['selected'], [7])
+        self.assertFalse(chosen['selectorOpen'])
+
+    def test_generated_pngs_explain_roles_without_claiming_a_real_product_structure(self):
+        doc = Document(playground.build_playground_html(product(2), 'en'))
+        self.assertEqual(doc.data['ingredients'][0]['asset'], 'role-active-v1.png')
+        self.assertEqual(doc.data['ingredients'][1]['asset'], 'role-excipient-v1.png')
+        self.assertTrue(all(value.startswith('data:image/png;base64,') for value in doc.data['artwork'].values()))
+        self.assertIn('not the actual product or dosage form', doc.program)
+        self.assertNotIn('molecular structure or ingredient ratios', execute(playground.build_playground_html(product(1), 'en'))[0]['detailVisible'])
 
     def test_select_keyboard_paging_and_shuffle_reveal_only_the_original_records(self):
         html = playground.build_playground_html(product(), 'en')

@@ -32,6 +32,11 @@ FEATURES = {
     'passport': ('성분 도감', 'Passport'), 'food': ('음식·좋은 식사', 'Food & meals'),
     'questions': ('약사 질문', 'Questions'),
 }
+COMPACT_ACTIVITY_ART = {
+    'compare': (ART / 'medicine-compare-v4.png', '성분 비교', 'Compare'),
+    'food': (ART.parent / 'wallet' / 'meal-vegetable-rice.png', '음식 안내', 'Food notes'),
+    'questions': (ART.parent / 'illustrations' / 'nora-guide-v2.png', '약사 질문', 'Questions'),
+}
 
 
 @lru_cache(maxsize=12)
@@ -158,6 +163,50 @@ def _select_feature(key, feature):
 
 def _select_tour_step(key, step):
     st.session_state[f'ml_pharmacy_tour_step_{key}'] = step
+
+
+def _set_compact_passport(key, opened):
+    st.session_state[f'ml_pharmacy_compact_passport_open_{key}'] = opened
+
+
+def _compact_tools(product, lang, key):
+    """Three optional tools without repeating the product's main information."""
+    saved = st.session_state.get(f'ml_pharmacy_feature_{key}')
+    # Old tour/passport selections remain available in the full workspace, but
+    # must not automatically expand duplicate information in the compact view.
+    selected = saved if saved in COMPACT_ACTIVITY_ART else None
+    with st.container(key=f'ml_pharmacy_compact_{key}'):
+        for column, (feature, (path, ko, en)) in zip(st.columns(3), COMPACT_ACTIVITY_ART.items()):
+            with column:
+                with st.container(key=f'ml_pharmacy_launch_{feature}_{key}'):
+                    active = selected == feature
+                    art = ('<img class="ml-pharmacy-launch-art" alt="" src="'
+                           + _image_uri(str(path)) + '">' if path.is_file() else '')
+                    st.markdown('<div class="ml-pharmacy-launch-visual" aria-hidden="true" data-feature="'
+                                + feature + '" data-active="' + str(active).lower() + '">'
+                                + art + '<div class="ml-pharmacy-launch-copy"><h4>'
+                                + escape(_t(lang, ko, en)) + '</h4></div></div>', unsafe_allow_html=True)
+                    st.button(_t(lang, ko, en), key=f'ml_pharmacy_open_{feature}_{key}',
+                              on_click=_select_feature, args=(key, feature),
+                              type='primary' if active else 'secondary', width='stretch')
+    if selected is not None:
+        with st.container(key=f'ml_pharmacy_panel_{key}', border=True):
+            st.subheader(_t(lang, *COMPACT_ACTIVITY_ART[selected][1:]))
+            if selected == 'compare':
+                _compare(product, lang)
+            elif selected == 'food':
+                _food(product, lang)
+            else:
+                _questions(product, lang)
+    passport_open = st.session_state.get(f'ml_pharmacy_compact_passport_open_{key}') is True
+    with st.expander(_t(lang, '성분 도감', 'Ingredient passport'), expanded=passport_open):
+        if passport_open:
+            st.button(_t(lang, '도감 닫기', 'Close passport'), key=f'ml_compact_passport_close_{key}',
+                      on_click=_set_compact_passport, args=(key, False))
+            render_passport(lang, key_prefix=f'ml_compact_passport_{key}', product=product)
+        else:
+            st.button(_t(lang, '도감 열기', 'Open passport'), key=f'ml_compact_passport_open_{key}',
+                      on_click=_set_compact_passport, args=(key, True))
 
 
 def _launchers(product, lang, selected):
@@ -631,10 +680,13 @@ def _questions(product, lang):
     _source(card["sourceUrl"], lang, f"ml_question_source_{key}")
 
 
-def render_pharmacy(product, lang="ko"):
+def render_pharmacy(product, lang="ko", *, compact=False):
     remember_product(product)
     key = _key(product)
     st.markdown('<style>.ml-pharmacist-card{padding:1.5rem;border:1px solid #c5dfd4;border-radius:20px;background:#f5fbf8;color:#234740}.ml-pharmacist-card li{font-size:1.2rem;line-height:1.7;margin:.7rem 0}.ml-pharmacist-card h2{font-size:1.4rem}</style>', unsafe_allow_html=True)
+    if compact:
+        _compact_tools(product, lang, key)
+        return
     selected = st.session_state.get(f'ml_pharmacy_feature_{key}')
     st.markdown('### ' + _t(lang, "필요한 정보 바로 보기", "Useful information"))
     _launchers(product, lang, selected)

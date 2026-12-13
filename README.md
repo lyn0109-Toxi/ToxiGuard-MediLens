@@ -2,6 +2,27 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Simple ingredient guide with PNG illustrations · December 12, 2026
+
+Korean and U.S. product details now share three primary destinations:
+**Ingredients / 성분이 하는 일**, **Precautions / 주의할 점**, and **More / 비교·질문**.
+The first recorded active ingredient appears immediately as a large PNG and a
+short sourced explanation. The complete ingredient selector is optional and
+closes after a selection. Amount statistics and full original declarations stay
+under the evidence disclosure; original product strength/NDC and warnings remain
+visible. Product-wide indication text remains separate under source details.
+
+The optional tools have only three PNG action cards: compare, food notes and
+pharmacist questions. They no longer repeat the medicine guide or add a long
+passport-button list to the default view. The passport remains available on
+request, and comparison, contextual questions and downloads keep their sources.
+
+Two original transparent PNGs explain general active and inactive roles. They
+are not the selected product's appearance, dosage form, cross-section or
+ingredient ratios; no specific excipient function is inferred. Built-in image
+generation was used, with exact prompts and hashes in
+[`assets/mobile/understand/generation-v1.json`](assets/mobile/understand/generation-v1.json).
+
 ## Visual mobile design · December 12, 2026
 
 The default detail views now emphasize larger ingredient artwork, a short role

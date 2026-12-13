@@ -34,7 +34,8 @@ def render_label_graphics(product, lang='ko', motion_enabled=True):
         modern = False
     if modern:
         frame(html, width='stretch', height='content',
-              alt='미국 약정보 그래픽 요약' if lang == 'ko' else 'U.S. medicine label graphic overview')
+              alt=('미국 약정보 그래픽 요약' if lang == 'ko' else 'U.S. medicine label graphic overview')
+              if product.get('market') == 'US' else ('주의사항 그림 안내' if lang == 'ko' else 'Medicine precaution pictures'))
     else:
         components.html(html, height=850, scrolling=True)
 

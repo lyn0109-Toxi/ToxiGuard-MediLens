@@ -426,6 +426,9 @@ def _product(product, lang):
             if product.get('labelScope'):
                 st.caption(local(product['labelScope'], lang))
         source_link(tr('공식 품목 원문', 'Original product record'), product.get('sourceUrl'))
+        if local(product.get('indication'), lang):
+            st.markdown('#### ' + tr('이 제품의 용도 원문', 'Uses stated in this product label'))
+            st.write(local(product['indication'], lang))
     if st.session_state.get('ml_mobile_saved'):
         st.info(tr('지갑에 저장한 자료입니다. 현재 허가사항은 원문에서 다시 확인하세요.', 'This is a saved wallet record. Check the current label for updates.'))
     if product.get('example'):
@@ -452,25 +455,22 @@ def _product(product, lang):
     ingredients = product.get('ingredients', [])
     excipients = [i for i in ingredients if i['kind'] == 'excipient']
     counts = {status: sum(_status(i, lang)[0] == status for i in excipients) for status in ('confirmed', 'not-published', 'unavailable')}
-    st.markdown(amount_glance_html(counts, lang), unsafe_allow_html=True)
-    if not excipients:
-        st.caption(tr('첨가제 목록 미확인', 'Excipient list unverified'))
     from medilens_playground import render_playground
     motion = bool(st.session_state.get('medilens_background_motion', True))
-    if product['market'] == 'US':
-        ingredient_view, caution_view = st.tabs([tr('성분·효능', 'Ingredients & roles'), tr('부작용·주의', 'Side effects & precautions')])
-        with ingredient_view:
-            with st.container(key='ml_playground_section'):
-                render_playground(product, lang, motion)
-        with caution_view:
-            from medilens_label_graphics import render_label_graphics
-            render_label_graphics(product, lang, motion)
-        render_pharmacy(product, lang)
-    else:
-        render_pharmacy(product, lang)
+    ingredient_view, caution_view, tools_view = st.tabs([
+        tr('성분이 하는 일', 'Ingredients'), tr('주의할 점', 'Precautions'), tr('비교·질문', 'More')])
+    with ingredient_view:
         with st.container(key='ml_playground_section'):
             render_playground(product, lang, motion)
-    with st.expander('성분표 · 함량과 원문 근거' if lang == 'ko' else 'Ingredient table · amounts & sources'):
+    with caution_view:
+        from medilens_label_graphics import render_label_graphics
+        render_label_graphics(product, lang, motion)
+    with tools_view:
+        render_pharmacy(product, lang, compact=True)
+    with st.expander('함량·원문 보기' if lang == 'ko' else 'Amounts & original evidence'):
+        st.markdown(amount_glance_html(counts, lang), unsafe_allow_html=True)
+        if not excipients:
+            st.caption(tr('첨가제 목록 미확인', 'Excipient list unverified'))
         excipient_tab, active_tab = st.tabs([tr('부형제·첨가제 함량', 'Excipient amounts'), tr('주성분', 'Active ingredients')])
         for tab, kind in [(excipient_tab, 'excipient'), (active_tab, 'active')]:
             with tab:

@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from medilens_graphics import amount_glance_html
 from medilens_playground import build_playground_html
 from test_medilens_playground import execute
-from test_us_graphic_workflows import SOURCE, WARNING, item, product
+from test_us_graphic_workflows import SOURCE, WARNING, USES, item, product
 
 
 class AmountBadges(HTMLParser):
@@ -56,6 +56,8 @@ class CompactProductDesignTests(TestCase):
         self.assertIn('Example label holder · 12345-678', [caption.value for caption in metadata.caption])
         self.assertIn(value['labelScope']['en'], [caption.value for caption in metadata.caption])
         self.assertIn(SOURCE, [link.proto.url for link in metadata.get('link_button')])
+        self.assertIn(USES, [node.value for node in metadata.markdown])
+        self.assertTrue(any('Uses stated in this product label' in node.value for node in metadata.markdown))
         visible_identity = 'Label-wide evidence · NDC 12345-678'
         self.assertIn(visible_identity, [caption.value for caption in app.caption])
         self.assertNotIn(visible_identity, [caption.value for caption in metadata.caption])
@@ -78,6 +80,19 @@ class CompactProductDesignTests(TestCase):
         boxed = next(expander for expander in app.expander if expander.label == 'Read the boxed warning')
         self.assertIn(WARNING, [element.value for element in boxed.markdown])
 
+    def test_amount_overview_is_optional_while_exact_product_amount_stays_in_the_header(self):
+        value = product()
+        app = compact_app(value)
+        self.assertFalse(app.exception)
+        evidence = next(expander for expander in app.expander if expander.label == 'Amounts & original evidence')
+        self.assertFalse(evidence.proto.expanded)
+        badges = [node for node in app.markdown if 'class="ml-amount-glance"' in node.value]
+        self.assertEqual(len(badges), 1)
+        self.assertIn(badges[0].value, [node.value for node in evidence.markdown])
+        self.assertTrue(any('500 mg / 1 unit' in node.value and 'Graphic workflow case' in node.value
+                            for node in app.markdown))
+        self.assertEqual([tab.label for tab in app.get('tab')][:3], ['Ingredients', 'Precautions', 'More'])
+
     def test_count_badges_have_plain_labels_and_no_percentage_or_proportional_graph(self):
         for lang, labels in (('en', ('Declared', 'Unpublished', 'Unverified')),
                              ('ko', ('수치 확인', '미공개', '조회 필요'))):
@@ -96,7 +111,7 @@ class CompactProductDesignTests(TestCase):
 
 @skipUnless(shutil.which('node'), 'Node executes the actual ingredient detail script')
 class CompactIngredientEvidenceTests(TestCase):
-    def test_amount_basis_remains_visible_when_educational_prose_is_collapsed(self):
+    def test_amount_basis_and_one_plain_role_sentence_are_visible_before_optional_source_details(self):
         value = product()
         stated_amount = '25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)'
         value['ingredients'] = [item('METOPROLOL SUCCINATE', amount=stated_amount)]
@@ -105,7 +120,9 @@ class CompactIngredientEvidenceTests(TestCase):
         self.assertIn(stated_amount, snapshots[0]['detailVisible'])
         self.assertIn('METOPROLOL SUCCINATE', snapshots[0]['detailVisible'])
         self.assertIn('Heart rate and blood pressure', snapshots[0]['detailVisible'])
-        self.assertNotIn('Metoprolol is a beta blocker', snapshots[0]['detailVisible'])
+        self.assertIn('Metoprolol is a beta blocker', snapshots[0]['detailVisible'])
+        self.assertIn('not the actual product or dosage form', snapshots[0]['detailVisible'])
+        self.assertNotIn('General ingredient education. Check the product label', snapshots[0]['detailVisible'])
         self.assertIn('Metoprolol is a beta blocker', snapshots[1]['detailVisible'])
         self.assertIn('Amount basis substance', snapshots[1]['detailVisible'])
         self.assertIn(stated_amount, snapshots[1]['detailVisible'])
