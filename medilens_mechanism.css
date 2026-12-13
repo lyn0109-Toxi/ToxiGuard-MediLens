@@ -1,0 +1,55 @@
+/* PNG organs stay legible; only the illustrative action cues move.
+   No motion timing or distance encodes pharmacokinetics or clinical effect. */
+.mechanism{margin:12px 0 10px;padding:13px 12px 15px;border-radius:20px;background:radial-gradient(ellipse at 50% 28%,#e2f2e9 0,transparent 61%),linear-gradient(155deg,#f3faf6,#f8f6fc);text-align:center;overflow:hidden}
+.body-site{display:inline-block;margin:0;padding:5px 11px;background:#ffffffdb;border:1px solid #dde9e1;border-radius:20px;font-size:12px;font-weight:700;color:#48645b;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
+.body-scene{position:relative;width:min(220px,100%);height:184px;margin:4px auto 0;isolation:isolate}
+.body-png{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 9px #54736112)}
+.action-effect{position:absolute;inset:0;pointer-events:none}
+.action-effect span{position:absolute;display:block;box-sizing:border-box}
+.signal{left:17%;top:47%;width:13px;height:13px;background:#f1ca74;border:3px solid #fff5d8;border-radius:50%;box-shadow:0 2px 8px #a0813330}
+.signal.two{left:9%;top:56%;width:9px;height:9px;background:#d1b7ea;border-color:#efe2fc}
+.gate{left:42%;top:42%;height:30px;width:5px;border-radius:8px;background:#577b6c;transform:rotate(-16deg)}
+.response{left:54%;top:43%;width:35px;height:35px;border:2px solid #739c8c7d;border-radius:50%;background:#effaf337}
+.m-excrete .signal{left:52%;top:45%}.m-excrete .signal.two{left:44%;top:49%}.m-excrete .gate{display:none}.m-excrete .response{left:42%;top:78%;height:12px;width:35px;border-radius:50%;border-color:#c2b0d8}
+.m-move .gate{left:41%;background:#c5a6d8}.m-move .response{left:60%;top:43%}
+.m-pulse .signal,.m-pulse .gate{display:none}.m-pulse .response{left:25%;top:25%;width:50%;height:55%;border-color:#bd9ac77a}
+.m-quiet .signal,.m-quiet .gate{display:none}.m-quiet .response{left:21%;top:20%;width:58%;height:62%;border-color:#ab95c478}
+.m-growth .gate{left:49%;top:37%;height:48px;background:#9779b0}.m-growth .signal{left:23%;top:45%}.m-growth .response{left:57%;top:40%;height:36px}
+.playing .m-excrete .signal{animation:glucose-out 3s ease-in-out infinite}.playing .m-excrete .signal.two{animation-delay:1.1s}
+.playing .m-reduce .signal{animation:output-less 3.5s ease-in-out infinite}.playing .m-reduce .signal.two{animation-delay:1.2s}
+.playing .m-block .signal,.playing .m-growth .signal{animation:signal-block 3.5s ease-in-out infinite}.playing .m-block .signal.two,.playing .m-growth .signal.two{animation-delay:1s}
+.playing .m-move .signal{animation:glucose-in 3.4s ease-in-out infinite}.playing .m-move .signal.two{animation-delay:1.4s}
+.playing .m-pulse .body-png{animation:calm-beat 2.8s ease-in-out infinite}.playing .m-pulse .response{animation:gentle-response 2.8s ease-out infinite}
+.playing .m-quiet .response{animation:quiet-waves 3.4s ease-in-out infinite}
+.playing .m-reduce .response,.playing .m-block .response,.playing .m-move .response,.playing .m-growth .response{animation:gentle-response 3.4s ease-in-out infinite}
+.mechanism[data-mechanism="aspirin"] .gate,.mechanism[data-mechanism="aspirin"] .response{display:none}
+.mechanism[data-mechanism="aspirin"] .signal{left:28%;top:49%;width:18px;height:13px;border-radius:45%;background:#b89dcd;border-color:#e5d6ef}
+.mechanism[data-mechanism="aspirin"] .signal.two{left:60%;top:49%;width:18px;height:13px}
+.playing .mechanism[data-mechanism="aspirin"] .signal{animation:platelet-left 4s ease-in-out infinite}
+.playing .mechanism[data-mechanism="aspirin"] .signal.two{animation:platelet-right 4s ease-in-out infinite}
+.mechanism[data-mechanism="pseudoephedrine"] .signal,.mechanism[data-mechanism="pseudoephedrine"] .response{display:none}
+.mechanism[data-mechanism="pseudoephedrine"] .gate{left:30%;top:60%;width:40%;height:27px;transform:none;border:7px solid #b8dfce;background:#79b39a;border-radius:18px}
+.playing .mechanism[data-mechanism="pseudoephedrine"] .gate{animation:vessel-narrow 4s ease-in-out infinite}
+.mechanism-title{font-size:22px;line-height:1.4;margin:3px 0 8px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.mechanism-summary{font-size:14px;line-height:1.7;color:#3d5e50;margin:0 auto 13px;max-width:38em;overflow-wrap:anywhere}
+.action-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:7px;text-align:center}
+.action-step{min-width:0;display:flex;align-items:center;flex-direction:column;gap:7px;position:relative;padding:10px 5px;background:#ffffffd4;border:1px solid #dce8df;border-radius:13px}
+.action-step+.action-step::before{content:'›';position:absolute;left:-7px;top:15px;font-size:19px;color:#78968a;line-height:1}
+.step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf5f0;color:#416653;border:1px solid #c8ddce;font-weight:800;font-size:12px;position:relative}
+.step-number::after{content:'';position:absolute;inset:-3px;border:2px solid #6b9c83;border-radius:50%;opacity:0}
+.playing .step-number::after{animation:step-emphasis 6s ease-in-out infinite;animation-delay:var(--step-delay,0s)}
+.step-label{font-size:12px;line-height:1.55;font-weight:650;color:#456352;overflow-wrap:anywhere}
+.mechanism-caption{font-size:11px;color:#63766d;line-height:1.6;margin:12px 0 0}
+@keyframes glucose-out{0%{transform:translate(0,-7px);opacity:0}18%{opacity:1}85%{transform:translate(2px,54px);opacity:1}100%{transform:translate(2px,62px);opacity:0}}
+@keyframes glucose-in{0%{transform:translateX(-10px);opacity:0}18%{opacity:1}86%{transform:translateX(96px);opacity:1}100%{transform:translateX(103px);opacity:0}}
+@keyframes signal-block{0%{transform:translateX(-7px);opacity:0}15%,45%{opacity:1}56%{transform:translateX(39px);opacity:1}75%,100%{transform:translateX(39px);opacity:0}}
+@keyframes output-less{0%{transform:translateX(-5px) scale(1);opacity:.1}22%{opacity:1}55%{transform:translateX(43px) scale(.6);opacity:.8}85%,100%{transform:translateX(43px) scale(.35);opacity:0}}
+@keyframes calm-beat{0%,40%,100%{transform:scale(1)}17%{transform:scale(1.025)}25%{transform:scale(1)}}
+@keyframes quiet-waves{0%,100%{transform:scale(1.06);opacity:.5}65%{transform:scale(.86);opacity:.15}}
+@keyframes gentle-response{0%,100%{transform:scale(.9);opacity:.3}52%{transform:scale(1.1);opacity:.8}}
+@keyframes step-emphasis{0%,27%{opacity:1}34%,100%{opacity:0}}
+@keyframes platelet-left{0%,100%{transform:translateX(0)}45%,70%{transform:translateX(17px)}}
+@keyframes platelet-right{0%,100%{transform:translateX(0)}45%,70%{transform:translateX(-17px)}}
+@keyframes vessel-narrow{0%,100%{transform:scaleY(1)}45%,75%{transform:scaleY(.55)}}
+@media(max-width:340px){.mechanism{padding:11px 8px 13px}.body-scene{height:164px}.mechanism-title{font-size:20px}.mechanism-summary{font-size:13px}.action-steps{gap:5px}.action-step{padding:9px 3px}.step-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.body-png,.action-effect span,.step-number::after{animation:none!important;transform:none!important}.step-number::after{opacity:0!important}}

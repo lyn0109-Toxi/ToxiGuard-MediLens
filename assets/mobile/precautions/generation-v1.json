@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-12",
+  "mode": "built-in image_gen",
+  "notes": [
+    "Original transparent alpha PNGs copied unchanged.",
+    "General source-topic illustrations only; no patient risk, severity, incidence, approval or outcome coding.",
+    "No external model, CLI fallback or post-generation image editing."
+  ],
+  "assets": [
+    {
+      "file": "urgent-v1.png",
+      "prompt": "Use case: scientific-educational.\nAsset type: one transparent square PNG illustration for the Precautions section of MediLENS, a practical everyday medicine-information app.\nPrimary request: a polished clear general stop-and-check caution metaphor. Show one softly rounded upright open hand, palm facing viewer, in warm cream, beside one small pale coral triangular caution symbol containing a simple raised exclamation mark. It means read the stated precautions; it does not diagnose a medical emergency.\nStyle: premium tactile 3D editorial healthcare illustration, matte clay finish, gentle soft studio light, mint green and warm off-white with pale lilac accents, small restrained coral caution accent, clear silhouettes, no heavy outlines.\nComposition: one compact isolated centered object group, generous transparent margins, square image, legible at mobile thumbnail size. No card background, no scene, no drop-shadow rectangle.\nText: no words, letters or numbers; the caution symbol may contain its simple exclamation mark only.\nConstraints: genuine transparent alpha background. No human face, no blood, no syringe, no game or reward items, no mascot, no safety checkmark, no logos or watermark. No claim of patient risk, severity, incidence or outcome.",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/precautions/urgent-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 972010,
+      "sha256": "82025684621adc5b50eb6ddfa9fada176b8535cd0197a7a0ac8deacb38298221"
+    },
+    {
+      "file": "interaction-v1.png",
+      "prompt": "Use case: scientific-educational.\nAsset type: one transparent square PNG illustration for the other-medicines / interactions category in MediLENS practical medicine app.\nPrimary request: two clearly different medicine forms, a large mint-and-cream capsule and a smaller pale lilac round scored tablet, separated but connected by a small curved crossing bridge shape between them. This is a general metaphor for checking other medicines together, not a chemical mechanism or a verdict that a combination is safe or unsafe.\nStyle: premium tactile 3D editorial healthcare illustration, matte softly rounded clay, soft studio lighting, mint green, warm cream, pale lilac; sparse, elegant, crisp silhouette.\nComposition: compact isolated centered object group on square canvas, generous transparent margins, easy to recognize as a small mobile thumbnail. No card background or surrounding scene.\nText: none, no letters, numbers or labels.\nConstraints: genuine transparent alpha background. No humans, face, mascot, game items, rewards, molecule balls/bonds, efficacy arrows, checkmarks, stop signs, red emergencies, logos or watermark. No implied dose comparison, ratio or risk level.",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/precautions/interaction-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 694803,
+      "sha256": "b76e7f6a9efb2ae27ed20de8c8a5f683d4ed30ed80cf9eaa656451ba56c91bdb"
+    },
+    {
+      "file": "symptom-v1.png",
+      "prompt": "Use case: scientific-educational.\nAsset type: one transparent square PNG illustration for reported-reaction source topics in MediLENS everyday medicine-information app.\nPrimary request: a simple upright neutral upper-body silhouette, neck and rounded shoulders with an abstract head shape but no facial features, warm cream with a soft mint inset torso. Beside its right shoulder place one small pale lilac rounded notification medallion containing a restrained coral exclamation mark. This represents reading symptom-related label information, not the selected user, a diagnosed illness, pain location or predicted reaction.\nStyle: premium tactile 3D editorial healthcare illustration, soft matte clay, gentle studio light, mint/cream/pale lilac palette, sparse friendly shapes and clear mobile silhouette. Respectful adult everyday healthcare tone, not cute game character.\nComposition: isolated centered compact object group on square transparent canvas, generous margins. No scene or card background.\nText: no words, letters, numbers or labels; only one simple exclamation symbol.\nConstraints: genuine transparent alpha. No organ details, red pain spots, skin disease, facial expression, blood, needles, game items, reward, logos or watermark. No severity scale, incidence or promise of safety.",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/precautions/symptom-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 685109,
+      "sha256": "17a5f2ec769e714d71492ce03e5b3df0f7921a067f8832616c886e2fe3cc6b2f"
+    },
+    {
+      "file": "evidence-v1.png",
+      "prompt": "Use case: scientific-educational.\nAsset type: one transparent square PNG illustration for label precaution/source guidance in MediLENS practical medicine app.\nPrimary request: a simple warm cream medical label document with softly rounded corners and a few broad recessed pale mint horizontal lines that are clearly abstract marks, with one large pale lilac magnifying glass leaning across its lower right corner. A small mint tab at top suggests a filed source document. This is a reading-and-checking metaphor only.\nStyle: premium tactile 3D editorial healthcare illustration, matte clay, soft studio light, mint green, warm off-white, pale lilac, sparse clean silhouette and crisp mobile readability.\nComposition: one compact centered isolated subject group, square image, generous transparent margins, no scene or card background.\nText: no readable text, letters, numbers, logos or labels; abstract line marks only.\nConstraints: genuine transparent alpha background. No safety checkmark, green approval stamp, shield efficacy claim, human, face, mascot, molecule, game or reward items, watermarks. Does not imply verified approval or complete label coverage.",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/precautions/evidence-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1046348,
+      "sha256": "078e3fbf8b995cd7b9a3626ded130b6fcc92110ebf9db4c2fa09e4f1f7493720"
+    }
+  ]
+}

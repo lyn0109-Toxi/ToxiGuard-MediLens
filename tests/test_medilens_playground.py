@@ -202,10 +202,12 @@ class PlaygroundInteractionTests(TestCase):
         source = product(1)
         source['ingredients'][0]['name'] = {'ko': '메트포르민염산염', 'en': 'METFORMIN HYDROCHLORIDE'}
         html = playground.build_playground_html(source, 'en')
-        brief = Document(html).data['ingredients'][0]['brief']
+        row = Document(html).data['ingredients'][0]
+        brief, mechanism = row['brief'], row['mechanism']
         compact, expanded = execute(html, [{'disclosure': 0}])
-        self.assertIn('Blood sugar control', compact['detailVisible'])
-        self.assertIn(brief['text'], compact['detailVisible'])
+        self.assertIn(mechanism['title'], compact['detailVisible'])
+        self.assertIn(mechanism['summary'], compact['detailVisible'])
+        self.assertNotIn(brief['text'], compact['detailVisible'])
         self.assertNotIn('General ingredient education', compact['detailVisible'])
         self.assertIn('25 mg / 1 unit (amount basis: METOPROLOL TARTRATE)', compact['detailVisible'])
         self.assertIn(brief['text'], expanded['detailVisible'])

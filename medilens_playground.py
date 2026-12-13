@@ -16,10 +16,14 @@ import streamlit as st
 import streamlit.components.v1 as components
 from pharmacy import is_safe_source_url
 from ingredient_briefs import ingredient_brief
+from ingredient_mechanisms import ingredient_mechanism
 
 
 _ART = Path(__file__).with_name('assets') / 'mobile' / 'ingredients'
 _ROLE_ART = Path(__file__).with_name('assets') / 'mobile' / 'understand'
+_MECHANISM_ART = Path(__file__).with_name('assets') / 'mobile' / 'mechanisms'
+_BODY_SITES = frozenset(('kidney', 'liver', 'heart', 'brain', 'immune', 'nose', 'cell'))
+_MOTIONS = frozenset(('excrete', 'reduce', 'move', 'block', 'pulse', 'quiet', 'growth'))
 
 
 def _local(value, lang):
@@ -35,12 +39,14 @@ def _source(value):
     return value if is_safe_source_url(value) else ''
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=20)
 def _image(name):
     # Names are selected from this fixed local asset set, never from source text.
     allowed = {f'compound-active-{n:02d}.png' for n in (1, 2)} | {
         f'compound-excipient-{n:02d}.png' for n in (1, 2, 3, 4)}
-    if name in {'role-active-v1.png', 'role-excipient-v1.png'}:
+    if name in {site + '-v1.png' for site in _BODY_SITES}:
+        path = _MECHANISM_ART / name
+    elif name in {'role-active-v1.png', 'role-excipient-v1.png'}:
         path = _ROLE_ART / name
     elif name in allowed:
         path = _ART / name
@@ -63,8 +69,14 @@ def _payload(product, lang, motion_enabled):
                   else 'unavailable')
         kind = ingredient.get('kind')
         kind = kind if kind in ('active', 'excipient') else 'unverified'
+        mechanism = ingredient_mechanism(ingredient, product, lang)
+        mechanism['sourceUrl'] = _source(mechanism.get('sourceUrl'))
+        reviewed = (kind == 'active' and mechanism.get('scope') == 'general-ingredient'
+                    and mechanism.get('site') in _BODY_SITES and mechanism.get('motion') in _MOTIONS)
         asset = ('role-active-v1.png' if kind == 'active' else 'role-excipient-v1.png'
                  if kind == 'excipient' else 'compound-excipient-01.png')
+        if reviewed:
+            asset = mechanism['site'] + '-v1.png'
         artwork.setdefault(asset, _image(asset))
         declarations = []
         for declaration in ingredient.get('declarations', []):
@@ -84,6 +96,7 @@ def _payload(product, lang, motion_enabled):
         brief = ingredient_brief(ingredient, product, lang)
         brief['sourceUrl'] = _source(brief.get('sourceUrl'))
         rows.append({'name': name, 'kind': kind, 'amount': amount, 'status': status, 'brief': brief,
+                     'mechanism': mechanism if reviewed else None,
                      'note': _local(ingredient.get('note'), lang), 'quantity': quantity,
                      'strengthBasis': _local(ingredient.get('strengthBasis'), lang),
                      'declarations': declarations, 'asset': asset,
@@ -99,7 +112,8 @@ def build_playground_html(product, lang='ko', motion_enabled=True):
     # JSON is data, not HTML. In particular, a source string cannot close script.
     data = (data.replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
             .replace('\u2028', '\\u2028').replace('\u2029', '\\u2029'))
-    return _DOCUMENT.replace('__LANG__', lang, 1).replace('__PAYLOAD__', data, 1)
+    css = Path(__file__).with_name('medilens_mechanism.css').read_text()
+    return _DOCUMENT.replace('__MECHANISM_CSS__', css, 1).replace('__LANG__', lang, 1).replace('__PAYLOAD__', data, 1)
 
 
 def render_playground(product, lang='ko', motion_enabled=True):
@@ -149,6 +163,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
 @media(max-width:340px){.playground{padding:15px 10px}.board{gap:8px}.control{padding:10px 11px}.ingredient-name{font-size:13px}.art{width:68px;height:68px}.detail{padding:14px}}
 @media(max-width:650px){.brief{display:flex;flex-direction:column;gap:2px;padding:8px 12px 14px}.brief .selected-art{width:150px;height:150px;flex-basis:150px}.brief h4{font-size:23px}.brief .brief-scope{font-size:11px}.plain-explanation{font-size:14px}.detail h3{font-size:14px}.simple-selector .art{width:74px;height:74px}.simple-selector .ingredient{min-height:158px}.simple-selector .board{gap:8px}.heading-row .title{font-size:21px}.controls .control{width:40px;min-width:40px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.art{animation:none!important;transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+__MECHANISM_CSS__
 </style></head><body>
 <main class="playground" id="playground" aria-labelledby="playground-title">
 <p class="eyebrow">INGREDIENT OVERVIEW</p><div class="heading-row"><h2 class="title" id="playground-title"></h2><div class="controls"><button type="button" class="control primary" id="motion"></button></div></div><p class="intro" id="intro"></p>
@@ -179,7 +194,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
   const firstActive=data.ingredients.findIndex(item=>item.kind==='active'), initial=firstActive>=0?firstActive:data.ingredients.length?0:null;
   const state = {page:initial===null?0:Math.floor(initial/pageSize), selected:initial, userPaused:false, order:[]};
   el('playground-title').textContent=tr('성분이 하는 일','What ingredients do');
-  el('intro').textContent=tr('그림으로 먼저 알아봐요','Start with the picture');
+  el('intro').textContent=tr('성분을 고르면, 몸에서 하는 일을 볼 수 있어요','Choose an ingredient to see how it acts');
   el('selector-label').textContent=tr('다른 성분 보기','Choose another ingredient')+' · '+data.ingredients.length;
   el('shuffle').textContent='↻';el('shuffle').setAttribute('aria-label',tr('↻ 보기 순서 바꾸기','↻ Reorder cards'));el('shuffle').setAttribute('title',tr('보기 순서 바꾸기','Reorder cards'));
   el('display-guide-label').textContent=tr('개념 그림 · 미공개 ≠ 0','Concept art · Unpublished ≠ 0');
@@ -188,7 +203,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
   el('next').setAttribute('aria-label',tr('다음 성분 페이지','Next ingredient page'));
   el('pages').setAttribute('aria-label',tr('성분 페이지 이동','Ingredient pages'));
   el('board').setAttribute('aria-label',tr('성분 선택','Choose an ingredient'));
-  el('legend').textContent=tr('역할 이해를 돕는 그림이에요. 실제 제품의 모습·단면·분자 구조·성분 비율을 나타내지 않아요. 수치 미공개는 0이나 성분이 없다는 뜻이 아니에요.','Illustrations explain general roles, not the actual product appearance, cross-section, molecular structure or ingredient ratios. An unpublished amount does not mean zero or absent.');
+  el('legend').textContent=tr('작용을 이해하기 위한 개념 그림이에요. 움직임은 실제 작용 속도·이동 경로·효과 크기를 뜻하지 않아요. 실제 제품의 모습·단면·분자 구조·성분 비율을 나타내지 않아요. 수치 미공개는 0이나 성분이 없다는 뜻이 아니에요.','Concept illustrations explain general action. Motion does not show actual speed, a measured drug route or effect size. These are not the actual product appearance, cross-section, molecular structure or ingredient ratios. An unpublished amount does not mean zero or absent.');
   function motion() {
     const paused=!data.motionEnabled || media.matches || state.userPaused || !data.ingredients.length;
     el('playground').classList.toggle('playing',!paused);
@@ -201,7 +216,7 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
       : media.matches ? tr('기기의 동작 줄이기 설정을 따르고 있어요.','Paused to respect your device’s reduced-motion setting.')
       : !data.ingredients.length ? tr('표시할 성분이 없어 움직임을 쉬고 있어요.','Motion is paused because no ingredients are available.')
       : state.userPaused ? tr('잠깐 멈춰 있어요. 원문은 계속 볼 수 있어요.','Motion is paused. You can still explore every source record.')
-      : tr('그림만 천천히 움직여요.','Only the decorative artwork moves.');
+      : tr('작용을 설명하는 개념 애니메이션이에요.','Concept animation explaining the action.');
   }
   function source(parent, url) {
     if(!url)return;
@@ -212,6 +227,28 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     if(!value)return;
     const p=make('p',undefined,'record-line');p.appendChild(make('span',label+' · ','record-label'));p.appendChild(make('span',value));parent.appendChild(p);
   }
+  function mechanismPanel(item) {
+    const info=item.mechanism;
+    const panel=make('section',undefined,'mechanism m-'+info.motion);
+    panel.setAttribute('data-mechanism',info.key);
+    panel.setAttribute('aria-label',tr('몸에서 하는 일','How it acts in the body'));
+    panel.appendChild(make('p',info.organ,'body-site'));
+    const scene=make('div',undefined,'body-scene');scene.setAttribute('aria-hidden','true');
+    const image=make('img',undefined,'body-png');image.src=data.artwork[item.asset];image.alt='';image.draggable=false;scene.appendChild(image);
+    const effect=make('div',undefined,'action-effect');
+    ['signal','signal two','gate','response'].forEach(className=>effect.appendChild(make('span',undefined,className)));
+    scene.appendChild(effect);panel.appendChild(scene);
+    panel.appendChild(make('h4',info.title,'mechanism-title'));
+    panel.appendChild(make('p',info.summary,'mechanism-summary'));
+    const steps=make('ol',undefined,'action-steps');steps.setAttribute('aria-label',tr('작용 이해 3단계','Three parts of the action'));
+    info.steps.forEach((text,index)=>{
+      const step=make('li',undefined,'action-step');step.style.setProperty('--step-delay',(index*2)+'s');
+      const number=make('span',String(index+1),'step-number');number.setAttribute('aria-hidden','true');step.appendChild(number);
+      step.appendChild(make('span',text,'step-label'));steps.appendChild(step);
+    });panel.appendChild(steps);
+    panel.appendChild(make('p',tr('일반 성분 작용 · 개념 애니메이션','General ingredient action · concept animation'),'mechanism-caption'));
+    return panel;
+  }
   function detail() {
     const box=el('ingredient-detail');box.replaceChildren();
     if(state.selected===null){box.appendChild(make('h3',tr('확인된 성분이 없어요','No verified ingredients'),'empty'));box.firstChild.id='detail-name';return;}
@@ -220,7 +257,9 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     const heading=make('h3',item.name || tr('이름 미확인','Name unverified'));heading.id='detail-name';box.appendChild(heading);
     box.appendChild(make('span',words[item.kind],'detail-kind'));
     const brief=item.brief;
-    if(brief){
+    if(item.mechanism){
+      box.appendChild(mechanismPanel(item));
+    }else if(brief){
       const panel=make('div',undefined,'brief '+brief.scope),copy=make('div',undefined,'brief-copy');
       const image=make('img',undefined,'selected-art');image.src=data.artwork[item.asset];image.alt='';image.setAttribute('aria-hidden','true');panel.appendChild(image);
       copy.appendChild(make('p',item.kind==='active'?tr('주성분 · 약의 작용을 담당해요','Active · provides the medicine’s action'):item.kind==='excipient'?tr('첨가제 · 약을 만드는 데 함께 쓰여요','Inactive · helps form the medicine'):tr('역할 확인이 필요해요','Role needs review'),'kind-explainer'));
@@ -234,6 +273,11 @@ details{margin-top:12px;border-top:1px solid #e5ece7;padding-top:7px}summary{min
     const explanation=make('details',undefined,'role-more');explanation.appendChild(make('summary',tr('설명·근거','Explanation & evidence')));
     if(brief){explanation.appendChild(make('p',brief.text,'role-copy'));explanation.appendChild(make('p',brief.scope==='general-ingredient'?tr('일반 성분 설명이에요. 이 제품의 용도·대상군은 레이블에서 확인해요.','General ingredient education. Check the product label for uses and patient groups.'):tr('이 제품에 기재된 역할 범위에서 안내해요.','Based on the role recorded for this product.'),'role-copy'));
       if(brief.sourceUrl){const a=make('a',tr('설명 근거 ↗','Explanation source ↗'),'source');a.href=brief.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';explanation.appendChild(a);}}
+    if(item.mechanism){
+      explanation.appendChild(make('p',item.mechanism.summary,'role-copy'));
+      explanation.appendChild(make('p',tr('그림과 움직임은 실제 작용 속도·성분의 이동 경로·효과 크기를 뜻하지 않아요. 제품의 적응증·제형·대상군은 별도로 확인해요.','The drawing and motion do not show actual speed, a measured drug route or effect size. Check product indications, dosage form and patient groups separately.'),'role-copy'));
+      if(item.mechanism.sourceUrl){const a=make('a',tr('작용 설명 근거 ↗','Mechanism source ↗'),'source');a.href=item.mechanism.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';explanation.appendChild(a);}
+    }
     line(explanation,tr('함량 기준 물질','Amount basis substance'),item.strengthBasis);
     const recorded=make('details');recorded.appendChild(make('summary',tr('함량·원문 기록 자세히','Amount & original record details')));
     if(item.note)recorded.appendChild(make('p',item.note,'note'));

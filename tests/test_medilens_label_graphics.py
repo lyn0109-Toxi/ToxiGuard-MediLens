@@ -1,4 +1,5 @@
 """Execute the production graphic script against a minimal, strict DOM contract."""
+from copy import deepcopy
 from html.parser import HTMLParser
 import json
 import shutil
@@ -98,9 +99,10 @@ vm.runInNewContext(input.program,{document,window:{matchMedia:query=>query.inclu
 function walk(node,fn){fn(node);node.children.forEach(child=>walk(child,fn));}
 function visibleText(node){if(node.hidden||node.className.split(' ').includes('sr-only'))return '';if(node.tagName==='DETAILS'&&!node.open)return node.children.filter(x=>x.tagName==='SUMMARY').map(visibleText).join('');return node._text+node.children.map(visibleText).join('');}
 function exposed(node){for(let current=node;current;current=current.parent){if(current.hidden)return false;if(current.parent?.tagName==='DETAILS'&&!current.parent.open&&current.tagName!=='SUMMARY')return false;}return true;}
+function imageData(node){const images=[];walk(node,child=>{if(child.tagName==='IMG')images.push({src:child.src,alt:child.alt,hidden:child.attrs['aria-hidden'],width:child.width});});return images;}
 function snapshot(){const cards=registry.cards.children,detail=registry.detail;const originals=[],links=[],disclosures=[],buttons=[],symptoms=[];let picker=null;
  walk(detail,node=>{if(node.className==='original')originals.push(node.textContent);if(node.tagName==='A')links.push({href:node.href,rel:node.rel,target:node.target});if(node.tagName==='DETAILS')disclosures.push({id:node.id,open:node.open,text:node.textContent});if(node.tagName==='BUTTON')buttons.push(node);if(node.tagName==='SELECT')picker=node;if(node.className==='symptom'){let svgs=0;walk(node,n=>{if(n.tagName==='SVG')svgs++;});symptoms.push({text:node.textContent,svgs});}});
- return {kinds:cards.map(node=>node.dataset.kind),selected:cards.filter(node=>node.attrs['aria-pressed']==='true').map(node=>node.dataset.kind),labels:cards.map(node=>node.textContent),accessibleLabels:cards.map(node=>node.attrs['aria-label']),detailVisible:visibleText(detail),overviewVisible:visibleText(registry.overview),originals,disclosures,links,symptoms,
+ return {cardImages:cards.map(imageData),detailImages:imageData(detail),kinds:cards.map(node=>node.dataset.kind),selected:cards.filter(node=>node.attrs['aria-pressed']==='true').map(node=>node.dataset.kind),labels:cards.map(node=>node.textContent),accessibleLabels:cards.map(node=>node.attrs['aria-label']),detailVisible:visibleText(detail),overviewVisible:visibleText(registry.overview),originals,disclosures,links,symptoms,
  sourceValue:picker?picker.value:null,sourceOptions:picker?picker.options.map(node=>({text:node.textContent,value:node.value})):[],
  sourcePickerVisible:picker?exposed(picker):false,
  previousDisabled:buttons.find(node=>['Previous source passage','이전 원문'].includes(node.attrs['aria-label']))?.disabled??null,nextDisabled:buttons.find(node=>['Next source passage','다음 원문'].includes(node.attrs['aria-label']))?.disabled??null,
@@ -146,6 +148,26 @@ class GraphicSourceTests(TestCase):
         self.assertEqual(original['sourceUrl'], '')
         self.assertNotIn('innerHTML', doc.program)
         self.assertNotIn('eval(', doc.program)
+
+    def test_topic_art_is_deduplicated_from_a_closed_local_allowlist_without_changing_evidence(self):
+        source = product()
+        before = deepcopy(source)
+        data = Document(graphics.build_label_graphics_html(source, 'en')).data
+        self.assertEqual(source, before)
+        self.assertEqual(len(data['artwork']), 4)
+        self.assertEqual([card['asset'] for card in data['cards']],
+                         ['urgent-v1.png', 'symptom-v1.png', 'urgent-v1.png',
+                          'interaction-v1.png', 'urgent-v1.png', 'evidence-v1.png'])
+        self.assertTrue(all(uri.startswith('data:image/png;base64,') for uri in data['artwork'].values()))
+        self.assertEqual(data['cards'][1]['entries'][0]['text'], source['summaries'][1]['text']['en'])
+        for path in ('../understand/role-active-v1.png', '/tmp/external.png', 'source.png'):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    graphics._image(path)
+        unknown = Document(graphics.build_label_graphics_html({}, 'en')).data
+        self.assertEqual(list(unknown['artwork']), ['evidence-v1.png'])
+        self.assertEqual(unknown['cards'][0]['id'], 'unverified')
+        self.assertFalse(unknown['cards'][0]['entries'])
 
     def test_renderer_uses_modern_content_height_and_accessible_title_or_scrollable_legacy_fallback(self):
         calls = []
@@ -209,6 +231,24 @@ class GraphicInteractionTests(TestCase):
         self.assertNotIn('Nausea', interactions['detailVisible'])
         self.assertTrue(all(link['target'] == '_blank' and link['rel'] == 'noopener noreferrer'
                             for link in adverse['links']))
+
+    def test_native_topic_selection_changes_large_png_with_source_topic_caption(self):
+        html = graphics.build_label_graphics_html(product(), 'en')
+        data = Document(html).data
+        snapshots = execute(html, [{'select': 1}, {'select': 3}, {'select': 5}])
+        for snapshot, index in zip(snapshots, (0, 1, 3, 5)):
+            with self.subTest(index=index):
+                self.assertEqual(len(snapshot['cardImages']), 6)
+                self.assertTrue(all(len(images) == 1 for images in snapshot['cardImages']))
+                self.assertEqual(snapshot['detailImages'], [{
+                    'src': data['artwork'][data['cards'][index]['asset']],
+                    'alt': '', 'hidden': 'true', 'width': 138}])
+                self.assertIn('Illustration of a label topic', snapshot['detailVisible'])
+                self.assertEqual(snapshot['selected'], [data['cards'][index]['id']])
+        korean = execute(graphics.build_label_graphics_html({}, 'ko'))[0]
+        self.assertIn('원문 항목을 설명하는 그림', korean['detailVisible'])
+        self.assertEqual(korean['links'], [])
+        self.assertEqual(len(korean['detailImages']), 1)
 
     def test_large_labels_render_one_original_at_a_time_and_all_sources_are_selectable(self):
         source = product(225)

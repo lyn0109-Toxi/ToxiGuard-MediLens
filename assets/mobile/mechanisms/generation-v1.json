@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-12",
+  "mode": "built-in image_gen",
+  "purpose": "Conceptual body-site PNGs for ingredient mechanism explanations in the practical MediLENS medicine app",
+  "notes": [
+    "General educational body-site pictures only; not patient anatomy, clinical predictions, medicine potency or complete mechanisms.",
+    "Runtime UI supplies sourced ingredient-specific steps and animation; no meaning is inferred from organ color or illustration size.",
+    "All seven outputs visually inspected. Original PNG bytes copied unchanged; no post-generation image editing; original alpha preserved."
+  ],
+  "assets": [
+    {
+      "file": "kidney-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/kidney-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-d9a74d64-427d-4c82-88b3-e794a0b3b8b2.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: recognizable simplified paired human kidneys with very short descending ureters, front three-quarter view. Smooth muted coral bean-shaped kidneys, soft mint and lilac connecting details, warm cream ureters. Keep vascular details minimal. Two kidneys, no bladder or other organs.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 886191,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "ad05e0f354b617950bc57917a8486848ed100ea9d1c115f36b4dcb634c3a9ae8",
+      "gitBlobSha": "538d895da8216d6f18cd73bfad23d47449345220"
+    },
+    {
+      "file": "liver-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/liver-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-1b01c4c5-e9e1-4fbf-aef1-1b736afa1084.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: one recognizable simplified anatomically inspired human liver in three-quarter frontal view, large right lobe and smaller left lobe, restrained muted coral and warm clay tones with pale mint underside and subtle lilac lobe division. No gallbladder or other organs. Not a heart.",
+      "dimensions": [
+        1314,
+        1197
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 820831,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "e795cf35565110d6d3c7a21583d97b87711b6f4889cdd672eaac75eb57078658",
+      "gitBlobSha": "3146a536ab280e126f253343af8edd9e76cb5827"
+    },
+    {
+      "file": "heart-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/heart-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-8e111b32-63f2-4f6b-bc00-b77e768477c8.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: one recognizable simplified anatomically inspired human heart with a few short broad great-vessel stubs, beside one simple short open blood-vessel segment. Muted warm coral heart, mint/lilac vessel accents and warm cream vessel cut surface. Restrained anatomical outline, no blood spatter, no arrow or pulse line. Not a love-heart icon.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 1028494,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "0e207a7f3b7bccb8d059df372517e7f1fbba3647cdbef876b89b093e27cf51bf",
+      "gitBlobSha": "04ad3a05cd15c5b32e0f44abc94dad37aee8e793"
+    },
+    {
+      "file": "brain-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/brain-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-c48c0edc-56d5-4bb1-9f20-20bda364ea7f.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: one recognizable simplified human brain in side three-quarter view, large cerebrum with a few broad rounded folds, small visible cerebellum and short brainstem. Pale lilac and mint tissue, warm cream underside. Avoid intricate tiny convolutions. No head, skull or other organs.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 1043100,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "eee7b8580e64266ecd8de8b572fc22956ec45184596e65dee91024cec6cd87b9",
+      "gitBlobSha": "88add91e6d3812887d087005439307e7a48c0190"
+    },
+    {
+      "file": "immune-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/immune-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-1b304a21-da96-44aa-9e52-dd6ab7939369.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: a conceptual immune communication site: one large softly rounded pale-mint immune cell with a few broad lilac surface lobes and a small cream nucleus visible through a subtle translucent window. Beside it, one clearly separate smaller lilac rounded signaling shape. Do not show it binding, plugging in or activating a receptor. No shield badge or target, no macrophage face. This depicts a general site only.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 693566,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "01987f290aeff16b863091472be13f7e0db8511718e24672d405446cea4c3b57",
+      "gitBlobSha": "ff045ba6ff6829216a1d7321681216ae1148ee23"
+    },
+    {
+      "file": "nose-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/nose-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-883fad4c-1f23-4b40-9d18-0a2ca3930ce3.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: a recognizable simplified nose and short nasal passage in side-profile anatomical cutaway, isolated as one compact object with no whole head or face. Warm cream outer nose profile, muted coral inner passage and a broad pale mint tissue layer. Clear gentle contours, not detailed surgery. Avoid eyes, teeth, mouths and skulls. This is a conceptual nasal site illustration.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 773741,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "3dfe328f989d8f11ea3fcc0bfcb6cc2876641a6b70dfeafc337fe8f6df8a30d0",
+      "gitBlobSha": "b2cdbd4e5267128534dc74b4315f9ab610f2cc8f"
+    },
+    {
+      "file": "cell-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/cell-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a26d85-c323-7440-8ab0-1974cbc7f9eb/exec-e72c42dd-83ed-4790-96ea-a4146dbea5cd.png",
+      "prompt": "Use case: scientific-educational. Asset type: one square transparent PNG body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial medical illustration, matte texture, mint green, warm cream, pale lilac with muted coral details where appropriate, soft studio lighting. Centered single compact isolated subject group occupying central 70% of canvas, ample clear margins. Legible at 180px. Transparent background with preserved alpha. No scene, no border, no card background, no shadows extending to edges. No text, letters, numbers, arrows, particles, symbols, logo, watermark, game objects, mascot, face or efficacy badge. This is a conceptual organ/site depiction, not a patient-specific anatomy, precise biomedical structure, actual dosage form, clinical prediction or guarantee.\nPrimary request: one dominant softly rounded pale mint body cell with a broad visible membrane edge, translucent cream inner region and one pale lilac nucleus. A second smaller simple cream/lilac cell silhouette placed behind to one side. General tissue cells, not marked as healthy or malignant. No multiplication, cancer label, DNA helix, arrow or molecular bonds. This is a conceptual cell site illustration.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "bytes": 982084,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "c195e772ae2712220392e2b9a4fb767ea57963ea588bc2dd22c2966ef77d22ad",
+      "gitBlobSha": "cd2cff9772370f35ca3f2b7c6a9da5aeefafae67"
+    }
+  ]
+}

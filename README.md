@@ -2,6 +2,32 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Body-action PNG guide and precaution artwork · December 12, 2026
+
+Selecting a reviewed active ingredient shows a body-site PNG, one short mechanism
+explanation and three stationary causal steps. Seven visual sites cover the 17
+reviewed ingredients: kidney, liver, heart/vessels, brain, immune signaling,
+nasal passages and cells. Source-bound qualitative motion illustrates glucose
+excretion or entry, reduced signaling/production and blocked activity. Pause,
+app motion preference and device reduced-motion settings apply to every cue;
+all explanations remain readable while motion is disabled.
+
+These are general ingredient actions, not the selected product's indication,
+measured drug pathways, time to effect, effect magnitude or a patient's diagnosis.
+Acetaminophen's exact mechanism remains explicitly uncertain. Aspirin's purposes
+depend on product/dose. Inactive and unreviewed names receive no invented bodily
+treatment action. Exact original names, amounts, bases and complete evidence
+remain available. Reviewed spelling/role matching does not infer equivalence.
+
+Precaution topic cards and their selected explanation use four new transparent
+PNG illustrations for stop/check, interactions, symptoms and source documents.
+Original warnings, conditions, patient groups and links are retained.
+
+Built-in image generation produced the PNGs. Exact prompts and asset hashes are
+in `assets/mobile/mechanisms/generation-v1.json` and
+`assets/mobile/precautions/generation-v1.json`. Content sources are listed in
+`case-studies/2026-12-12/body-action-graphics/SOURCES.md`.
+
 ## Simple ingredient guide with PNG illustrations · December 12, 2026
 
 Korean and U.S. product details now share three primary destinations:
