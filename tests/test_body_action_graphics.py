@@ -88,7 +88,7 @@ class BodyActionGraphicsTests(TestCase):
         visible = execute(html)[0]['detailVisible']
         self.assertNotIn('Blood sugar control', visible)
         self.assertNotIn('Cholesterol control', visible)
-        self.assertIn('not verified', visible)
+        self.assertIn(row['brief']['text'], visible)
 
     def test_artwork_loader_does_not_accept_remote_or_traversal_paths(self):
         for name in ('../../kidney-v1.png', 'https://example.com/kidney-v1.png', 'kidney-v2.png'):

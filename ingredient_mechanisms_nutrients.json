@@ -1,0 +1,295 @@
+[
+  {
+    "key": "pyridoxine",
+    "aliases": [
+      "pyridoxine",
+      "pyridoxine hydrochloride",
+      "피리독신",
+      "피리독신염산염"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "단백질 대사에 필요한 비타민이에요",
+      "en": "A vitamin needed for protein metabolism"
+    },
+    "organ": {
+      "ko": "세포·신경전달물질 생성",
+      "en": "Cells and neurotransmitter synthesis"
+    },
+    "summary": {
+      "ko": "비타민 B6로서 단백질 대사와 신경전달물질 생성에 필요해요. 정상적인 영양소 역할 설명이에요.",
+      "en": "As vitamin B6, it supports protein metabolism and neurotransmitter production. This describes normal nutrient function."
+    },
+    "steps": {
+      "ko": [
+        "비타민 B6",
+        "효소 반응의 보조인자",
+        "정상 단백질 대사"
+      ],
+      "en": [
+        "Vitamin B6",
+        "Enzyme reaction cofactor",
+        "Normal protein metabolism"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "niacinamide",
+    "aliases": [
+      "niacinamide",
+      "nicotinamide",
+      "니코틴산아미드"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "세포의 대사 반응을 도와요",
+      "en": "Cell metabolism needs this cofactor"
+    },
+    "organ": {
+      "ko": "세포의 NAD·NADP 보조효소",
+      "en": "Cellular NAD and NADP coenzymes"
+    },
+    "summary": {
+      "ko": "NAD·NADP 보조효소의 재료로 세포 대사에 필요해요. 니코틴산의 지질 치료 작용을 뜻하지 않아요.",
+      "en": "It supplies material for NAD and NADP coenzymes in normal cell metabolism, not nicotinic acid’s lipid-lowering drug action."
+    },
+    "steps": {
+      "ko": [
+        "니코틴산아미드",
+        "NAD·NADP 구성",
+        "정상 세포 대사"
+      ],
+      "en": [
+        "Nicotinamide",
+        "NAD and NADP formation",
+        "Normal cell metabolism"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "riboflavin",
+    "aliases": [
+      "riboflavin",
+      "리보플라빈"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "대사 효소의 작용에 필요해요",
+      "en": "Metabolic enzymes need this vitamin"
+    },
+    "organ": {
+      "ko": "세포의 FMN·FAD 보조효소",
+      "en": "Cellular FMN and FAD coenzymes"
+    },
+    "summary": {
+      "ko": "비타민 B2로서 FMN·FAD 보조효소를 구성해 정상적인 세포 대사에 필요해요.",
+      "en": "Vitamin B2 forms FMN and FAD coenzymes needed for normal cell metabolism."
+    },
+    "steps": {
+      "ko": [
+        "비타민 B2",
+        "FMN·FAD 구성",
+        "정상 세포 대사"
+      ],
+      "en": [
+        "Vitamin B2",
+        "FMN and FAD formation",
+        "Normal cell metabolism"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "pantothenic acid",
+    "aliases": [
+      "pantothenic acid",
+      "calcium pantothenate",
+      "판토텐산",
+      "판토텐산칼슘"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "지방 대사 보조효소의 재료예요",
+      "en": "A building block for metabolic cofactors"
+    },
+    "organ": {
+      "ko": "세포의 코엔자임 A",
+      "en": "Cellular coenzyme A"
+    },
+    "summary": {
+      "ko": "비타민 B5로서 코엔자임 A를 만드는 데 필요해요. 정상적인 지방 합성과 분해에 관여해요.",
+      "en": "Vitamin B5 is needed to make coenzyme A, which participates in normal fatty-acid synthesis and breakdown."
+    },
+    "steps": {
+      "ko": [
+        "비타민 B5",
+        "코엔자임 A 구성",
+        "정상 지방 대사"
+      ],
+      "en": [
+        "Vitamin B5",
+        "Coenzyme A formation",
+        "Normal fat metabolism"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "folic acid",
+    "aliases": [
+      "folic acid",
+      "폴산"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "DNA 합성과 세포 분열에 필요해요",
+      "en": "DNA synthesis requires folate"
+    },
+    "organ": {
+      "ko": "세포의 DNA·아미노산 대사",
+      "en": "Cellular DNA and amino-acid metabolism"
+    },
+    "summary": {
+      "ko": "몸에서 이용하는 엽산 형태로 바뀐 뒤 DNA 합성과 정상적인 세포 분열에 필요해요.",
+      "en": "After conversion to usable folate forms, it supports DNA synthesis and normal cell division."
+    },
+    "steps": {
+      "ko": [
+        "폴산의 체내 전환",
+        "DNA 합성 반응 도움",
+        "정상 세포 분열"
+      ],
+      "en": [
+        "Conversion of folic acid",
+        "DNA synthesis support",
+        "Normal cell division"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "thiamine",
+    "aliases": [
+      "thiamine",
+      "thiamin",
+      "thiamine hydrochloride",
+      "thiamin hydrochloride",
+      "thiamine nitrate",
+      "thiamine mononitrate",
+      "thiamin mononitrate",
+      "티아민",
+      "티아민염산염",
+      "티아민질산염"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "영양소 대사에 필요한 비타민이에요",
+      "en": "A vitamin needed for nutrient metabolism"
+    },
+    "organ": {
+      "ko": "세포의 티아민 보조인자",
+      "en": "Cellular thiamine cofactors"
+    },
+    "summary": {
+      "ko": "비타민 B1로서 당·아미노산·지방 대사 효소에 필요해요. 정상적인 영양소 역할 설명이에요.",
+      "en": "Vitamin B1 supplies cofactors for normal glucose, amino-acid and fat metabolism; this is normal nutrient function."
+    },
+    "steps": {
+      "ko": [
+        "비타민 B1",
+        "TDP 보조인자 구성",
+        "정상 영양소 대사"
+      ],
+      "en": [
+        "Vitamin B1",
+        "TDP cofactor formation",
+        "Normal nutrient metabolism"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "ascorbic acid",
+    "aliases": [
+      "ascorbic acid",
+      "아스코르브산"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "콜라겐을 만드는 데 필요해요",
+      "en": "Collagen synthesis needs vitamin C"
+    },
+    "organ": {
+      "ko": "세포·결합조직",
+      "en": "Cells and connective tissues"
+    },
+    "summary": {
+      "ko": "비타민 C로서 정상적인 콜라겐 생성 등 효소 반응에 필요해요. 제품의 치료 효과를 뜻하지 않아요.",
+      "en": "Vitamin C is needed for enzyme reactions including normal collagen synthesis; this does not establish a product’s treatment effect."
+    },
+    "steps": {
+      "ko": [
+        "비타민 C",
+        "콜라겐 합성 반응 도움",
+        "정상 결합조직 유지"
+      ],
+      "en": [
+        "Vitamin C",
+        "Collagen synthesis support",
+        "Normal connective tissue"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "cholecalciferol",
+    "aliases": [
+      "cholecalciferol",
+      "콜레칼시페롤"
+    ],
+    "site": "bone",
+    "motion": "move",
+    "title": {
+      "ko": "칼슘 흡수와 뼈 형성에 필요해요",
+      "en": "Calcium absorption supports bone formation"
+    },
+    "organ": {
+      "ko": "장·뼈, 활성화는 간·신장",
+      "en": "Gut and bone; liver/kidney activation"
+    },
+    "summary": {
+      "ko": "비타민 D3는 간·신장에서 활성화된 뒤 칼슘 흡수와 정상적인 뼈의 무기질화에 관여해요.",
+      "en": "Vitamin D3 is activated in the liver and kidneys, then supports calcium absorption and normal bone mineralization."
+    },
+    "steps": {
+      "ko": [
+        "비타민 D3 활성화",
+        "칼슘 흡수 도움",
+        "정상 뼈 무기질화"
+      ],
+      "en": [
+        "Vitamin D3 activation",
+        "Calcium absorption support",
+        "Normal bone mineralization"
+      ]
+    },
+    "sourceUrl": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+    "checkedAt": "2026-12-13"
+  }
+]

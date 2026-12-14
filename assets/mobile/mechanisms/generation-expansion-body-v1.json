@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "mode": "built-in image_gen",
+  "notes": [
+    "Conceptual organ/site PNGs for reviewed general ingredient actions, not patient anatomy or measured action paths.",
+    "Original transparent PNG bytes copied unchanged; no post-generation image editing."
+  ],
+  "assets": [
+    {
+      "site": "bone",
+      "prompt": "Use case: scientific-educational.\nAsset type: transparent PNG organ/site illustration for MediLENS, a practical medicine-information mobile app.\nStyle: match a polished soft matte 3D editorial medical illustration family, rounded readable shapes, coral/cream anatomy with mint and pale lilac accents, gentle studio light, clear large silhouette. A conceptual body-site illustration, not patient-specific anatomy or a measured drug-action diagram.\nComposition: a single centered compact isolated subject on a square canvas with generous margins. It will be displayed at 180px with explanatory UI labels and motion added separately.\nText: none.\nConstraints: true transparent background preserving alpha; no white/checkerboard/card backdrop, no arrows, no particles, no percentages, no efficacy badge, no molecules, no branding, no watermark, no gore, no faces, no game elements.\nSubject: two clean simplified human long-bone ends meeting at a joint, visible cream bone with soft coral cancellous interior only at one tasteful cutaway. Emphasize recognizable bone tissue rather than inflammation or a diseased joint. No fracture, no repair or clinical outcome claim.",
+      "file": "bone-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/bone-v1.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25933-d85e-78b2-8d69-297e33b323ed/exec-d593b13e-151d-45fb-9cdb-bf5c54f170bc.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 900251,
+      "sha256": "f8f696cb3b72c3ab01b4923f0f86b821e5b37457efcbcf2e420cff415611b1d6",
+      "gitBlobSha": "ecc9507479ee144738b1456386667f661243279c"
+    },
+    {
+      "site": "thyroid",
+      "prompt": "Use case: scientific-educational.\nAsset type: transparent PNG organ/site illustration for MediLENS, a practical medicine-information mobile app.\nStyle: match a polished soft matte 3D editorial medical illustration family, rounded readable shapes, coral/cream anatomy with mint and pale lilac accents, gentle studio light, clear large silhouette. A conceptual body-site illustration, not patient-specific anatomy or a measured drug-action diagram.\nComposition: a single centered compact isolated subject on a square canvas with generous margins. It will be displayed at 180px with explanatory UI labels and motion added separately.\nText: none.\nConstraints: true transparent background preserving alpha; no white/checkerboard/card backdrop, no arrows, no particles, no percentages, no efficacy badge, no molecules, no branding, no watermark, no gore, no faces, no game elements.\nSubject: a recognizable butterfly-shaped coral human thyroid gland viewed from front, sitting around a short cream trachea segment. Simple lobes and isthmus, restrained mint and lilac supportive details. No enlargement, tumors, hormone droplets or treatment indicators.",
+      "file": "thyroid-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/thyroid-v1.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25933-d85e-78b2-8d69-297e33b323ed/exec-190e98b4-f63f-4de2-ab36-19b1d6b7285e.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1262290,
+      "sha256": "30acd099003306fc00e965493a01bf31330fdcf1929ad3b65fe9182733951099",
+      "gitBlobSha": "8ec2fbcbb62b842b4c29f41f136b5385a1828588"
+    },
+    {
+      "site": "eye",
+      "prompt": "Use case: scientific-educational.\nAsset type: transparent PNG organ/site illustration for MediLENS, a practical medicine-information mobile app.\nStyle: match a polished soft matte 3D editorial medical illustration family, rounded readable shapes, coral/cream anatomy with mint and pale lilac accents, gentle studio light, clear large silhouette. A conceptual body-site illustration, not patient-specific anatomy or a measured drug-action diagram.\nComposition: a single centered compact isolated subject on a square canvas with generous margins. It will be displayed at 180px with explanatory UI labels and motion added separately.\nText: none.\nConstraints: true transparent background preserving alpha; no white/checkerboard/card backdrop, no arrows, no particles, no percentages, no efficacy badge, no molecules, no branding, no watermark, no gore, no faces, no game elements.\nSubject: a single recognizable human eyeball shown in a gentle three-quarter anatomical editorial view, cream sclera with a soft mint/blue iris and subtle coral optic nerve stub. No eyelids, face, disease, red painful markings or drops. Not an efficacy diagram.",
+      "file": "eye-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/eye-v1.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25933-d85e-78b2-8d69-297e33b323ed/exec-29b456e0-820f-4cc2-8efe-2cd2c476c56c.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1119653,
+      "sha256": "46d2a4edf7addc5bd7d18c40e146fc22f6c62d42ed86bbd721840f910fd6b6e4",
+      "gitBlobSha": "b6fd03e4f8cf1b7768a9c01c6dd40cbf6eaeb1a6"
+    },
+    {
+      "site": "urinary",
+      "prompt": "Use case: scientific-educational.\nAsset type: transparent PNG organ/site illustration for MediLENS, a practical medicine-information mobile app.\nStyle: match a polished soft matte 3D editorial medical illustration family, rounded readable shapes, coral/cream anatomy with mint and pale lilac accents, gentle studio light, clear large silhouette. A conceptual body-site illustration, not patient-specific anatomy or a measured drug-action diagram.\nComposition: a single centered compact isolated subject on a square canvas with generous margins. It will be displayed at 180px with explanatory UI labels and motion added separately.\nText: none.\nConstraints: true transparent background preserving alpha; no white/checkerboard/card backdrop, no arrows, no particles, no percentages, no efficacy badge, no molecules, no branding, no watermark, no gore, no faces, no game elements.\nSubject: a clean conceptual human urinary bladder with two short upper ureter stubs, a short lower urethra and a small cream/lilac prostate-shaped support surrounding its lower neck. Soft coral bladder, minimal anatomy. No person or genitals. No pathological enlargement, urine droplets or flow arrows.",
+      "file": "urinary-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/urinary-v1.png",
+      "generatedPath": "/Users/leeyoung-nam/.codex/generated_images/01a25933-d85e-78b2-8d69-297e33b323ed/exec-b637b927-000d-49a6-843e-235199888246.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1029275,
+      "sha256": "3ca36f972ae83b5eab10383e48da26b553556f48b0b5e1ba0d8f295c8a36679e",
+      "gitBlobSha": "e55c847bc0db909650bc0e2cdf9a785f80346be0"
+    }
+  ]
+}

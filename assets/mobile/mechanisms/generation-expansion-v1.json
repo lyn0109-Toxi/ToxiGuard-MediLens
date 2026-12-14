@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-13",
+  "mode": "built-in image_gen",
+  "purpose": "Additional conceptual body-site illustrations for expanded ingredient mechanism education in practical MediLENS",
+  "notes": [
+    "Original transparent PNG bytes are preserved. No post-generation image editing or resizing.",
+    "General educational site pictures, not patient anatomy, exact microscopic morphology, drug route, effect magnitude or clinical prediction.",
+    "No text or arrows are embedded; the application supplies source-bound ingredient labels and animations.",
+    "The microbe picture is a general microbial illustration, not a pathogen classification or an exact picture of fungi or bacteria."
+  ],
+  "assets": [
+    {
+      "file": "stomach-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/stomach-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a27233-2957-70a2-b015-6ef03071b1b7/exec-1eb66620-9936-4cf4-80d5-20dfdc099ee2.png",
+      "prompt": "Use case: scientific-educational. Asset type: one transparent PNG conceptual body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial health illustration, matte texture and soft studio lighting. Palette: muted coral anatomical tissue with mint green, warm cream and pale lilac accents. Centered compact isolated subject occupying the central 70 percent of a square canvas, generous clear margins, clear recognizable outline legible at 180px. Background: genuinely transparent with preserved alpha, not a white or checkerboard backdrop. No scene, no border, no card background. No text, letters, numbers, arrows, dots, particles, symbols, logos, watermark, game objects, mascot, face, efficacy badge or extra medicines. This is an educational conceptual organ/site picture, not patient anatomy, exact microscopic structure, drug route, measured composition, clinical prediction or guarantee.\nPrimary request: One clearly recognizable simplified human stomach in a gentle three-quarter frontal view. Curved muted-coral J-shaped stomach sac, short cream esophagus entering at top, short cream duodenal exit at lower right, restrained pale lilac and mint highlights. Keep the stomach as the dominant single shape; no liver, pancreas, intestines or whole torso. Smooth clear anatomical outline, not a food bag or heart.",
+      "visuallyInspected": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 928577,
+      "sha256": "1b193f686ef9fd93cd45000236b276edbc32b4e577c2d3014abcedd6925dce7f",
+      "gitBlobSha": "9c3160c5d9f09272f21720cfd22a430450c639c6"
+    },
+    {
+      "file": "intestine-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/intestine-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a27233-2957-70a2-b015-6ef03071b1b7/exec-6621d5b0-2f24-4bf8-a129-f3bac0b8729d.png",
+      "prompt": "Use case: scientific-educational. Asset type: one transparent PNG conceptual body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial health illustration, matte texture and soft studio lighting. Palette: muted coral anatomical tissue with mint green, warm cream and pale lilac accents. Centered compact isolated subject occupying the central 70 percent of a square canvas, generous clear margins, clear recognizable outline legible at 180px. Background: genuinely transparent with preserved alpha, not a white or checkerboard backdrop. No scene, no border, no card background. No text, letters, numbers, arrows, dots, particles, symbols, logos, watermark, game objects, mascot, face, efficacy badge or extra medicines. This is an educational conceptual organ/site picture, not patient anatomy, exact microscopic structure, drug route, measured composition, clinical prediction or guarantee.\nPrimary request: One clearly recognizable simplified human intestinal tract in frontal view: a few broad muted-coral small-intestine loops contained within a thicker pale-mint large-intestine frame, with subtle warm cream and lilac joining details. Keep the loops sparse and readable; not an intricate maze. No stomach, organs around it, whole torso, stool or arrows.",
+      "visuallyInspected": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1142985,
+      "sha256": "130063ab4f407c035d17990e9e9fe7771ec2dfd585aca887462a560125f9bba1",
+      "gitBlobSha": "e67872937ca62e8114e4d8aee4b297c8280d8dd0"
+    },
+    {
+      "file": "lung-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/lung-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a27233-2957-70a2-b015-6ef03071b1b7/exec-dce4bd5d-f5d0-48df-8a9c-ffc63eac2aa4.png",
+      "prompt": "Use case: scientific-educational. Asset type: one transparent PNG conceptual body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial health illustration, matte texture and soft studio lighting. Palette: muted coral anatomical tissue with mint green, warm cream and pale lilac accents. Centered compact isolated subject occupying the central 70 percent of a square canvas, generous clear margins, clear recognizable outline legible at 180px. Background: genuinely transparent with preserved alpha, not a white or checkerboard backdrop. No scene, no border, no card background. No text, letters, numbers, arrows, dots, particles, symbols, logos, watermark, game objects, mascot, face, efficacy badge or extra medicines. This is an educational conceptual organ/site picture, not patient anatomy, exact microscopic structure, drug route, measured composition, clinical prediction or guarantee.\nPrimary request: One recognizable simplified pair of human lungs in front view with a short central warm-cream trachea branching into the two lungs. Broad rounded muted-coral lung lobes with a few restrained pale-lilac and mint airway details. Clear simple silhouette, no ribs, whole torso, heart, smoke, particles or tiny alveolar textures.",
+      "visuallyInspected": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 1119617,
+      "sha256": "f59b8173c81e53602e020da7197c4d1d8ee35babe530b75b823f0da13eb5f6c9",
+      "gitBlobSha": "ead890a6b42206e4e09c6ce37084bd0a7e3cd09f"
+    },
+    {
+      "file": "microbe-v1.png",
+      "path": "/Users/leeyoung-nam/Desktop/ToxiGuard/Venture/MediLens/assets/mobile/mechanisms/microbe-v1.png",
+      "sourceOutput": "/Users/leeyoung-nam/.codex/generated_images/01a27233-2957-70a2-b015-6ef03071b1b7/exec-37e76cec-6b2c-4ecd-ac96-324b64214fac.png",
+      "prompt": "Use case: scientific-educational. Asset type: one transparent PNG conceptual body-site illustration for a practical everyday medicine-information mobile app. Style: polished softly rounded tactile clay 3D editorial health illustration, matte texture and soft studio lighting. Palette: muted coral anatomical tissue with mint green, warm cream and pale lilac accents. Centered compact isolated subject occupying the central 70 percent of a square canvas, generous clear margins, clear recognizable outline legible at 180px. Background: genuinely transparent with preserved alpha, not a white or checkerboard backdrop. No scene, no border, no card background. No text, letters, numbers, arrows, dots, particles, symbols, logos, watermark, game objects, mascot, face, efficacy badge or extra medicines. This is an educational conceptual organ/site picture, not patient anatomy, exact microscopic structure, drug route, measured composition, clinical prediction or guarantee.\nPrimary request: A conceptual microorganism site, showing exactly three simple soft 3D shapes: one large mint rounded bacterial rod silhouette with two broad pale-lilac surface bands, and two smaller smooth cream/lilac rounded microorganism-like silhouettes beside it. Sparse, neutral educational visual, not a human cell or nucleus. No spines, virus crowns, angry faces, skulls, danger symbols or implied pathogen classification. The UI will separately explain whether the selected sourced medicine concerns bacteria or fungi; the illustration must remain general.",
+      "visuallyInspected": true,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "pixelMode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bytes": 689374,
+      "sha256": "a834897e5ecff343019164e355a58dcbc156e72f1d18ecc8e11ea22de5211b5d",
+      "gitBlobSha": "faadfdbfec5cea5e320ec3db655101ce0c353d5f"
+    }
+  ]
+}

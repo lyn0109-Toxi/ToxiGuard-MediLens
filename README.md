@@ -2,6 +2,41 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Broader reviewed ingredient actions · December 13, 2026
+
+The body-action guide now covers **121 distinct ingredients** through **485
+explicit Korean/English spellings**, including reviewed salts and hydrates.
+New records cover cardiovascular and diabetes medicines, stomach and bowel
+medicines, respiratory/allergy treatments, antimicrobials, neurological medicines,
+eye/bone/urinary medicines and eight nutrients. Each record has bilingual short
+text, three causal parts and its own primary educational source. Nutrient roles
+do not promise extra benefit or inherit a product's treatment claims.
+
+Eight additional original transparent PNGs extend the body-site set to fifteen.
+Qualitative release, relaxation, retention and binding/holding cues join the
+existing action illustrations. Platelet cues apply only to reviewed platelet
+inhibitors; eye-fluid drainage and mucus clearance have distinct directions.
+Text and controls stay still. Pause and app/device motion preferences remain
+available. The first reviewed active opens initially without reordering records.
+
+Ipratropium and nitroglycerin use separate reviewed explanations only when an
+exact structured route resolves the distinction. Unknown, mixed or ambiguous
+routes keep a general mechanism. No brand, free indication text or form name is
+used to guess a route. Unlisted grades, combined ingredient strings, unknown
+names and excipient roles never inherit an active ingredient's therapy animation.
+
+On the same dated 2026-12-07 MFDS roster of 33,984 products, at least one listed
+active name now matches in 13,543 products (39.85%, previously 13.47%); all listed
+active names match in 9,887 (29.09%, previously 3.98%). This is dated name coverage,
+not current market coverage, U.S. coverage, route validation or a clinical safety
+assessment. The 12 documented Korean test products have all listed actives mapped.
+Details and frozen denominators: `case-studies/2026-12-13/mechanism-expansion/`.
+
+Catalogs: `ingredient_mechanisms_cardiometabolic.json`,
+`ingredient_mechanisms_common.json`, `ingredient_mechanisms_nutrients.json`.
+Exact built-in PNG prompts and hashes: `assets/mobile/mechanisms/generation-expansion-v1.json`
+and `assets/mobile/mechanisms/generation-expansion-body-v1.json`.
+
 ## Body-action PNG guide and precaution artwork · December 12, 2026
 
 Selecting a reviewed active ingredient shows a body-site PNG, one short mechanism

@@ -1,24 +1,34 @@
 """Reviewed, general ingredient actions for an illustrated three-step guide.
 
-Checked against the linked NIH/NLM sources on 2026-12-12. This module does not
+The foundational 17 records were checked on 2026-12-12. Explicit expansion
+catalogs add primary-source records checked on 2026-12-13. This module does not
 infer product indications, absorption routes, dose, time to effect, efficacy
 magnitude or a patient's diagnosis. The site is an educational illustration
 category, not an exhaustive map of every action or adverse effect. Animation
 names are closed presentation choices and carry no quantitative information.
 
 Only explicitly active ingredients with an exact reviewed spelling are mapped.
-The spelling allowlist is shared with ingredient_briefs; no salt/grade words
+Foundational and catalog spelling allowlists are explicit; no salt/grade words
 are removed. Inactive and unreviewed ingredients have no bodily-action steps.
 """
 from __future__ import annotations
 
+from copy import deepcopy
+from datetime import date
+import json
+from pathlib import Path
+import re
+
 from ingredient_briefs import _BRIEFS, _name
+from ingredient_mechanism_contexts import route_mechanism
 from pharmacy import is_safe_source_url
 
 
-SITES = frozenset({'kidney', 'liver', 'heart', 'brain', 'immune', 'nose', 'cell'})
-MOTIONS = frozenset({'excrete', 'reduce', 'move', 'block', 'pulse', 'quiet', 'growth'})
-CHECKED_AT = '2026-12-12'
+SITES = frozenset({'kidney', 'liver', 'heart', 'brain', 'immune', 'nose', 'cell',
+                   'stomach', 'intestine', 'lung', 'bone', 'thyroid', 'eye', 'microbe', 'urinary'})
+MOTIONS = frozenset({'excrete', 'reduce', 'move', 'block', 'pulse', 'quiet', 'growth',
+                     'release', 'relax', 'bind', 'retain'})
+CHECKED_AT = '2026-12-13'
 
 
 # key -> (site, motion, title ko/en, organ ko/en, summary ko/en,
@@ -188,6 +198,83 @@ _BY_NAME = {
 }
 
 
+_CATALOG_FILES = ('ingredient_mechanisms_cardiometabolic.json',
+                  'ingredient_mechanisms_common.json',
+                  'ingredient_mechanisms_nutrients.json')
+
+
+def _load_catalog():
+    """Load reviewed static records; never infer an identity from a drug class.
+
+    New mechanisms are explicit data records with their own bilingual source-
+    checked explanation. All rendering choices and paths remain closed enums.
+    A conflicting alias or malformed record is a release error, not a reason to
+    silently assign the first ingredient's pharmacology.
+    """
+    records = {}
+    for filename in _CATALOG_FILES:
+        raw = json.loads(Path(__file__).with_name(filename).read_text())
+        if not isinstance(raw, list):
+            raise ValueError('Mechanism catalog must be a list: ' + filename)
+        for record in raw:
+            key = record.get('key') if isinstance(record, dict) else None
+            if not isinstance(key, str) or not re.fullmatch(r'[a-z][a-z0-9 -]{0,79}', key):
+                raise ValueError('Invalid mechanism key in ' + filename)
+            if key in records or key in _MECHANISMS:
+                raise ValueError('Duplicate mechanism identity: ' + key)
+            if record.get('site') not in SITES or record.get('motion') not in MOTIONS:
+                raise ValueError('Unreviewed rendering choice: ' + key)
+            if not is_safe_source_url(record.get('sourceUrl')):
+                raise ValueError('Unsafe mechanism source: ' + key)
+            date.fromisoformat(record['checkedAt'])
+            aliases = record.get('aliases')
+            if not isinstance(aliases, list) or not aliases or any(not isinstance(x, str) or not x.strip() for x in aliases):
+                raise ValueError('Missing explicit mechanism spellings: ' + key)
+            for field in ('title', 'organ', 'summary'):
+                for language in ('ko', 'en'):
+                    value = record.get(field, {}).get(language)
+                    if not isinstance(value, str) or not value.strip() or len(value) > 240:
+                        raise ValueError('Invalid bilingual mechanism text: ' + key)
+            for language in ('ko', 'en'):
+                steps = record.get('steps', {}).get(language)
+                if not isinstance(steps, list) or len(steps) != 3 or any(not isinstance(x, str) or not x.strip() or len(x) > 60 for x in steps):
+                    raise ValueError('Invalid mechanism steps: ' + key)
+            for alias in aliases:
+                normalized = _name(alias)
+                if normalized in _BY_NAME and _BY_NAME[normalized] != key:
+                    raise ValueError('Conflicting mechanism spelling: ' + alias)
+                _BY_NAME[normalized] = key
+            records[key] = record
+    return records
+
+
+_CATALOG = _load_catalog()
+
+# Additional spellings are individually reviewed, never created by removing a
+# hydrate/salt qualifier. DailyMed explicitly describes the monohydrate:
+# https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=5d31ccd0-661c-cbbd-e063-6294a90a4364&type=display
+# The exact Korean/English pair is also in the bundled MFDS standard-name data.
+_REVIEWED_ALIAS_UPDATES = {
+    'dextromethorphan hydrobromide monohydrate': 'dextromethorphan',
+    'dextromethorphan hydrobromide hydrate': 'dextromethorphan',
+    '덱스트로메토르판브롬화수소산염수화물': 'dextromethorphan',
+}
+for _alias, _identity in _REVIEWED_ALIAS_UPDATES.items():
+    if _name(_alias) in _BY_NAME and _BY_NAME[_name(_alias)] != _identity:
+        raise ValueError('Conflicting reviewed spelling: ' + _alias)
+    _BY_NAME[_name(_alias)] = _identity
+
+
+def mechanism_catalog():
+    """Return independent reviewed expansion records for coverage and QA."""
+    return deepcopy(list(_CATALOG.values()))
+
+
+def mechanism_count():
+    """Count reviewed substances, without counting spellings as extra drugs."""
+    return len(_MECHANISMS) + len(_CATALOG)
+
+
 def _source(value):
     return value if is_safe_source_url(value) else ''
 
@@ -212,6 +299,16 @@ def ingredient_mechanism(item, product=None, lang='ko'):
         # different ingredient's mechanism based on dictionary insertion order.
         if len(keys) == 1:
             key = next(iter(keys))
+            contextual = route_mechanism(key, product, lang)
+            if contextual is not None:
+                return contextual
+            if key in _CATALOG:
+                record = _CATALOG[key]
+                language = 'ko' if position == 0 else 'en'
+                return {'key': key, 'title': record['title'][language], 'organ': record['organ'][language],
+                        'summary': record['summary'][language], 'steps': list(record['steps'][language]),
+                        'site': record['site'], 'motion': record['motion'], 'sourceUrl': record['sourceUrl'],
+                        'scope': 'general-ingredient'}
             site, motion, title, organ, summary, steps, source = _MECHANISMS[key]
             return {'key': key, 'title': title[position], 'organ': organ[position],
                     'summary': summary[position], 'steps': list(steps[position]),

@@ -1,0 +1,1272 @@
+{
+  "date": "2026-12-13",
+  "snapshotMetadata": {
+    "as_of": "2026-12-07",
+    "current_finished": "35174",
+    "excipient_rows": "248784",
+    "incomplete_rosters": "30",
+    "indexed_products": "33984",
+    "schema": "1",
+    "source": "https://nedrug.mfds.go.kr/searchDrug",
+    "source_rows": "42701"
+  },
+  "scope": "Dated bundled MFDS ingredient roster only; not complete or current Korean authorization/market coverage. No U.S. coverage denominator is available from this bundle.",
+  "source": "https://nedrug.mfds.go.kr/searchDrug",
+  "snapshotSha256": "95e588377644129dbc8e1db82e624491c0ae8359c6603baff7efe0d73e28b03d",
+  "method": "Count distinct exact active_names strings per indexed product; call the existing ingredient_mechanism with explicitly active role. No salt/hydrate/grade stripping, substring identity matching or product-indication inference.",
+  "baselineArtifact": "case-studies/2026-12-13/mechanism-expansion/COVERAGE_BASELINE.json",
+  "baselineArtifactSha256": "a2adf5c2cbf291b96a81d5b1b378753930e8dfc122fccdbc859a4fc391e2c569",
+  "canonicalMechanismCount": 121,
+  "reviewedExactSpellings": 485,
+  "baselineCanonicalMechanismCount": 17,
+  "before": {
+    "indexedProducts": 33984,
+    "distinctExactActiveNames": 4480,
+    "totalDistinctNameProductPairs": 68173,
+    "productsWithNoActiveNames": 61,
+    "matchedExactActiveNames": 23,
+    "productsWithAtLeastOneReviewedActive": 4577,
+    "productsWithEveryListedActiveReviewed": 1351,
+    "atLeastOnePercent": 13.47,
+    "allListedPercent": 3.98
+  },
+  "after": {
+    "indexedProducts": 33984,
+    "distinctExactActiveNames": 4480,
+    "totalDistinctNameProductPairs": 68173,
+    "productsWithNoActiveNames": 61,
+    "matchedExactActiveNames": 149,
+    "productsWithAtLeastOneReviewedActive": 13543,
+    "productsWithEveryListedActiveReviewed": 9887,
+    "atLeastOnePercent": 39.85,
+    "allListedPercent": 29.09
+  },
+  "change": {
+    "additionalCanonicalMechanisms": 104,
+    "additionalExactRosterNames": 126,
+    "additionalProductsWithAtLeastOneReviewedActive": 8966,
+    "additionalProductsWithEveryListedActiveReviewed": 8536,
+    "atLeastOnePercentagePointGain": 26.38,
+    "allListedPercentagePointGain": 25.11
+  },
+  "newlyCoveredExactNames": [
+    {
+      "exactKoreanName": "암로디핀베실산염",
+      "productsContainingName": 1164,
+      "canonicalKey": "amlodipine"
+    },
+    {
+      "exactKoreanName": "로수바스타틴칼슘",
+      "productsContainingName": 792,
+      "canonicalKey": "rosuvastatin"
+    },
+    {
+      "exactKoreanName": "피리독신염산염",
+      "productsContainingName": 783,
+      "canonicalKey": "pyridoxine"
+    },
+    {
+      "exactKoreanName": "니코틴산아미드",
+      "productsContainingName": 618,
+      "canonicalKey": "niacinamide"
+    },
+    {
+      "exactKoreanName": "발사르탄",
+      "productsContainingName": 536,
+      "canonicalKey": "valsartan"
+    },
+    {
+      "exactKoreanName": "리보플라빈",
+      "productsContainingName": 534,
+      "canonicalKey": "riboflavin"
+    },
+    {
+      "exactKoreanName": "에제티미브",
+      "productsContainingName": 529,
+      "canonicalKey": "ezetimibe"
+    },
+    {
+      "exactKoreanName": "판토텐산칼슘",
+      "productsContainingName": 495,
+      "canonicalKey": "pantothenic acid"
+    },
+    {
+      "exactKoreanName": "히드로클로로티아지드",
+      "productsContainingName": 463,
+      "canonicalKey": "hydrochlorothiazide"
+    },
+    {
+      "exactKoreanName": "시타글립틴염산염수화물",
+      "productsContainingName": 460,
+      "canonicalKey": "sitagliptin"
+    },
+    {
+      "exactKoreanName": "폴산",
+      "productsContainingName": 415,
+      "canonicalKey": "folic acid"
+    },
+    {
+      "exactKoreanName": "아목시실린수화물",
+      "productsContainingName": 351,
+      "canonicalKey": "amoxicillin"
+    },
+    {
+      "exactKoreanName": "구아이페네신",
+      "productsContainingName": 331,
+      "canonicalKey": "guaifenesin"
+    },
+    {
+      "exactKoreanName": "티아민질산염",
+      "productsContainingName": 326,
+      "canonicalKey": "thiamine"
+    },
+    {
+      "exactKoreanName": "아스코르브산",
+      "productsContainingName": 324,
+      "canonicalKey": "ascorbic acid"
+    },
+    {
+      "exactKoreanName": "트라마돌염산염",
+      "productsContainingName": 318,
+      "canonicalKey": "tramadol"
+    },
+    {
+      "exactKoreanName": "덱스트로메토르판브롬화수소산염수화물",
+      "productsContainingName": 306,
+      "canonicalKey": "dextromethorphan"
+    },
+    {
+      "exactKoreanName": "프레가발린",
+      "productsContainingName": 285,
+      "canonicalKey": "pregabalin"
+    },
+    {
+      "exactKoreanName": "라베프라졸나트륨",
+      "productsContainingName": 262,
+      "canonicalKey": "rabeprazole"
+    },
+    {
+      "exactKoreanName": "다파글리플로진프로판디올수화물",
+      "productsContainingName": 260,
+      "canonicalKey": "dapagliflozin"
+    },
+    {
+      "exactKoreanName": "도네페질염산염수화물",
+      "productsContainingName": 260,
+      "canonicalKey": "donepezil"
+    },
+    {
+      "exactKoreanName": "올메사르탄메독소밀",
+      "productsContainingName": 236,
+      "canonicalKey": "olmesartan"
+    },
+    {
+      "exactKoreanName": "글리메피리드",
+      "productsContainingName": 234,
+      "canonicalKey": "glimepiride"
+    },
+    {
+      "exactKoreanName": "몬테루카스트나트륨",
+      "productsContainingName": 224,
+      "canonicalKey": "montelukast"
+    },
+    {
+      "exactKoreanName": "피나스테리드",
+      "productsContainingName": 207,
+      "canonicalKey": "finasteride"
+    },
+    {
+      "exactKoreanName": "세레콕시브",
+      "productsContainingName": 197,
+      "canonicalKey": "celecoxib"
+    },
+    {
+      "exactKoreanName": "에스오메프라졸마그네슘삼수화물",
+      "productsContainingName": 191,
+      "canonicalKey": "esomeprazole"
+    },
+    {
+      "exactKoreanName": "레보플록사신수화물",
+      "productsContainingName": 190,
+      "canonicalKey": "levofloxacin"
+    },
+    {
+      "exactKoreanName": "플루코나졸",
+      "productsContainingName": 166,
+      "canonicalKey": "fluconazole"
+    },
+    {
+      "exactKoreanName": "탐스로신염산염",
+      "productsContainingName": 164,
+      "canonicalKey": "tamsulosin"
+    },
+    {
+      "exactKoreanName": "시타글립틴인산염수화물",
+      "productsContainingName": 161,
+      "canonicalKey": "sitagliptin"
+    },
+    {
+      "exactKoreanName": "칸데사르탄실렉세틸",
+      "productsContainingName": 151,
+      "canonicalKey": "candesartan"
+    },
+    {
+      "exactKoreanName": "메만틴염산염",
+      "productsContainingName": 148,
+      "canonicalKey": "memantine"
+    },
+    {
+      "exactKoreanName": "클래리트로마이신",
+      "productsContainingName": 147,
+      "canonicalKey": "clarithromycin"
+    },
+    {
+      "exactKoreanName": "가바펜틴",
+      "productsContainingName": 139,
+      "canonicalKey": "gabapentin"
+    },
+    {
+      "exactKoreanName": "로수바스타틴칼슘(미분화)",
+      "productsContainingName": 138,
+      "canonicalKey": "rosuvastatin"
+    },
+    {
+      "exactKoreanName": "리나글립틴",
+      "productsContainingName": 131,
+      "canonicalKey": "linagliptin"
+    },
+    {
+      "exactKoreanName": "레보세티리진염산염",
+      "productsContainingName": 129,
+      "canonicalKey": "levocetirizine"
+    },
+    {
+      "exactKoreanName": "파모티딘",
+      "productsContainingName": 128,
+      "canonicalKey": "famotidine"
+    },
+    {
+      "exactKoreanName": "심바스타틴",
+      "productsContainingName": 125,
+      "canonicalKey": "simvastatin"
+    },
+    {
+      "exactKoreanName": "에제티미브(미분화)",
+      "productsContainingName": 114,
+      "canonicalKey": "ezetimibe"
+    },
+    {
+      "exactKoreanName": "아시클로버",
+      "productsContainingName": 112,
+      "canonicalKey": "acyclovir"
+    },
+    {
+      "exactKoreanName": "멜록시캄",
+      "productsContainingName": 108,
+      "canonicalKey": "meloxicam"
+    },
+    {
+      "exactKoreanName": "플루옥세틴염산염",
+      "productsContainingName": 106,
+      "canonicalKey": "fluoxetine"
+    },
+    {
+      "exactKoreanName": "에스시탈로프람옥살산염",
+      "productsContainingName": 105,
+      "canonicalKey": "escitalopram"
+    },
+    {
+      "exactKoreanName": "티아민염산염",
+      "productsContainingName": 100,
+      "canonicalKey": "thiamine"
+    },
+    {
+      "exactKoreanName": "리나글립틴(미분화)",
+      "productsContainingName": 99,
+      "canonicalKey": "linagliptin"
+    },
+    {
+      "exactKoreanName": "클로피도그렐황산염",
+      "productsContainingName": 95,
+      "canonicalKey": "clopidogrel"
+    },
+    {
+      "exactKoreanName": "디클로페낙나트륨",
+      "productsContainingName": 78,
+      "canonicalKey": "diclofenac"
+    },
+    {
+      "exactKoreanName": "세티리진염산염",
+      "productsContainingName": 78,
+      "canonicalKey": "cetirizine"
+    },
+    {
+      "exactKoreanName": "디펜히드라민염산염",
+      "productsContainingName": 75,
+      "canonicalKey": "diphenhydramine"
+    },
+    {
+      "exactKoreanName": "카르베딜롤",
+      "productsContainingName": 75,
+      "canonicalKey": "carvedilol"
+    },
+    {
+      "exactKoreanName": "시프로플록사신염산염수화물",
+      "productsContainingName": 73,
+      "canonicalKey": "ciprofloxacin"
+    },
+    {
+      "exactKoreanName": "아픽사반",
+      "productsContainingName": 57,
+      "canonicalKey": "apixaban"
+    },
+    {
+      "exactKoreanName": "클로피도그렐황산수소염",
+      "productsContainingName": 56,
+      "canonicalKey": "clopidogrel"
+    },
+    {
+      "exactKoreanName": "나프록센",
+      "productsContainingName": 55,
+      "canonicalKey": "naproxen"
+    },
+    {
+      "exactKoreanName": "디펜히드라민",
+      "productsContainingName": 51,
+      "canonicalKey": "diphenhydramine"
+    },
+    {
+      "exactKoreanName": "이르베사르탄",
+      "productsContainingName": 45,
+      "canonicalKey": "irbesartan"
+    },
+    {
+      "exactKoreanName": "판토프라졸나트륨세스키히드레이트",
+      "productsContainingName": 45,
+      "canonicalKey": "pantoprazole"
+    },
+    {
+      "exactKoreanName": "리바록사반",
+      "productsContainingName": 43,
+      "canonicalKey": "rivaroxaban"
+    },
+    {
+      "exactKoreanName": "콜레칼시페롤",
+      "productsContainingName": 43,
+      "canonicalKey": "cholecalciferol"
+    },
+    {
+      "exactKoreanName": "란소프라졸",
+      "productsContainingName": 36,
+      "canonicalKey": "lansoprazole"
+    },
+    {
+      "exactKoreanName": "로라타딘",
+      "productsContainingName": 32,
+      "canonicalKey": "loratadine"
+    },
+    {
+      "exactKoreanName": "나프록센나트륨",
+      "productsContainingName": 31,
+      "canonicalKey": "naproxen"
+    },
+    {
+      "exactKoreanName": "알렌드론산나트륨수화물",
+      "productsContainingName": 31,
+      "canonicalKey": "alendronate"
+    },
+    {
+      "exactKoreanName": "도네페질염산염",
+      "productsContainingName": 26,
+      "canonicalKey": "donepezil"
+    },
+    {
+      "exactKoreanName": "암로디핀말레산염",
+      "productsContainingName": 26,
+      "canonicalKey": "amlodipine"
+    },
+    {
+      "exactKoreanName": "레보플록사신",
+      "productsContainingName": 25,
+      "canonicalKey": "levofloxacin"
+    },
+    {
+      "exactKoreanName": "시프로플록사신",
+      "productsContainingName": 23,
+      "canonicalKey": "ciprofloxacin"
+    },
+    {
+      "exactKoreanName": "라타노프로스트",
+      "productsContainingName": 21,
+      "canonicalKey": "latanoprost"
+    },
+    {
+      "exactKoreanName": "비소프롤롤푸마르산염",
+      "productsContainingName": 21,
+      "canonicalKey": "bisoprolol"
+    },
+    {
+      "exactKoreanName": "설트랄린염산염",
+      "productsContainingName": 21,
+      "canonicalKey": "sertraline"
+    },
+    {
+      "exactKoreanName": "아테놀롤",
+      "productsContainingName": 21,
+      "canonicalKey": "atenolol"
+    },
+    {
+      "exactKoreanName": "레보티록신나트륨수화물",
+      "productsContainingName": 19,
+      "canonicalKey": "levothyroxine"
+    },
+    {
+      "exactKoreanName": "폴리에틸렌글리콜3350",
+      "productsContainingName": 19,
+      "canonicalKey": "polyethylene glycol 3350"
+    },
+    {
+      "exactKoreanName": "니페디핀",
+      "productsContainingName": 18,
+      "canonicalKey": "nifedipine"
+    },
+    {
+      "exactKoreanName": "에날라프릴말레산염",
+      "productsContainingName": 18,
+      "canonicalKey": "enalapril"
+    },
+    {
+      "exactKoreanName": "메트로니다졸",
+      "productsContainingName": 17,
+      "canonicalKey": "metronidazole"
+    },
+    {
+      "exactKoreanName": "수크랄페이트수화물",
+      "productsContainingName": 17,
+      "canonicalKey": "sucralfate"
+    },
+    {
+      "exactKoreanName": "시프로플록사신염산염",
+      "productsContainingName": 17,
+      "canonicalKey": "ciprofloxacin"
+    },
+    {
+      "exactKoreanName": "아지트로마이신수화물",
+      "productsContainingName": 17,
+      "canonicalKey": "azithromycin"
+    },
+    {
+      "exactKoreanName": "암로디핀캄실산염",
+      "productsContainingName": 17,
+      "canonicalKey": "amlodipine"
+    },
+    {
+      "exactKoreanName": "로페라미드염산염",
+      "productsContainingName": 13,
+      "canonicalKey": "loperamide"
+    },
+    {
+      "exactKoreanName": "케토롤락트로메타민염",
+      "productsContainingName": 12,
+      "canonicalKey": "ketorolac"
+    },
+    {
+      "exactKoreanName": "다파글리플로진",
+      "productsContainingName": 11,
+      "canonicalKey": "dapagliflozin"
+    },
+    {
+      "exactKoreanName": "오메프라졸",
+      "productsContainingName": 11,
+      "canonicalKey": "omeprazole"
+    },
+    {
+      "exactKoreanName": "딜티아젬염산염",
+      "productsContainingName": 10,
+      "canonicalKey": "diltiazem"
+    },
+    {
+      "exactKoreanName": "글리클라지드",
+      "productsContainingName": 9,
+      "canonicalKey": "gliclazide"
+    },
+    {
+      "exactKoreanName": "독시사이클린수화물",
+      "productsContainingName": 9,
+      "canonicalKey": "doxycycline"
+    },
+    {
+      "exactKoreanName": "디클로페낙디에틸암모늄",
+      "productsContainingName": 9,
+      "canonicalKey": "diclofenac"
+    },
+    {
+      "exactKoreanName": "세프디니르",
+      "productsContainingName": 9,
+      "canonicalKey": "cefdinir"
+    },
+    {
+      "exactKoreanName": "온단세트론염산염수화물",
+      "productsContainingName": 9,
+      "canonicalKey": "ondansetron"
+    },
+    {
+      "exactKoreanName": "포르모테롤푸마르산염수화물",
+      "productsContainingName": 9,
+      "canonicalKey": "formoterol"
+    },
+    {
+      "exactKoreanName": "세마글루티드",
+      "productsContainingName": 8,
+      "canonicalKey": "semaglutide"
+    },
+    {
+      "exactKoreanName": "스피로노락톤",
+      "productsContainingName": 8,
+      "canonicalKey": "spironolactone"
+    },
+    {
+      "exactKoreanName": "독시사이클린하이클레이트수화물",
+      "productsContainingName": 7,
+      "canonicalKey": "doxycycline"
+    },
+    {
+      "exactKoreanName": "디클로페낙",
+      "productsContainingName": 7,
+      "canonicalKey": "diclofenac"
+    },
+    {
+      "exactKoreanName": "부데소니드",
+      "productsContainingName": 7,
+      "canonicalKey": "budesonide"
+    },
+    {
+      "exactKoreanName": "도네페질",
+      "productsContainingName": 6,
+      "canonicalKey": "donepezil"
+    },
+    {
+      "exactKoreanName": "라미프릴",
+      "productsContainingName": 5,
+      "canonicalKey": "ramipril"
+    },
+    {
+      "exactKoreanName": "베라파밀염산염",
+      "productsContainingName": 5,
+      "canonicalKey": "verapamil"
+    },
+    {
+      "exactKoreanName": "살부타몰황산염",
+      "productsContainingName": 5,
+      "canonicalKey": "albuterol"
+    },
+    {
+      "exactKoreanName": "에스오메프라졸",
+      "productsContainingName": 5,
+      "canonicalKey": "esomeprazole"
+    },
+    {
+      "exactKoreanName": "푸로세미드",
+      "productsContainingName": 5,
+      "canonicalKey": "furosemide"
+    },
+    {
+      "exactKoreanName": "다비가트란에텍실레이트",
+      "productsContainingName": 4,
+      "canonicalKey": "dabigatran"
+    },
+    {
+      "exactKoreanName": "디곡신",
+      "productsContainingName": 4,
+      "canonicalKey": "digoxin"
+    },
+    {
+      "exactKoreanName": "메토클로프라미드염산염수화물",
+      "productsContainingName": 4,
+      "canonicalKey": "metoclopramide"
+    },
+    {
+      "exactKoreanName": "온단세트론염산염",
+      "productsContainingName": 4,
+      "canonicalKey": "ondansetron"
+    },
+    {
+      "exactKoreanName": "프로프라놀롤염산염",
+      "productsContainingName": 4,
+      "canonicalKey": "propranolol"
+    },
+    {
+      "exactKoreanName": "알렌드론산나트륨",
+      "productsContainingName": 3,
+      "canonicalKey": "alendronate"
+    },
+    {
+      "exactKoreanName": "온단세트론",
+      "productsContainingName": 3,
+      "canonicalKey": "ondansetron"
+    },
+    {
+      "exactKoreanName": "티오트로퓸브롬화물수화물",
+      "productsContainingName": 3,
+      "canonicalKey": "tiotropium"
+    },
+    {
+      "exactKoreanName": "다비가트란에텍실레이트메실산염",
+      "productsContainingName": 2,
+      "canonicalKey": "dabigatran"
+    },
+    {
+      "exactKoreanName": "리라글루티드",
+      "productsContainingName": 2,
+      "canonicalKey": "liraglutide"
+    },
+    {
+      "exactKoreanName": "아목시실린",
+      "productsContainingName": 2,
+      "canonicalKey": "amoxicillin"
+    },
+    {
+      "exactKoreanName": "아지트로마이신",
+      "productsContainingName": 2,
+      "canonicalKey": "azithromycin"
+    },
+    {
+      "exactKoreanName": "알로푸리놀",
+      "productsContainingName": 2,
+      "canonicalKey": "allopurinol"
+    },
+    {
+      "exactKoreanName": "와르파린나트륨",
+      "productsContainingName": 2,
+      "canonicalKey": "warfarin"
+    },
+    {
+      "exactKoreanName": "이프라트로퓸브롬화물수화물",
+      "productsContainingName": 2,
+      "canonicalKey": "ipratropium"
+    },
+    {
+      "exactKoreanName": "콜키신",
+      "productsContainingName": 2,
+      "canonicalKey": "colchicine"
+    },
+    {
+      "exactKoreanName": "글리피지드",
+      "productsContainingName": 1,
+      "canonicalKey": "glipizide"
+    },
+    {
+      "exactKoreanName": "리시노프릴이수화물",
+      "productsContainingName": 1,
+      "canonicalKey": "lisinopril"
+    },
+    {
+      "exactKoreanName": "메토클로프라미드",
+      "productsContainingName": 1,
+      "canonicalKey": "metoclopramide"
+    },
+    {
+      "exactKoreanName": "수크랄페이트",
+      "productsContainingName": 1,
+      "canonicalKey": "sucralfate"
+    },
+    {
+      "exactKoreanName": "인슐린글라진",
+      "productsContainingName": 1,
+      "canonicalKey": "insulin glargine"
+    },
+    {
+      "exactKoreanName": "플루티카손프로피오네이트",
+      "productsContainingName": 1,
+      "canonicalKey": "fluticasone"
+    }
+  ],
+  "remainingTopUncoveredExactNames": [
+    {
+      "exactKoreanName": "감초",
+      "productsContainingName": 601
+    },
+    {
+      "exactKoreanName": "우르소데옥시콜산",
+      "productsContainingName": 410
+    },
+    {
+      "exactKoreanName": "작약",
+      "productsContainingName": 384
+    },
+    {
+      "exactKoreanName": "산화마그네슘",
+      "productsContainingName": 380
+    },
+    {
+      "exactKoreanName": "산화아연",
+      "productsContainingName": 337
+    },
+    {
+      "exactKoreanName": "토코페롤아세테이트",
+      "productsContainingName": 322
+    },
+    {
+      "exactKoreanName": "건강",
+      "productsContainingName": 308
+    },
+    {
+      "exactKoreanName": "벤포티아민",
+      "productsContainingName": 308
+    },
+    {
+      "exactKoreanName": "묽은클라불란산칼륨",
+      "productsContainingName": 301
+    },
+    {
+      "exactKoreanName": "복령",
+      "productsContainingName": 299
+    },
+    {
+      "exactKoreanName": "토코페롤아세테이트 2배산",
+      "productsContainingName": 296
+    },
+    {
+      "exactKoreanName": "시아노코발라민",
+      "productsContainingName": 288
+    },
+    {
+      "exactKoreanName": "당귀",
+      "productsContainingName": 278
+    },
+    {
+      "exactKoreanName": "인삼",
+      "productsContainingName": 276
+    },
+    {
+      "exactKoreanName": "길경",
+      "productsContainingName": 258
+    },
+    {
+      "exactKoreanName": "히알루론산나트륨",
+      "productsContainingName": 255
+    },
+    {
+      "exactKoreanName": "대추",
+      "productsContainingName": 249
+    },
+    {
+      "exactKoreanName": "셀레늄함유건조효모",
+      "productsContainingName": 229
+    },
+    {
+      "exactKoreanName": "dl-메틸에페드린염산염",
+      "productsContainingName": 226
+    },
+    {
+      "exactKoreanName": "염화나트륨",
+      "productsContainingName": 223
+    },
+    {
+      "exactKoreanName": "이노시톨",
+      "productsContainingName": 223
+    },
+    {
+      "exactKoreanName": "천궁",
+      "productsContainingName": 221
+    },
+    {
+      "exactKoreanName": "육계",
+      "productsContainingName": 205
+    },
+    {
+      "exactKoreanName": "탄산수소나트륨",
+      "productsContainingName": 205
+    },
+    {
+      "exactKoreanName": "콜레칼시페롤농축분말",
+      "productsContainingName": 201
+    },
+    {
+      "exactKoreanName": "황금",
+      "productsContainingName": 190
+    },
+    {
+      "exactKoreanName": "백출",
+      "productsContainingName": 185
+    },
+    {
+      "exactKoreanName": "L-류신",
+      "productsContainingName": 174
+    },
+    {
+      "exactKoreanName": "L-이소류신",
+      "productsContainingName": 174
+    },
+    {
+      "exactKoreanName": "L-발린",
+      "productsContainingName": 174
+    },
+    {
+      "exactKoreanName": "콜린타르타르산염",
+      "productsContainingName": 170
+    },
+    {
+      "exactKoreanName": "반하",
+      "productsContainingName": 165
+    },
+    {
+      "exactKoreanName": "리도카인",
+      "productsContainingName": 164
+    },
+    {
+      "exactKoreanName": "타다라필",
+      "productsContainingName": 163
+    },
+    {
+      "exactKoreanName": "은행엽건조엑스",
+      "productsContainingName": 162
+    },
+    {
+      "exactKoreanName": "모사프리드시트르산염수화물",
+      "productsContainingName": 162
+    },
+    {
+      "exactKoreanName": "세파클러수화물",
+      "productsContainingName": 160
+    },
+    {
+      "exactKoreanName": "맥문동",
+      "productsContainingName": 159
+    },
+    {
+      "exactKoreanName": "염화칼륨",
+      "productsContainingName": 158
+    },
+    {
+      "exactKoreanName": "L-트레오닌",
+      "productsContainingName": 158
+    },
+    {
+      "exactKoreanName": "레바미피드",
+      "productsContainingName": 158
+    },
+    {
+      "exactKoreanName": "방풍",
+      "productsContainingName": 156
+    },
+    {
+      "exactKoreanName": "L-페닐알라닌",
+      "productsContainingName": 156
+    },
+    {
+      "exactKoreanName": "푸르설티아민",
+      "productsContainingName": 155
+    },
+    {
+      "exactKoreanName": "글리신",
+      "productsContainingName": 155
+    },
+    {
+      "exactKoreanName": "L-아르기닌",
+      "productsContainingName": 154
+    },
+    {
+      "exactKoreanName": "아세클로페낙",
+      "productsContainingName": 154
+    },
+    {
+      "exactKoreanName": "아토르바스타틴칼슘수화물",
+      "productsContainingName": 154
+    },
+    {
+      "exactKoreanName": "L-메티오닌",
+      "productsContainingName": 151
+    },
+    {
+      "exactKoreanName": "에페리손염산염",
+      "productsContainingName": 150
+    },
+    {
+      "exactKoreanName": "진피",
+      "productsContainingName": 143
+    },
+    {
+      "exactKoreanName": "비오틴",
+      "productsContainingName": 141
+    },
+    {
+      "exactKoreanName": "콘드로이틴설페이트나트륨",
+      "productsContainingName": 141
+    },
+    {
+      "exactKoreanName": "L-멘톨",
+      "productsContainingName": 139
+    },
+    {
+      "exactKoreanName": "시호",
+      "productsContainingName": 139
+    },
+    {
+      "exactKoreanName": "L-알라닌",
+      "productsContainingName": 139
+    },
+    {
+      "exactKoreanName": "은행엽 건조엑스",
+      "productsContainingName": 138
+    },
+    {
+      "exactKoreanName": "테르비나핀염산염",
+      "productsContainingName": 138
+    },
+    {
+      "exactKoreanName": "리보플라빈부티레이트",
+      "productsContainingName": 137
+    },
+    {
+      "exactKoreanName": "피오글리타존염산염",
+      "productsContainingName": 137
+    },
+    {
+      "exactKoreanName": "마황",
+      "productsContainingName": 136
+    },
+    {
+      "exactKoreanName": "L-히스티딘",
+      "productsContainingName": 136
+    },
+    {
+      "exactKoreanName": "L-프롤린",
+      "productsContainingName": 136
+    },
+    {
+      "exactKoreanName": "록소프로펜나트륨수화물",
+      "productsContainingName": 136
+    },
+    {
+      "exactKoreanName": "생강",
+      "productsContainingName": 135
+    },
+    {
+      "exactKoreanName": "DL-메틸에페드린염산염",
+      "productsContainingName": 133
+    },
+    {
+      "exactKoreanName": "실로스타졸",
+      "productsContainingName": 131
+    },
+    {
+      "exactKoreanName": "L-세린",
+      "productsContainingName": 129
+    },
+    {
+      "exactKoreanName": "쿠에티아핀푸마르산염",
+      "productsContainingName": 129
+    },
+    {
+      "exactKoreanName": "메코발라민",
+      "productsContainingName": 120
+    },
+    {
+      "exactKoreanName": "레보드로프로피진",
+      "productsContainingName": 120
+    },
+    {
+      "exactKoreanName": "트리메부틴말레산염",
+      "productsContainingName": 119
+    },
+    {
+      "exactKoreanName": "사르포그렐레이트염산염",
+      "productsContainingName": 119
+    },
+    {
+      "exactKoreanName": "토피라메이트",
+      "productsContainingName": 119
+    },
+    {
+      "exactKoreanName": "리보플라빈포스페이트나트륨",
+      "productsContainingName": 117
+    },
+    {
+      "exactKoreanName": "황련",
+      "productsContainingName": 117
+    },
+    {
+      "exactKoreanName": "시아노코발라민1000배산",
+      "productsContainingName": 117
+    },
+    {
+      "exactKoreanName": "감마-오리자놀",
+      "productsContainingName": 117
+    },
+    {
+      "exactKoreanName": "침강탄산칼슘",
+      "productsContainingName": 115
+    },
+    {
+      "exactKoreanName": "유비데카레논",
+      "productsContainingName": 115
+    }
+  ],
+  "testCases": [
+    {
+      "query": "노바스크정5",
+      "code": "200610660",
+      "name": "노바스크정5밀리그람(암로디핀베실산염)",
+      "english_name": "Norvasc Tab. 5mg",
+      "activeNames": [
+        "암로디핀베실산염"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "암로디핀베실산염",
+          "scope": "general-ingredient",
+          "canonicalKey": "amlodipine",
+          "site": "heart",
+          "motion": "relax"
+        }
+      ]
+    },
+    {
+      "query": "싱귤레어정10",
+      "code": "200009063",
+      "name": "싱귤레어정10밀리그램(몬테루카스트나트륨)",
+      "english_name": "SINGULAIR 10mg Tablets (Montelukast sodium)",
+      "activeNames": [
+        "몬테루카스트나트륨"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "몬테루카스트나트륨",
+          "scope": "general-ingredient",
+          "canonicalKey": "montelukast",
+          "site": "lung",
+          "motion": "block"
+        }
+      ]
+    },
+    {
+      "query": "벤토린에보할러",
+      "code": "199906869",
+      "name": "벤토린에보할러(살부타몰황산염)",
+      "english_name": "Ventolin Evohaler",
+      "activeNames": [
+        "살부타몰황산염"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "살부타몰황산염",
+          "scope": "general-ingredient",
+          "canonicalKey": "albuterol",
+          "site": "lung",
+          "motion": "relax"
+        }
+      ]
+    },
+    {
+      "query": "키목신캡슐250",
+      "code": "197500135",
+      "name": "키목신캡슐250밀리그램(아목시실린수화물)",
+      "english_name": "Kymoxin Capsule 250mg",
+      "activeNames": [
+        "아목시실린수화물"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "아목시실린수화물",
+          "scope": "general-ingredient",
+          "canonicalKey": "amoxicillin",
+          "site": "microbe",
+          "motion": "growth"
+        }
+      ]
+    },
+    {
+      "query": "판프라졸정40",
+      "code": "200400910",
+      "name": "판프라졸정40mg(판토프라졸나트륨세스키히드레이트)",
+      "english_name": "Panprazol Tab. 40mg",
+      "activeNames": [
+        "판토프라졸나트륨세스키히드레이트"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "판토프라졸나트륨세스키히드레이트",
+          "scope": "general-ingredient",
+          "canonicalKey": "pantoprazole",
+          "site": "stomach",
+          "motion": "reduce"
+        }
+      ]
+    },
+    {
+      "query": "자누비아정100",
+      "code": "200710759",
+      "name": "자누비아정100밀리그램(시타글립틴인산염수화물)",
+      "english_name": "JANUVIA Tablet 100mg",
+      "activeNames": [
+        "시타글립틴인산염수화물"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "시타글립틴인산염수화물",
+          "scope": "general-ingredient",
+          "canonicalKey": "sitagliptin",
+          "site": "cell",
+          "motion": "release"
+        }
+      ]
+    },
+    {
+      "query": "넥시움정20",
+      "code": "200009027",
+      "name": "넥시움정20밀리그램(에스오메프라졸마그네슘)",
+      "english_name": "Nexium 20mg(esomeprazole)",
+      "activeNames": [
+        "에스오메프라졸마그네슘삼수화물"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "에스오메프라졸마그네슘삼수화물",
+          "scope": "general-ingredient",
+          "canonicalKey": "esomeprazole",
+          "site": "stomach",
+          "motion": "reduce"
+        }
+      ]
+    },
+    {
+      "query": "넥시움정20",
+      "code": "201902217",
+      "name": "에넥시움정20밀리그램(에스오메프라졸마그네슘삼수화물)",
+      "english_name": "Enexium Tab. 20mg",
+      "activeNames": [
+        "에스오메프라졸마그네슘삼수화물"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "에스오메프라졸마그네슘삼수화물",
+          "scope": "general-ingredient",
+          "canonicalKey": "esomeprazole",
+          "site": "stomach",
+          "motion": "reduce"
+        }
+      ]
+    },
+    {
+      "query": "크레스토정10",
+      "code": "200210097",
+      "name": "크레스토정10밀리그램(로수바스타틴칼슘)",
+      "english_name": "Crestor 10mg (rosuvastatin)",
+      "activeNames": [
+        "로수바스타틴칼슘"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "로수바스타틴칼슘",
+          "scope": "general-ingredient",
+          "canonicalKey": "rosuvastatin",
+          "site": "liver",
+          "motion": "reduce"
+        }
+      ]
+    },
+    {
+      "query": "아모잘탄정5/50",
+      "code": "200902350",
+      "name": "아모잘탄정5/50밀리그램",
+      "english_name": "Amosartan Tab. 5/50mg",
+      "activeNames": [
+        "로사르탄칼륨",
+        "암로디핀캄실산염"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "로사르탄칼륨",
+          "scope": "general-ingredient",
+          "canonicalKey": "losartan",
+          "site": "heart",
+          "motion": "block"
+        },
+        {
+          "exactName": "암로디핀캄실산염",
+          "scope": "general-ingredient",
+          "canonicalKey": "amlodipine",
+          "site": "heart",
+          "motion": "relax"
+        }
+      ]
+    },
+    {
+      "query": "듀오웰",
+      "code": "201405120",
+      "name": "듀오웰정80/20밀리그램",
+      "english_name": "Duowell Tablet 80/20mg",
+      "activeNames": [
+        "텔미사르탄",
+        "로수바스타틴칼슘"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "텔미사르탄",
+          "scope": "general-ingredient",
+          "canonicalKey": "telmisartan",
+          "site": "heart",
+          "motion": "block"
+        },
+        {
+          "exactName": "로수바스타틴칼슘",
+          "scope": "general-ingredient",
+          "canonicalKey": "rosuvastatin",
+          "site": "liver",
+          "motion": "reduce"
+        }
+      ]
+    },
+    {
+      "query": "듀오웰",
+      "code": "201405121",
+      "name": "듀오웰정40/20밀리그램",
+      "english_name": "Duowell Tablet 40/20mg",
+      "activeNames": [
+        "텔미사르탄",
+        "로수바스타틴칼슘"
+      ],
+      "allListedReviewed": true,
+      "results": [
+        {
+          "exactName": "텔미사르탄",
+          "scope": "general-ingredient",
+          "canonicalKey": "telmisartan",
+          "site": "heart",
+          "motion": "block"
+        },
+        {
+          "exactName": "로수바스타틴칼슘",
+          "scope": "general-ingredient",
+          "canonicalKey": "rosuvastatin",
+          "site": "liver",
+          "motion": "reduce"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "sameSnapshotAndDenominators": true,
+    "noPreviouslyReviewedExactNameLost": true,
+    "allBaselineCasesNowFullyReviewed": true,
+    "appSourceFilesChangedByThisAudit": false
+  },
+  "limitations": [
+    "Counts measure exact ingredient-name coverage in this dated bundled Korean roster only. They are not a current complete market estimate or U.S. coverage measurement.",
+    "At least one reviewed active does not imply all actives are reviewed. Ingredient education does not determine a product or regimen is safe or appropriate.",
+    "This roster has no per-product route column; this metric measures identity coverage, not validation of every product route/form override.",
+    "The common drug catalog separates normal nutrient physiology from product-specific treatment effects. Herbal names, mixtures, unreviewed grades and unreviewed salts remain unmatched."
+  ]
+}

@@ -1,0 +1,1426 @@
+[
+  {
+    "key": "amlodipine",
+    "aliases": [
+      "amlodipine",
+      "amlodipine besylate",
+      "amlodipine besilate",
+      "amlodipine maleate",
+      "amlodipine camsylate",
+      "암로디핀",
+      "암로디핀베실산염",
+      "암로디핀말레산염",
+      "암로디핀캄실산염"
+    ],
+    "site": "heart",
+    "motion": "relax",
+    "title": {
+      "ko": "혈관을 편안하게 이완해요",
+      "en": "Blood vessels relax"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "칼슘통로 차단 작용으로 혈관을 이완해 혈압 조절을 도와요. 제품별 용도는 원문을 확인해요.",
+      "en": "It blocks calcium channels and relaxes blood vessels, helping control blood pressure. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈관의 칼슘통로",
+        "칼슘통로 차단",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel calcium channels",
+        "Calcium channels blocked",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a692044.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "nifedipine",
+    "aliases": [
+      "nifedipine",
+      "니페디핀"
+    ],
+    "site": "heart",
+    "motion": "relax",
+    "title": {
+      "ko": "혈관을 편안하게 이완해요",
+      "en": "Blood vessels relax"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "칼슘통로 차단 작용으로 혈관을 이완해 혈압 조절을 도와요. 제품별 용도는 원문을 확인해요.",
+      "en": "It blocks calcium channels and relaxes blood vessels, helping control blood pressure. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈관의 칼슘통로",
+        "칼슘통로 차단",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel calcium channels",
+        "Calcium channels blocked",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a684028.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "diltiazem",
+    "aliases": [
+      "diltiazem",
+      "diltiazem hydrochloride",
+      "딜티아젬",
+      "딜티아젬염산염"
+    ],
+    "site": "heart",
+    "motion": "relax",
+    "title": {
+      "ko": "혈관을 편안하게 이완해요",
+      "en": "Blood vessels relax"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "칼슘통로 차단 작용으로 혈관을 이완해 혈압 조절을 도와요. 제품별 용도는 원문을 확인해요.",
+      "en": "It blocks calcium channels and relaxes blood vessels, helping control blood pressure. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈관의 칼슘통로",
+        "칼슘통로 차단",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel calcium channels",
+        "Calcium channels blocked",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a684027.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "verapamil",
+    "aliases": [
+      "verapamil",
+      "verapamil hydrochloride",
+      "베라파밀",
+      "베라파밀염산염"
+    ],
+    "site": "heart",
+    "motion": "relax",
+    "title": {
+      "ko": "혈관을 편안하게 이완해요",
+      "en": "Blood vessels relax"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "혈관을 이완하고 심장의 전기 활동을 늦춰 혈압과 심박수 조절을 도와요.",
+      "en": "It relaxes blood vessels and slows electrical activity in the heart, helping control blood pressure and heart rate."
+    },
+    "steps": {
+      "ko": [
+        "혈관의 칼슘통로",
+        "칼슘통로 차단",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel calcium channels",
+        "Calcium channels blocked",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a684030.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "bisoprolol",
+    "aliases": [
+      "bisoprolol",
+      "bisoprolol fumarate",
+      "비소프롤롤",
+      "비소프롤롤푸마르산염"
+    ],
+    "site": "heart",
+    "motion": "quiet",
+    "title": {
+      "ko": "심박수·혈압 조절을 도와요",
+      "en": "Heart rate and pressure are reduced"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "베타차단 작용으로 심박수를 낮추고 혈관을 이완해 혈압 조절을 도와요.",
+      "en": "Its beta-blocking action slows the heart and relaxes vessels, helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "심장·혈관의 신호",
+        "베타차단 작용",
+        "심박수·혈압 ↓"
+      ],
+      "en": [
+        "Heart and vessel signals",
+        "Beta-blocking action",
+        "Lower heart rate and BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a693024.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "carvedilol",
+    "aliases": [
+      "carvedilol",
+      "카르베딜롤"
+    ],
+    "site": "heart",
+    "motion": "quiet",
+    "title": {
+      "ko": "심박수·혈압 조절을 도와요",
+      "en": "Heart rate and pressure are reduced"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "베타차단 작용으로 심박수를 낮추고 혈관을 이완해 혈압 조절을 도와요.",
+      "en": "Its beta-blocking action slows the heart and relaxes vessels, helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "심장·혈관의 신호",
+        "베타차단 작용",
+        "심박수·혈압 ↓"
+      ],
+      "en": [
+        "Heart and vessel signals",
+        "Beta-blocking action",
+        "Lower heart rate and BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a697042.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "atenolol",
+    "aliases": [
+      "atenolol",
+      "아테놀롤"
+    ],
+    "site": "heart",
+    "motion": "quiet",
+    "title": {
+      "ko": "심박수·혈압 조절을 도와요",
+      "en": "Heart rate and pressure are reduced"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "베타차단 작용으로 심박수를 낮추고 혈관을 이완해 혈압 조절을 도와요.",
+      "en": "Its beta-blocking action slows the heart and relaxes vessels, helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "심장·혈관의 신호",
+        "베타차단 작용",
+        "심박수·혈압 ↓"
+      ],
+      "en": [
+        "Heart and vessel signals",
+        "Beta-blocking action",
+        "Lower heart rate and BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a684031.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "propranolol",
+    "aliases": [
+      "propranolol",
+      "propranolol hydrochloride",
+      "프로프라놀롤",
+      "프로프라놀롤염산염"
+    ],
+    "site": "heart",
+    "motion": "quiet",
+    "title": {
+      "ko": "심박수·혈압 조절을 도와요",
+      "en": "Heart rate and pressure are reduced"
+    },
+    "organ": {
+      "ko": "심장·혈관",
+      "en": "Heart and blood vessels"
+    },
+    "summary": {
+      "ko": "베타차단 작용으로 심박수를 낮추고 혈관을 이완해 혈압 조절을 도와요.",
+      "en": "Its beta-blocking action slows the heart and relaxes vessels, helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "심장·혈관의 신호",
+        "베타차단 작용",
+        "심박수·혈압 ↓"
+      ],
+      "en": [
+        "Heart and vessel signals",
+        "Beta-blocking action",
+        "Lower heart rate and BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682607.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "enalapril",
+    "aliases": [
+      "enalapril",
+      "enalapril maleate",
+      "에날라프릴",
+      "에날라프릴말레산염"
+    ],
+    "site": "heart",
+    "motion": "reduce",
+    "title": {
+      "ko": "혈관을 조이는 물질을 줄여요",
+      "en": "Fewer vessel-tightening signals"
+    },
+    "organ": {
+      "ko": "혈관·ACE 효소",
+      "en": "Blood vessels and ACE"
+    },
+    "summary": {
+      "ko": "ACE 효소를 억제해 혈관을 조이는 물질이 줄고 혈액이 더 원활하게 흐르도록 도와요.",
+      "en": "It inhibits ACE, reducing substances that tighten vessels and helping blood flow more easily."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 물질",
+        "ACE 작용 억제",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel-tightening chemicals",
+        "ACE activity inhibited",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a686022.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "lisinopril",
+    "aliases": [
+      "lisinopril",
+      "lisinopril hydrate",
+      "lisinopril dihydrate",
+      "리시노프릴",
+      "리시노프릴수화물",
+      "리시노프릴이수화물"
+    ],
+    "site": "heart",
+    "motion": "reduce",
+    "title": {
+      "ko": "혈관을 조이는 물질을 줄여요",
+      "en": "Fewer vessel-tightening signals"
+    },
+    "organ": {
+      "ko": "혈관·ACE 효소",
+      "en": "Blood vessels and ACE"
+    },
+    "summary": {
+      "ko": "ACE 효소를 억제해 혈관을 조이는 물질이 줄고 혈액이 더 원활하게 흐르도록 도와요.",
+      "en": "It inhibits ACE, reducing substances that tighten vessels and helping blood flow more easily."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 물질",
+        "ACE 작용 억제",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel-tightening chemicals",
+        "ACE activity inhibited",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a692051.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "ramipril",
+    "aliases": [
+      "ramipril",
+      "라미프릴"
+    ],
+    "site": "heart",
+    "motion": "reduce",
+    "title": {
+      "ko": "혈관을 조이는 물질을 줄여요",
+      "en": "Fewer vessel-tightening signals"
+    },
+    "organ": {
+      "ko": "혈관·ACE 효소",
+      "en": "Blood vessels and ACE"
+    },
+    "summary": {
+      "ko": "ACE 효소를 억제해 혈관을 조이는 물질이 줄고 혈액이 더 원활하게 흐르도록 도와요.",
+      "en": "It inhibits ACE, reducing substances that tighten vessels and helping blood flow more easily."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 물질",
+        "ACE 작용 억제",
+        "혈관 이완"
+      ],
+      "en": [
+        "Vessel-tightening chemicals",
+        "ACE activity inhibited",
+        "Vessels relax"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a692027.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "valsartan",
+    "aliases": [
+      "valsartan",
+      "발사르탄"
+    ],
+    "site": "heart",
+    "motion": "block",
+    "title": {
+      "ko": "혈관을 조이는 신호를 막아요",
+      "en": "Vessel-tightening signals are blocked"
+    },
+    "organ": {
+      "ko": "혈관",
+      "en": "Blood vessels"
+    },
+    "summary": {
+      "ko": "혈관을 조이는 물질의 작용을 막아 혈관이 이완되고 혈압이 낮아지도록 도와요.",
+      "en": "It blocks a vessel-tightening signal, allowing vessels to relax and helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 신호",
+        "신호의 작용 차단",
+        "혈관 이완·혈압 ↓"
+      ],
+      "en": [
+        "Vessel-tightening signal",
+        "Signal effects blocked",
+        "Relaxed vessels, lower BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a697015.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "irbesartan",
+    "aliases": [
+      "irbesartan",
+      "이르베사르탄"
+    ],
+    "site": "heart",
+    "motion": "block",
+    "title": {
+      "ko": "혈관을 조이는 신호를 막아요",
+      "en": "Vessel-tightening signals are blocked"
+    },
+    "organ": {
+      "ko": "혈관",
+      "en": "Blood vessels"
+    },
+    "summary": {
+      "ko": "혈관을 조이는 물질의 작용을 막아 혈관이 이완되고 혈압이 낮아지도록 도와요.",
+      "en": "It blocks a vessel-tightening signal, allowing vessels to relax and helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 신호",
+        "신호의 작용 차단",
+        "혈관 이완·혈압 ↓"
+      ],
+      "en": [
+        "Vessel-tightening signal",
+        "Signal effects blocked",
+        "Relaxed vessels, lower BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a698009.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "candesartan",
+    "aliases": [
+      "candesartan",
+      "candesartan cilexetil",
+      "칸데사르탄",
+      "칸데사르탄실렉세틸"
+    ],
+    "site": "heart",
+    "motion": "block",
+    "title": {
+      "ko": "혈관을 조이는 신호를 막아요",
+      "en": "Vessel-tightening signals are blocked"
+    },
+    "organ": {
+      "ko": "혈관",
+      "en": "Blood vessels"
+    },
+    "summary": {
+      "ko": "혈관을 조이는 물질의 작용을 막아 혈관이 이완되고 혈압이 낮아지도록 도와요.",
+      "en": "It blocks a vessel-tightening signal, allowing vessels to relax and helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 신호",
+        "신호의 작용 차단",
+        "혈관 이완·혈압 ↓"
+      ],
+      "en": [
+        "Vessel-tightening signal",
+        "Signal effects blocked",
+        "Relaxed vessels, lower BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a601033.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "olmesartan",
+    "aliases": [
+      "olmesartan",
+      "olmesartan medoxomil",
+      "올메사르탄",
+      "올메사르탄메독소밀"
+    ],
+    "site": "heart",
+    "motion": "block",
+    "title": {
+      "ko": "혈관을 조이는 신호를 막아요",
+      "en": "Vessel-tightening signals are blocked"
+    },
+    "organ": {
+      "ko": "혈관",
+      "en": "Blood vessels"
+    },
+    "summary": {
+      "ko": "혈관을 조이는 물질의 작용을 막아 혈관이 이완되고 혈압이 낮아지도록 도와요.",
+      "en": "It blocks a vessel-tightening signal, allowing vessels to relax and helping lower blood pressure."
+    },
+    "steps": {
+      "ko": [
+        "혈관을 조이는 신호",
+        "신호의 작용 차단",
+        "혈관 이완·혈압 ↓"
+      ],
+      "en": [
+        "Vessel-tightening signal",
+        "Signal effects blocked",
+        "Relaxed vessels, lower BP"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a603006.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "hydrochlorothiazide",
+    "aliases": [
+      "hydrochlorothiazide",
+      "히드로클로로티아지드"
+    ],
+    "site": "kidney",
+    "motion": "excrete",
+    "title": {
+      "ko": "물·염분을 소변으로 내보내요",
+      "en": "Water and salt leave in urine"
+    },
+    "organ": {
+      "ko": "신장의 수분·염분 조절",
+      "en": "Kidney water and salt handling"
+    },
+    "summary": {
+      "ko": "신장이 필요 이상의 물과 염분을 소변으로 내보내도록 돕는 이뇨 성분이에요.",
+      "en": "It helps the kidneys pass unneeded water and salt into urine."
+    },
+    "steps": {
+      "ko": [
+        "신장의 물·염분",
+        "소변으로 배출 ↑",
+        "체액 조절 도움"
+      ],
+      "en": [
+        "Kidney water and salt",
+        "More passed into urine",
+        "Fluid balance support"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682571.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "furosemide",
+    "aliases": [
+      "furosemide",
+      "푸로세미드"
+    ],
+    "site": "kidney",
+    "motion": "excrete",
+    "title": {
+      "ko": "물·염분을 소변으로 내보내요",
+      "en": "Water and salt leave in urine"
+    },
+    "organ": {
+      "ko": "신장의 수분·염분 조절",
+      "en": "Kidney water and salt handling"
+    },
+    "summary": {
+      "ko": "신장이 필요 이상의 물과 염분을 소변으로 내보내도록 돕는 이뇨 성분이에요.",
+      "en": "It helps the kidneys pass unneeded water and salt into urine."
+    },
+    "steps": {
+      "ko": [
+        "신장의 물·염분",
+        "소변으로 배출 ↑",
+        "체액 조절 도움"
+      ],
+      "en": [
+        "Kidney water and salt",
+        "More passed into urine",
+        "Fluid balance support"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682858.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "spironolactone",
+    "aliases": [
+      "spironolactone",
+      "스피로노락톤"
+    ],
+    "site": "kidney",
+    "motion": "excrete",
+    "title": {
+      "ko": "물·염분 배출을 늘려요",
+      "en": "More water and salt leave"
+    },
+    "organ": {
+      "ko": "신장·알도스테론 신호",
+      "en": "Kidneys and aldosterone signaling"
+    },
+    "summary": {
+      "ko": "알도스테론의 작용을 막아 물·염분 배출을 늘리고 칼륨 배출은 줄여요.",
+      "en": "It blocks aldosterone effects, increasing water and salt loss while reducing potassium loss."
+    },
+    "steps": {
+      "ko": [
+        "알도스테론 신호",
+        "신호 작용 차단",
+        "물·염분 배출 ↑"
+      ],
+      "en": [
+        "Aldosterone signaling",
+        "Signal effects blocked",
+        "More water and salt loss"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682627.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "rosuvastatin",
+    "aliases": [
+      "rosuvastatin",
+      "rosuvastatin calcium",
+      "로수바스타틴",
+      "로수바스타틴칼슘",
+      "로수바스타틴칼슘(미분화)"
+    ],
+    "site": "liver",
+    "motion": "reduce",
+    "title": {
+      "ko": "콜레스테롤 생성을 줄여요",
+      "en": "Less cholesterol is made"
+    },
+    "organ": {
+      "ko": "간의 콜레스테롤 생성 과정",
+      "en": "Cholesterol production in the liver"
+    },
+    "summary": {
+      "ko": "콜레스테롤 생성 효소를 억제하고 간의 LDL 흡수를 늘려 혈중 콜레스테롤을 낮추도록 도와요.",
+      "en": "It inhibits a cholesterol-making enzyme and increases liver LDL uptake, helping lower blood cholesterol."
+    },
+    "steps": {
+      "ko": [
+        "간의 콜레스테롤 생성",
+        "생성 효소 억제",
+        "혈중 LDL ↓"
+      ],
+      "en": [
+        "Liver cholesterol production",
+        "Production enzyme inhibited",
+        "Lower blood LDL"
+      ]
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f7fad2c-fc46-4ebc-b55b-6534da99e053",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "simvastatin",
+    "aliases": [
+      "simvastatin",
+      "심바스타틴"
+    ],
+    "site": "liver",
+    "motion": "reduce",
+    "title": {
+      "ko": "콜레스테롤 생성을 줄여요",
+      "en": "Less cholesterol is made"
+    },
+    "organ": {
+      "ko": "콜레스테롤 생성 과정",
+      "en": "Cholesterol production"
+    },
+    "summary": {
+      "ko": "몸에서 콜레스테롤을 만드는 과정을 줄여 혈중 콜레스테롤을 낮추도록 도와요.",
+      "en": "It slows cholesterol production, helping lower the cholesterol in blood."
+    },
+    "steps": {
+      "ko": [
+        "콜레스테롤 생성",
+        "생성 과정 억제",
+        "혈중 콜레스테롤 ↓"
+      ],
+      "en": [
+        "Cholesterol production",
+        "Production is reduced",
+        "Lower blood cholesterol"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a692030.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "ezetimibe",
+    "aliases": [
+      "ezetimibe",
+      "에제티미브",
+      "에제티미브(미분화)"
+    ],
+    "site": "intestine",
+    "motion": "block",
+    "title": {
+      "ko": "장에서 콜레스테롤 흡수를 줄여요",
+      "en": "Less cholesterol is absorbed"
+    },
+    "organ": {
+      "ko": "소장",
+      "en": "Small intestine"
+    },
+    "summary": {
+      "ko": "소장에서 콜레스테롤이 흡수되는 것을 줄여 혈중 LDL 콜레스테롤을 낮추도록 도와요.",
+      "en": "It reduces cholesterol absorption in the small intestine, helping lower blood LDL cholesterol."
+    },
+    "steps": {
+      "ko": [
+        "장의 콜레스테롤",
+        "흡수 과정 억제",
+        "혈중 LDL ↓"
+      ],
+      "en": [
+        "Intestinal cholesterol",
+        "Less absorption",
+        "Lower blood LDL"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a603015.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "clopidogrel",
+    "aliases": [
+      "clopidogrel",
+      "clopidogrel bisulfate",
+      "clopidogrel hydrogen sulfate",
+      "클로피도그렐",
+      "클로피도그렐황산염",
+      "클로피도그렐황산수소염"
+    ],
+    "site": "cell",
+    "motion": "block",
+    "title": {
+      "ko": "혈소판이 덜 뭉치게 해요",
+      "en": "Platelets clump less"
+    },
+    "organ": {
+      "ko": "혈액 속 혈소판",
+      "en": "Platelets in the blood"
+    },
+    "summary": {
+      "ko": "혈소판이 서로 모여 혈전을 만드는 작용을 줄이는 항혈소판 성분이에요.",
+      "en": "It reduces platelet clumping, helping prevent clots from forming."
+    },
+    "steps": {
+      "ko": [
+        "혈액 속 혈소판",
+        "서로 뭉치는 작용 ↓",
+        "혈전 형성 ↓"
+      ],
+      "en": [
+        "Blood platelets",
+        "Less clumping",
+        "Less clot formation"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a601040.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "warfarin",
+    "aliases": [
+      "warfarin",
+      "warfarin sodium",
+      "와르파린",
+      "와르파린나트륨"
+    ],
+    "site": "cell",
+    "motion": "reduce",
+    "title": {
+      "ko": "혈액 응고인자 생성을 줄여요",
+      "en": "Fewer clotting factors are made"
+    },
+    "organ": {
+      "ko": "비타민 K 의존성 응고 과정",
+      "en": "Vitamin K-dependent clotting"
+    },
+    "summary": {
+      "ko": "비타민 K에 의존하는 응고인자의 생성을 줄여 혈액이 굳는 작용을 낮춰요.",
+      "en": "It reduces the production of vitamin K-dependent clotting factors, lowering blood clotting activity."
+    },
+    "steps": {
+      "ko": [
+        "비타민 K 의존 경로",
+        "응고인자 생성 ↓",
+        "혈액 응고 작용 ↓"
+      ],
+      "en": [
+        "Vitamin K-dependent pathway",
+        "Fewer clotting factors",
+        "Less clotting activity"
+      ]
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7fdfd870-e72d-4d88-b6d9-1d711b66d09f",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "apixaban",
+    "aliases": [
+      "apixaban",
+      "아픽사반"
+    ],
+    "site": "cell",
+    "motion": "block",
+    "title": {
+      "ko": "혈액 응고의 Xa 인자를 막아요",
+      "en": "Clotting factor Xa is blocked"
+    },
+    "organ": {
+      "ko": "혈액 응고 과정",
+      "en": "Blood clotting pathway"
+    },
+    "summary": {
+      "ko": "혈전을 만드는 데 관여하는 Xa 인자의 작용을 막아 혈액 응고를 줄여요.",
+      "en": "It blocks clotting factor Xa, reducing the formation of blood clots."
+    },
+    "steps": {
+      "ko": [
+        "혈액의 응고 경로",
+        "Xa 인자 작용 차단",
+        "혈전 형성 ↓"
+      ],
+      "en": [
+        "Blood clotting pathway",
+        "Factor Xa blocked",
+        "Less clot formation"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a613032.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "rivaroxaban",
+    "aliases": [
+      "rivaroxaban",
+      "리바록사반"
+    ],
+    "site": "cell",
+    "motion": "block",
+    "title": {
+      "ko": "혈액 응고의 Xa 인자를 막아요",
+      "en": "Clotting factor Xa is blocked"
+    },
+    "organ": {
+      "ko": "혈액 응고 과정",
+      "en": "Blood clotting pathway"
+    },
+    "summary": {
+      "ko": "혈전을 만드는 데 관여하는 Xa 인자의 작용을 막아 혈액 응고를 줄여요.",
+      "en": "It blocks clotting factor Xa, reducing the formation of blood clots."
+    },
+    "steps": {
+      "ko": [
+        "혈액의 응고 경로",
+        "Xa 인자 작용 차단",
+        "혈전 형성 ↓"
+      ],
+      "en": [
+        "Blood clotting pathway",
+        "Factor Xa blocked",
+        "Less clot formation"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a611049.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "dabigatran",
+    "aliases": [
+      "dabigatran",
+      "dabigatran etexilate",
+      "dabigatran etexilate mesylate",
+      "다비가트란",
+      "다비가트란에텍실레이트",
+      "다비가트란에텍실레이트메실산염"
+    ],
+    "site": "cell",
+    "motion": "block",
+    "title": {
+      "ko": "응고에 필요한 트롬빈을 막아요",
+      "en": "Thrombin activity is blocked"
+    },
+    "organ": {
+      "ko": "혈액 응고 과정",
+      "en": "Blood clotting pathway"
+    },
+    "summary": {
+      "ko": "혈액이 굳는 데 관여하는 트롬빈의 작용을 직접 막아 혈전 형성을 줄여요.",
+      "en": "It directly inhibits thrombin, a clotting substance, reducing blood clot formation."
+    },
+    "steps": {
+      "ko": [
+        "혈액의 트롬빈",
+        "트롬빈 작용 차단",
+        "혈전 형성 ↓"
+      ],
+      "en": [
+        "Thrombin in blood",
+        "Thrombin inhibited",
+        "Less clot formation"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a610024.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "nitroglycerin",
+    "aliases": [
+      "nitroglycerin",
+      "glyceryl trinitrate",
+      "니트로글리세린"
+    ],
+    "site": "cell",
+    "motion": "relax",
+    "title": {
+      "ko": "혈관·평활근을 이완해요",
+      "en": "Blood vessels and smooth muscle relax"
+    },
+    "organ": {
+      "ko": "혈관·평활근",
+      "en": "Blood vessels and smooth muscle"
+    },
+    "summary": {
+      "ko": "NO 관련 작용으로 평활근을 이완해요. 작용 부위·용도는 제품·투여 경로에 따라 달라요.",
+      "en": "Its nitric oxide-related action relaxes smooth muscle. The site and use depend on the product and route."
+    },
+    "steps": {
+      "ko": [
+        "NO 관련 신호",
+        "평활근 이완",
+        "제품별 작용 부위 확인"
+      ],
+      "en": [
+        "Nitric oxide signaling",
+        "Smooth muscle relaxes",
+        "Check product action site"
+      ]
+    },
+    "sourceUrl": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/021359Orig1s005lbl.pdf",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "digoxin",
+    "aliases": [
+      "digoxin",
+      "디곡신"
+    ],
+    "site": "heart",
+    "motion": "pulse",
+    "title": {
+      "ko": "심장의 수축을 도와요",
+      "en": "Heart contraction is supported"
+    },
+    "organ": {
+      "ko": "심장 근육·전기 신호",
+      "en": "Heart muscle and electrical signals"
+    },
+    "summary": {
+      "ko": "심장 수축력을 높이고 심장 전기 신호의 전달을 늦추는 작용이 있어요.",
+      "en": "It increases heart contraction strength and slows electrical conduction through the heart."
+    },
+    "steps": {
+      "ko": [
+        "심장 근육·신호",
+        "수축력·신호 조절",
+        "심장 박출 도움"
+      ],
+      "en": [
+        "Heart muscle and signaling",
+        "Contraction and signal changes",
+        "Heart pumping support"
+      ]
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "dapagliflozin",
+    "aliases": [
+      "dapagliflozin",
+      "dapagliflozin propanediol",
+      "dapagliflozin propanediol monohydrate",
+      "다파글리플로진",
+      "다파글리플로진프로판디올수화물",
+      "다파글리플로진프로판디올일수화물"
+    ],
+    "site": "kidney",
+    "motion": "excrete",
+    "title": {
+      "ko": "당을 소변으로 더 내보내요",
+      "en": "More glucose leaves in urine"
+    },
+    "organ": {
+      "ko": "신장의 당 재흡수 통로",
+      "en": "Kidney glucose reabsorption"
+    },
+    "summary": {
+      "ko": "신장의 SGLT2 작용을 억제해 당과 여분의 수분이 소변으로 빠져나가도록 도와요.",
+      "en": "It inhibits kidney SGLT2 activity, helping glucose and excess fluid leave through urine."
+    },
+    "steps": {
+      "ko": [
+        "신장의 당 재흡수",
+        "SGLT2 작용 억제",
+        "소변으로 당 배출 ↑"
+      ],
+      "en": [
+        "Kidney glucose reabsorption",
+        "SGLT2 inhibited",
+        "More glucose in urine"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a614015.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "sitagliptin",
+    "aliases": [
+      "sitagliptin",
+      "sitagliptin phosphate",
+      "sitagliptin phosphate monohydrate",
+      "sitagliptin hydrochloride monohydrate",
+      "시타글립틴",
+      "시타글립틴인산염수화물",
+      "시타글립틴인산염일수화물",
+      "시타글립틴염산염수화물",
+      "시타글립틴염산염일수화물"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "혈당에 맞는 인슐린 분비를 도와요",
+      "en": "Insulin release follows blood sugar"
+    },
+    "organ": {
+      "ko": "췌장의 인슐린 분비 세포",
+      "en": "Insulin-releasing pancreatic cells"
+    },
+    "summary": {
+      "ko": "DPP-4를 억제해 혈당을 낮추는 호르몬의 작용을 유지하고, 혈당에 따른 인슐린 분비를 도와요.",
+      "en": "It inhibits DPP-4, prolonging incretin signals that support insulin release when blood sugar is normal or high."
+    },
+    "steps": {
+      "ko": [
+        "혈당·인크레틴 신호",
+        "DPP-4 억제",
+        "인슐린 분비 도움"
+      ],
+      "en": [
+        "Blood sugar and incretins",
+        "DPP-4 inhibited",
+        "Insulin release supported"
+      ]
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ffec739c-e376-4e22-8e28-c06a73ade018",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "linagliptin",
+    "aliases": [
+      "linagliptin",
+      "리나글립틴",
+      "리나글립틴(미분화)"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "혈당에 맞는 인슐린 분비를 도와요",
+      "en": "Insulin release follows blood sugar"
+    },
+    "organ": {
+      "ko": "췌장의 인슐린 분비 세포",
+      "en": "Insulin-releasing pancreatic cells"
+    },
+    "summary": {
+      "ko": "DPP-4를 억제해 혈당을 낮추는 호르몬의 작용을 유지하고, 혈당에 따른 인슐린 분비를 도와요.",
+      "en": "It inhibits DPP-4, prolonging incretin signals that support insulin release when blood sugar is normal or high."
+    },
+    "steps": {
+      "ko": [
+        "혈당·인크레틴 신호",
+        "DPP-4 억제",
+        "인슐린 분비 도움"
+      ],
+      "en": [
+        "Blood sugar and incretins",
+        "DPP-4 inhibited",
+        "Insulin release supported"
+      ]
+    },
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cbdbd4b2-c07b-00e1-e053-2995a90a5fc9",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "glimepiride",
+    "aliases": [
+      "glimepiride",
+      "글리메피리드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "췌장의 인슐린 분비를 늘려요",
+      "en": "The pancreas releases more insulin"
+    },
+    "organ": {
+      "ko": "췌장의 인슐린 분비 세포",
+      "en": "Insulin-releasing pancreatic cells"
+    },
+    "summary": {
+      "ko": "췌장의 세포가 인슐린을 더 분비하게 해 혈당을 낮추도록 도와요.",
+      "en": "It stimulates pancreatic cells to release more insulin, helping lower blood sugar."
+    },
+    "steps": {
+      "ko": [
+        "췌장의 인슐린 세포",
+        "인슐린 분비 ↑",
+        "혈당 ↓"
+      ],
+      "en": [
+        "Pancreatic insulin cells",
+        "More insulin release",
+        "Lower blood sugar"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a696016.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "gliclazide",
+    "aliases": [
+      "gliclazide",
+      "글리클라지드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "췌장의 인슐린 분비를 늘려요",
+      "en": "The pancreas releases more insulin"
+    },
+    "organ": {
+      "ko": "췌장의 인슐린 분비 세포",
+      "en": "Insulin-releasing pancreatic cells"
+    },
+    "summary": {
+      "ko": "췌장의 세포가 인슐린을 더 분비하게 해 혈당을 낮추도록 도와요.",
+      "en": "It stimulates pancreatic cells to release more insulin, helping lower blood sugar."
+    },
+    "steps": {
+      "ko": [
+        "췌장의 인슐린 세포",
+        "인슐린 분비 ↑",
+        "혈당 ↓"
+      ],
+      "en": [
+        "Pancreatic insulin cells",
+        "More insulin release",
+        "Lower blood sugar"
+      ]
+    },
+    "sourceUrl": "https://www.medsafe.govt.nz/Profs/Datasheet/g/GliclazideIndocoTab.pdf",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "glipizide",
+    "aliases": [
+      "glipizide",
+      "글리피지드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "췌장의 인슐린 분비를 늘려요",
+      "en": "The pancreas releases more insulin"
+    },
+    "organ": {
+      "ko": "췌장의 인슐린 분비 세포",
+      "en": "Insulin-releasing pancreatic cells"
+    },
+    "summary": {
+      "ko": "췌장의 세포가 인슐린을 더 분비하게 해 혈당을 낮추도록 도와요.",
+      "en": "It stimulates pancreatic cells to release more insulin, helping lower blood sugar."
+    },
+    "steps": {
+      "ko": [
+        "췌장의 인슐린 세포",
+        "인슐린 분비 ↑",
+        "혈당 ↓"
+      ],
+      "en": [
+        "Pancreatic insulin cells",
+        "More insulin release",
+        "Lower blood sugar"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a684060.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "semaglutide",
+    "aliases": [
+      "semaglutide",
+      "세마글루티드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "혈당이 높을 때 인슐린 분비를 도와요",
+      "en": "Insulin release rises with high sugar"
+    },
+    "organ": {
+      "ko": "췌장·위장·식욕 조절 신호",
+      "en": "Pancreas, stomach and appetite signals"
+    },
+    "summary": {
+      "ko": "혈당이 높을 때 인슐린 분비를 돕고 위가 비워지는 속도를 늦춰요. 제품별 용도는 달라요.",
+      "en": "It supports insulin release when blood sugar is high and slows stomach emptying. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈당이 높을 때",
+        "인슐린 분비 도움",
+        "혈당 조절 도움"
+      ],
+      "en": [
+        "When blood sugar is high",
+        "Insulin release supported",
+        "Blood sugar control"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a618008.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "liraglutide",
+    "aliases": [
+      "liraglutide",
+      "리라글루티드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "혈당이 높을 때 인슐린 분비를 도와요",
+      "en": "Insulin release rises with high sugar"
+    },
+    "organ": {
+      "ko": "췌장·위장·식욕 조절 신호",
+      "en": "Pancreas, stomach and appetite signals"
+    },
+    "summary": {
+      "ko": "혈당이 높을 때 인슐린 분비를 돕고 위가 비워지는 속도를 늦춰요. 제품별 용도는 달라요.",
+      "en": "It supports insulin release when blood sugar is high and slows stomach emptying. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈당이 높을 때",
+        "인슐린 분비 도움",
+        "혈당 조절 도움"
+      ],
+      "en": [
+        "When blood sugar is high",
+        "Insulin release supported",
+        "Blood sugar control"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a611003.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "dulaglutide",
+    "aliases": [
+      "dulaglutide",
+      "둘라글루티드"
+    ],
+    "site": "cell",
+    "motion": "release",
+    "title": {
+      "ko": "혈당이 높을 때 인슐린 분비를 도와요",
+      "en": "Insulin release rises with high sugar"
+    },
+    "organ": {
+      "ko": "췌장·위장·식욕 조절 신호",
+      "en": "Pancreas, stomach and appetite signals"
+    },
+    "summary": {
+      "ko": "혈당이 높을 때 인슐린 분비를 돕고 위가 비워지는 속도를 늦춰요. 제품별 용도는 달라요.",
+      "en": "It supports insulin release when blood sugar is high and slows stomach emptying. Uses vary by product."
+    },
+    "steps": {
+      "ko": [
+        "혈당이 높을 때",
+        "인슐린 분비 도움",
+        "혈당 조절 도움"
+      ],
+      "en": [
+        "When blood sugar is high",
+        "Insulin release supported",
+        "Blood sugar control"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a614047.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "insulin glargine",
+    "aliases": [
+      "insulin glargine",
+      "insulin glargine-yfgn",
+      "insulin glargine-aglr",
+      "insulin glargine-aldy",
+      "인슐린글라진"
+    ],
+    "site": "cell",
+    "motion": "move",
+    "title": {
+      "ko": "혈액의 당이 조직으로 이동해요",
+      "en": "Glucose enters body tissues"
+    },
+    "organ": {
+      "ko": "혈액·근육·지방 조직",
+      "en": "Blood, muscle and fat tissues"
+    },
+    "summary": {
+      "ko": "인슐린을 보충해 혈액 속 당이 조직으로 들어가 에너지로 쓰이도록 도와요. 제형별 작용 시간은 달라요.",
+      "en": "It replaces insulin and helps blood glucose enter body tissues for energy. Duration depends on the product."
+    },
+    "steps": {
+      "ko": [
+        "혈액 속 당",
+        "인슐린 작용 보충",
+        "조직으로 당 이동"
+      ],
+      "en": [
+        "Glucose in blood",
+        "Insulin action replaced",
+        "Glucose enters tissues"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a600027.html",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "key": "levothyroxine",
+    "aliases": [
+      "levothyroxine",
+      "levothyroxine sodium",
+      "levothyroxine sodium hydrate",
+      "레보티록신",
+      "레보티록신나트륨",
+      "레보티록신나트륨수화물"
+    ],
+    "site": "thyroid",
+    "motion": "move",
+    "title": {
+      "ko": "부족한 갑상선호르몬을 보충해요",
+      "en": "Thyroid hormone is replaced"
+    },
+    "organ": {
+      "ko": "갑상선호르몬·몸의 조직",
+      "en": "Thyroid hormone and body tissues"
+    },
+    "summary": {
+      "ko": "몸에서 부족한 갑상선호르몬을 보충해 조직의 정상적인 기능을 돕는 성분이에요.",
+      "en": "It replaces thyroid hormone that the body lacks, supporting normal tissue function."
+    },
+    "steps": {
+      "ko": [
+        "갑상선호르몬 부족",
+        "호르몬 보충",
+        "조직 기능 도움"
+      ],
+      "en": [
+        "Low thyroid hormone",
+        "Hormone replacement",
+        "Tissue function support"
+      ]
+    },
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682461.html",
+    "checkedAt": "2026-12-13"
+  }
+]

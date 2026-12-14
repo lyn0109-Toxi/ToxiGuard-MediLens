@@ -22,11 +22,27 @@
 .playing .m-pulse .body-png{animation:calm-beat 2.8s ease-in-out infinite}.playing .m-pulse .response{animation:gentle-response 2.8s ease-out infinite}
 .playing .m-quiet .response{animation:quiet-waves 3.4s ease-in-out infinite}
 .playing .m-reduce .response,.playing .m-block .response,.playing .m-move .response,.playing .m-growth .response{animation:gentle-response 3.4s ease-in-out infinite}
-.mechanism[data-mechanism="aspirin"] .gate,.mechanism[data-mechanism="aspirin"] .response{display:none}
-.mechanism[data-mechanism="aspirin"] .signal{left:28%;top:49%;width:18px;height:13px;border-radius:45%;background:#b89dcd;border-color:#e5d6ef}
-.mechanism[data-mechanism="aspirin"] .signal.two{left:60%;top:49%;width:18px;height:13px}
-.playing .mechanism[data-mechanism="aspirin"] .signal{animation:platelet-left 4s ease-in-out infinite}
-.playing .mechanism[data-mechanism="aspirin"] .signal.two{animation:platelet-right 4s ease-in-out infinite}
+.m-release .signal{left:49%;top:48%}.m-release .signal.two{left:50%;top:55%}.m-release .gate{display:none}
+.playing .m-release .signal{animation:signal-release 3.6s ease-in-out infinite}.playing .m-release .signal.two{animation-delay:1.2s}
+.m-relax .gate{left:32%;top:52%;width:38%;height:24px;border:6px solid #9dc7b1;border-radius:18px;background:#f5fcf7;transform:none}
+.m-relax .signal{left:18%;top:55%}.m-relax .response{display:none}
+.playing .m-relax .gate{animation:passage-relax 4s ease-in-out infinite}.playing .m-relax .signal{animation:passage-flow 4s ease-in-out infinite}
+.m-bind .signal{left:29%;top:51%}.m-bind .signal.two{left:62%;top:51%;width:13px;height:13px}.m-bind .gate{display:none}
+.m-bind .response{left:36%;top:45%;width:31%;height:41px;border-radius:24px;border-color:#b4cbbd}
+.playing .m-bind .signal{animation:retain-left 4s ease-in-out infinite}.playing .m-bind .signal.two{animation:retain-right 4s ease-in-out infinite}
+.m-retain .gate{display:none}.m-retain .signal{left:41%;top:48%}.m-retain .signal.two{left:57%;top:53%;width:12px;height:12px}
+.m-retain .response{left:34%;top:35%;width:39%;height:45%;border:2px dashed #b79bc7;border-radius:45%}
+.playing .m-retain .signal{animation:signal-retained 4s ease-in-out infinite}.playing .m-retain .signal.two{animation-delay:-1.5s}
+.m-excrete[data-site="eye"] .signal{left:63%;top:43%}.m-excrete[data-site="eye"] .signal.two{left:58%;top:48%}
+.m-excrete[data-site="eye"] .response{display:none}
+.playing .m-excrete[data-site="eye"] .signal{animation:eye-fluid-out 3.8s ease-in-out infinite}
+.m-move[data-site="stomach"] .gate,.m-move[data-site="lung"] .gate{display:none}
+.playing .m-move[data-site="lung"] .signal{animation:mucus-clear 3.8s ease-in-out infinite}
+.mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .gate,.mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .response{display:none}
+.mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .signal{left:28%;top:49%;width:18px;height:13px;border-radius:45%;background:#b89dcd;border-color:#e5d6ef}
+.mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .signal.two{left:60%;top:49%;width:18px;height:13px}
+.playing .mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .signal{animation:platelet-left 4s ease-in-out infinite}
+.playing .mechanism:is([data-mechanism="aspirin"],[data-mechanism="clopidogrel"]) .signal.two{animation:platelet-right 4s ease-in-out infinite}
 .mechanism[data-mechanism="pseudoephedrine"] .signal,.mechanism[data-mechanism="pseudoephedrine"] .response{display:none}
 .mechanism[data-mechanism="pseudoephedrine"] .gate{left:30%;top:60%;width:40%;height:27px;transform:none;border:7px solid #b8dfce;background:#79b39a;border-radius:18px}
 .playing .mechanism[data-mechanism="pseudoephedrine"] .gate{animation:vessel-narrow 4s ease-in-out infinite}
@@ -51,5 +67,13 @@
 @keyframes platelet-left{0%,100%{transform:translateX(0)}45%,70%{transform:translateX(17px)}}
 @keyframes platelet-right{0%,100%{transform:translateX(0)}45%,70%{transform:translateX(-17px)}}
 @keyframes vessel-narrow{0%,100%{transform:scaleY(1)}45%,75%{transform:scaleY(.55)}}
+@keyframes signal-release{0%{transform:translate(0,0);opacity:0}18%{opacity:1}90%{transform:translate(63px,-8px);opacity:1}100%{transform:translate(70px,-10px);opacity:0}}
+@keyframes passage-relax{0%,100%{transform:scaleY(.7)}45%,75%{transform:scaleY(1.35)}}
+@keyframes passage-flow{0%{transform:translateX(0);opacity:0}12%{opacity:1}90%{transform:translateX(125px);opacity:1}100%{transform:translateX(135px);opacity:0}}
+@keyframes retain-left{0%,100%{transform:translateX(0)}45%,75%{transform:translateX(20px)}}
+@keyframes retain-right{0%,100%{transform:translateX(0)}45%,75%{transform:translateX(-20px)}}
+@keyframes signal-retained{0%,100%{transform:translate(0,0)}30%{transform:translate(7px,-5px)}65%{transform:translate(-5px,6px)}}
+@keyframes eye-fluid-out{0%{transform:translate(0,0);opacity:0}18%{opacity:1}90%{transform:translate(48px,25px);opacity:1}100%{transform:translate(55px,29px);opacity:0}}
+@keyframes mucus-clear{0%{transform:translate(32px,32px);opacity:0}18%{opacity:1}85%{transform:translate(38px,-35px);opacity:1}100%{transform:translate(39px,-42px);opacity:0}}
 @media(max-width:340px){.mechanism{padding:11px 8px 13px}.body-scene{height:164px}.mechanism-title{font-size:20px}.mechanism-summary{font-size:13px}.action-steps{gap:5px}.action-step{padding:9px 3px}.step-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.body-png,.action-effect span,.step-number::after{animation:none!important;transform:none!important}.step-number::after{opacity:0!important}}

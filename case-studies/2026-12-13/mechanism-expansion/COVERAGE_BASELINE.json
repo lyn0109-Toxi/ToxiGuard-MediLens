@@ -1,0 +1,1116 @@
+{
+  "date": "2026-12-13",
+  "snapshotMetadata": {
+    "as_of": "2026-12-07",
+    "current_finished": "35174",
+    "excipient_rows": "248784",
+    "incomplete_rosters": "30",
+    "indexed_products": "33984",
+    "schema": "1",
+    "source": "https://nedrug.mfds.go.kr/searchDrug",
+    "source_rows": "42701"
+  },
+  "scope": "Dated bundled MFDS ingredient roster only; not complete or current Korean authorization/market coverage. No U.S. coverage denominator is available from this bundle.",
+  "source": "https://nedrug.mfds.go.kr/searchDrug",
+  "snapshotSha256": "95e588377644129dbc8e1db82e624491c0ae8359c6603baff7efe0d73e28b03d",
+  "snapshotBytes": 25714688,
+  "method": "Count distinct exact active_names strings per indexed product; call the existing ingredient_mechanism with explicitly active role. No salt/hydrate/grade stripping, substring identity matching or product-indication inference.",
+  "baselineCanonicalMechanismCount": 17,
+  "baselineCanonicalMechanisms": [
+    "acetaminophen",
+    "aspirin",
+    "atorvastatin",
+    "caffeine",
+    "chlorpheniramine",
+    "dextromethorphan",
+    "docetaxel",
+    "empagliflozin",
+    "fexofenadine",
+    "ibuprofen",
+    "insulin lispro",
+    "losartan",
+    "metformin",
+    "metoprolol",
+    "pseudoephedrine",
+    "tacrolimus",
+    "telmisartan"
+  ],
+  "baselineReviewedAliases": {
+    "acetaminophen": "acetaminophen",
+    "acetylsalicylic acid": "aspirin",
+    "anhydrous caffeine": "caffeine",
+    "aspirin": "aspirin",
+    "atorvastatin": "atorvastatin",
+    "atorvastatin calcium": "atorvastatin",
+    "atorvastatin calcium trihydrate": "atorvastatin",
+    "caffeine": "caffeine",
+    "caffeine anhydrous": "caffeine",
+    "chlorpheniramine": "chlorpheniramine",
+    "chlorpheniramine maleate": "chlorpheniramine",
+    "dextromethorphan": "dextromethorphan",
+    "dextromethorphan hydrobromide": "dextromethorphan",
+    "docetaxel": "docetaxel",
+    "docetaxel anhydrous": "docetaxel",
+    "docetaxel hydrate": "docetaxel",
+    "docetaxel trihydrate": "docetaxel",
+    "empagliflozin": "empagliflozin",
+    "fexofenadine": "fexofenadine",
+    "fexofenadine hydrochloride": "fexofenadine",
+    "ibuprofen": "ibuprofen",
+    "insulin lispro": "insulin lispro",
+    "losartan": "losartan",
+    "losartan potassium": "losartan",
+    "metformin": "metformin",
+    "metformin hydrochloride": "metformin",
+    "metoprolol": "metoprolol",
+    "metoprolol succinate": "metoprolol",
+    "paracetamol": "acetaminophen",
+    "pseudoephedrine": "pseudoephedrine",
+    "pseudoephedrine hydrochloride": "pseudoephedrine",
+    "tacrolimus": "tacrolimus",
+    "tacrolimus hydrate": "tacrolimus",
+    "tacrolimus monohydrate": "tacrolimus",
+    "telmisartan": "telmisartan",
+    "덱스트로메토르판": "dextromethorphan",
+    "덱스트로메토르판브롬화수소산염": "dextromethorphan",
+    "도세탁셀": "docetaxel",
+    "도세탁셀무수물": "docetaxel",
+    "도세탁셀삼수화물": "docetaxel",
+    "도세탁셀수화물": "docetaxel",
+    "로사르탄": "losartan",
+    "로사르탄칼륨": "losartan",
+    "메토프로롤": "metoprolol",
+    "메토프로롤숙신산염": "metoprolol",
+    "메토프롤롤": "metoprolol",
+    "메토프롤롤숙신산염": "metoprolol",
+    "메트포르민": "metformin",
+    "메트포르민염산염": "metformin",
+    "무수도세탁셀": "docetaxel",
+    "무수카페인": "caffeine",
+    "슈도에페드린": "pseudoephedrine",
+    "슈도에페드린염산염": "pseudoephedrine",
+    "아세트아미노펜": "acetaminophen",
+    "아세틸살리실산": "aspirin",
+    "아스피린": "aspirin",
+    "아토르바스타틴": "atorvastatin",
+    "아토르바스타틴칼슘": "atorvastatin",
+    "아토르바스타틴칼슘삼수화물": "atorvastatin",
+    "엠파글리플로진": "empagliflozin",
+    "염산메트포르민": "metformin",
+    "염산펙소페나딘": "fexofenadine",
+    "이부프로펜": "ibuprofen",
+    "인슐린라이스프로": "insulin lispro",
+    "인슐린리스프로": "insulin lispro",
+    "카페인": "caffeine",
+    "카페인무수물": "caffeine",
+    "클로르페니라민": "chlorpheniramine",
+    "클로르페니라민말레산염": "chlorpheniramine",
+    "타크로리무스": "tacrolimus",
+    "타크로리무스수화물": "tacrolimus",
+    "타크로리무스일수화물": "tacrolimus",
+    "텔미사르탄": "telmisartan",
+    "파라세타몰": "acetaminophen",
+    "펙소페나딘": "fexofenadine",
+    "펙소페나딘염산염": "fexofenadine"
+  },
+  "counts": {
+    "indexedProducts": 33984,
+    "distinctExactActiveNames": 4480,
+    "totalDistinctNameProductPairs": 68173,
+    "productsWithNoActiveNames": 61,
+    "matchedExactActiveNames": 23,
+    "productsWithAtLeastOneReviewedActive": 4577,
+    "productsWithEveryListedActiveReviewed": 1351,
+    "atLeastOnePercent": 13.47,
+    "allListedPercent": 3.98
+  },
+  "baselineCoveredExactNames": [
+    {
+      "exactKoreanName": "메트포르민염산염",
+      "productsContainingName": 1250
+    },
+    {
+      "exactKoreanName": "아세트아미노펜",
+      "productsContainingName": 1050
+    },
+    {
+      "exactKoreanName": "텔미사르탄",
+      "productsContainingName": 647
+    },
+    {
+      "exactKoreanName": "클로르페니라민말레산염",
+      "productsContainingName": 525
+    },
+    {
+      "exactKoreanName": "아토르바스타틴칼슘삼수화물",
+      "productsContainingName": 425
+    },
+    {
+      "exactKoreanName": "엠파글리플로진",
+      "productsContainingName": 347
+    },
+    {
+      "exactKoreanName": "카페인무수물",
+      "productsContainingName": 321
+    },
+    {
+      "exactKoreanName": "슈도에페드린염산염",
+      "productsContainingName": 308
+    },
+    {
+      "exactKoreanName": "로사르탄칼륨",
+      "productsContainingName": 297
+    },
+    {
+      "exactKoreanName": "이부프로펜",
+      "productsContainingName": 215
+    },
+    {
+      "exactKoreanName": "아토르바스타틴칼슘",
+      "productsContainingName": 78
+    },
+    {
+      "exactKoreanName": "아스피린",
+      "productsContainingName": 75
+    },
+    {
+      "exactKoreanName": "펙소페나딘염산염",
+      "productsContainingName": 47
+    },
+    {
+      "exactKoreanName": "타크로리무스수화물",
+      "productsContainingName": 33
+    },
+    {
+      "exactKoreanName": "덱스트로메토르판브롬화수소산염",
+      "productsContainingName": 8
+    },
+    {
+      "exactKoreanName": "도세탁셀삼수화물",
+      "productsContainingName": 6
+    },
+    {
+      "exactKoreanName": "도세탁셀무수물",
+      "productsContainingName": 5
+    },
+    {
+      "exactKoreanName": "인슐린라이스프로",
+      "productsContainingName": 5
+    },
+    {
+      "exactKoreanName": "무수카페인",
+      "productsContainingName": 4
+    },
+    {
+      "exactKoreanName": "염산메트포르민",
+      "productsContainingName": 3
+    },
+    {
+      "exactKoreanName": "카페인",
+      "productsContainingName": 2
+    },
+    {
+      "exactKoreanName": "도세탁셀수화물",
+      "productsContainingName": 1
+    },
+    {
+      "exactKoreanName": "메토프롤롤숙신산염",
+      "productsContainingName": 1
+    }
+  ],
+  "topUncoveredExactNames": [
+    {
+      "exactKoreanName": "암로디핀베실산염",
+      "productsContainingName": 1164,
+      "officialStandardEnglishName": "Amlodipine Besylate"
+    },
+    {
+      "exactKoreanName": "로수바스타틴칼슘",
+      "productsContainingName": 792,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "피리독신염산염",
+      "productsContainingName": 783,
+      "officialStandardEnglishName": "Pyridoxine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "니코틴산아미드",
+      "productsContainingName": 618,
+      "officialStandardEnglishName": "Nicotinamide"
+    },
+    {
+      "exactKoreanName": "감초",
+      "productsContainingName": 601,
+      "officialStandardEnglishName": "Licorice"
+    },
+    {
+      "exactKoreanName": "발사르탄",
+      "productsContainingName": 536,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "리보플라빈",
+      "productsContainingName": 534,
+      "officialStandardEnglishName": "Riboflavin"
+    },
+    {
+      "exactKoreanName": "에제티미브",
+      "productsContainingName": 529,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "판토텐산칼슘",
+      "productsContainingName": 495,
+      "officialStandardEnglishName": "Calcium Pantothenate"
+    },
+    {
+      "exactKoreanName": "히드로클로로티아지드",
+      "productsContainingName": 463,
+      "officialStandardEnglishName": "Hydrochlorothiazide"
+    },
+    {
+      "exactKoreanName": "시타글립틴염산염수화물",
+      "productsContainingName": 460,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "폴산",
+      "productsContainingName": 415,
+      "officialStandardEnglishName": "Folic Acid"
+    },
+    {
+      "exactKoreanName": "우르소데옥시콜산",
+      "productsContainingName": 410,
+      "officialStandardEnglishName": "Ursodeoxycholic Acid"
+    },
+    {
+      "exactKoreanName": "작약",
+      "productsContainingName": 384,
+      "officialStandardEnglishName": "Peony Root"
+    },
+    {
+      "exactKoreanName": "산화마그네슘",
+      "productsContainingName": 380,
+      "officialStandardEnglishName": "Magnesium Oxide"
+    },
+    {
+      "exactKoreanName": "아목시실린수화물",
+      "productsContainingName": 351,
+      "officialStandardEnglishName": "Amoxicillin Hydrate"
+    },
+    {
+      "exactKoreanName": "산화아연",
+      "productsContainingName": 337,
+      "officialStandardEnglishName": "Zinc Oxide"
+    },
+    {
+      "exactKoreanName": "구아이페네신",
+      "productsContainingName": 331,
+      "officialStandardEnglishName": "Guaifenesin"
+    },
+    {
+      "exactKoreanName": "티아민질산염",
+      "productsContainingName": 326,
+      "officialStandardEnglishName": "Thiamine Nitrate"
+    },
+    {
+      "exactKoreanName": "아스코르브산",
+      "productsContainingName": 324,
+      "officialStandardEnglishName": "Ascorbic Acid"
+    },
+    {
+      "exactKoreanName": "토코페롤아세테이트",
+      "productsContainingName": 322,
+      "officialStandardEnglishName": "Tocopherol Acetate"
+    },
+    {
+      "exactKoreanName": "트라마돌염산염",
+      "productsContainingName": 318,
+      "officialStandardEnglishName": "Tramadol Hydrochloride"
+    },
+    {
+      "exactKoreanName": "건강",
+      "productsContainingName": 308,
+      "officialStandardEnglishName": "Ginger"
+    },
+    {
+      "exactKoreanName": "벤포티아민",
+      "productsContainingName": 308,
+      "officialStandardEnglishName": "Benfotiamine"
+    },
+    {
+      "exactKoreanName": "덱스트로메토르판브롬화수소산염수화물",
+      "productsContainingName": 306,
+      "officialStandardEnglishName": "Dextromethorphan Hydrobromide Hydrate"
+    },
+    {
+      "exactKoreanName": "묽은클라불란산칼륨",
+      "productsContainingName": 301,
+      "officialStandardEnglishName": "Dilute Potassium Clavulanate"
+    },
+    {
+      "exactKoreanName": "복령",
+      "productsContainingName": 299,
+      "officialStandardEnglishName": "Poria"
+    },
+    {
+      "exactKoreanName": "토코페롤아세테이트 2배산",
+      "productsContainingName": 296,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "시아노코발라민",
+      "productsContainingName": 288,
+      "officialStandardEnglishName": "Cyanocobalamin"
+    },
+    {
+      "exactKoreanName": "프레가발린",
+      "productsContainingName": 285,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "당귀",
+      "productsContainingName": 278,
+      "officialStandardEnglishName": "Angelica Gigas Root"
+    },
+    {
+      "exactKoreanName": "인삼",
+      "productsContainingName": 276,
+      "officialStandardEnglishName": "Ginseng"
+    },
+    {
+      "exactKoreanName": "라베프라졸나트륨",
+      "productsContainingName": 262,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "도네페질염산염수화물",
+      "productsContainingName": 260,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "다파글리플로진프로판디올수화물",
+      "productsContainingName": 260,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "길경",
+      "productsContainingName": 258,
+      "officialStandardEnglishName": "Platycodon Root"
+    },
+    {
+      "exactKoreanName": "히알루론산나트륨",
+      "productsContainingName": 255,
+      "officialStandardEnglishName": "Sodium Hyaluronate"
+    },
+    {
+      "exactKoreanName": "대추",
+      "productsContainingName": 249,
+      "officialStandardEnglishName": "Jujube"
+    },
+    {
+      "exactKoreanName": "올메사르탄메독소밀",
+      "productsContainingName": 236,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "글리메피리드",
+      "productsContainingName": 234,
+      "officialStandardEnglishName": "Glimepiride"
+    },
+    {
+      "exactKoreanName": "셀레늄함유건조효모",
+      "productsContainingName": 229,
+      "officialStandardEnglishName": "Selenium in Dried Yeast"
+    },
+    {
+      "exactKoreanName": "dl-메틸에페드린염산염",
+      "productsContainingName": 226,
+      "officialStandardEnglishName": "DL-Methylephedrine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "몬테루카스트나트륨",
+      "productsContainingName": 224,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "염화나트륨",
+      "productsContainingName": 223,
+      "officialStandardEnglishName": "Sodium Chloride"
+    },
+    {
+      "exactKoreanName": "이노시톨",
+      "productsContainingName": 223,
+      "officialStandardEnglishName": "Inositol"
+    },
+    {
+      "exactKoreanName": "천궁",
+      "productsContainingName": 221,
+      "officialStandardEnglishName": "Cnidium Rhizome"
+    },
+    {
+      "exactKoreanName": "피나스테리드",
+      "productsContainingName": 207,
+      "officialStandardEnglishName": "Finasteride"
+    },
+    {
+      "exactKoreanName": "육계",
+      "productsContainingName": 205,
+      "officialStandardEnglishName": "Cinnamon Bark"
+    },
+    {
+      "exactKoreanName": "탄산수소나트륨",
+      "productsContainingName": 205,
+      "officialStandardEnglishName": "Sodium Bicarbonate"
+    },
+    {
+      "exactKoreanName": "콜레칼시페롤농축분말",
+      "productsContainingName": 201,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "세레콕시브",
+      "productsContainingName": 197,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "에스오메프라졸마그네슘삼수화물",
+      "productsContainingName": 191,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "황금",
+      "productsContainingName": 190,
+      "officialStandardEnglishName": "Scutellaria Root"
+    },
+    {
+      "exactKoreanName": "레보플록사신수화물",
+      "productsContainingName": 190,
+      "officialStandardEnglishName": "Levofloxacin Hydrate"
+    },
+    {
+      "exactKoreanName": "백출",
+      "productsContainingName": 185,
+      "officialStandardEnglishName": "Atractylodes Rhizome White"
+    },
+    {
+      "exactKoreanName": "L-이소류신",
+      "productsContainingName": 174,
+      "officialStandardEnglishName": "L-Isoleucine"
+    },
+    {
+      "exactKoreanName": "L-발린",
+      "productsContainingName": 174,
+      "officialStandardEnglishName": "L-Valine"
+    },
+    {
+      "exactKoreanName": "L-류신",
+      "productsContainingName": 174,
+      "officialStandardEnglishName": "L-Leucine"
+    },
+    {
+      "exactKoreanName": "콜린타르타르산염",
+      "productsContainingName": 170,
+      "officialStandardEnglishName": "Choline Tartrate"
+    },
+    {
+      "exactKoreanName": "플루코나졸",
+      "productsContainingName": 166,
+      "officialStandardEnglishName": "Fluconazole"
+    },
+    {
+      "exactKoreanName": "반하",
+      "productsContainingName": 165,
+      "officialStandardEnglishName": "Pinellia Tuber"
+    },
+    {
+      "exactKoreanName": "리도카인",
+      "productsContainingName": 164,
+      "officialStandardEnglishName": "Lidocaine"
+    },
+    {
+      "exactKoreanName": "탐스로신염산염",
+      "productsContainingName": 164,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "타다라필",
+      "productsContainingName": 163,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "은행엽건조엑스",
+      "productsContainingName": 162,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "모사프리드시트르산염수화물",
+      "productsContainingName": 162,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "시타글립틴인산염수화물",
+      "productsContainingName": 161,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "세파클러수화물",
+      "productsContainingName": 160,
+      "officialStandardEnglishName": "Cefaclor Hydrate"
+    },
+    {
+      "exactKoreanName": "맥문동",
+      "productsContainingName": 159,
+      "officialStandardEnglishName": "Liriope Tuber"
+    },
+    {
+      "exactKoreanName": "염화칼륨",
+      "productsContainingName": 158,
+      "officialStandardEnglishName": "Potassium Chloride"
+    },
+    {
+      "exactKoreanName": "L-트레오닌",
+      "productsContainingName": 158,
+      "officialStandardEnglishName": "L-Threonine"
+    },
+    {
+      "exactKoreanName": "레바미피드",
+      "productsContainingName": 158,
+      "officialStandardEnglishName": "Rebamipide"
+    },
+    {
+      "exactKoreanName": "방풍",
+      "productsContainingName": 156,
+      "officialStandardEnglishName": "Saposhnikovia Root"
+    },
+    {
+      "exactKoreanName": "L-페닐알라닌",
+      "productsContainingName": 156,
+      "officialStandardEnglishName": "L-Phenylalanine"
+    },
+    {
+      "exactKoreanName": "푸르설티아민",
+      "productsContainingName": 155,
+      "officialStandardEnglishName": "Fursultiamine"
+    },
+    {
+      "exactKoreanName": "글리신",
+      "productsContainingName": 155,
+      "officialStandardEnglishName": "Glycine"
+    },
+    {
+      "exactKoreanName": "L-아르기닌",
+      "productsContainingName": 154,
+      "officialStandardEnglishName": "L-Arginine"
+    },
+    {
+      "exactKoreanName": "아세클로페낙",
+      "productsContainingName": 154,
+      "officialStandardEnglishName": "Aceclofenac"
+    },
+    {
+      "exactKoreanName": "아토르바스타틴칼슘수화물",
+      "productsContainingName": 154,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "L-메티오닌",
+      "productsContainingName": 151,
+      "officialStandardEnglishName": "L-Methionine"
+    },
+    {
+      "exactKoreanName": "칸데사르탄실렉세틸",
+      "productsContainingName": 151,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "에페리손염산염",
+      "productsContainingName": 150,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "메만틴염산염",
+      "productsContainingName": 148,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "클래리트로마이신",
+      "productsContainingName": 147,
+      "officialStandardEnglishName": "Clarithromycin"
+    },
+    {
+      "exactKoreanName": "진피",
+      "productsContainingName": 143,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "비오틴",
+      "productsContainingName": 141,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "콘드로이틴설페이트나트륨",
+      "productsContainingName": 141,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "L-멘톨",
+      "productsContainingName": 139,
+      "officialStandardEnglishName": "L-Menthol"
+    },
+    {
+      "exactKoreanName": "시호",
+      "productsContainingName": 139,
+      "officialStandardEnglishName": "Bupleurum Root"
+    },
+    {
+      "exactKoreanName": "L-알라닌",
+      "productsContainingName": 139,
+      "officialStandardEnglishName": "L-Alanine"
+    },
+    {
+      "exactKoreanName": "가바펜틴",
+      "productsContainingName": 139,
+      "officialStandardEnglishName": "Gabapentin"
+    },
+    {
+      "exactKoreanName": "은행엽 건조엑스",
+      "productsContainingName": 138,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "테르비나핀염산염",
+      "productsContainingName": 138,
+      "officialStandardEnglishName": "Terbinafine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "로수바스타틴칼슘(미분화)",
+      "productsContainingName": 138,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "리보플라빈부티레이트",
+      "productsContainingName": 137,
+      "officialStandardEnglishName": "Riboflavin Butyrate"
+    },
+    {
+      "exactKoreanName": "피오글리타존염산염",
+      "productsContainingName": 137,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "마황",
+      "productsContainingName": 136,
+      "officialStandardEnglishName": "Ephedra Herb"
+    },
+    {
+      "exactKoreanName": "L-히스티딘",
+      "productsContainingName": 136,
+      "officialStandardEnglishName": "L-Histidine"
+    },
+    {
+      "exactKoreanName": "L-프롤린",
+      "productsContainingName": 136,
+      "officialStandardEnglishName": "L-Proline"
+    },
+    {
+      "exactKoreanName": "록소프로펜나트륨수화물",
+      "productsContainingName": 136,
+      "officialStandardEnglishName": "Loxoprofen Sodium Hydrate"
+    },
+    {
+      "exactKoreanName": "생강",
+      "productsContainingName": 135,
+      "officialStandardEnglishName": "Raw Ginger"
+    },
+    {
+      "exactKoreanName": "DL-메틸에페드린염산염",
+      "productsContainingName": 133,
+      "officialStandardEnglishName": "DL-Methylephedrine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "실로스타졸",
+      "productsContainingName": 131,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "리나글립틴",
+      "productsContainingName": 131,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "L-세린",
+      "productsContainingName": 129,
+      "officialStandardEnglishName": "L-Serine"
+    },
+    {
+      "exactKoreanName": "쿠에티아핀푸마르산염",
+      "productsContainingName": 129,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "레보세티리진염산염",
+      "productsContainingName": 129,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "파모티딘",
+      "productsContainingName": 128,
+      "officialStandardEnglishName": "Famotidine"
+    },
+    {
+      "exactKoreanName": "심바스타틴",
+      "productsContainingName": 125,
+      "officialStandardEnglishName": "Simvastatin"
+    },
+    {
+      "exactKoreanName": "메코발라민",
+      "productsContainingName": 120,
+      "officialStandardEnglishName": "Mecobalamin"
+    },
+    {
+      "exactKoreanName": "레보드로프로피진",
+      "productsContainingName": 120,
+      "officialStandardEnglishName": "Levodropropizine"
+    },
+    {
+      "exactKoreanName": "트리메부틴말레산염",
+      "productsContainingName": 119,
+      "officialStandardEnglishName": "Trimebutine Maleate"
+    },
+    {
+      "exactKoreanName": "사르포그렐레이트염산염",
+      "productsContainingName": 119,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "토피라메이트",
+      "productsContainingName": 119,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "리보플라빈포스페이트나트륨",
+      "productsContainingName": 117,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "황련",
+      "productsContainingName": 117,
+      "officialStandardEnglishName": "Coptis Rhizome"
+    },
+    {
+      "exactKoreanName": "시아노코발라민1000배산",
+      "productsContainingName": 117,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "감마-오리자놀",
+      "productsContainingName": 117,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "침강탄산칼슘",
+      "productsContainingName": 115,
+      "officialStandardEnglishName": "Precipitated Calcium Carbonate"
+    },
+    {
+      "exactKoreanName": "유비데카레논",
+      "productsContainingName": 115,
+      "officialStandardEnglishName": "Ubidecarenone"
+    },
+    {
+      "exactKoreanName": "에제티미브(미분화)",
+      "productsContainingName": 114,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "솔리페나신숙신산염",
+      "productsContainingName": 113,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "계지",
+      "productsContainingName": 112,
+      "officialStandardEnglishName": "Cinnamomum Branch"
+    },
+    {
+      "exactKoreanName": "아시클로버",
+      "productsContainingName": 112,
+      "officialStandardEnglishName": "Acyclovir"
+    },
+    {
+      "exactKoreanName": "팜시클로비르",
+      "productsContainingName": 111,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "아세틸시스테인",
+      "productsContainingName": 110,
+      "officialStandardEnglishName": "Acetylcysteine"
+    },
+    {
+      "exactKoreanName": "오플록사신",
+      "productsContainingName": 110,
+      "officialStandardEnglishName": "Ofloxacin"
+    },
+    {
+      "exactKoreanName": "에르도스테인",
+      "productsContainingName": 110,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "콜린알포세레이트",
+      "productsContainingName": 109,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "산약",
+      "productsContainingName": 108,
+      "officialStandardEnglishName": "Dioscorea Rhizome"
+    },
+    {
+      "exactKoreanName": "멜록시캄",
+      "productsContainingName": 108,
+      "officialStandardEnglishName": "Meloxicam"
+    },
+    {
+      "exactKoreanName": "플루옥세틴염산염",
+      "productsContainingName": 106,
+      "officialStandardEnglishName": "Fluoxetine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "오미자",
+      "productsContainingName": 105,
+      "officialStandardEnglishName": "Schisandra Fruit"
+    },
+    {
+      "exactKoreanName": "두타스테리드",
+      "productsContainingName": 105,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "에스시탈로프람옥살산염",
+      "productsContainingName": 105,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "텔미사르탄파우더(23.9%)",
+      "productsContainingName": 104,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "테네리글립틴염산염수화물",
+      "productsContainingName": 104,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "올로파타딘염산염",
+      "productsContainingName": 103,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "l-멘톨",
+      "productsContainingName": 102,
+      "officialStandardEnglishName": "L-Menthol"
+    },
+    {
+      "exactKoreanName": "티아민염산염",
+      "productsContainingName": 100,
+      "officialStandardEnglishName": "Thiamine Hydrochloride"
+    },
+    {
+      "exactKoreanName": "숙지황",
+      "productsContainingName": 100,
+      "officialStandardEnglishName": "Prepared Rehmannia Root"
+    },
+    {
+      "exactKoreanName": "제피아스코르브산",
+      "productsContainingName": 100,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "오셀타미비르인산염",
+      "productsContainingName": 100,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "덱시부프로펜",
+      "productsContainingName": 99,
+      "officialStandardEnglishName": "Dexibuprofen"
+    },
+    {
+      "exactKoreanName": "리나글립틴(미분화)",
+      "productsContainingName": 99,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "영양각",
+      "productsContainingName": 98,
+      "officialStandardEnglishName": "Gazelle Horn , Antelope"
+    },
+    {
+      "exactKoreanName": "dl-캄파",
+      "productsContainingName": 97,
+      "officialStandardEnglishName": "DL-Camphor"
+    },
+    {
+      "exactKoreanName": "베포타스틴베실산염",
+      "productsContainingName": 97,
+      "officialStandardEnglishName": null
+    },
+    {
+      "exactKoreanName": "갈근",
+      "productsContainingName": 96,
+      "officialStandardEnglishName": "Pueraria Root"
+    },
+    {
+      "exactKoreanName": "행인",
+      "productsContainingName": 95,
+      "officialStandardEnglishName": "Apricot Kernel"
+    }
+  ],
+  "testCases": [
+    {
+      "query": "노바스크정5",
+      "code": "200610660",
+      "name": "노바스크정5밀리그람(암로디핀베실산염)",
+      "english_name": "Norvasc Tab. 5mg",
+      "active_names": [
+        "암로디핀베실산염"
+      ]
+    },
+    {
+      "query": "싱귤레어정10",
+      "code": "200009063",
+      "name": "싱귤레어정10밀리그램(몬테루카스트나트륨)",
+      "english_name": "SINGULAIR 10mg Tablets (Montelukast sodium)",
+      "active_names": [
+        "몬테루카스트나트륨"
+      ]
+    },
+    {
+      "query": "벤토린에보할러",
+      "code": "199906869",
+      "name": "벤토린에보할러(살부타몰황산염)",
+      "english_name": "Ventolin Evohaler",
+      "active_names": [
+        "살부타몰황산염"
+      ]
+    },
+    {
+      "query": "키목신캡슐250",
+      "code": "197500135",
+      "name": "키목신캡슐250밀리그램(아목시실린수화물)",
+      "english_name": "Kymoxin Capsule 250mg",
+      "active_names": [
+        "아목시실린수화물"
+      ]
+    },
+    {
+      "query": "판프라졸정40",
+      "code": "200400910",
+      "name": "판프라졸정40mg(판토프라졸나트륨세스키히드레이트)",
+      "english_name": "Panprazol Tab. 40mg",
+      "active_names": [
+        "판토프라졸나트륨세스키히드레이트"
+      ]
+    },
+    {
+      "query": "자누비아정100",
+      "code": "200710759",
+      "name": "자누비아정100밀리그램(시타글립틴인산염수화물)",
+      "english_name": "JANUVIA Tablet 100mg",
+      "active_names": [
+        "시타글립틴인산염수화물"
+      ]
+    },
+    {
+      "query": "넥시움정20",
+      "code": "200009027",
+      "name": "넥시움정20밀리그램(에스오메프라졸마그네슘)",
+      "english_name": "Nexium 20mg(esomeprazole)",
+      "active_names": [
+        "에스오메프라졸마그네슘삼수화물"
+      ]
+    },
+    {
+      "query": "넥시움정20",
+      "code": "201902217",
+      "name": "에넥시움정20밀리그램(에스오메프라졸마그네슘삼수화물)",
+      "english_name": "Enexium Tab. 20mg",
+      "active_names": [
+        "에스오메프라졸마그네슘삼수화물"
+      ]
+    },
+    {
+      "query": "크레스토정10",
+      "code": "200210097",
+      "name": "크레스토정10밀리그램(로수바스타틴칼슘)",
+      "english_name": "Crestor 10mg (rosuvastatin)",
+      "active_names": [
+        "로수바스타틴칼슘"
+      ]
+    },
+    {
+      "query": "아모잘탄정5/50",
+      "code": "200902350",
+      "name": "아모잘탄정5/50밀리그램",
+      "english_name": "Amosartan Tab. 5/50mg",
+      "active_names": [
+        "로사르탄칼륨",
+        "암로디핀캄실산염"
+      ]
+    },
+    {
+      "query": "듀오웰",
+      "code": "201405120",
+      "name": "듀오웰정80/20밀리그램",
+      "english_name": "Duowell Tablet 80/20mg",
+      "active_names": [
+        "텔미사르탄",
+        "로수바스타틴칼슘"
+      ]
+    },
+    {
+      "query": "듀오웰",
+      "code": "201405121",
+      "name": "듀오웰정40/20밀리그램",
+      "english_name": "Duowell Tablet 40/20mg",
+      "active_names": [
+        "텔미사르탄",
+        "로수바스타틴칼슘"
+      ]
+    }
+  ],
+  "recommendedUSSearchCases": [
+    "Prilosec / omeprazole",
+    "Nexium / esomeprazole magnesium",
+    "Zyrtec / cetirizine hydrochloride",
+    "Ventolin HFA / albuterol sulfate",
+    "Augmentin / amoxicillin and clavulanate potassium",
+    "Eliquis / apixaban",
+    "Singulair / montelukast sodium",
+    "Synthroid / levothyroxine sodium"
+  ],
+  "testCasePurpose": "Candidates for future case tests; new clinical claims and ingredient spellings must be verified against the exact selected product label before catalog registration.",
+  "aliasSource": {
+    "path": "mfds_mobile/mfds-standard-names.json",
+    "metadata": {
+      "url": "https://nedrug.mfds.go.kr/bbs/33/315",
+      "title": "의약품 성분표준명칭 알림",
+      "asOf": "2014-09-25",
+      "workbookModifiedOn": "2010-05-14",
+      "attachmentUrl": "https://nedrug.mfds.go.kr/cmn/edms/down/1MY8tpsbS_z",
+      "attachment": "의약품 표준명칭 관련.zip",
+      "sha256": "6c5b3d9e679815244196771cc806ae3630547dcb9bdd7d20220be242172e8929"
+    },
+    "method": "Exact Korean standard-name pair only; missing is null. These name links do not establish salt equivalence, dosing equivalence or clinical interchangeability."
+  },
+  "priorityNotes": [
+    "Prioritize high-frequency synthetic actives and common U.S./Korean OTCs, then explicit formulation/salt/hydrate variants after source review.",
+    "Vitamin, mineral and herbal names are frequent; do not fabricate universal organ-specific efficacy just to cover roster names.",
+    "Dextromethorphan hydrobromide hydrate (306 products) is a distinct missing reviewed spelling from hydrobromide (8 covered products); verify the explicit spelling rather than stripping hydrate.",
+    "Coverage after expansion should use this same frozen baseline and denominator, separately reporting at least one versus all listed active ingredients."
+  ]
+}

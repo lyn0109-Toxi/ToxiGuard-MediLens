@@ -16,14 +16,14 @@ import streamlit as st
 import streamlit.components.v1 as components
 from pharmacy import is_safe_source_url
 from ingredient_briefs import ingredient_brief
-from ingredient_mechanisms import ingredient_mechanism
+from ingredient_mechanisms import SITES, MOTIONS, ingredient_mechanism
 
 
 _ART = Path(__file__).with_name('assets') / 'mobile' / 'ingredients'
 _ROLE_ART = Path(__file__).with_name('assets') / 'mobile' / 'understand'
 _MECHANISM_ART = Path(__file__).with_name('assets') / 'mobile' / 'mechanisms'
-_BODY_SITES = frozenset(('kidney', 'liver', 'heart', 'brain', 'immune', 'nose', 'cell'))
-_MOTIONS = frozenset(('excrete', 'reduce', 'move', 'block', 'pulse', 'quiet', 'growth'))
+_BODY_SITES = SITES
+_MOTIONS = MOTIONS
 
 
 def _local(value, lang):
@@ -39,7 +39,7 @@ def _source(value):
     return value if is_safe_source_url(value) else ''
 
 
-@lru_cache(maxsize=20)
+@lru_cache(maxsize=28)
 def _image(name):
     # Names are selected from this fixed local asset set, never from source text.
     allowed = {f'compound-active-{n:02d}.png' for n in (1, 2)} | {
@@ -195,7 +195,9 @@ __MECHANISM_CSS__
   };
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pageSize=6, pageCount=Math.max(1,Math.ceil(data.ingredients.length/pageSize));
-  const firstActive=data.ingredients.findIndex(item=>item.kind==='active'), initial=firstActive>=0?firstActive:data.ingredients.length?0:null;
+  const firstReviewed=data.ingredients.findIndex(item=>item.kind==='active'&&item.mechanism);
+  const firstActive=data.ingredients.findIndex(item=>item.kind==='active');
+  const initial=firstReviewed>=0?firstReviewed:firstActive>=0?firstActive:data.ingredients.length?0:null;
   const state = {page:initial===null?0:Math.floor(initial/pageSize), selected:initial, userPaused:false, order:[]};
   el('playground-title').textContent=tr('성분이 하는 일','What ingredients do');
   el('intro').textContent=tr('성분을 고르면, 몸에서 하는 일을 볼 수 있어요','Choose an ingredient to see how it acts');
@@ -235,6 +237,7 @@ __MECHANISM_CSS__
     const info=item.mechanism;
     const panel=make('section',undefined,'mechanism m-'+info.motion);
     panel.setAttribute('data-mechanism',info.key);
+    panel.setAttribute('data-site',info.site);
     panel.setAttribute('aria-label',tr('몸에서 하는 일','How it acts in the body'));
     panel.appendChild(make('p',info.organ,'body-site'));
     const scene=make('div',undefined,'body-scene');scene.setAttribute('aria-hidden','true');
@@ -250,7 +253,7 @@ __MECHANISM_CSS__
       const number=make('span',String(index+1),'step-number');number.setAttribute('aria-hidden','true');step.appendChild(number);
       step.appendChild(make('span',text,'step-label'));steps.appendChild(step);
     });panel.appendChild(steps);
-    panel.appendChild(make('p',tr('일반 성분 작용 · 개념 애니메이션','General ingredient action · concept animation'),'mechanism-caption'));
+    panel.appendChild(make('p',info.site==='microbe'?tr('미생물 개념 그림 · 실제 형태 아님','Microbe concept art · not actual morphology'):tr('일반 성분 작용 · 개념 애니메이션','General ingredient action · concept animation'),'mechanism-caption'));
     return panel;
   }
   function detail() {

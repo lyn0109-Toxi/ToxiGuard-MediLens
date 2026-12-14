@@ -150,12 +150,21 @@ def ingredient_brief(item, product=None, lang='ko'):
     names = item.get('name')
     candidates = names.values() if isinstance(names, dict) else (names,)
     if item.get('kind') == 'active':
-        for candidate in candidates:
+        # The full reviewed registry resolves translated-name conflicts and
+        # supplies the same role in product, comparison and guide views.
+        # Local import avoids a module cycle: mechanisms shares only the
+        # foundational spelling data and normalizer defined above.
+        from ingredient_mechanisms import ingredient_mechanism
+        mechanism = ingredient_mechanism(item, product, lang)
+        for candidate in candidates if mechanism['scope'] == 'general-ingredient' else ():
             reviewed = _BY_NAME.get(_name(candidate))
             if reviewed:
                 titles, texts, source = reviewed
                 return {'title': titles[position], 'text': texts[position],
                         'scope': 'general-ingredient', 'sourceUrl': source}
+        if mechanism['scope'] == 'general-ingredient':
+            return {'title': mechanism['title'], 'text': mechanism['summary'],
+                    'scope': mechanism['scope'], 'sourceUrl': mechanism['sourceUrl']}
     return {
         'title': '역할 확인 필요' if korean else 'Role needs review',
         'text': ('이 성분의 간단한 역할 설명을 아직 확인하지 못했어요. 선택한 제품의 원문을 확인해 주세요.' if korean else
