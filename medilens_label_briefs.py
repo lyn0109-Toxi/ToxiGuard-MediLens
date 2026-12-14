@@ -356,7 +356,9 @@ def _reviewed(entry, category, lang):
             ('신장질환이 있다면 사용 전 의사와 확인하라는 안내예요.',
              'The source says to ask a doctor before use if you have kidney disease.'),
             positive=False, whole=True, score=1, context='신장질환이 있는 경우의 사용 전 상담')
-        add([r'Do not use if you have ever had an allergic reaction'],
+        # The target is part of the instruction. Do not replace an unspecified
+        # or different drug with this product and its ingredients.
+        add([r'^\s*Do not use if you have ever had an allergic reaction to this product or (?:any of )?its ingredients\s*[.!?]?\s*$'],
             ('알레르기 병력 시 사용하지 않기', 'Do not use with the stated allergy history'),
             ('이 약이나 그 성분에 알레르기 반응을 겪은 적이 있으면 사용하지 말라는 안내예요.',
              'The source says not to use if you have ever had an allergic reaction to this product or its ingredients.'),
