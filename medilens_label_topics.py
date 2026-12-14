@@ -59,7 +59,7 @@ def _url(value):
     return value if is_safe_source_url(value) else ''
 
 
-def _category(entry):
+def _category(entry, market=None):
     code = str(entry.get('sectionCode') or '')
     if entry.get('boxedWarning') is True or code == '34066-1':
         return 'boxed'
@@ -73,6 +73,16 @@ def _category(entry):
         return 'interactions'
     if code == '50566-9':
         return 'stop_use'
+    # In U.S. PLR-style prescribing information, section 7 is Drug
+    # Interactions (FDA labeling FAQ, Full Prescribing Information Table C).
+    # SPL children often use the unclassified code instead of repeating the
+    # parent interaction code. Use only that explicit code + English 7.x
+    # heading, never a number or a medicine word occurring in body text.
+    title = str(entry.get('sectionTitle') or '').strip()
+    if (market == 'US' and code == '42229-5'
+            and re.match(r'^7\.\d+(?:\.\d+)*[ \t]+[A-Za-z]', title)
+            and not re.search(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u3040-\u30ff\u3400-\u9fff]', title)):
+        return 'interactions'
     return 'precautions'
 
 
@@ -113,8 +123,8 @@ def build_label_topics(product, lang='ko'):
 
     Result keys: ``cards``, ``counts``, ``sourceCount``, ``scopeNote``,
     ``available``. A card has ``id/title/body/icon/topics/entries``. Each entry
-    has ``id/title/text/sourceText/sourceUrl/sectionCode/sectionId/scope`` and
-    ``boxedWarning``. ``topics`` are non-exhaustive source vocabulary only.
+    has ``id/title/text/sourceText/sourceUrl/sectionCode/sectionId/scope``,
+    ``sourceIsOriginal`` and ``boxedWarning``. ``topics`` are non-exhaustive source vocabulary only.
     Counts mean source records, never people, frequency, severity or risk.
     """
     lang = 'ko' if lang == 'ko' else 'en'
@@ -130,12 +140,13 @@ def build_label_topics(product, lang='ko'):
     for raw in raw_entries:
         if not isinstance(raw, dict):
             continue
-        kind = _category(raw)
+        kind = _category(raw, product.get('market'))
         if kind is None:
             continue
         text = _local(raw.get('text'), lang)
         original = raw.get('sourceText')
-        original = original if isinstance(original, str) and original.strip() else text
+        original_provided = isinstance(original, str) and bool(original.strip())
+        original = original if original_provided else text
         if not text.strip() and not original.strip():
             continue
         title = str(raw.get('sectionTitle') or '')
@@ -150,6 +161,7 @@ def build_label_topics(product, lang='ko'):
         groups[kind].append({
             'id': identifier, 'title': title, 'text': text or original,
             'sourceText': original, 'sourceUrl': source,
+            'sourceIsOriginal': original_provided or product.get('market') != 'KR',
             'sectionCode': code, 'sectionId': section_id,
             'scope': str(raw.get('scope') or 'label-wide'),
             'boxedWarning': kind == 'boxed',

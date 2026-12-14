@@ -2,6 +2,32 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Click-to-read label highlights · December 13, 2026
+
+Selecting a boxed-warning, adverse-reaction, do-not-use, interaction, stop-use or
+precaution card now reveals up to three actual source-bound highlights. The
+selected PNG/header is compact so the content comes first. Pointer selection
+scrolls to the summary; keyboard navigation retains card focus. Each highlight
+has a native **View source / 근거 보기** button that selects and opens its exact
+complete source record, preserving original text, patient groups and conditions.
+
+Short Korean/English paraphrases require reviewed explicit source assertions.
+Unknown or ambiguous passages retain whole source-sentence extracts or a clear
+request to review the complete source. No drug-name risk inference, patient risk
+prediction, event-rate ranking or external summarization API is introduced.
+Important exceptions, negation and time conditions remain in the explanation or
+its source-review state. Symptom vocabulary is optional beneath the highlights.
+All original source selection, previous/next navigation, links and the boxed
+warning outside the tabs remain available.
+New Korean records retain the literal matched paragraph and heading separately
+from reviewed takeaways. Older saved Korean notes without that paragraph are
+explicitly labeled as recorded guidance with an official-original link.
+
+U.S. SPL unclassified child headings that explicitly follow the English section
+7.x interaction convention now appear in the interaction category. Known section
+codes and Korean/missing-market records retain their prior classification.
+Validation cases and interpretation limits: `case-studies/2026-12-13/label-summary/`.
+
 ## Broader reviewed ingredient actions · December 13, 2026
 
 The body-action guide now covers **121 distinct ingredients** through **485

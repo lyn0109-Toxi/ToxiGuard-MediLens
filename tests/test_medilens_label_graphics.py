@@ -106,6 +106,7 @@ function snapshot(){const cards=registry.cards.children,detail=registry.detail;c
  sourceValue:picker?picker.value:null,sourceOptions:picker?picker.options.map(node=>({text:node.textContent,value:node.value})):[],
  sourcePickerVisible:picker?exposed(picker):false,
  previousDisabled:buttons.find(node=>['Previous source passage','이전 원문'].includes(node.attrs['aria-label']))?.disabled??null,nextDisabled:buttons.find(node=>['Next source passage','다음 원문'].includes(node.attrs['aria-label']))?.disabled??null,
+ keypoints:detail.children.filter(node=>node.className==='brief-summary').map(node=>visibleText(node)),
  playing:registry.overview.className.includes('playing'),motionDisabled:registry.motion.disabled,motionPressed:registry.motion.attrs['aria-pressed'],motionLabel:registry.motion.attrs['aria-label'],motionVisible:visibleText(registry.motion),motionNote:registry['motion-note'].textContent,announcement:registry.announcement.textContent,focus:active?.dataset.kind??null,focusId:active?.id??null};}
 const snapshots=[snapshot()];
 for(const action of input.actions||[]){
@@ -115,6 +116,7 @@ for(const action of input.actions||[]){
  else if(action==='next'||action==='previous'){const ko=input.data.lang==='ko',name=action==='next'?(ko?'다음 원문':'Next source passage'):(ko?'이전 원문':'Previous source passage');let button;walk(registry.evidence,node=>{if(node.attrs['aria-label']===name)button=node;});button.click();}
  else if('select' in action)registry.cards.children[action.select].click();
  else if('source' in action)registry['source-picker'].change(action.source);
+ else if('pointSource' in action){let button;walk(registry.detail,node=>{if(node.tagName==='BUTTON'&&node.dataset.point===String(action.pointSource))button=node;});button.click();}
  else if('key' in action)registry.cards.children[action.index||0].key(action.key);
  else if('reduce' in action){media.matches=action.reduce;media.listeners.forEach(fn=>fn());}
  snapshots.push(snapshot());
@@ -211,7 +213,7 @@ class GraphicInteractionTests(TestCase):
         self.assertEqual(initial['motionVisible'], '')
         self.assertEqual(initial['motionLabel'], 'Pause motion')
         self.assertEqual(adverse['selected'], ['adverse'])
-        self.assertIn('Source topics · not frequency or personal risk', adverse['detailVisible'])
+        self.assertIn('Label summary · not personal risk', adverse['detailVisible'])
         self.assertEqual(adverse['symptoms'], [{'text': 'nausea', 'svgs': 1}, {'text': 'dizziness', 'svgs': 1}])
         self.assertNotIn('END OF SOURCE', adverse['detailVisible'])
         self.assertNotIn(full_brief, adverse['detailVisible'])
@@ -224,7 +226,7 @@ class GraphicInteractionTests(TestCase):
         self.assertIn(full_brief, opened['detailVisible'])
         self.assertIn('not an exhaustive list', opened['detailVisible'])
         self.assertNotIn('END OF SOURCE', opened['detailVisible'])
-        self.assertLess(len(adverse['overviewVisible']), 450)
+        self.assertLess(len(adverse['overviewVisible']), 1600)
         self.assertIn('END OF SOURCE 0', expanded['detailVisible'])
         self.assertEqual(interactions['selected'], ['interactions'])
         self.assertIn('Check the named other medicines', interactions['originals'][0])
@@ -242,8 +244,8 @@ class GraphicInteractionTests(TestCase):
                 self.assertTrue(all(len(images) == 1 for images in snapshot['cardImages']))
                 self.assertEqual(snapshot['detailImages'], [{
                     'src': data['artwork'][data['cards'][index]['asset']],
-                    'alt': '', 'hidden': 'true', 'width': 138}])
-                self.assertIn('Illustration of a label topic', snapshot['detailVisible'])
+                    'alt': '', 'hidden': 'true', 'width': 72}])
+                self.assertIn('Key points for this topic', snapshot['detailVisible'])
                 self.assertEqual(snapshot['selected'], [data['cards'][index]['id']])
         korean = execute(graphics.build_label_graphics_html({}, 'ko'))[0]
         self.assertIn('원문 항목을 설명하는 그림', korean['detailVisible'])
@@ -324,8 +326,10 @@ class GraphicInteractionTests(TestCase):
         source = product()
         result = execute(graphics.build_label_graphics_html(source, 'ko'),
                          [{'select': 1}, 'details', 'next', 'expand'])
-        self.assertIn('원문 주제 · 빈도·개인 위험 예측 아님', result[1]['detailVisible'])
-        self.assertIn('메스꺼움', result[1]['detailVisible'])
+        self.assertIn('레이블 요약 · 개인별 위험 예측 아님', result[1]['detailVisible'])
+        self.assertIn('원문 핵심문장', result[1]['detailVisible'])
+        self.assertIn('Nausea and dizziness were discussed', result[1]['detailVisible'])
+        self.assertIn('메스꺼움', [item['text'] for item in result[1]['symptoms']])
         self.assertIn('원문·상세', result[1]['detailVisible'])
         self.assertIn('이상반응 원문 · 원문 3', result[1]['accessibleLabels'][1])
         self.assertNotIn('END OF SOURCE', result[1]['detailVisible'])

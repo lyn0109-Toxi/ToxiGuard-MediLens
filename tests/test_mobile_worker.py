@@ -1,5 +1,6 @@
 import io
 import json
+from copy import deepcopy
 from unittest import TestCase, mock
 from urllib.parse import parse_qs, urlsplit
 
@@ -24,6 +25,44 @@ def ingredient(name, amount='', unit='', denominator='', denominator_unit='', **
 
 
 class WorkerTests(TestCase):
+    def test_korean_label_summary_keeps_complete_original_conditions_and_heading(self):
+        original = ('면역억제제의 사용으로 인한 감염에 대한 감수성의 증가 및 림프종의 발생 가능성 때문에 '
+                    '이식 환자 중 지정된 치료 조건에 해당하는 경우에만 평가한다. '
+                    + '원문에 명시한 환자군과 병용요법 조건을 함께 확인해야 한다. ' * 40
+                    + '면역억제 치료 경험이 있는 의사의 감독하에 사용한다.')
+        sections = [{'kind': 'precautions', 'anchor': 'scroll_05', 'title': '사용상의 주의사항',
+                     'blocks': [{'heading': '1. 경고', 'text': original}]}]
+        before = deepcopy(sections)
+        value = {'sourceUrl': worker.DETAIL + TABLET['ITEM_SEQ']}
+        worker.add_label_content(value, sections)
+        self.assertEqual(sections, before)
+        summary = value['summaries'][0]
+        self.assertEqual(summary['kind'], 'precaution')
+        self.assertEqual(summary['text'], worker.localized(
+            'The label warns of infection and lymphoma risk and calls for monitoring by clinicians experienced in immunosuppression.',
+            '감염과 림프종 위험 때문에 면역억제 치료 경험이 있는 의료진의 관찰이 필요하다고 경고합니다.'))
+        self.assertEqual(summary['sourceText'], original)
+        self.assertGreater(len(summary['sourceText']), 600)
+        self.assertIn('이식 환자 중 지정된 치료 조건', summary['sourceText'])
+        self.assertEqual(summary['sectionTitle'], '1. 경고')
+        self.assertEqual(summary['sourceUrl'], value['sourceUrl'] + '#scroll_05')
+        self.assertTrue(summary['sectionId'].startswith('scroll_05-'))
+        repeated = {'sourceUrl': value['sourceUrl']}
+        worker.add_label_content(repeated, deepcopy(sections))
+        self.assertEqual(repeated['summaries'], value['summaries'])
+        summary['sourceText'] = 'Locally changed output'
+        self.assertEqual(sections, before)
+        self.assertEqual(repeated['summaries'][0]['sourceText'], original)
+
+    def test_korean_label_summary_uses_section_title_when_block_heading_is_empty(self):
+        sections = [{'kind': 'directions', 'anchor': 'scroll_04', 'title': '용법용량',
+                     'blocks': [{'heading': '', 'text': '이 약은 식사와 관계없이 언제라도 투여할 수 있다.'}]}]
+        value = {'sourceUrl': worker.DETAIL + TABLET['ITEM_SEQ']}
+        worker.add_label_content(value, sections)
+        self.assertEqual(value['summaries'][0]['sectionTitle'], '용법용량')
+        self.assertEqual(value['summaries'][0]['sourceText'], sections[0]['blocks'][0]['text'])
+        self.assertEqual(value['summaries'][0]['text']['ko'], '식사와 관계없이 투여할 수 있습니다.')
+
     def test_generic_exact_strength_uses_hydrate_declaration_not_equivalent_or_title(self):
         row = {'ITEM_SEQ': '202007585', 'ITEM_NAME': '뉴로미스캡슐0.5밀리그램(타크로리무스수화물)',
                'ITEM_ENG_NAME': 'Newromis 0.5mg cap.', 'ENTP_NAME': '안국뉴팜(주)',

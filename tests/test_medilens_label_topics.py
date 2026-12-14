@@ -112,8 +112,85 @@ class LabelTopicTests(TestCase):
                 self.assertLessEqual(len(card['body']), limit)
                 self.assertEqual(card['entries'][0]['sourceText'], words)
 
+    def test_numbered_us_unclassified_interaction_children_use_their_source_heading_only(self):
+        raw = entry('Complete original interaction conditions.', kind='precaution',
+                    code='42229-5', sectionTitle='7.2 CYP2D6 Inhibitors')
+        before = deepcopy(raw)
+        result = build_label_topics({'market': 'US', 'summaries': [raw]}, 'en')
+        self.assertEqual(result['counts']['interactions'], 1)
+        self.assertEqual(result['counts']['precautions'], 0)
+        self.assertEqual(result['cards'][0]['entries'][0]['sourceText'], raw['sourceText'])
+        self.assertEqual(raw, before)
+        for market in ('KR', None, ''):
+            with self.subTest(market=market):
+                other = build_label_topics({'market': market, 'summaries': [raw]}, 'en')
+                self.assertEqual(other['counts']['interactions'], 0)
+                self.assertEqual(other['counts']['precautions'], 1)
+        for title in ('Dose 7.2 mg', '17.2 Interactions', '7 days of treatment',
+                      '7.2', '7.2 병용 시 주의', 'See section 7.2 Drug Interactions'):
+            with self.subTest(title=title):
+                candidate = dict(raw, sectionTitle=title)
+                result = build_label_topics({'market': 'US', 'summaries': [candidate]}, 'en')
+                self.assertEqual(result['counts']['interactions'], 0)
+
+    def test_numbered_heading_never_overrides_explicit_source_safety_codes_or_roles(self):
+        cases = [('precaution', '34066-1', 'boxed'), ('adverse', '42229-5', 'adverse'),
+                 ('precaution', '34070-3', 'do_not_use'), ('precaution', '50570-1', 'do_not_use'),
+                 ('precaution', '50566-9', 'stop_use'), ('precaution', '34071-1', 'precautions')]
+        for kind, code, expected in cases:
+            with self.subTest(kind=kind, code=code):
+                raw = entry('Original conditions.', kind=kind, code=code,
+                            sectionTitle='7.1 Source heading')
+                result = build_label_topics({'market': 'US', 'summaries': [raw]}, 'en')
+                self.assertEqual(result['cards'][0]['id'], expected)
+        # Drug words and section numbers in body text alone do not classify it.
+        raw = entry('See 7.2 CYP2D6 inhibitors.', kind='precaution', code='42229-5')
+        self.assertEqual(build_label_topics({'market': 'US', 'summaries': [raw]})['counts']['interactions'], 0)
+
+    def test_korean_legacy_summary_provenance_is_distinct_from_an_explicit_original_without_changing_text(self):
+        raw = entry('저장된 주의사항 요약입니다.', kind='precaution', code='34071-1')
+        del raw['sourceText']
+        before = deepcopy(raw)
+        result = build_label_topics({'market': 'KR', 'summaries': [raw]}, 'ko')
+        saved = result['cards'][0]['entries'][0]
+        self.assertFalse(saved['sourceIsOriginal'])
+        self.assertEqual(saved['sourceText'], raw['text']['ko'])
+        self.assertEqual(saved['text'], raw['text']['ko'])
+        self.assertEqual(result['sourceCount'], 1)
+        self.assertEqual(raw, before)
+        current = dict(raw, sourceText='현재 허가 원문과 전체 조건입니다.')
+        fresh = build_label_topics({'market': 'KR', 'summaries': [current]}, 'ko')
+        self.assertTrue(fresh['cards'][0]['entries'][0]['sourceIsOriginal'])
+        self.assertEqual(fresh['cards'][0]['entries'][0]['sourceText'], current['sourceText'])
+        self.assertEqual(fresh['sourceCount'], 1)
+        for market in ('US', None):
+            other = build_label_topics({'market': market, 'summaries': [raw]}, 'en')
+            self.assertTrue(other['cards'][0]['entries'][0]['sourceIsOriginal'])
+
 
 class ActualLabelTopicTests(TestCase):
+    def test_nested_metoprolol_and_tacrolimus_interaction_sections_keep_every_original_record(self):
+        from composition import parse_spl
+        from medilens_us import products_from_record
+        fixtures = Path(__file__).with_name('fixtures')
+        for name in ('metoprolol-er.xml', 'medilens_us/tacrolimus.xml'):
+            with self.subTest(name=name):
+                product = products_from_record(parse_spl((fixtures / name).read_bytes()))[0]
+                before = deepcopy(product)
+                result = build_label_topics(product, 'en')
+                interactions = next(card for card in result['cards'] if card['id'] == 'interactions')
+                expected = [row for row in product['summaries']
+                            if row.get('kind') == 'precaution' and row.get('sectionCode') == '42229-5'
+                            and row.get('sectionTitle', '').startswith(('7.1 ', '7.2 ', '7.3 '))]
+                self.assertEqual(len(expected), 3)
+                self.assertEqual([row['sourceText'] for row in interactions['entries']],
+                                 [row['sourceText'] for row in expected])
+                originals = [row for row in product['summaries'] if row.get('kind') in ('adverse', 'precaution')]
+                saved = [row for card in result['cards'] for row in card['entries']]
+                self.assertEqual(len(saved), len(originals))
+                self.assertEqual(result['sourceCount'], len(originals))
+                self.assertEqual(product, before)
+
     def test_actual_tacrolimus_metoprolol_otc_and_ophthalmic_labels_keep_every_safety_record(self):
         from composition import parse_spl
         from medilens_us import products_from_record

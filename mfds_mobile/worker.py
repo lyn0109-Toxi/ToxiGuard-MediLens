@@ -1,6 +1,7 @@
 """Normalize exact MFDS registry and composition records for the mobile API."""
 
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -559,9 +560,14 @@ def add_label_content(product, sections):
         for en, ko in zip(en_points[kind], ko_points[kind]):
             if en['text'] != ko['text'] or en['anchor'] != ko['anchor'] or en['anchor'] not in ANCHORS:
                 continue
+            heading = en.get('heading') or en.get('title') or ''
+            block_id = hashlib.sha256((str(heading) + '\n' + en['text']).encode('utf-8')).hexdigest()[:16]
             summaries.append({
                 'kind': 'precaution' if kind == 'precautions' else kind,
                 'text': localized(en['summary'] or en['text'], ko['summary'] or ko['text']),
+                'sourceText': en['text'],
+                'sectionTitle': heading,
+                'sectionId': f"{en['anchor']}-{block_id}",
                 'sourceUrl': f"{product['sourceUrl']}#{en['anchor']}",
             })
     if summaries:
