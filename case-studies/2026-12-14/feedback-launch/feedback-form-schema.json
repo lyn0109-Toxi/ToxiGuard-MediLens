@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "published",
-  "form_title": "GYMY User Feedback",
+  "form_title": "GYMY · GeuYakMoYa? | User Feedback",
   "form_description": "Help us make medicine search, ingredient explanations and warning summaries easier to use. This survey takes about 1 minute.\nPlease do not include names, contact details, diagnoses, prescriptions or other personal health information.",
   "confirmation_message": "Thank you for your feedback. Your comments will help improve GYMY.",
   "questions": [
@@ -80,7 +80,8 @@
     "limit_one_response": false,
     "quiz": false,
     "shuffle_questions": false,
-    "show_response_summary_to_responders": false,
+    "show_response_summary_to_responders": true,
+    "show_progress_bar": true,
     "file_uploads": false,
     "publish_responder_access": "anyone_with_link",
     "editor_sharing": "unchanged_private"

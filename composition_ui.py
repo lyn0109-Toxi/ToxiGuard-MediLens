@@ -3,6 +3,7 @@ import json
 import re
 import unicodedata
 import streamlit as st
+from medilens_identity import APP_NAME
 from composition import SourceError, search_labels, load_label, strength
 from composition_visuals import STYLE, dose_visual_html, excipient_visual_html, product_overview_html
 from molecular_assets import structure_evidence
@@ -284,4 +285,4 @@ def render_composition(lang):
         st.link_button(tr('DailyMed 원문 레이블', 'Original DailyMed label'), source)
         st.write({'SPL set ID':record['setid'], 'SPL version':record['version'], 'Label effective date':record['effective_date'], 'Retrieved (UTC)':record['retrieved_at']})
         st.link_button(tr('SPL XML 원문', 'Original SPL XML'), record['source_url'])
-        st.download_button(tr('근거 JSON 다운로드','Download evidence JSON'), json.dumps({**record,'molecular_structure_evidence':structure_evidence(p['ingredients'])},ensure_ascii=False,indent=2), file_name='medilens-composition.json', mime='application/json')
+        st.download_button(tr('근거 JSON 다운로드','Download evidence JSON'), json.dumps({**record,'molecular_structure_evidence':structure_evidence(p['ingredients'])},ensure_ascii=False,indent=2), file_name=f'{APP_NAME.lower()}-composition.json', mime='application/json')

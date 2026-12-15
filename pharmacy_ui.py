@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import streamlit as st
+from medilens_identity import APP_NAME
 
 from pharmacy import (
     GENERAL_FOOD_IDEAS, NUTRITION_SOURCE, QUESTION_OPTIONS, QUIZZES,
@@ -676,7 +677,7 @@ def _questions(product, lang):
         *[f"{i + 1}. {q}" for i, q in enumerate(card["questions"])], "", card["sourceUrl"],
         *['\n' + comparison_product_label(current, lang) + '\n' + str(current.get('sourceUrl') or '') for current in context_products.values()]])
     st.download_button(_t(lang, "질문 카드 저장", "Save question card"), content,
-                       file_name="medilens-pharmacist-questions.txt", mime="text/plain", key=f"ml_question_download_{key}")
+                       file_name=f"{APP_NAME.lower()}-pharmacist-questions.txt", mime="text/plain", key=f"ml_question_download_{key}")
     _source(card["sourceUrl"], lang, f"ml_question_source_{key}")
 
 

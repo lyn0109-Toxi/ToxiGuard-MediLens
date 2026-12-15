@@ -1,7 +1,7 @@
-# MediLENS mobile MFDS adapter
+# GYMY mobile MFDS adapter
 
 The Python lookup and label parsing modules in this directory are shared from
-the local MediLENS mobile source (`mobile/server`, December 8, 2026), packaged
+the local GYMY mobile source (`mobile/server`, December 8, 2026), packaged
 with relative imports so the legacy Streamlit label modules remain independent.
 
 `ingredient-index.sqlite3.gz` losslessly bundles the mobile app's public MFDS roster snapshot from

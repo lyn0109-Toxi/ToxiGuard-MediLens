@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 import streamlit as st
 
-from medilens_identity import APP_NAME
+from medilens_identity import APP_NAME, APP_FULL_NAME
 
 
 CONFIG_PATH = Path(__file__).with_name('medilens_support.json')
@@ -65,6 +65,7 @@ def render_support_sidebar(lang='ko', config=None):
                        icon=':material/open_in_new:', width='stretch')
 
     with st.sidebar.expander('Feedback'):
+        st.caption(f'{APP_NAME} · {APP_FULL_NAME}')
         st.caption('Share your experience with medicine search, ingredient explanations and warning summaries.')
         st.caption('Do not include personal details, medical records or prescription information.')
         if feedback_url:

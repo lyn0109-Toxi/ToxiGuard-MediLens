@@ -6,6 +6,7 @@ from unittest import TestCase
 
 from streamlit.testing.v1 import AppTest
 
+from medilens_identity import APP_NAME, APP_FULL_NAME
 from medilens_support import DEVELOPER_URL, load_support_config, safe_feedback_url
 
 
@@ -71,6 +72,7 @@ class SupportSidebarTests(TestCase):
                 self.assertTrue(any('ToxiGuard' in caption.value for caption in app.sidebar.caption))
                 captions = [node.value for node in app.sidebar.expander[1].caption]
                 self.assertEqual(captions, [
+                    f'{APP_NAME} · {APP_FULL_NAME}',
                     'Share your experience with medicine search, ingredient explanations and warning summaries.',
                     'Do not include personal details, medical records or prescription information.',
                 ])

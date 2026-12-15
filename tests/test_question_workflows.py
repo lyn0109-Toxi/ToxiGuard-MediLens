@@ -101,7 +101,7 @@ class QuestionWorkflowTests(TestCase):
         payload = download.call_args.args[1]
         for text in previous + [product['id'], product['sourceUrl'], product['name']['ko']]:
             self.assertIn(text, payload)
-        self.assertEqual(download.call_args.kwargs['file_name'], 'medilens-pharmacist-questions.txt')
+        self.assertEqual(download.call_args.kwargs['file_name'], 'gymy-pharmacist-questions.txt')
 
     def test_comparison_download_retains_both_exact_products_and_their_sources(self):
         product = product_fixture('metoprolol-er.xml')[0]

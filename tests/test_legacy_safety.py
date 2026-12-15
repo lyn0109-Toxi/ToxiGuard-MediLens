@@ -13,7 +13,8 @@ class LegacySafetyTests(unittest.TestCase):
         self.assertEqual(stable(before),stable(after))
         self.assertEqual([ast.dump(n) for n in before.body if isinstance(n,ast.Assign)],[ast.dump(n) for n in after.body if isinstance(n,ast.Assign)])
     def test_legacy_language_and_product_switch(self):
-        app=AppTest.from_file(str(ROOT/'app.py')).run()
+        # The full entry point loads shared label and image modules on a cold run.
+        app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=20).run()
         app.sidebar.radio[0].set_value('safety').run()
         self.assertFalse(app.exception)
         self.assertTrue(any('legacy-safety-icon' in x.value for x in app.markdown))

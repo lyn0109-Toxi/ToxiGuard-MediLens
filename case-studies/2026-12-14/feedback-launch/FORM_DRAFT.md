@@ -1,11 +1,11 @@
-# GYMY published feedback form — English revision
+# GYMY · GeuYakMoYa? published feedback form — English revision
 
 The existing form was published on December 14, 2026. This file retains its
 original draft filename and records the English content requested for the
 current revision. The form ID and responder URL remain unchanged. The
 machine-readable specification is [feedback-form-schema.json](feedback-form-schema.json).
 
-- Title: **GYMY User Feedback**
+- Title: **GYMY · GeuYakMoYa? | User Feedback**
 - [Responder form](https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform)
 - Form ID: `1_3KXYiQuxLSj0ZUPEBmdtioZqYpPra7DXrfCjkYC3PA`
 - Theme color: `#286b53`
@@ -43,6 +43,12 @@ when the form was created. There are no file uploads or contact fields. Editor
 access remains private. The default link to submit another response is enabled.
 The language revision does not require changing these settings.
 
+During the subsequent name audit, the live editor showed the progress bar and
+responder result summaries enabled. Email collection, the one-response/sign-in
+limit, response editing, question shuffling and quiz mode remained off. This
+name audit retained the live presentation settings; the JSON snapshot reflects
+what was observed rather than the original creation defaults.
+
 Initial browser checks confirmed six questions, required markers on the first
 two, checkbox selection, the scale and paragraph input. The app's native
 feedback button opened the actual form. A separate signed-out or incognito
@@ -51,6 +57,11 @@ introduction, all six questions, every option and both scale labels were checked
 against the live responder page after editing. The English confirmation message
 was saved and verified in the editor. Google's own interface labels follow the
 respondent's Google/browser locale and are separate from the authored questions.
+
+The name audit also verified the published full title **GYMY · GeuYakMoYa? | User
+Feedback**, all six English question headings, the GYMY ease-of-use question and
+the saved GYMY confirmation message. No previous app name was found in the
+authored form content, and no response was submitted.
 
 ## Sidebar integration
 
@@ -62,9 +73,10 @@ views.
   **ToxiGuard · GYMY**. Its **개발자 GitHub / Developer on GitHub** button
   opens the [public developer profile](https://github.com/lyn0109-Toxi).
 - **Feedback** and **Send feedback** stay in English in both app languages.
-  The captions request feedback and ask respondents to omit personal details,
-  medical records and prescription information. The button opens the existing
-  responder form above.
+  The first caption identifies **GYMY · GeuYakMoYa?**. The remaining captions
+  request feedback and ask respondents to omit personal details, medical
+  records and prescription information. The button opens the existing responder
+  form above.
 
 The public responder URL is stored in `medilens_support.json` and validated
 before a link is rendered. The sidebar does not collect input or automatically

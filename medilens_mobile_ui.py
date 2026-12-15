@@ -656,7 +656,7 @@ def _wallet(lang):
                 mark_dirty()
                 st.rerun()
         backup = {'wallet': state, 'learning': st.session_state.ml_learning}
-        st.download_button(tr('지갑·도감 백업 다운로드', 'Download wallet & passport backup'), json.dumps(backup, ensure_ascii=False, indent=2), file_name='medilens-device-backup.json', mime='application/json')
+        st.download_button(tr('지갑·도감 백업 다운로드', 'Download wallet & passport backup'), json.dumps(backup, ensure_ascii=False, indent=2), file_name=f'{APP_NAME.lower()}-device-backup.json', mime='application/json')
         upload = st.file_uploader(tr('내 백업 파일 복원', 'Restore your backup'), type=['json'], max_upload_size=2, key='ml_restore_file')
         if st.button(tr('백업 복원', 'Restore backup'), disabled=upload is None, key='ml_restore'):
             try:

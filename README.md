@@ -1,6 +1,6 @@
 # GYMY · GeuYakMoYa?
 
-GYMY (GeuYakMoYa? · 그약머야?) is a Streamlit prototype by ToxiGuard for turning long medication labels into a short, evidence-traceable pre-dose safety view. The existing MediLENS deployment URL, repository identifiers and saved-data keys remain unchanged.
+GYMY (GeuYakMoYa? · 그약머야?) is a Streamlit prototype by ToxiGuard for turning long medication labels into a short, evidence-traceable pre-dose safety view. The existing deployment URL, repository identifiers and saved-data keys remain unchanged.
 
 ## GYMY identity and animated masthead · December 14, 2026
 
@@ -12,6 +12,12 @@ effect. Native language controls move to a second row on small screens, retain
 44 px targets and remain stationary. All decorative motion follows the shared
 pause control and the device reduced-motion preference. See
 [the brand review](case-studies/2026-12-14/gymy-brand/REVIEW.md).
+
+The app-wide name audit also aligns the feedback heading and sidebar credit
+with **GYMY · GeuYakMoYa?**. User downloads now use `gymy-device-backup.json`,
+`gymy-composition.json` and `gymy-pharmacist-questions.txt`. Existing backup
+contents still restore with the same format. See
+[the consistency audit](case-studies/2026-12-14/name-consistency/REVIEW.md).
 
 ## Illustrated welcome and English feedback · December 14, 2026
 
