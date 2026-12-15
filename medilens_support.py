@@ -62,13 +62,11 @@ def render_support_sidebar(lang='ko', config=None):
         st.link_button(tr('개발자 GitHub', 'Developer on GitHub'), DEVELOPER_URL,
                        icon=':material/open_in_new:', width='stretch')
 
-    with st.sidebar.expander(tr('피드백', 'Feedback')):
-        st.caption(tr('약 검색·성분 설명·경고 요약의 사용 의견을 보내주세요.',
-                      'Share your experience with medicine search, ingredient explanations and warning summaries.'))
-        st.caption(tr('개인정보나 진료·처방 정보는 입력하지 마세요.',
-                      'Do not include personal details, medical records or prescription information.'))
+    with st.sidebar.expander('Feedback'):
+        st.caption('Share your experience with medicine search, ingredient explanations and warning summaries.')
+        st.caption('Do not include personal details, medical records or prescription information.')
         if feedback_url:
-            st.link_button(tr('피드백 보내기', 'Send feedback'), feedback_url,
+            st.link_button('Send feedback', feedback_url,
                            icon=':material/open_in_new:', width='stretch')
         else:
-            st.caption(tr('피드백 폼을 준비하고 있어요.', 'The feedback form is being prepared.'))
+            st.caption('The feedback form is being prepared.')

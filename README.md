@@ -2,19 +2,22 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
-## Animated start screen and feedback · December 14, 2026
+## Illustrated welcome and English feedback · December 14, 2026
 
-The Find medicine start screen now frames its existing medicine PNG with a
-gentle label scan, floating paper shapes and a breathing halo. A compact
-Search → Actions → Warnings guide introduces the workflow while search remains
-immediately available. Text and controls stay still; all decorative motion
-follows the app pause control and device reduced-motion preference.
+The Find medicine start screen now features a new large medical illustration:
+a magnifier, medication label, generic pills and ingredient symbols. Twelve
+decorative animation layers add scanning, orbiting points and soft light around
+the artwork. A short Search → Actions → Warnings guide introduces the workflow.
+Text and controls stay still; motion follows the app pause control and device
+reduced-motion preference. Search remains directly below the introduction.
+See [the visual review](case-studies/2026-12-14/rich-start/REVIEW.md) and
+[the generated PNG provenance and prompt](assets/mobile/start/PROVENANCE.md).
 
-Every workspace has native **Developer / 개발자** and **Feedback / 피드백**
+Every workspace has native **Developer / 개발자** and **Feedback**
 sidebar sections. The developer section shows Young Lee · ToxiGuard · MediLENS
 and the [public GitHub profile](https://github.com/lyn0109-Toxi). Feedback opens
 the published [MediLENS feedback form](https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform):
-six bilingual questions, with email collection and sign-in requirements off.
+six English questions, with email collection and sign-in requirements off.
 The app does not automatically send medicine or wallet information to the form.
 Published settings and browser checks are recorded in
 [the form specification](case-studies/2026-12-14/feedback-launch/FORM_DRAFT.md).

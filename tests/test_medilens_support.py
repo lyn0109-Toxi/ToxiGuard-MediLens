@@ -54,9 +54,9 @@ class FeedbackUrlTests(TestCase):
 
 
 class SupportSidebarTests(TestCase):
-    def test_bilingual_native_sidebar_contains_the_correct_public_links(self):
+    def test_native_sidebar_keeps_feedback_in_english_for_both_app_languages(self):
         for lang, developer, feedback, send in (
-            ('ko', '개발자', '피드백', '피드백 보내기'),
+            ('ko', '개발자', 'Feedback', 'Send feedback'),
             ('en', 'Developer', 'Feedback', 'Send feedback'),
         ):
             with self.subTest(lang=lang):
@@ -69,6 +69,11 @@ class SupportSidebarTests(TestCase):
                 self.assertTrue(any(link.proto.label == send and link.proto.url == FORM_URL for link in links))
                 self.assertIn('**Young Lee**', [node.value for node in app.sidebar.markdown])
                 self.assertTrue(any('ToxiGuard' in caption.value for caption in app.sidebar.caption))
+                captions = [node.value for node in app.sidebar.expander[1].caption]
+                self.assertEqual(captions, [
+                    'Share your experience with medicine search, ingredient explanations and warning summaries.',
+                    'Do not include personal details, medical records or prescription information.',
+                ])
                 self.assertFalse(list(app.get('text_input')))
                 self.assertFalse(list(app.get('text_area')))
 
@@ -82,4 +87,5 @@ class SupportSidebarTests(TestCase):
                 self.assertFalse(app.exception)
                 links = list(app.sidebar.get('link_button'))
                 self.assertEqual([link.proto.url for link in links], [DEVELOPER_URL])
-                self.assertTrue(any('피드백 폼을 준비' in node.value for node in app.sidebar.caption))
+                self.assertTrue(any('The feedback form is being prepared.' == node.value
+                                    for node in app.sidebar.caption))

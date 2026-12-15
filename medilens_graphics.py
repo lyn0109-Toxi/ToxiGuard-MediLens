@@ -21,25 +21,34 @@ def heading_html(title, caption, image='play/medicine-guide-v4.png', eyebrow='ME
 
 
 def search_heading_html(lang='ko'):
-    """An immediate search introduction: decorative motion, stationary live copy."""
+    """A rich medicine-information introduction with stationary, accessible copy."""
     ko = lang == 'ko'
     steps = ('검색', '성분 작용', '주의 요약') if ko else ('Search', 'Actions', 'Warnings')
     path = ''.join('<li><span class="ml-start-step-number" aria-hidden="true">'
                    + str(index) + '</span><span>' + label + '</span></li>'
                    for index, label in enumerate(steps, 1))
+    artwork = ART / 'start/medilens-hero-v2.png'
+    if not artwork.is_file():
+        artwork = ART / 'play/medicine-guide-v4.png'
     return ('<section class="ml-illustrated-heading ml-heading-service ml-search-intro ml-start-intro">'
             '<div class="ml-start-main"><div class="ml-start-copy">'
-            '<span class="ml-eyebrow">FIND MEDICINE</span><h2>'
-            + ('어떤 약을 찾으세요?' if ko else 'Find your medicine') + '</h2><p>'
-            + ('제품명·성분명으로 검색하세요.' if ko else 'Search a product or ingredient name.')
+            '<span class="ml-eyebrow">MEDILENS</span><h2>'
+            + ('약 정보를, <span>더 쉽게.</span>' if ko else 'Know your <span>medicine.</span>') + '</h2><p>'
+            + ('성분부터 주의사항까지 한눈에.' if ko else 'Ingredients. Actions. Precautions.')
             + '</p></div><div class="ml-start-scene" aria-hidden="true">'
+            '<span class="ml-start-aura ml-start-aura-mint"></span>'
+            '<span class="ml-start-aura ml-start-aura-blue"></span>'
+            '<span class="ml-start-grid"></span>'
             '<span class="ml-start-halo"></span>'
-            '<span class="ml-start-paper ml-start-paper-back"></span>'
-            '<span class="ml-start-paper ml-start-paper-front"></span>'
-            '<span class="ml-start-scan"></span>'
+            '<span class="ml-start-orbit ml-start-orbit-wide"><i class="ml-start-orbit-turn"><b></b></i></span>'
+            '<span class="ml-start-orbit ml-start-orbit-tall"><i class="ml-start-orbit-turn"><b></b></i></span>'
+            '<span class="ml-start-disc"></span>'
             '<img class="ml-start-picture" alt="" aria-hidden="true" decoding="async" '
-            'width="112" height="112" src="'
-            + image_uri(str(ART / 'play/medicine-guide-v4.png')) + '">'
+            'width="384" height="256" src="' + image_uri(str(artwork)) + '">'
+            '<span class="ml-start-scan"></span>'
+            '<span class="ml-start-spark ml-start-spark-one"></span>'
+            '<span class="ml-start-spark ml-start-spark-two"></span>'
+            '<span class="ml-start-molecule"><i></i><i></i><i></i></span>'
             '<span class="ml-start-glint"></span></div></div>'
             '<ol class="ml-start-steps" aria-label="'
             + ('약 정보를 살펴보는 순서' if ko else 'From search to medicine information')
