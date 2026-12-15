@@ -16,6 +16,69 @@ def card(text, category='precautions', title='Original heading'):
 
 
 class LabelBriefTests(TestCase):
+    def test_metformin_style_spacing_artifacts_match_without_changing_the_original_proof(self):
+        for phrase in ('lactic\u00a0acidosis', 'lactic\u00ad acidosis'):
+            with self.subTest(phrase=phrase):
+                sentence = ('Postmarketing cases of metformin-\u00adassociated ' + phrase
+                            + ' have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias.')
+                text = sentence + ' The onset may be subtle.'
+                value = card(text, 'boxed', 'WARNING: LACTIC ACIDOSIS')
+                before = deepcopy(value)
+                point = summarize_label_card(value, 'ko')['points'][0]
+                self.assertEqual(point['kind'], 'reviewed-summary')
+                self.assertIn('젖산산증', point['text'])
+                self.assertEqual(point['sourceText'], text)
+                self.assertEqual(point['sourceSentence'], sentence)
+                self.assertEqual(point['sourceEntryId'], 'entry-one')
+                self.assertEqual(point['sourceUrl'], SOURCE)
+                self.assertEqual(value, before)
+
+    def test_spacing_normalization_keeps_negation_and_conditional_exceptions_effective(self):
+        texts = (
+            'The increased risk of serious\u00a0infections and malignancies is n\u00adot established.',
+            'Increased risk of serious\u00a0infections and malignancies applies except\u00a0under the stated conditions.',
+        )
+        for text in texts:
+            with self.subTest(text=text):
+                result = summarize_label_card(card(text, 'boxed'), 'ko')
+                self.assertFalse(any(p['kind'] == 'reviewed-summary' for p in result['points']))
+                self.assertTrue(all(p['sourceText'] == text for p in result['points']))
+
+    def test_unknown_boxed_warning_is_explicitly_untranslated_in_korean_and_keeps_english_source_separate(self):
+        heading = 'WARNING: SERIOUS BREATHING PROBLEMS'
+        sentence = 'Serious breathing problems may occur with the specified treatment.'
+        text = heading + '. ' + sentence
+        value = card(text, 'boxed', heading)
+        before = deepcopy(value)
+        ko = summarize_label_card(value, 'ko')
+        point = ko['points'][0]
+        self.assertEqual(point['kind'], 'source-needed')
+        self.assertEqual(point['title'], '한국어 요약 확인 필요')
+        self.assertIn('한국어 요약이 준비되지', point['text'])
+        self.assertIn('공식 영어 원문', point['text'])
+        self.assertNotIn('Serious breathing', point['text'])
+        self.assertEqual(ko['coveredEntryCount'], 0)
+        self.assertEqual(ko['remainingEntryCount'], 1)
+        en = summarize_label_card(value, 'en')['points'][0]
+        self.assertEqual(en['kind'], 'source-extract')
+        self.assertEqual(en['text'], sentence)
+        for proof in (point, en):
+            self.assertEqual(proof['sourceText'], text)
+            self.assertEqual(proof['sourceEntryId'], 'entry-one')
+            self.assertEqual(proof['sourceUrl'], SOURCE)
+        self.assertEqual(value, before)
+
+    def test_korean_reviewed_warning_context_does_not_fall_back_to_an_english_heading(self):
+        text = 'Lactic acidosis may be fatal.'
+        value = card(text, 'boxed', 'WARNING: LACTIC ACIDOSIS')
+        ko = summarize_label_card(value, 'ko')['points'][0]
+        self.assertEqual(ko['kind'], 'reviewed-summary')
+        self.assertIn('조건', ko['context'])
+        self.assertNotIn('WARNING', ko['context'])
+        en = summarize_label_card(value, 'en')['points'][0]
+        self.assertEqual(en['context'], 'WARNING: LACTIC ACIDOSIS')
+        self.assertEqual(value['entries'][0]['title'], 'WARNING: LACTIC ACIDOSIS')
+
     def test_explicit_capsule_warning_gets_actual_short_bilingual_message_with_full_proof(self):
         text = ('Increased risk for developing serious infections and malignancies with tacrolimus '
                 'capsules or other immunosuppressants that may lead to hospitalization or death.')

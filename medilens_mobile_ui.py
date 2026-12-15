@@ -408,6 +408,40 @@ def _status(ingredient, lang):
     return value, names.get(value, names['unavailable'])[0 if lang == 'ko' else 1]
 
 
+def _boxed_warning_panel(product, lang):
+    """Show localized highlights before the unchanged official English record."""
+    from medilens_label_briefs import summarize_label_card
+    from medilens_label_topics import build_label_topics
+
+    tr = lambda k, e: k if lang == 'ko' else e
+    card = next((card for card in build_label_topics(product, lang)['cards']
+                 if card['id'] == 'boxed'), None)
+    brief = summarize_label_card(card, lang)
+    with st.expander(tr('박스 경고 한국어 요약', 'Read the boxed warning')):
+        st.caption(tr('원문에 근거한 핵심 요약입니다. 적용 대상·예외·치료 조건은 전체 원문에서 확인하세요.',
+                      'Source-linked highlights. Review patient groups, exceptions and treatment conditions in the full original.'))
+        for point in brief['points']:
+            st.markdown('**' + escape(point['title']) + '**')
+            st.write(point['text'])
+            if point.get('context'):
+                st.caption(point['context'])
+        if not brief['points']:
+            st.info(tr('한국어 요약 확인이 필요한 경고입니다. 아래 공식 영어 원문에서 전체 내용을 확인하세요.',
+                       'A source-linked highlight is unavailable. Review the complete official English original below.'))
+        with st.expander(tr('공식 영어 원문', 'Official English original')):
+            st.caption(tr('미국 공식 레이블의 영어 원문입니다. 한국어 요약과 구분해 보존합니다.',
+                          'Complete official English label passages, preserved separately from the highlights.'))
+            for warning in product.get('boxedWarnings', []):
+                original = warning.get('sourceText')
+                if not isinstance(original, str) or not original.strip():
+                    original = local(warning.get('text'), 'en')
+                if warning.get('sectionTitle') and original == warning.get('sourceText'):
+                    st.write(warning['sectionTitle'])
+                st.write(original)
+                source_link(tr('박스 경고 출처', 'Boxed warning source'),
+                            warning.get('sourceUrl') or product.get('sourceUrl'))
+
+
 def _product(product, lang):
     from pharmacy_ui import render_pharmacy
     tr = lambda k, e: k if lang == 'ko' else e
@@ -439,10 +473,7 @@ def _product(product, lang):
     if product.get('boxedWarnings'):
         st.warning(tr('이 미국 레이블에는 박스 경고가 있습니다. 적용 환자군·요법과 전체 원문을 먼저 확인하세요.',
                       'This U.S. label contains a boxed warning. Review its patient groups, regimens and full source text.'))
-        with st.expander(tr('박스 경고 원문 확인', 'Read the boxed warning')):
-            for warning in product['boxedWarnings']:
-                st.write(local(warning['text'], lang))
-                source_link(tr('박스 경고 출처', 'Boxed warning source'), warning.get('sourceUrl') or product['sourceUrl'])
+        _boxed_warning_panel(product, lang)
     saved = any(e['key'] == key for e in st.session_state.ml_wallet['entries'])
     if st.button(tr('이 자료로 지갑 갱신' if saved else '사용 중인 나의 지갑에 담기', 'Update wallet record' if saved else 'Save to my medication wallet'), type='primary', key='ml_mobile_save_' + key):
         try:

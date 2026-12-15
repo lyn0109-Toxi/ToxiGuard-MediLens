@@ -25,8 +25,17 @@ _HEADLINES = {
 }
 
 
+def _matching_text(text):
+    """Ignore PDF/SPL word-spacing artifacts only in matching copies.
+
+    The original entry and selected source sentence are never normalized: they
+    remain exact evidence, including nonbreaking spaces and soft hyphens.
+    """
+    return text.replace('\u00ad', '').replace('\u00a0', ' ')
+
+
 def _has(pattern, text):
-    return bool(re.search(pattern, text, re.I))
+    return bool(re.search(pattern, _matching_text(text), re.I))
 
 
 def _units(text):
@@ -83,7 +92,9 @@ def _context(text, title='', explicit=''):
             tags.append(label)
     if tags:
         return ' · '.join(tags[:4])
-    return title if 0 < len(title) <= 85 else '원문의 대상·조건 확인'
+    if 0 < len(title) <= 85 and re.search(r'[가-힣]', title):
+        return title
+    return '원문에 명시된 대상·조건 확인'
 
 
 def _entries(card):
@@ -132,8 +143,9 @@ def _reviewed(entry, category, lang):
             support = (entry['title'] + ' ' + unit) if whole else unit
             if category in ('do_not_use', 'interactions', 'stop_use', 'precautions') and _directive_conflict(support):
                 continue
-            exception_text = (re.sub(r'\bunless a permanent pacemaker is in place\b', '', support, flags=re.I)
-                              if allow_exception else support)
+            matching_support = _matching_text(support)
+            exception_text = (re.sub(r'\bunless a permanent pacemaker is in place\b', '', matching_support, flags=re.I)
+                              if allow_exception else matching_support)
             if _has(r'\bunless\b|\bexcept\b|\bonly if\b', exception_text):
                 continue
             if all(_has(pattern, support) for pattern in patterns) and (not positive or _positive(unit)):
@@ -408,7 +420,16 @@ def _reviewed(entry, category, lang):
     return points
 
 
-def _extract(entry, lang):
+def _extract(entry, lang, category=None):
+    if category == 'boxed' and lang == 'ko' and not re.search(r'[가-힣]', entry['text']):
+        # Do not silently present an untranslated English passage as a Korean
+        # highlight. The complete English evidence remains linked separately.
+        return _point(entry, entry['text'],
+                      ('한국어 요약 확인 필요', 'Korean summary needs review'),
+                      ('이 경고는 한국어 요약이 준비되지 않았어요. 공식 영어 원문에서 전체 내용을 확인해 주세요.',
+                       'A reviewed Korean summary is not available. Review the complete official English source.'),
+                      lang, kind='source-needed', score=90,
+                      context='공식 영어 원문의 대상·예외·기간 확인')
     # Whole sentences only: no ellipses, substrings or detached "unless" clauses.
     units = _units(entry['text'])
     # Action-bearing statements help more than a short technical opening such
@@ -416,6 +437,12 @@ def _extract(entry, lang):
     units.sort(key=lambda unit: 0 if _has(r'\bavoid|\bmonitor|\bask|\bstop|\bseek|\bcontraindicat|should not|do not', unit) else 1)
     for unit in units:
         if not 24 <= len(unit) <= 340:
+            continue
+        matching = _matching_text(unit).strip()
+        heading = _matching_text(entry['title']).strip()
+        if heading and matching.rstrip('.:!?').casefold() == heading.rstrip('.:!?').casefold():
+            continue
+        if re.fullmatch(r'(?:BOXED\s+)?WARNING(?:\s*[:.—-]\s*|\s+)[^a-z가-힣]+', matching):
             continue
         if _has(r'^(?:see|refer to|table\s*\d|figure\s*\d)|^\d+(?:\.\d+)?\s*$', unit):
             continue
@@ -446,7 +473,7 @@ def summarize_label_card(card, lang='ko'):
     candidates = []
     for index, entry in enumerate(entries):
         reviewed = _reviewed(entry, category, lang)
-        for point in reviewed or [_extract(entry, lang)]:
+        for point in reviewed or [_extract(entry, lang, category)]:
             candidates.append((point['_score'], index, point))
     candidates.sort(key=lambda item: (item[0], item[1]))
     points, seen = [], set()

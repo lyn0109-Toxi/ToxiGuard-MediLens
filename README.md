@@ -2,6 +2,20 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Boxed-warning language display fix · December 14, 2026
+
+The top boxed-warning panel now shows the same source-bound highlights as the
+safety card in the selected language. Korean opens **박스 경고 한국어 요약**;
+the complete English record and its official links remain separately available
+under **공식 영어 원문**. A Korean source slot populated with English label text
+is no longer presented as a Korean translation.
+
+Unreviewed English boxed warnings explicitly report that a reviewed Korean
+summary is unavailable, rather than silently placing English in the Korean
+summary. Matching copies tolerate nonbreaking spaces and soft hyphens while
+every complete original source string remains unchanged. These are selected
+highlights, not a full-label translation service.
+
 ## DailyMed-first search and clearer surfaces · December 14, 2026
 
 Find medicine now lists **United States · DailyMed before Korea · MFDS**, with
