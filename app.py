@@ -2158,6 +2158,8 @@ def main() -> None:
         "safety": "기존 안전성 보기" if lang == "ko" else "Safety overview",
     }
     workspace = st.sidebar.radio("보기 / Workspace", list(workspace_names), key="medilens_workspace", format_func=workspace_names.get)
+    from medilens_support import render_support_sidebar
+    render_support_sidebar(lang)
     if workspace == "mobile":
         from medilens_mobile_ui import render_mobile
         render_mobile(lang)

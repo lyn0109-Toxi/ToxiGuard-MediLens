@@ -689,7 +689,8 @@ def render_mobile(lang):
     st.html('<style>.stApp{--medilens-motion:' + motion_state + ';}'
             + (ROOT / 'medilens_mobile.css').read_text()
             + (ROOT / 'medilens_practical.css').read_text()
-            + (ROOT / 'medilens_refresh.css').read_text() + '</style>')
+            + (ROOT / 'medilens_refresh.css').read_text()
+            + (ROOT / 'medilens_start.css').read_text() + '</style>')
     st.session_state['ml_mobile_motion_enabled'] = motion_enabled
     with st.container(key='ml_motion_controls', horizontal=True, vertical_alignment='center', horizontal_alignment='distribute'):
         st.markdown('<span class="ml-motion-label"><span class="ml-motion-dot" aria-hidden="true"></span>'

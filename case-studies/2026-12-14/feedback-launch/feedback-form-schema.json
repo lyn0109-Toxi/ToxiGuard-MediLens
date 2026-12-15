@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "status": "published",
+  "form_title": "MediLENS 사용 피드백 | User Feedback",
+  "form_description": "MediLENS의 약 검색·성분 설명·주의사항 요약을 더 쉽게 개선하기 위한 짧은 설문입니다. 약 1분이 걸립니다.\n이름·연락처·진단명·처방전 등 개인 건강정보는 입력하지 마세요.\n\nHelp improve medicine search, ingredient visuals and warning summaries in MediLENS. About 1 minute.\nPlease do not include names, contact details, diagnoses, prescriptions or personal health information.",
+  "confirmation_message": "피드백 감사합니다. 보내주신 의견은 MediLENS 개선에 활용됩니다.\nThank you. Your feedback will help improve MediLENS.",
+  "questions": [
+    {
+      "id": "feedback_type",
+      "type": "multiple_choice",
+      "title": "어떤 피드백인가요? / Feedback type",
+      "required": true,
+      "options": [
+        "오류 신고 / Bug report",
+        "사용성 개선 / Usability",
+        "정보·번역 수정 / Content or translation",
+        "디자인·애니메이션 / Design or animation",
+        "기능 제안 / Feature request",
+        "기타 의견 / General feedback"
+      ]
+    },
+    {
+      "id": "feature",
+      "type": "checkboxes",
+      "title": "어떤 기능을 사용했나요? (복수 선택) / Features used",
+      "required": true,
+      "options": [
+        "약 검색 / Medicine search",
+        "성분·작용 / Ingredients & actions",
+        "경고·주의 / Warnings & precautions",
+        "비교·도감 / Compare & glossary",
+        "나의 지갑 / My wallet",
+        "기타 기능 / Other"
+      ]
+    },
+    {
+      "id": "market",
+      "type": "multiple_choice",
+      "title": "어느 국가의 제품을 살펴봤나요? / Product market",
+      "required": false,
+      "options": [
+        "미국 / United States",
+        "한국 / Korea",
+        "두 국가 모두 / Both",
+        "해당 없음 / Not applicable"
+      ]
+    },
+    {
+      "id": "ease",
+      "type": "linear_scale",
+      "title": "MediLENS는 사용하기 쉬웠나요? / Ease of use",
+      "required": false,
+      "minimum": 1,
+      "maximum": 5,
+      "minimum_label": "매우 어려움 / Very difficult",
+      "maximum_label": "매우 쉬움 / Very easy"
+    },
+    {
+      "id": "device",
+      "type": "multiple_choice",
+      "title": "어떤 기기에서 사용했나요? / Device",
+      "required": false,
+      "options": [
+        "휴대전화 / Phone",
+        "태블릿 / Tablet",
+        "컴퓨터 / Computer",
+        "기타 / Other"
+      ]
+    },
+    {
+      "id": "details",
+      "type": "paragraph",
+      "title": "개선 의견 또는 오류 재현 방법 / Improvement details or steps to reproduce",
+      "required": false
+    }
+  ],
+  "settings": {
+    "collect_email_addresses": false,
+    "require_sign_in": false,
+    "limit_one_response": false,
+    "quiz": false,
+    "shuffle_questions": false,
+    "show_response_summary_to_responders": false,
+    "file_uploads": false,
+    "publish_responder_access": "anyone_with_link",
+    "editor_sharing": "unchanged_private"
+  },
+  "form_id": "1_3KXYiQuxLSj0ZUPEBmdtioZqYpPra7DXrfCjkYC3PA",
+  "responder_url": "https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform",
+  "sidebar": {
+    "developer_label": {
+      "ko": "개발자",
+      "en": "Developer"
+    },
+    "developer_name": "Young Lee",
+    "developer_project_url": "https://github.com/lyn0109-Toxi",
+    "project_link_label": {
+      "ko": "개발자 GitHub",
+      "en": "Developer on GitHub"
+    },
+    "feedback_label": {
+      "ko": "피드백",
+      "en": "Feedback"
+    },
+    "feedback_copy": {
+      "ko": "약 검색·성분 설명·경고 요약의 사용 의견을 보내주세요.",
+      "en": "Share your experience with medicine search, ingredient explanations and warning summaries."
+    },
+    "feedback_link_label": {
+      "ko": "피드백 보내기",
+      "en": "Send feedback"
+    },
+    "developer_team": "ToxiGuard · MediLENS"
+  },
+  "theme_color": "#286b53"
+}
