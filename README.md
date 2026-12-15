@@ -2,6 +2,19 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## Semaglutide thyroid warning highlights · December 14, 2026
+
+The quoted RYBELSUS / OZEMPIC tablet boxed warning now has three reviewed
+Korean/English highlights: the rodent finding paired with unknown human
+relevance; the personal/family MTC or MEN 2 contraindication; and the specified
+symptom counseling. Uncertain value of routine calcitonin monitoring or thyroid
+ultrasound for early MTC detection remains visible with the third highlight.
+
+Complete source assertions are required. A product name alone, a negated
+statement, changed patient scope or attached conditional exception cannot
+supply the original recommendation. Both warning panels reuse the same model,
+with the complete original and official link preserved.
+
 ## Boxed-warning language display fix · December 14, 2026
 
 The top boxed-warning panel now shows the same source-bound highlights as the

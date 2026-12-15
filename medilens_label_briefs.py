@@ -129,9 +129,90 @@ def _point(entry, sentence, title, text, lang, *, context='', kind='reviewed-sum
             'kind': kind, '_score': score}
 
 
+def _semaglutide_thyroid_warning(entry, lang):
+    """Translate explicit boxed statements, keeping animal and human evidence apart.
+
+    The mixed assertion/uncertainty passage cannot use the general positive-only
+    matcher. Each reviewed phrase below requires its complete source assertion;
+    neither a product name nor the warning heading is sufficient.
+    """
+    text = entry['text']
+    matching = re.sub(r'\s+', ' ', _matching_text(text)).strip()
+    boundary = r'(?:^|[•.!?]\s*)'
+    flags = re.I
+    points = []
+
+    def clause(pattern):
+        found = re.search(boundary + pattern, matching, flags)
+        if not found:
+            return None
+        # Conditions attached to a matched assertion must not disappear.
+        end = re.search(r'\.(?:\s|$)', matching[found.end():])
+        tail = matching[found.end():found.end() + end.start()] if end else matching[found.end():]
+        if _has(r'\bunless\b|\bexcept\b|\bonly if\b|\bif\b|\bwhen\b|\bprovided\b', found.group(0) + tail):
+            return None
+        return found
+
+    rodent = clause(r'In rodents, semaglutide causes '
+                    r'(?P<dose>dose-dependent and treatment-duration-dependent )?'
+                    r'thyroid C-cell tumors(?: at clinically relevant exposures)?\.')
+    human = clause(r'It is unknown whether [^.!?]{1,160} causes? thyroid C-cell tumors,? '
+                   r'including medullary thyroid carcinoma \(MTC\),? in humans as (?:the )?'
+                   r'human relevance of semaglutide-induced rodent thyroid C-cell tumors '
+                   r'has not been determined')
+    # A sentence-boundary match may share the rodent sentence's final period.
+    if rodent and human and -1 <= human.start() - rodent.end() <= 8:
+        dose = bool(rodent.group('dose'))
+        points.append(_point(entry, text,
+            ('설치류 종양 관찰·사람 영향 미확인', 'Rodent tumors; human relevance unknown'),
+            (('설치류에서 용량·투여기간에 따라 갑상선 C세포 종양이 관찰됐어요. '
+              if dose else '설치류에서 갑상선 C세포 종양이 관찰됐어요. ')
+             + '사람에게도 생기는지는 확인되지 않았어요.',
+             ('In rodents, thyroid C-cell tumors were observed in a dose- and duration-dependent manner. '
+              if dose else 'Thyroid C-cell tumors were observed in rodents. ')
+             + 'Whether this occurs in humans remains unknown.'),
+            lang, score=0, context='설치류 실험 결과와 사람에서의 미확인 위험을 구분'))
+
+    contraindication = clause(r'[^.!?•]{1,100}\b(?:are|is) contraindicated in patients with '
+                             r'a personal or family history of MTC or in patients with '
+                             r'Multiple Endocrine Neoplasia syndrome type 2\s*\(MEN\s*2\)')
+    if contraindication and _positive(contraindication.group(0)):
+        points.append(_point(entry, text,
+            ('MTC 병력·MEN 2는 금기', 'MTC history or MEN 2 is a contraindication'),
+            ('본인 또는 가족의 갑상선 수질암(MTC) 병력이 있거나, 다발성 내분비 종양증 2형(MEN 2)이 있으면 사용 금기예요.',
+             'A personal or family history of medullary thyroid carcinoma (MTC), or MEN 2, is a contraindication.'),
+            lang, score=1, context='원문에 명시된 MTC 병력·MEN 2 조건'))
+
+    counseling = clause(r'Counsel patients regarding the potential risk for MTC with the use of '
+                        r'[^.!?]{1,100} and inform them of symptoms of thyroid tumors '
+                        r'\(e\.g\., a mass in the neck, dysphagia, dyspnea, persistent hoarseness\)')
+    monitoring = clause(r'Routine monitoring of serum calcitonin or using thyroid ultrasound '
+                        r'is of uncertain value for early detection of MTC in patients treated with '
+                        r'[^.!?]{1,100}')
+    if counseling:
+        context = ('정기 칼시토닌 검사·갑상선 초음파의 MTC 조기 발견 가치는 불확실해요.'
+                   if monitoring else '원문에 명시된 갑상선 종양 관련 증상 안내')
+        points.append(_point(entry, text,
+            ('갑상선 관련 증상 안내', 'Thyroid-related symptom counseling'),
+            ('목의 멍울·삼킴곤란·호흡곤란·지속되는 쉰 목소리가 안내 대상 증상으로 기재돼요.',
+             'The label says to counsel about a neck mass, difficulty swallowing, breathing difficulty and persistent hoarseness.'),
+            lang, score=2, context=context))
+        if monitoring and lang != 'ko':
+            points[-1]['context'] = 'Routine calcitonin monitoring or thyroid ultrasound has uncertain value for early MTC detection.'
+    elif monitoring:
+        points.append(_point(entry, text,
+            ('정기 검사의 조기 발견 가치 불확실', 'Uncertain value of routine monitoring'),
+            ('정기적인 칼시토닌 검사나 갑상선 초음파의 MTC 조기 발견 가치는 불확실하다고 설명해요.',
+             'The label describes uncertain value of routine calcitonin monitoring or thyroid ultrasound for early MTC detection.'),
+            lang, score=3, context='검사가 불필요하다는 뜻은 아니며 원문의 적용 조건 확인'))
+    return points
+
+
 def _reviewed(entry, category, lang):
     """The templates describe the source message, never a user's eligibility."""
     points, text = [], entry['text']
+    if category == 'boxed':
+        points.extend(_semaglutide_thyroid_warning(entry, lang))
     units = _units(text)
 
     def add(patterns, title, wording, *, score=10, positive=True, context='', categories=None, whole=False,
