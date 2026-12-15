@@ -1,6 +1,17 @@
-# ToxiGuard-MediLens
+# GYMY · Ge Yak Mo Ya?
 
-ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
+GYMY (Ge Yak Mo Ya? · 그약머야?) is a Streamlit prototype by ToxiGuard for turning long medication labels into a short, evidence-traceable pre-dose safety view. The existing MediLENS deployment URL, repository identifiers and saved-data keys remain unchanged.
+
+## GYMY identity and animated masthead · December 14, 2026
+
+The name is **GYMY**, expanded as **Ge Yak Mo Ya?**, with the Korean name
+**그약머야?**. The existing [public app address](https://toxiguard-medilens.streamlit.app/)
+is retained. The masthead now combines a new original lens/capsule emblem with
+a live wordmark, the full name, soft lighting, orbit tracers and a scanning
+effect. Native language controls move to a second row on small screens, retain
+44 px targets and remain stationary. All decorative motion follows the shared
+pause control and the device reduced-motion preference. See
+[the brand review](case-studies/2026-12-14/gymy-brand/REVIEW.md).
 
 ## Illustrated welcome and English feedback · December 14, 2026
 
@@ -14,9 +25,9 @@ See [the visual review](case-studies/2026-12-14/rich-start/REVIEW.md) and
 [the generated PNG provenance and prompt](assets/mobile/start/PROVENANCE.md).
 
 Every workspace has native **Developer / 개발자** and **Feedback**
-sidebar sections. The developer section shows Young Lee · ToxiGuard · MediLENS
+sidebar sections. The developer section shows Young Lee · ToxiGuard · GYMY
 and the [public GitHub profile](https://github.com/lyn0109-Toxi). Feedback opens
-the published [MediLENS feedback form](https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform):
+the published [GYMY feedback form](https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform):
 six English questions, with email collection and sign-in requirements off.
 The app does not automatically send medicine or wallet information to the form.
 Published settings and browser checks are recorded in
@@ -341,7 +352,7 @@ own test command and import layout.
 ## Mobile features on the web · December 8, 2026
 
 The default **Medicine & my wallet** workspace now carries the features from the
-MediLENS mobile app. **Composition & country search** and **Safety overview** in
+GYMY mobile app. **Composition & country search** and **Safety overview** in
 the sidebar retain the earlier DailyMed, country-label and safety workspaces.
 
 - Search Korean products by product name, active ingredient, excipient or exact

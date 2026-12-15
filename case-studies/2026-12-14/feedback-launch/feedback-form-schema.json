@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "status": "published",
-  "form_title": "MediLENS User Feedback",
+  "form_title": "GYMY User Feedback",
   "form_description": "Help us make medicine search, ingredient explanations and warning summaries easier to use. This survey takes about 1 minute.\nPlease do not include names, contact details, diagnoses, prescriptions or other personal health information.",
-  "confirmation_message": "Thank you for your feedback. Your comments will help improve MediLENS.",
+  "confirmation_message": "Thank you for your feedback. Your comments will help improve GYMY.",
   "questions": [
     {
       "id": "feedback_type",
@@ -48,7 +48,7 @@
     {
       "id": "ease",
       "type": "linear_scale",
-      "title": "How easy was MediLENS to use?",
+      "title": "How easy was GYMY to use?",
       "required": false,
       "minimum": 1,
       "maximum": 5,
@@ -110,7 +110,7 @@
       "ko": "Send feedback",
       "en": "Send feedback"
     },
-    "developer_team": "ToxiGuard · MediLENS",
+    "developer_team": "ToxiGuard · GYMY",
     "feedback_privacy_note": {
       "ko": "Do not include personal details, medical records or prescription information.",
       "en": "Do not include personal details, medical records or prescription information."

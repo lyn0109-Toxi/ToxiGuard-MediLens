@@ -13,13 +13,14 @@ from typing import Any
 import certifi
 import streamlit as st
 from legacy_safety_ui import install_legacy_style, render_legacy_icon
+from medilens_identity import APP_NAME, APP_FULL_NAME
 
 
 ASSET_DIR = Path(__file__).parent / "assets"
 
 
 st.set_page_config(
-    page_title="MediLens | ToxiGuard",
+    page_title=f"{APP_NAME} · {APP_FULL_NAME} | ToxiGuard",
     page_icon="TG",
     layout="wide",
     initial_sidebar_state="auto",
@@ -1813,7 +1814,7 @@ def render_visual_overview(
 
 
 def render_brand() -> str:
-    from medilens_motion import PNG
+    from medilens_masthead import emblem_uri, masthead_html
 
     def keep_localized_choices() -> None:
         # Streamlit needs the selected values again when the option labels change.
@@ -1834,7 +1835,7 @@ def render_brand() -> str:
         horizontal_alignment="distribute",
         vertical_alignment="center",
     ):
-        st.html('<p class="medilens-wordmark">MediLens</p>')
+        brand_slot = st.empty()
         lang = st.segmented_control(
             "Language / 언어",
             options=["en", "ko"],
@@ -1845,6 +1846,7 @@ def render_brand() -> str:
             format_func=lambda value: "English" if value == "en" else "한국어",
             label_visibility="collapsed",
         )
+        brand_slot.html(masthead_html(lang))
     with st.sidebar.container(border=True):
         st.markdown("## ToxiGuard")
         st.caption(t(lang, "top_copy"))
@@ -1855,14 +1857,15 @@ def render_brand() -> str:
         "화면 움직임" if lang == "ko" else "Illustration motion",
         value=True,
         key="medilens_background_motion",
-        help="노라·성분·배경의 움직임을 함께 켜거나 끕니다. 기기의 동작 줄이기 설정을 따릅니다." if lang == "ko" else "Pause or resume NORA, ingredient illustrations and the background. Respects your device’s reduced-motion setting.",
+        help="로고·성분·배경의 움직임을 함께 켜거나 끕니다. 기기의 동작 줄이기 설정을 따릅니다." if lang == "ko" else "Pause or resume the logo, ingredient illustrations and the background. Respects your device’s reduced-motion setting.",
     )
     artwork = b64encode((ASSET_DIR / "medilens-digital-background.png").read_bytes()).decode("ascii")
     style = Path(__file__).with_name("medilens_brand.css").read_text()
+    style += Path(__file__).with_name("medilens_masthead.css").read_text()
     motion_state = "running" if motion else "paused"
     st.html(
         f'<style>.stApp{{--medilens-artwork:url("data:image/png;base64,{artwork}");'
-        f'--medilens-nora:url("data:image/png;base64,{PNG["nora"]}");'
+        f'--medilens-emblem-url:url("{emblem_uri()}");'
         f'--medilens-motion:{motion_state};}}{style}</style>'
     )
     return lang
@@ -2165,7 +2168,7 @@ def main() -> None:
         render_mobile(lang)
         return
     if workspace == "composition":
-        st.sidebar.caption("MediLens · 국내 아스피린 품목" if lang == "ko" else "MediLens · Korean aspirin labels")
+        st.sidebar.caption(f"{APP_NAME} · 국내 아스피린 품목" if lang == "ko" else f"{APP_NAME} · Korean aspirin labels")
         st.sidebar.caption("공식 출처: DailyMed · 의약품안전나라 · PMDA · HPRA" if lang == "ko" else "Official sources: DailyMed · MFDS · PMDA · HPRA")
         from composition_ui import render_composition
         render_composition(lang)

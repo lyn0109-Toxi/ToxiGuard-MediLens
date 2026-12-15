@@ -8,10 +8,12 @@ from urllib.parse import urlsplit
 
 import streamlit as st
 
+from medilens_identity import APP_NAME
+
 
 CONFIG_PATH = Path(__file__).with_name('medilens_support.json')
 DEVELOPER_NAME = 'Young Lee'
-DEVELOPER_TEAM = 'ToxiGuard · MediLENS'
+DEVELOPER_TEAM = f'ToxiGuard · {APP_NAME}'
 DEVELOPER_URL = 'https://github.com/lyn0109-Toxi'
 
 

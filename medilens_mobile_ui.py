@@ -12,6 +12,8 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from medilens_identity import APP_NAME
+
 from medilens_storage import empty_wallet, mark_dirty, render_storage, valid_wallet
 from medilens_wallet import daily_care, local, product_key, save_product
 from medilens_graphics import heading_html, search_heading_html, stats_html, tile_html, amount_glance_html
@@ -667,7 +669,7 @@ def _wallet(lang):
                 mark_dirty()
                 st.rerun()
             except (ValueError, KeyError, TypeError):
-                st.error(tr('유효한 MediLENS 백업을 선택하세요.', 'Choose a valid MediLENS backup.'))
+                st.error(tr(f'유효한 {APP_NAME} 백업을 선택하세요.', f'Choose a valid {APP_NAME} backup.'))
 
 
 def _sync_mobile_motion():
@@ -698,7 +700,7 @@ def render_mobile(lang):
         st.toggle(tr('움직임 켜기', 'Animate illustrations'), key='ml_mobile_motion_enabled', on_change=_sync_mobile_motion)
     st.markdown('<span class="ml-motion-os-note">' + tr('기기의 동작 줄이기 설정에 따라 움직임을 멈췄어요.',
                 'Motion is paused by your device’s reduced-motion setting.') + '</span>', unsafe_allow_html=True)
-    view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport'], default='search', required=True,
+    view = st.segmented_control(tr(f'{APP_NAME} 메뉴', f'{APP_NAME} menu'), ['search', 'wallet', 'passport'], default='search', required=True,
                                 format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view', label_visibility='collapsed')
     if view == 'wallet':
         _wallet(lang)

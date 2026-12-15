@@ -4,6 +4,8 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 
+from medilens_identity import APP_NAME
+
 ART = Path(__file__).parent / 'assets' / 'mobile'
 
 
@@ -12,7 +14,7 @@ def image_uri(path):
     return 'data:image/png;base64,' + b64encode(Path(path).read_bytes()).decode('ascii')
 
 
-def heading_html(title, caption, image='play/medicine-guide-v4.png', eyebrow='MEDILENS'):
+def heading_html(title, caption, image='play/medicine-guide-v4.png', eyebrow=APP_NAME):
     src = image_uri(str(ART / image))
     variant = ' ml-heading-product' if eyebrow == 'PRODUCT RECORD' else ' ml-heading-service'
     return ('<section class="ml-illustrated-heading' + variant + '"><div><span class="ml-eyebrow">'
@@ -32,7 +34,7 @@ def search_heading_html(lang='ko'):
         artwork = ART / 'play/medicine-guide-v4.png'
     return ('<section class="ml-illustrated-heading ml-heading-service ml-search-intro ml-start-intro">'
             '<div class="ml-start-main"><div class="ml-start-copy">'
-            '<span class="ml-eyebrow">MEDILENS</span><h2>'
+            '<span class="ml-eyebrow">' + escape(APP_NAME) + '</span><h2>'
             + ('약 정보를, <span>더 쉽게.</span>' if ko else 'Know your <span>medicine.</span>') + '</h2><p>'
             + ('성분부터 주의사항까지 한눈에.' if ko else 'Ingredients. Actions. Precautions.')
             + '</p></div><div class="ml-start-scene" aria-hidden="true">'

@@ -1,11 +1,11 @@
-# MediLENS published feedback form — English revision
+# GYMY published feedback form — English revision
 
 The existing form was published on December 14, 2026. This file retains its
 original draft filename and records the English content requested for the
 current revision. The form ID and responder URL remain unchanged. The
 machine-readable specification is [feedback-form-schema.json](feedback-form-schema.json).
 
-- Title: **MediLENS User Feedback**
+- Title: **GYMY User Feedback**
 - [Responder form](https://docs.google.com/forms/d/e/1FAIpQLScbc1iSQRIx77TzxiK28WFm-kilAWZSHKjYDxxLc5BYsHveFA/viewform)
 - Form ID: `1_3KXYiQuxLSj0ZUPEBmdtioZqYpPra7DXrfCjkYC3PA`
 - Theme color: `#286b53`
@@ -18,7 +18,7 @@ Please do not include names, contact details, diagnoses, prescriptions or other 
 
 Confirmation message:
 
-Thank you for your feedback. Your comments will help improve MediLENS.
+Thank you for your feedback. Your comments will help improve GYMY.
 
 ## Questions
 
@@ -28,7 +28,7 @@ Thank you for your feedback. Your comments will help improve MediLENS.
    Options: Medicine search; Ingredients & actions; Warnings & precautions; Compare & glossary; My wallet; Other.
 3. **Which product market did you explore?** — Optional, multiple choice.
    Options: United States; Korea; Both; Not applicable.
-4. **How easy was MediLENS to use?** — Optional, linear scale 1–5.
+4. **How easy was GYMY to use?** — Optional, linear scale 1–5.
    Endpoint labels: Very difficult; Very easy.
 5. **Which device did you use?** — Optional, multiple choice.
    Options: Phone; Tablet; Computer; Other.
@@ -59,7 +59,7 @@ workspace returns, so both are available in the mobile, composition and safety
 views.
 
 - **개발자 / Developer** follows the app language and shows **Young Lee** and
-  **ToxiGuard · MediLENS**. Its **개발자 GitHub / Developer on GitHub** button
+  **ToxiGuard · GYMY**. Its **개발자 GitHub / Developer on GitHub** button
   opens the [public developer profile](https://github.com/lyn0109-Toxi).
 - **Feedback** and **Send feedback** stay in English in both app languages.
   The captions request feedback and ask respondents to omit personal details,
