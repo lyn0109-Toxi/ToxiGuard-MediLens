@@ -29,6 +29,34 @@ class USWorkspaceTests(TestCase):
             f'from medilens_mobile_ui import render_mobile\nrender_mobile({lang!r})\n'
         ).run(timeout=20)
 
+    def test_new_search_starts_with_dailymed_before_korea_in_both_languages(self):
+        for lang, labels in (('ko', ['미국 · DailyMed', '한국 · 식약처']),
+                             ('en', ['United States · DailyMed', 'Korea · MFDS'])):
+            with self.subTest(lang=lang):
+                app = self.app(lang)
+                self.assertFalse(app.exception)
+                selector = app.segmented_control(key='ml_mobile_market')
+                self.assertEqual(selector.options, labels)
+                self.assertEqual(selector.value, 'US')
+                submit_label = '미국 의약품 찾기' if lang == 'ko' else 'Find U.S. medicine'
+                self.assertTrue(any(button.label == submit_label for button in app.button))
+
+    def test_explicit_korean_selection_and_market_handoff_survive_the_us_default(self):
+        app = self.app()
+        app.segmented_control(key='ml_mobile_market').set_value('KR').run(timeout=20)
+        app.run(timeout=20)
+        self.assertFalse(app.exception)
+        self.assertEqual(app.segmented_control(key='ml_mobile_market').value, 'KR')
+        self.assertTrue(any(button.label == '한국 의약품 찾기' for button in app.button))
+        app.segmented_control(key='ml_mobile_market').set_value('US').run(timeout=20)
+        app.session_state['ml_mobile_requested_market'] = 'KR'
+        app.run(timeout=20)
+        self.assertFalse(app.exception)
+        self.assertEqual(app.segmented_control(key='ml_mobile_market').value, 'KR')
+        self.assertNotIn('ml_mobile_requested_market', app.session_state)
+        app.segmented_control(key='ml_mobile_market').set_value('US').run(timeout=20)
+        self.assertEqual(app.segmented_control(key='ml_mobile_market').value, 'US')
+
     def test_us_label_requires_exact_product_choice_and_preserves_the_chosen_evidence_in_wallet(self):
         app = self.app()
         app.segmented_control(key='ml_mobile_market').set_value('US').run(timeout=20)
@@ -56,6 +84,7 @@ class USWorkspaceTests(TestCase):
 
     def test_switching_country_clears_a_different_product_and_failed_us_lookup_never_uses_korean_fallback(self):
         app = self.app()
+        app.segmented_control(key='ml_mobile_market').set_value('KR').run(timeout=20)
         app.button(key='ml_mobile_example_202106092').click().run(timeout=20)
         app.segmented_control(key='ml_mobile_market').set_value('US').run(timeout=20)
         self.assertNotIn('ml_mobile_product', app.session_state)

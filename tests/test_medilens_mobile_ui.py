@@ -16,6 +16,7 @@ class MobileUITests(TestCase):
             self.assertFalse(app.exception)
             app.segmented_control(key='medilens_language').set_value('ko').run()
             self.assertFalse(app.exception)
+            app.segmented_control(key='ml_mobile_market').set_value('KR').run()
             app.text_input(key='ml_mobile_query').set_value('Tylenol 500mg')
             with patch('medilens_mobile_ui.find_products', return_value={'products': [], 'hasMore': False}):
                 next(button for button in app.button if button.label == '한국 의약품 찾기').click().run()
@@ -57,6 +58,7 @@ class MobileUITests(TestCase):
     def test_open_sample_save_toggle_remove_undo_and_passport(self):
         app = self.app()
         self.assertFalse(app.exception)
+        app.segmented_control(key='ml_mobile_market').set_value('KR').run()
         app.button(key='ml_mobile_example_202106092').click().run()
         self.assertFalse(app.exception)
         app.button(key='ml_mobile_save_KR:202106092').click().run()
@@ -83,6 +85,7 @@ class MobileUITests(TestCase):
 
     def test_search_loads_exact_record_then_saves_partial_evidence(self):
         app = self.app('en')
+        app.segmented_control(key='ml_mobile_market').set_value('KR').run()
         app.button(key='ml_mobile_example_202106092').click().run()
         fixture = deepcopy(app.session_state['ml_mobile_product'])
         fixture.pop('example', None)

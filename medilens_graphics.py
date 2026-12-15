@@ -20,6 +20,17 @@ def heading_html(title, caption, image='play/medicine-guide-v4.png', eyebrow='ME
             + escape(caption) + '</p></div><img alt="" aria-hidden="true" decoding="async" src="' + src + '"></section>')
 
 
+def search_heading_html(lang='ko'):
+    """A compact decorative PNG beside the search task, with readable live text."""
+    ko = lang == 'ko'
+    return ('<section class="ml-illustrated-heading ml-heading-service ml-search-intro">'
+            '<div><span class="ml-eyebrow">FIND MEDICINE</span><h2>'
+            + ('어떤 약을 찾으세요?' if ko else 'Find your medicine') + '</h2><p>'
+            + ('제품명·성분명으로 검색하세요.' if ko else 'Search a product or ingredient name.')
+            + '</p></div><img alt="" aria-hidden="true" decoding="async" width="96" height="96" src="'
+            + image_uri(str(ART / 'play/medicine-guide-v4.png')) + '"></section>')
+
+
 def tile_html(title, caption, image):
     return ('<div class="ml-activity-tile"><img alt="" aria-hidden="true" src="'
             + image_uri(str(ART / image)) + '"><h3>' + escape(title) + '</h3><p>'

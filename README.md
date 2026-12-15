@@ -2,6 +2,23 @@
 
 ToxiGuard-MediLens is a Streamlit prototype for turning long medication labels into a short, evidence-traceable pre-dose safety view.
 
+## DailyMed-first search and clearer surfaces · December 14, 2026
+
+Find medicine now lists **United States · DailyMed before Korea · MFDS**, with
+the U.S. selected for a fresh search. An existing country choice and explicit
+wallet-to-product market handoffs remain respected.
+
+A compact PNG search heading, equal-width country choices, a prominent search
+card and consistent sage, lavender and warm neutral surfaces simplify the mobile
+workspace. Longer DailyMed scope and search-name explanations remain available
+in a collapsed About DailyMed search section. Product names, exact strengths,
+source passages and visible warning states retain full text. Decorative PNGs
+still follow the app pause preference and device reduced-motion setting.
+
+Responsive browser checks cover Korean/English search at 320 and 390 pixels,
+country switching, the motion control and the compact product tabs. No new
+medical statements, medicine photos or image assets are introduced.
+
 ## Click-to-read label highlights · December 13, 2026
 
 Selecting a boxed-warning, adverse-reaction, do-not-use, interaction, stop-use or

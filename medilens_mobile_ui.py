@@ -14,7 +14,7 @@ import streamlit as st
 
 from medilens_storage import empty_wallet, mark_dirty, render_storage, valid_wallet
 from medilens_wallet import daily_care, local, product_key, save_product
-from medilens_graphics import heading_html, stats_html, tile_html, amount_glance_html
+from medilens_graphics import heading_html, search_heading_html, stats_html, tile_html, amount_glance_html
 from mfds_mobile import MFDSUnavailable, barcode_matches, get_product, parse_scan, scan_photo, search
 
 ROOT = Path(__file__).parent
@@ -123,7 +123,7 @@ def _scan(lang):
 
 def _search(lang):
     tr = lambda k, e: k if lang == 'ko' else e
-    market = st.segmented_control(tr('제품 국가', 'Product market'), ['KR', 'US'], default='KR', required=True,
+    market = st.segmented_control(tr('제품 국가', 'Product market'), ['US', 'KR'], default='US', required=True,
                                   format_func=lambda v: tr('한국 · 식약처', 'Korea · MFDS') if v == 'KR' else tr('미국 · DailyMed', 'United States · DailyMed'), key='ml_mobile_market')
     previous_market = st.session_state.get('ml_mobile_last_market')
     st.session_state['ml_mobile_last_market'] = market
@@ -262,8 +262,6 @@ def _retry_us_brand(query):
 def _search_us(lang):
     from medilens_us import USUnavailable, UnsupportedProductStructure
     tr = lambda k, e: k if lang == 'ko' else e
-    st.caption(tr('DailyMed 공개 SPL 레이블을 검색합니다. 미국 전체 허가·유통 목록을 뜻하지 않으며, 레이블 원문은 영어로 유지합니다.',
-                  'Search public DailyMed SPL labels. Coverage is not a complete U.S. approval or marketed-product list. Original label text remains in English.'))
     with st.form('ml_us_search_form'):
         query = st.text_input(tr('미국 제품명·주성분명', 'U.S. product or active ingredient'), placeholder='자디앙 / Jardiance · 메트포르민 / Metformin',
                               max_chars=500, key='ml_mobile_query')
@@ -271,10 +269,13 @@ def _search_us(lang):
         scope = st.segmented_control(tr('미국 검색 범위', 'U.S. search scope'), list(scopes), default='all', required=True,
                                      format_func=scopes.get, key='ml_us_kind')
         submitted = st.form_submit_button(tr('미국 의약품 찾기', 'Find U.S. medicine'), type='primary', width='stretch')
-    st.caption(tr('브랜드명이나 성분명으로 찾은 뒤 정확한 함량을 고르세요. 미국 첨가제는 제품 상세에서 확인합니다.',
-                  'Search by brand or ingredient, then choose an exact strength. Review U.S. excipients inside the product record.'))
-    st.caption(tr('한글·영문 이름을 입력할 수 있어요. 확인된 한·영 검색명을 연결하며 제품 원문은 그대로 표시합니다.',
-                  'Enter Korean or English names. Reviewed search-name connections do not change the original product records.'))
+    st.caption(tr('한글·영문 이름으로 검색한 뒤 정확한 제형·함량을 선택하세요.',
+                  'Search in Korean or English, then choose the exact form and strength.'))
+    with st.expander(tr('DailyMed 검색 안내', 'About DailyMed search')):
+        st.caption(tr('DailyMed 공개 SPL 레이블을 검색합니다. 미국 전체 허가·유통 목록을 뜻하지 않으며, 레이블 원문은 영어로 유지합니다.',
+                      'Search public DailyMed SPL labels. Coverage is not a complete U.S. approval or marketed-product list. Original label text remains in English.'))
+        st.caption(tr('미국 첨가제는 제품 상세에서 확인합니다. 확인된 한·영 검색명을 연결하며 제품 원문은 그대로 표시합니다.',
+                      'Review U.S. excipients in the product record. Reviewed Korean/English search-name connections do not change original records.'))
     if submitted:
         for key in ('ml_us_label_products', 'ml_us_label_id', 'ml_mobile_product'):
             st.session_state.pop(key, None)
@@ -656,17 +657,17 @@ def render_mobile(lang):
     motion_state = 'running' if motion_enabled else 'paused'
     st.html('<style>.stApp{--medilens-motion:' + motion_state + ';}'
             + (ROOT / 'medilens_mobile.css').read_text()
-            + (ROOT / 'medilens_practical.css').read_text() + '</style>')
+            + (ROOT / 'medilens_practical.css').read_text()
+            + (ROOT / 'medilens_refresh.css').read_text() + '</style>')
     st.session_state['ml_mobile_motion_enabled'] = motion_enabled
     with st.container(key='ml_motion_controls', horizontal=True, vertical_alignment='center', horizontal_alignment='distribute'):
         st.markdown('<span class="ml-motion-label"><span class="ml-motion-dot" aria-hidden="true"></span>'
-                    + tr('노라와 함께 살펴봐요', 'Explore with Nora') + '</span>', unsafe_allow_html=True)
+                    + tr('약 정보, 한눈에', 'Medicine at a glance') + '</span>', unsafe_allow_html=True)
         st.toggle(tr('움직임 켜기', 'Animate illustrations'), key='ml_mobile_motion_enabled', on_change=_sync_mobile_motion)
     st.markdown('<span class="ml-motion-os-note">' + tr('기기의 동작 줄이기 설정에 따라 움직임을 멈췄어요.',
                 'Motion is paused by your device’s reduced-motion setting.') + '</span>', unsafe_allow_html=True)
-    st.caption(tr('한국 MFDS · 미국 DailyMed · 모바일의 기능을 한곳에', 'Korean MFDS · U.S. DailyMed · your mobile features together'))
     view = st.segmented_control(tr('MediLENS 메뉴', 'MediLENS menu'), ['search', 'wallet', 'passport'], default='search', required=True,
-                                format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view')
+                                format_func=lambda v: {'search': tr('약 찾기', 'Find medicine'), 'wallet': tr('나의 지갑', 'My wallet'), 'passport': tr('성분 도감', 'Ingredient passport')}[v], key='ml_mobile_view', label_visibility='collapsed')
     if view == 'wallet':
         _wallet(lang)
     elif view == 'passport':
@@ -676,8 +677,7 @@ def render_mobile(lang):
             with st.expander(tr('다른 약 찾기 · 국가 변경', 'Find another medicine · change market')):
                 _search(lang)
         else:
-            st.markdown(heading_html(tr('이 약, 함께 알아봐요', 'Meet your medicine'),
-                                    tr('한국·미국 제품을 찾고, 내 지갑에서 쉽게 살펴봐요.', 'Find Korean or U.S. products and explore them in your wallet.')), unsafe_allow_html=True)
+            st.markdown(search_heading_html(lang), unsafe_allow_html=True)
             _search(lang)
         if product := st.session_state.get('ml_mobile_product'):
             _product(product, lang)
