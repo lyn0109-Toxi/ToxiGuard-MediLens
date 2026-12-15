@@ -1,6 +1,6 @@
 # GYMY identity and richer masthead
 
-The user selected **GYMY**, expanded as **Ge Yak Mo Ya?**, with the Korean name **그약머야?**. Public display names now use these exact forms. The existing Streamlit address, repository and package identifiers, saved-data keys, backup format and source-provider identifiers remain unchanged.
+The user selected **GYMY**, expanded as **GeuYakMoYa?**, with the Korean name **그약머야?**. Public display names now use these exact forms. The existing Streamlit address, repository and package identifiers, saved-data keys, backup format and source-provider identifiers remain unchanged.
 
 ## Brand presentation
 

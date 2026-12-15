@@ -1,10 +1,10 @@
-# GYMY · Ge Yak Mo Ya?
+# GYMY · GeuYakMoYa?
 
-GYMY (Ge Yak Mo Ya? · 그약머야?) is a Streamlit prototype by ToxiGuard for turning long medication labels into a short, evidence-traceable pre-dose safety view. The existing MediLENS deployment URL, repository identifiers and saved-data keys remain unchanged.
+GYMY (GeuYakMoYa? · 그약머야?) is a Streamlit prototype by ToxiGuard for turning long medication labels into a short, evidence-traceable pre-dose safety view. The existing MediLENS deployment URL, repository identifiers and saved-data keys remain unchanged.
 
 ## GYMY identity and animated masthead · December 14, 2026
 
-The name is **GYMY**, expanded as **Ge Yak Mo Ya?**, with the Korean name
+The name is **GYMY**, expanded as **GeuYakMoYa?**, with the Korean name
 **그약머야?**. The existing [public app address](https://toxiguard-medilens.streamlit.app/)
 is retained. The masthead now combines a new original lens/capsule emblem with
 a live wordmark, the full name, soft lighting, orbit tracers and a scanning
