@@ -80,7 +80,15 @@ def mfds_safety_html(sections, source, lang):
 
 def evidence(entry,lang):
     title=entry.get('title') or entry.get('display_name') or entry['kind']
-    meta=' · '.join(filter(None,[title,'LOINC '+entry.get('code',''),'Section date '+(entry.get('effective_date') or 'not disclosed'),'SPL v'+entry.get('version',''),'Label '+entry.get('label_date',''),'Retrieved '+entry.get('retrieved','')]))
+    missing=tr(lang,'미확인','Not available')
+    meta=' · '.join([
+        title,
+        tr(lang,'LOINC 코드: ','LOINC code: ')+(entry.get('code') or missing),
+        tr(lang,'섹션 날짜: ','Section date: ')+(entry.get('effective_date') or missing),
+        tr(lang,'SPL 버전: ','SPL version: ')+(entry.get('version') or missing),
+        tr(lang,'레이블 날짜: ','Label date: ')+(entry.get('label_date') or missing),
+        tr(lang,'조회일: ','Retrieved: ')+(entry.get('retrieved') or missing),
+    ])
     return '<div class="safety-evidence"><p class="safety-meta">'+h(meta)+'</p><p lang="en">'+h(entry['text'])+'</p><a target="_blank" rel="noopener noreferrer" href="'+h(entry['source'],quote=True)+'">'+tr(lang,'DailyMed 원문 · 해당 섹션 확인','DailyMed original · review this section')+'</a></div>'
 
 def urgent_html(record,product,lang='en'):
@@ -184,3 +192,4 @@ def safety_html(record,product,lang='en'):
         f' · Label {h(record.get("effective_date", ""))} · Retrieved {h(record.get("retrieved_at", ""))}</p></section>'
     )
     return out
+
