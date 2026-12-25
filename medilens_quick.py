@@ -132,11 +132,20 @@ def _safety_group(model, key, lang):
     # Without a matched label phrase, summary() returns the generic category guidance.
     fallback = summary({'kind': key, 'text': ''}, lang)
     summaries = dict.fromkeys(summary(entry, lang) for entry in entries)
-    reviewed = [point for point in summaries if point != fallback][:3]
+    recognized = [point for point in summaries if point != fallback]
+    reviewed = recognized[:3]
     if reviewed:
         points = '<ul>' + ''.join(f'<li>{h(point)}</li>' for point in reviewed) + '</ul>'
+        needs_source_notice = len(recognized) > len(reviewed) or fallback in summaries
     else:
         short = next((entry for entry in entries if 0 < len(entry['text']) <= 240), None)
         points = f'<p lang="en">{h(short["text"])}</p>' if short else f'<p>{h(fallback)}</p>'
+        needs_source_notice = short is None or len(entries) > 1
+    if needs_source_notice:
+        points += '<p>' + t(
+            '위 표시 내용에 포함되지 않은 문구가 있을 수 있습니다. 아래에서 원문과 적용 조건을 모두 확인하세요.',
+            'Some wording may not be included above. Review all original text and conditions below.',
+        ) + '</p>'
     return (points + '<details><summary>' + t('원문과 적용 조건 보기', 'See source and conditions')
             + '</summary>' + ''.join(evidence(entry, lang) for entry in entries) + '</details>')
+
