@@ -61,6 +61,18 @@ def _open_us_scan():
     _choose_country('US')
     st.session_state['ml_search_mode'] = 'scan'
 
+
+def _product_choice_label(product, lang):
+    """Keep each structured active name beside its own original strength."""
+    ko = lang == 'ko'
+    amounts = '; '.join(
+        (i.get('name') or ('성분명 미기재' if ko else 'Ingredient name not reported'))
+        + ': ' + (strength(i) or ('함량 미확인' if ko else 'Strength not available'))
+        for i in product['ingredients'] if i['active']
+    )
+    return f"{product['name']} · {product['form']} · {amounts} · NDC {product['ndc'] or '—'}"
+
+
 def _country_overview(params, countries, tr, *, name_type='both'):
     query = params[0]
     with st.spinner(tr('국가별 자료 확인 중…', 'Checking country sources…')):
@@ -227,9 +239,7 @@ def render_composition(lang):
         if not products:
             st.warning(tr('구조화된 함량 정보가 없습니다. 원문 레이블을 확인하세요.', 'No structured composition available. Review the original label.'))
         def summary(j):
-            p = products[j]
-            amounts = '; '.join(strength(i) or tr('미공개','Not disclosed') for i in p['ingredients'] if i['active'])
-            return f"{p['name']} · {p['form']} · {amounts} · NDC {p['ndc'] or '—'}"
+            return _product_choice_label(products[j], lang)
         idx = st.selectbox(tr('2 · 제품 · 함량 · 제형 선택', '2 · Choose product · strength · dosage form'), range(len(products)), index=None, placeholder=tr('정확한 제품 선택','Choose the exact product'), format_func=summary, key='composition_product_' + record['setid']) if products else None
         source = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=' + record['setid']
         if idx is None:
@@ -286,3 +296,4 @@ def render_composition(lang):
         st.write({'SPL set ID':record['setid'], 'SPL version':record['version'], 'Label effective date':record['effective_date'], 'Retrieved (UTC)':record['retrieved_at']})
         st.link_button(tr('SPL XML 원문', 'Original SPL XML'), record['source_url'])
         st.download_button(tr('근거 JSON 다운로드','Download evidence JSON'), json.dumps({**record,'molecular_structure_evidence':structure_evidence(p['ingredients'])},ensure_ascii=False,indent=2), file_name=f'{APP_NAME.lower()}-composition.json', mime='application/json')
+
